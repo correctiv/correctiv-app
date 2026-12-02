@@ -10,6 +10,7 @@
  * the same test fails when something under `src/` or in `apps/mobile` does.
  */
 import { DEMO_NAVIGATION, DEMO_SCREENS } from './demo/bundle';
+import { P42_NAVIGATION, P42_SCREENS } from './p42/bundle';
 import { SHIP_NAVIGATION, SHIP_SCREENS } from './ship/bundle';
 
 /** What a layout's folder holds, as the bundle reads it: the screen documents and the navigation. */
@@ -32,6 +33,7 @@ export interface LayoutEntry {
 export const LAYOUTS: readonly LayoutEntry[] = [
   { id: 'ship', bundle: { screens: SHIP_SCREENS, navigation: SHIP_NAVIGATION } },
   { id: 'demo', bundle: { screens: DEMO_SCREENS, navigation: DEMO_NAVIGATION } },
+  { id: 'p42', bundle: { screens: P42_SCREENS, navigation: P42_NAVIGATION } },
 ];
 
 /**

@@ -47,8 +47,8 @@ function run(script: string, ...args: string[]): { code: number; output: string 
 }
 
 describe('the layout folders (ADR 0078 §1)', () => {
-  it('are ship and demo, each with a navigation and a screens folder', () => {
-    expect(layouts).toEqual(['demo', 'ship']);
+  it('are ship, demo and p42, each with a navigation and a screens folder', () => {
+    expect(layouts).toEqual(['demo', 'p42', 'ship']);
     for (const layout of layouts) {
       expect(isLayoutId(layout)).toBe(true);
       expect(existsSync(join(LAYOUTS_DIR, layout, 'navigation.json'))).toBe(true);

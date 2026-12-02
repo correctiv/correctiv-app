@@ -1,0 +1,14 @@
+{
+  "version": 4,
+  "title": { "de": "Aktuell" },
+  "icon": "home",
+  "sections": [
+    { "id": "header", "module": "screen-header", "settings": { "mark": true, "date": true } },
+    { "id": "search", "module": "search-entry" },
+    { "id": "feed-status", "module": "feed-status" },
+    { "id": "hero", "module": "article-hero" },
+    { "id": "latest-research", "module": "latest-research" },
+    { "id": "clips", "module": "mediathek-reihe" },
+    { "id": "callout", "module": "callout-teaser" }
+  ]
+}
