@@ -1,7 +1,7 @@
 # ADR 0085 — A teaser is one component, and a block places it
 
-Status: accepted, 2026-12-02. **Built:** `components/teaser/Teaser.tsx` with the list
-layout, and `ArticleRow` drawing through it. Not built: the other teasers moving onto it,
+Status: accepted, 2026-12-02. **Built:** `components/teaser/Teaser.tsx` with the lead and
+the list layout, and `ArticleHero` and `ArticleRow` drawing through it. Not built: the other teasers moving onto it,
 which the last section lists.
 
 ## Context
@@ -53,8 +53,7 @@ change of design from hiding inside it.
 
 ## What this does not decide
 
-1. **The order the other six move in**, which follows risk: the hero with its bleed and its
-   kicker fallback, the media cards on a photograph, the episode rows, then the fact-check
+1. **The order the other five move in**, which follows risk: the media cards on a photograph, the episode rows, then the fact-check
    rail and the callout card, which wait for the rating colours and the radius scale.
 2. **The layouts nothing draws yet**, which join under §2 when something does.
 3. **Whether a newsroom chooses layouts at all.** §3 says where it would go, not that it will.
