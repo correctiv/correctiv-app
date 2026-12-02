@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { Bleed, Overline, Thumbnail, Typo, type ThumbnailProps } from '@/components/ui';
@@ -8,7 +8,7 @@ import { Bleed, Overline, Thumbnail, Typo, type ThumbnailProps } from '@/compone
  * (ADR 0085 §2), and `DRAWINGS` below is a `Record` over this union so that a name
  * without a drawing does not compile.
  */
-export type TeaserLayout = 'lead' | 'list';
+export type TeaserLayout = 'lead' | 'list' | 'rail';
 
 export interface TeaserProps {
   layout: TeaserLayout;
@@ -27,6 +27,12 @@ export interface TeaserProps {
   imageUrl?: string | null;
   /** The placeholder's symbol, which says what kind of content is missing its picture. */
   imageIcon?: ThumbnailProps['icon'];
+  /** The picture's width over its height. Each layout has its own default. */
+  imageAspectRatio?: number;
+  /** Drawn over the picture, such as a play mark. It sits on a photograph, so `always-*`. */
+  imageOverlay?: ReactNode;
+  /** A fixed width, for a layout that stands in a horizontal rail. */
+  width?: number;
   /** The link's spoken name. The title when absent, which is right for most teasers. */
   accessibilityLabel?: string;
   onPress: () => void;
@@ -92,12 +98,49 @@ const lead: Drawing = ({ title, author, date, extra, kicker, excerpt, imageUrl, 
   );
 };
 
-const DRAWINGS: Record<TeaserLayout, Drawing> = { lead, list };
+/**
+ * One item of a horizontal rail: a rounded picture, a short title and one grey line
+ * under it. The rail decides the width, the content the picture's shape.
+ */
+const rail: Drawing = ({
+  title,
+  author,
+  date,
+  extra,
+  imageUrl,
+  imageIcon,
+  imageAspectRatio,
+  imageOverlay,
+}) => {
+  const meta = [author, date, extra].filter(Boolean).join(' · ');
+  return (
+    <>
+      <Thumbnail
+        uri={imageUrl}
+        aspectRatio={imageAspectRatio ?? 16 / 9}
+        icon={imageIcon}
+        className="rounded-md"
+        overlay={imageOverlay}
+      />
+      <Typo variant="text-s" weight="semibold" numberOfLines={2} className="mt-2xs">
+        {title}
+      </Typo>
+      {meta ? (
+        <Typo variant="text-s" color="grey-500">
+          {meta}
+        </Typo>
+      ) : null}
+    </>
+  );
+};
+
+const DRAWINGS: Record<TeaserLayout, Drawing> = { lead, list, rail };
 
 /** The pressed state and the padding, which are the part of the link a layout owns. */
 const PRESSABLE_CLASS: Record<TeaserLayout, string> = {
   lead: 'active:opacity-90',
   list: 'py-s active:opacity-70',
+  rail: 'active:opacity-80',
 };
 
 /**
@@ -108,7 +151,7 @@ const PRESSABLE_CLASS: Record<TeaserLayout, string> = {
  * these props, which is where the model's knowledge stays.
  */
 export function Teaser(props: TeaserProps) {
-  const { layout, title, accessibilityLabel, onPress } = props;
+  const { layout, title, accessibilityLabel, width, onPress } = props;
   return (
     <Pressable
       onPress={onPress}
@@ -125,6 +168,7 @@ export function Teaser(props: TeaserProps) {
       accessibilityRole="link"
       accessibilityLabel={accessibilityLabel ?? title}
       className={PRESSABLE_CLASS[layout]}
+      style={width === undefined ? undefined : { width }}
     >
       {DRAWINGS[layout](props)}
     </Pressable>

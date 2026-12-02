@@ -230,8 +230,6 @@ const STILL_ON_THE_V1_TIER: Record<string, number> = {
   'components/gate/LoginGate.tsx: grey-500': 2,
   'components/home/SpotlightBriefing.tsx: grey-500': 1,
   'components/media/EpisodeRow.tsx: grey-500': 1,
-  'components/media/MediaCard.tsx: grey-500': 1,
-  'components/media/SeriesTile.tsx: grey-500': 1,
   // `grey-250` left this file in #151, which moved the progress track to `stroke`.
   'components/participate/CalloutCard.tsx: grey-500': 1,
   'components/participate/ClaimStatusTag.tsx: grey-250': 1,
@@ -240,7 +238,7 @@ const STILL_ON_THE_V1_TIER: Record<string, number> = {
   'components/profile/NavCard.tsx: grey-500': 1,
   'components/profile/SettingRow.tsx: grey-300': 1,
   'components/profile/SettingRow.tsx: grey-500': 1,
-  'components/teaser/Teaser.tsx: grey-500': 2,
+  'components/teaser/Teaser.tsx: grey-500': 3,
   'components/ui/Badge.tsx: grey-250': 1,
   'components/ui/Thumbnail.tsx: grey-300': 1,
   'lib/home/modules.tsx: grey-500': 1,

@@ -711,6 +711,20 @@ const LISTED = [
             label: 'list, title only',
             node: <Teaser layout="list" title={ARTICLE_BARE.title} onPress={noop} />,
           },
+          {
+            label: 'rail, square, no image',
+            node: (
+              <Teaser
+                layout="rail"
+                title={ARTICLE_BARE.title}
+                author="Vorname Nachname"
+                imageIcon="mic-outline"
+                imageAspectRatio={1}
+                width={160}
+                onPress={noop}
+              />
+            ),
+          },
         ],
       },
     ],
