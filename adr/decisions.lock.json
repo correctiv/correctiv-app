@@ -785,7 +785,10 @@
     "slugs": ["layouts-ship-and-demo"],
     "decisions": {
       "1": ["A layout is a folder under `data/layouts/`"],
-      "2": ["There are two layouts today, `ship` and `demo`"],
+      "2": [
+        "There are two layouts today, `ship` and `demo`",
+        "~~There are two layouts today~~, voided by [ADR 0084](0084-a-layout-may-be-a-design-that-never-ships.md)'s \"What this retires\", `ship` and `demo`"
+      ],
       "3": ["The app bundles `ship` and nothing else"],
       "4": ["A screen is a screen, whatever its name"],
       "5": [
@@ -842,6 +845,15 @@
       "4": ["A daily puzzle counts once"],
       "5": ["The clock is two numbers, not a timer"],
       "6": ["It is `vorschau`, in a group of its own, on `demo`'s Mitmachen"]
+    }
+  },
+  "0084": {
+    "slugs": ["a-layout-may-be-a-design-that-never-ships"],
+    "decisions": {
+      "1": ["A layout may exist to be looked at"],
+      "2": ["`p42` arranges by format, as far as the blocks allow"],
+      "3": ["A tab with nothing in it is shown, not left out"],
+      "4": ["Profil stays a tab in `p42`"]
     }
   }
 }

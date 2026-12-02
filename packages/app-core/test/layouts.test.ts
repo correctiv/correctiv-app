@@ -47,8 +47,8 @@ function run(script: string, ...args: string[]): { code: number; output: string 
 }
 
 describe('the layout folders (ADR 0078 §1)', () => {
-  it('are ship and demo, each with a navigation and a screens folder', () => {
-    expect(layouts).toEqual(['demo', 'ship']);
+  it('are ship, demo and p42, each with a navigation and a screens folder', () => {
+    expect(layouts).toEqual(['demo', 'p42', 'ship']);
     for (const layout of layouts) {
       expect(isLayoutId(layout)).toBe(true);
       expect(existsSync(join(LAYOUTS_DIR, layout, 'navigation.json'))).toBe(true);
@@ -177,7 +177,7 @@ describe('a screen id', () => {
 });
 
 describe('join and check, per layout', () => {
-  it.each(['ship', 'demo'])('join then check accepts %s', (layout) => {
+  it.each(layouts)('join then check accepts %s', (layout) => {
     const directory = mkdtempSync(join(tmpdir(), 'layouts-'));
     directories.push(directory);
     const file = join(directory, 'layout.json');

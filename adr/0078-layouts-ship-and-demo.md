@@ -45,7 +45,7 @@ hyphens, at most 40 characters, so no slash, no dot and no capital, and `..` is 
 `layoutIdFault` in the core says which rule an id breaks. A layout's folder is made by a
 commit; a submission changes the folders there are and never makes one.
 
-### 2. There are two layouts today, `ship` and `demo`
+### 2. ~~There are two layouts today~~, voided by [ADR 0084](0084-a-layout-may-be-a-design-that-never-ships.md)'s "What this retires", `ship` and `demo`
 
 `demo` is the former `data/layout/`, moved with `git mv` so that its history stays: the five
 screens and the navigation as they were.
