@@ -177,7 +177,7 @@ describe('a screen id', () => {
 });
 
 describe('join and check, per layout', () => {
-  it.each(['ship', 'demo'])('join then check accepts %s', (layout) => {
+  it.each(layouts)('join then check accepts %s', (layout) => {
     const directory = mkdtempSync(join(tmpdir(), 'layouts-'));
     directories.push(directory);
     const file = join(directory, 'layout.json');
