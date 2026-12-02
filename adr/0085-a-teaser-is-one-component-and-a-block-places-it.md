@@ -1,7 +1,8 @@
 # ADR 0085 — A teaser is one component, and a block places it
 
-Status: accepted, 2026-12-02. **Built:** `components/teaser/Teaser.tsx` with the lead and
-the list layout, and `ArticleHero` and `ArticleRow` drawing through it. Not built: the other teasers moving onto it,
+Status: accepted, 2026-12-02. **Built:** `components/teaser/Teaser.tsx` with the lead, the
+list and the rail layout, and `ArticleHero`, `ArticleRow`, `MediaCard` and `SeriesTile`
+drawing through it. Not built: the other teasers moving onto it,
 which the last section lists.
 
 ## Context
@@ -46,14 +47,16 @@ reached through the document. `Teaser` is not a block and gets no block id.
 
 ## 4. Moving a component onto it changes nothing on screen
 
-Each move is its own pull request, and what the component drew before it draws after, down
+Each move is its own pull request (one per layout, so two components that share a
+layout move together), and what the component drew before it draws after, down
 to the colours a deprecated tier still gives it. A change in how a teaser looks is a second
 pull request with its own pictures. That keeps a refactor reviewable as one, and keeps a
 change of design from hiding inside it.
 
 ## What this does not decide
 
-1. **The order the other five move in**, which follows risk: the media cards on a photograph, the episode rows, then the fact-check
-   rail and the callout card, which wait for the rating colours and the radius scale.
+1. **The order the other three move in**, which follows risk: the episode rows, then the
+   fact-check rail and the callout card, which wait for the rating colours and the radius
+   scale.
 2. **The layouts nothing draws yet**, which join under §2 when something does.
 3. **Whether a newsroom chooses layouts at all.** §3 says where it would go, not that it will.
