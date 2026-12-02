@@ -1,14 +1,14 @@
 import type { ReactElement } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Typo } from '@/components/ui';
+import { Bleed, Overline, Thumbnail, Typo, type ThumbnailProps } from '@/components/ui';
 
 /**
  * The layouts `Teaser` draws. A name joins with its first caller, never ahead of it
  * (ADR 0085 §2), and `DRAWINGS` below is a `Record` over this union so that a name
  * without a drawing does not compile.
  */
-export type TeaserLayout = 'list';
+export type TeaserLayout = 'lead' | 'list';
 
 export interface TeaserProps {
   layout: TeaserLayout;
@@ -17,6 +17,16 @@ export interface TeaserProps {
   author?: string | null;
   /** Already formatted. The teaser knows no locale, so the caller writes the date. */
   date?: string | null;
+  /** What follows the date on the meta line, such as a reading time. Formatted too. */
+  extra?: string | null;
+  /** The overline above the title. */
+  kicker?: string;
+  /** The sentences under the title. */
+  excerpt?: string;
+  /** The picture. A layout with an image draws its placeholder when this is missing. */
+  imageUrl?: string | null;
+  /** The placeholder's symbol, which says what kind of content is missing its picture. */
+  imageIcon?: ThumbnailProps['icon'];
   /** The link's spoken name. The title when absent, which is right for most teasers. */
   accessibilityLabel?: string;
   onPress: () => void;
@@ -51,10 +61,44 @@ const list: Drawing = ({ title, author, date }) => (
   </>
 );
 
-const DRAWINGS: Record<TeaserLayout, Drawing> = { list };
+/**
+ * The lead item, read as an article opening rather than as a card. Three details come
+ * from the design draft: the image runs to the screen edge, the kicker is set type
+ * rather than a filled badge (the coral surface competed with the headline), and the
+ * byline says who did the work.
+ */
+const lead: Drawing = ({ title, author, date, extra, kicker, excerpt, imageUrl, imageIcon }) => {
+  const byline = [author, date, extra].filter(Boolean).join(' · ');
+  return (
+    <>
+      <Bleed>
+        <Thumbnail uri={imageUrl} aspectRatio={16 / 9} icon={imageIcon} />
+      </Bleed>
+      {kicker ? <Overline label={kicker} color="accent" className="mt-s" /> : null}
+      <Typo variant="headline-l" className="mt-2xs">
+        {title}
+      </Typo>
+      {excerpt ? (
+        <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs" numberOfLines={3}>
+          {excerpt}
+        </Typo>
+      ) : null}
+      {byline ? (
+        <Typo variant="text-s" color="grey-500" className="mt-2xs">
+          {byline}
+        </Typo>
+      ) : null}
+    </>
+  );
+};
 
-/** Pressable padding per layout, which is the one part of the link a layout owns. */
-const PRESSABLE_CLASS: Record<TeaserLayout, string> = { list: 'py-s active:opacity-70' };
+const DRAWINGS: Record<TeaserLayout, Drawing> = { lead, list };
+
+/** The pressed state and the padding, which are the part of the link a layout owns. */
+const PRESSABLE_CLASS: Record<TeaserLayout, string> = {
+  lead: 'active:opacity-90',
+  list: 'py-s active:opacity-70',
+};
 
 /**
  * Every teaser in the app: a piece of content drawn as a link to it (ADR 0085).

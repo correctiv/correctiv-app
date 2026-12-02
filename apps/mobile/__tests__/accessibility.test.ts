@@ -65,7 +65,10 @@ const INTERACTIVE = new Set([
  * are kept in one place because the walk treats them identically: it recurses
  * through them and collects nothing.
  *
- *  - `View`, `Card`, `Bleed` are boxes. Their children decide.
+ *  - `View` and `Card` are boxes. Their children decide. `Bleed` left with the
+ *    hero's move onto `teaser/Teaser`, whose drawings are functions outside the
+ *    `Pressable` and so invisible to this walk; the teaser labels its link
+ *    unconditionally, which is what the walk would have asked of it.
  *  - `Ionicons`, `ActivityIndicator`, `Thumbnail` are a glyph, a spinner and a
  *    picture. A control wrapping one of these and nothing else is the icon-only
  *    button the issue names, and it is silent unless it carries its own label.
@@ -80,14 +83,7 @@ const INTERACTIVE = new Set([
  * assertion below — a list of everything would make the labelling rule vacuous and
  * nothing else in the file would notice.
  */
-const RENDERS_NO_TEXT = new Set([
-  'View',
-  'Card',
-  'Bleed',
-  'Ionicons',
-  'ActivityIndicator',
-  'Thumbnail',
-]);
+const RENDERS_NO_TEXT = new Set(['View', 'Card', 'Ionicons', 'ActivityIndicator', 'Thumbnail']);
 
 /** The image elements, which need a name or an explicit silence. */
 const IMAGES = new Set(['Image', 'ImageBackground']);
