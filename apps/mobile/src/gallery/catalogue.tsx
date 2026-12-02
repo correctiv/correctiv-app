@@ -680,6 +680,22 @@ const LISTED = [
         note: 'What every teaser is drawn with (ADR 0085). Plain values in, so the specimens need no model.',
         specimens: [
           {
+            label: 'lead',
+            node: (
+              <Teaser
+                layout="lead"
+                title={ARTICLE.title}
+                kicker="Recherche"
+                excerpt={ARTICLE.teaser}
+                imageUrl={ARTICLE.imageUrl}
+                author="Vorname Nachname"
+                date={formatDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
+                extra="9 Min. Lesezeit"
+                onPress={noop}
+              />
+            ),
+          },
+          {
             label: 'list',
             node: (
               <Teaser
