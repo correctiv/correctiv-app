@@ -20,7 +20,7 @@ import type { ComponentProps } from 'react';
  * out from a reader. So a key answers to an SF Symbol pair, a Material pair and an Ionicon
  * pair, and the document names the key and nothing else.
  *
- * **What is in it.** The five screens the newsroom arranges, the app's own "Mehr", and
+ * **What is in it.** Icons for the screens the newsroom arranges, the app's own "Mehr", and
  * `default`, the icon a screen draws when its document names no icon or names one this
  * build does not know — the smallest possible loss, ADR 0075 §4. The core's
  * `SCREEN_ICON_FALLBACK` is that last key, and the two are held to each other by
@@ -86,6 +86,11 @@ export const SCREEN_ICONS: Readonly<Record<string, ScreenIcon>> = {
     sf: { default: 'person.crop.circle', selected: 'person.crop.circle.fill' },
     md: { default: 'account_circle', selected: 'account_circle' },
     ionicon: { active: 'person', inactive: 'person-outline' },
+  },
+  stack: {
+    sf: { default: 'rectangle.stack', selected: 'rectangle.stack.fill' },
+    md: { default: 'layers', selected: 'layers' },
+    ionicon: { active: 'albums', inactive: 'albums-outline' },
   },
   more: {
     sf: { default: 'ellipsis.circle', selected: 'ellipsis.circle.fill' },
