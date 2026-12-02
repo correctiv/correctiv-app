@@ -81,6 +81,9 @@ import {
 import { NumberPad } from '@/components/sudoku/NumberPad';
 import { SudokuBoard } from '@/components/sudoku/SudokuBoard';
 import { SudokuCard } from '@/components/sudoku/SudokuCard';
+import { Teaser } from '@/components/teaser/Teaser';
+import { formatDate } from '@correctiv/app-core/lib/format';
+import { SHIPPED_LOCALE } from '@/lib/locale';
 import type { Callout } from '@correctiv/app-core/data/callouts';
 import { generatePuzzle } from '@correctiv/app-core/sudoku/puzzle';
 import type { Claim } from '@correctiv/app-core/data/claims';
@@ -665,6 +668,33 @@ const LISTED = [
         specimens: [
           { label: 'three items', node: <FaktencheckRail items={FACTCHECKS} onPress={noop} /> },
           { label: 'items={[]}', node: <FaktencheckRail items={[]} onPress={noop} /> },
+        ],
+      },
+    ],
+  },
+  {
+    folder: 'teaser',
+    entries: [
+      {
+        name: 'Teaser',
+        note: 'What every teaser is drawn with (ADR 0085). Plain values in, so the specimens need no model.',
+        specimens: [
+          {
+            label: 'list',
+            node: (
+              <Teaser
+                layout="list"
+                title={ARTICLE.title}
+                author="Vorname Nachname"
+                date={formatDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
+                onPress={noop}
+              />
+            ),
+          },
+          {
+            label: 'list, title only',
+            node: <Teaser layout="list" title={ARTICLE_BARE.title} onPress={noop} />,
+          },
         ],
       },
     ],

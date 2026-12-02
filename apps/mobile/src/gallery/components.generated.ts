@@ -48,6 +48,7 @@ export type ComponentId =
   | 'sudoku/NumberPad'
   | 'sudoku/SudokuBoard'
   | 'sudoku/SudokuCard'
+  | 'teaser/Teaser'
   | 'ui/Badge'
   | 'ui/Bleed'
   | 'ui/BottomTabBar'
