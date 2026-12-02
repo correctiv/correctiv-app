@@ -93,4 +93,5 @@ and the tests and no path into the app, and `test/layouts.test.ts` fails on one.
 2. **What a dossier is**, and so what the Dossiers tab draws.
 3. **A Video tab of its own**, which waits for a source of portrait clips.
 4. **The blocks Aktuell is missing** against the design: the news stage, a dossier of the day,
-   a graphic of the day, analysis, the clip row. Each is a block of its own.
+   a graphic of the day, analysis, a row of portrait clips (the landscape media row stands in
+   its place). Each is a block of its own.
