@@ -862,7 +862,8 @@
       "1": ["One component draws every teaser, and the per-content components bind a model to it"],
       "2": ["The layout is a prop, and a layout exists when something draws it"],
       "3": ["A block is the placement, and what a newsroom chooses is a block setting"],
-      "4": ["Moving a component onto it changes nothing on screen"]
+      "4": ["Moving a component onto it changes nothing on screen"],
+      "5": ["A control is not a teaser"]
     }
   }
 }

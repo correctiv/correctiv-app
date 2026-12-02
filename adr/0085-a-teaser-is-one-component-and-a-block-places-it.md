@@ -2,8 +2,8 @@
 
 Status: accepted, 2026-12-02. **Built:** `components/teaser/Teaser.tsx` with the lead, the
 list and the rail layout, and `ArticleHero`, `ArticleRow`, `MediaCard` and `SeriesTile`
-drawing through it. Not built: the other teasers moving onto it,
-which the last section lists.
+drawing through it. Not built: the fact-check rail and the callout card moving onto it,
+which wait for two token changes.
 
 ## Context
 
@@ -53,10 +53,19 @@ to the colours a deprecated tier still gives it. A change in how a teaser looks 
 pull request with its own pictures. That keeps a refactor reviewable as one, and keeps a
 change of design from hiding inside it.
 
+## 5. A control is not a teaser
+
+`media/EpisodeRow` looks like a list teaser and is not one: pressing it plays the episode
+where it stands, its role is `button` and its spoken name is "Play" and the title.
+`Teaser` guarantees two things, a link role and a name taken from the title, and a prop
+that lets a caller change the role would make both optional. So a row that does something
+other than open its content stays its own component. Should the design want an episode
+drawn as a teaser, the teaser gains a play control beside its link, which is a change in
+how it looks and goes under §4 as one.
+
 ## What this does not decide
 
-1. **The order the other three move in**, which follows risk: the episode rows, then the
-   fact-check rail and the callout card, which wait for the rating colours and the radius
-   scale.
+1. **When the last two move**: the fact-check rail and the callout card, which wait for
+   the rating colours and the radius scale.
 2. **The layouts nothing draws yet**, which join under §2 when something does.
 3. **Whether a newsroom chooses layouts at all.** §3 says where it would go, not that it will.
