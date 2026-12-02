@@ -81,6 +81,11 @@ export const SCREEN_ICONS: Readonly<Record<string, ScreenIcon>> = {
     md: { default: 'account_circle', selected: 'account_circle' },
     ionicon: { active: 'person', inactive: 'person-outline' },
   },
+  'stack': {
+    sf: { default: 'rectangle.stack', selected: 'rectangle.stack.fill' },
+    md: { default: 'layers', selected: 'layers' },
+    ionicon: { active: 'albums', inactive: 'albums-outline' },
+  },
   'more': {
     sf: { default: 'ellipsis.circle', selected: 'ellipsis.circle.fill' },
     md: { default: 'more_horiz', selected: 'more_horiz' },
