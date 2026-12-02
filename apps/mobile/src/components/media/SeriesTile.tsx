@@ -1,10 +1,8 @@
-import { Pressable } from 'react-native';
-
-import { Thumbnail, Typo } from '@/components/ui';
+import { Teaser } from '@/components/teaser/Teaser';
 import type { PodcastSeries } from '@correctiv/app-core/data/podcasts';
 import { sizes } from '@/lib/theme';
 
-/** Podcast tile in the series rail: square cover, title, publisher. */
+/** Podcast tile in the series rail: a series as a rail teaser with a square cover. */
 export function SeriesTile({
   series,
   onPress,
@@ -13,20 +11,15 @@ export function SeriesTile({
   onPress: (series: PodcastSeries) => void;
 }) {
   return (
-    <Pressable
+    <Teaser
+      layout="rail"
+      title={series.title}
+      author={series.publisher}
+      imageUrl={series.imageUrl}
+      imageIcon="mic-outline"
+      imageAspectRatio={1}
+      width={sizes.railTile}
       onPress={() => onPress(series)}
-      accessibilityRole="link"
-      accessibilityLabel={series.title}
-      className="active:opacity-80"
-      style={{ width: sizes.railTile }}
-    >
-      <Thumbnail uri={series.imageUrl} aspectRatio={1} icon="mic-outline" className="rounded-md" />
-      <Typo variant="text-s" weight="semibold" numberOfLines={2} className="mt-2xs">
-        {series.title}
-      </Typo>
-      <Typo variant="text-s" color="grey-500">
-        {series.publisher}
-      </Typo>
-    </Pressable>
+    />
   );
 }
