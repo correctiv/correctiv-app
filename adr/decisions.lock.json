@@ -855,5 +855,14 @@
       "3": ["A tab with nothing in it is shown, not left out"],
       "4": ["Profil stays a tab in `p42`"]
     }
+  },
+  "0085": {
+    "slugs": ["a-teaser-is-one-component-and-a-block-places-it"],
+    "decisions": {
+      "1": ["One component draws every teaser, and the per-content components bind a model to it"],
+      "2": ["The layout is a prop, and a layout exists when something draws it"],
+      "3": ["A block is the placement, and what a newsroom chooses is a block setting"],
+      "4": ["Moving a component onto it changes nothing on screen"]
+    }
   }
 }
