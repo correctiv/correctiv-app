@@ -144,7 +144,7 @@ const COPY = defineMessages({
   },
 });
 
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
 const ROW = 'flex items-center gap-xs rounded-md border border-stroke bg-canvas px-xs py-2xs';
 
 export function NavigationEditor() {
@@ -261,13 +261,13 @@ export function NavigationEditor() {
 
       {navigation.tabs.length > 0 && (
         <section className="flex flex-col gap-2xs" aria-label={intl.formatMessage(COPY.entries)}>
-          <h3 className="text-m font-semibold text-on-canvas">
+          <h3 className="text-body-m font-semibold text-on-canvas">
             {intl.formatMessage(COPY.entries)}
           </h3>
           <ol className="flex flex-col gap-2xs">
             {navigation.tabs.map((id, index) => (
               <li key={id} className={ROW} data-testid={`nav-entry-${id}`}>
-                <span className="flex-1 text-s text-on-canvas">{screenTitle(id)}</span>
+                <span className="flex-1 text-body-s text-on-canvas">{screenTitle(id)}</span>
                 <Button
                   variant="outline"
                   size="sm"
@@ -302,13 +302,13 @@ export function NavigationEditor() {
 
       {rest.length > 0 && (
         <section className="flex flex-col gap-2xs" aria-label={intl.formatMessage(COPY.available)}>
-          <h3 className="text-m font-semibold text-on-canvas">
+          <h3 className="text-body-m font-semibold text-on-canvas">
             {intl.formatMessage(COPY.available)}
           </h3>
           <ul className="flex flex-col gap-2xs">
             {rest.map((id) => (
               <li key={id} className={ROW} data-testid={`nav-available-${id}`}>
-                <span className="flex-1 text-s text-on-canvas">{screenTitle(id)}</span>
+                <span className="flex-1 text-body-s text-on-canvas">{screenTitle(id)}</span>
                 <Button
                   variant="outline"
                   size="sm"
@@ -325,7 +325,7 @@ export function NavigationEditor() {
 
       <div className="flex flex-col gap-2xs">
         <div className="flex items-center gap-xs">
-          <label htmlFor={selectId} className="shrink-0 text-s text-on-canvas">
+          <label htmlFor={selectId} className="shrink-0 text-body-s text-on-canvas">
             {intl.formatMessage(COPY.maxTabs)}
           </label>
           <Select
@@ -375,7 +375,7 @@ export function NavigationEditor() {
       {linked !== null && linked.kind !== 'too-long' && (
         <div className="flex flex-col gap-xs">
           <output
-            className="flex items-start gap-xs text-s text-on-canvas"
+            className="flex items-start gap-xs text-body-s text-on-canvas"
             data-testid="share-outcome"
           >
             {linked.kind === 'copied' && (
@@ -400,7 +400,7 @@ export function NavigationEditor() {
         </div>
       )}
       {result && (
-        <p className="flex items-start gap-xs text-s text-on-canvas">
+        <p className="flex items-start gap-xs text-body-s text-on-canvas">
           {result.ok ? (
             <Check aria-hidden="true" className="mt-4xs size-[0.875rem] shrink-0" />
           ) : (

@@ -49,7 +49,7 @@ export default function MehrScreen() {
                 className="flex-row items-center py-s active:opacity-80"
               >
                 <Ionicons name={icon.ionicon.inactive} size={24} color={colors['on-canvas']} />
-                <Typo variant="text-m" className="ml-s flex-1">
+                <Typo variant="body-m" className="ml-s flex-1">
                   {label}
                 </Typo>
                 <Ionicons name="chevron-forward" size={18} color={colors['on-canvas-muted']} />

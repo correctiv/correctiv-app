@@ -272,7 +272,7 @@ export function PreviewCard({
                  the card's own ground and not against whatever the drawing happens to be showing
                  there. Above that it is a fade and nothing else: the point is that the drawing
                  runs out of card, not that a band was painted. */
-              className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-end bg-linear-to-t from-canvas from-40% to-transparent px-s pb-2xs pt-ml text-s text-on-canvas-muted tabular-nums"
+              className="pointer-events-none absolute inset-x-0 bottom-0 flex justify-end bg-linear-to-t from-canvas from-40% to-transparent px-s pb-2xs pt-ml text-body-s text-on-canvas-muted tabular-nums"
             >
               {intl.formatMessage(COPY.clipped, { height: natural })}
             </p>
@@ -293,12 +293,12 @@ export function PreviewCard({
           {titleExtra}
         </p>
 
-        {/* `text-m` and not a size per caller: the sentence is a step below the name on this card
+        {/* `text-body-m` and not a size per caller: the sentence is a step below the name on this card
             and one step above the foot, and the two pages that share it agree on that. The picker
-            had it at `text-s`, which is now the foot's size and would have made the sentence and
+            had it at `text-body-s`, which is now the foot's size and would have made the sentence and
             the file path under it the same size. */}
         <p
-          className="line-clamp-2 min-h-[2lh] text-m leading-relaxed text-on-canvas-muted"
+          className="line-clamp-2 min-h-[2lh] text-body-m leading-relaxed text-on-canvas-muted"
           title={typeof description === 'string' ? description : descriptionTitle}
         >
           {description}
@@ -313,7 +313,7 @@ export function PreviewCard({
             pins the foot to the bottom; it does not stop a taller foot from making the card
             taller, and that is this card's whole subject one region lower. */}
         {footer === undefined ? null : (
-          <div className="mt-auto flex min-h-[2lh] min-w-0 items-baseline gap-2xs pt-s text-s text-on-canvas-muted">
+          <div className="mt-auto flex min-h-[2lh] min-w-0 items-baseline gap-2xs pt-s text-body-s text-on-canvas-muted">
             {footer}
           </div>
         )}

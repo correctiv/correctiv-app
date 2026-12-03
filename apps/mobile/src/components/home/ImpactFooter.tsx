@@ -36,7 +36,7 @@ export function ImpactFooter() {
       <Typo variant="headline-s" className="text-center">
         {intl.formatMessage(COPY.headline)}
       </Typo>
-      <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs text-center">
+      <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs text-center">
         {intl.formatMessage(COPY.body)}
       </Typo>
     </View>

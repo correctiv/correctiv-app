@@ -441,7 +441,7 @@ export function Calendar({
           : ''}
       </output>
       {refused && (
-        <output className="text-s text-on-canvas">{intl.formatMessage(COPY.refused)}</output>
+        <output className="text-body-s text-on-canvas">{intl.formatMessage(COPY.refused)}</output>
       )}
     </div>
   );

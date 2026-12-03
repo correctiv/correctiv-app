@@ -77,10 +77,10 @@ export function Pages({ onPick }: { onPick: (route: string) => void }) {
         <Command.Input
           autoFocus
           placeholder={goTo}
-          className="w-full border-b border-stroke bg-transparent px-sm py-s text-m text-on-canvas outline-none placeholder:text-on-canvas-muted"
+          className="w-full border-b border-stroke bg-transparent px-sm py-s text-body-m text-on-canvas outline-none placeholder:text-on-canvas-muted"
         />
         <Command.List className="max-h-[min(24rem,60vh)] overflow-y-auto p-xs">
-          <Command.Empty className="px-s py-m text-center text-m text-on-canvas-muted">
+          <Command.Empty className="px-s py-m text-center text-body-m text-on-canvas-muted">
             {intl.formatMessage(COPY.empty)}
           </Command.Empty>
 
@@ -88,7 +88,7 @@ export function Pages({ onPick }: { onPick: (route: string) => void }) {
             <Command.Group
               key={group.group.id}
               heading={intl.formatMessage(group.group)}
-              className="[&_[cmdk-group-heading]]:px-xs [&_[cmdk-group-heading]]:py-2xs [&_[cmdk-group-heading]]:text-s [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-on-canvas-muted"
+              className="[&_[cmdk-group-heading]]:px-xs [&_[cmdk-group-heading]]:py-2xs [&_[cmdk-group-heading]]:text-body-s [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-on-canvas-muted"
             >
               {group.pages.map((page) => {
                 // Formatted once per row, because both the drawing and the string
@@ -107,15 +107,15 @@ export function Pages({ onPick }: { onPick: (route: string) => void }) {
                       onPick(page.route);
                       setOpen(false);
                     }}
-                    className="flex cursor-pointer items-baseline gap-xs rounded-md px-xs py-2xs text-m text-on-canvas data-[selected=true]:bg-surface"
+                    className="flex cursor-pointer items-baseline gap-xs rounded-md px-xs py-2xs text-body-m text-on-canvas data-[selected=true]:bg-surface"
                   >
                     <span className="shrink-0 font-medium">{label}</span>
                     {note !== '' && (
-                      <span className="min-w-0 flex-1 truncate text-s text-on-canvas-muted">
+                      <span className="min-w-0 flex-1 truncate text-body-s text-on-canvas-muted">
                         {note}
                       </span>
                     )}
-                    <span className="ml-auto shrink-0 pl-s font-mono text-s text-on-canvas-muted">
+                    <span className="ml-auto shrink-0 pl-s font-mono text-body-s text-on-canvas-muted">
                       {page.route}
                     </span>
                   </Command.Item>

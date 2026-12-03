@@ -177,7 +177,7 @@ function Block({
      * on every release the configuration is ahead of.
      */
     return (
-      <p className="text-s text-on-canvas-muted">
+      <p className="text-body-s text-on-canvas-muted">
         {intl.formatMessage(COPY.unknown, { module: section.module, name: mono })}
       </p>
     );
@@ -307,7 +307,7 @@ function Block({
       {natural === 0 && (
         <p
           className={cn(
-            'px-2xs py-3xs text-s leading-relaxed text-on-canvas-muted',
+            'px-2xs py-3xs text-body-s leading-relaxed text-on-canvas-muted',
             off && 'opacity-45',
           )}
         >

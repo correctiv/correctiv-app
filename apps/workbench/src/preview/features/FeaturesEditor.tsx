@@ -108,7 +108,7 @@ const COPY = defineMessages({
   },
 });
 
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
 
 export function FeaturesEditor({ onReload }: { onReload: () => void }) {
   const intl = useWorkbenchIntl();
@@ -163,7 +163,7 @@ export function FeaturesEditor({ onReload }: { onReload: () => void }) {
           data-testid={`features-group-${group.id}`}
         >
           <div className="flex flex-wrap items-center gap-xs">
-            <h3 className="min-w-0 flex-1 font-mono text-m font-semibold text-on-canvas">
+            <h3 className="min-w-0 flex-1 font-mono text-body-m font-semibold text-on-canvas">
               {group.id}
             </h3>
             {group.locked ? (
@@ -196,7 +196,7 @@ export function FeaturesEditor({ onReload }: { onReload: () => void }) {
                   data-testid={`feature-${feature.id}`}
                 >
                   <div className="flex flex-wrap items-center gap-xs">
-                    <span className="min-w-0 flex-1 font-mono text-s text-on-canvas">
+                    <span className="min-w-0 flex-1 font-mono text-body-s text-on-canvas">
                       {feature.id}
                     </span>
                     <Segmented

@@ -45,7 +45,7 @@ export function SearchEntry({ onPress }: { onPress: () => void }) {
       <Ionicons name="search" size={18} color={colors['on-canvas-muted']} />
       {/* `flex-1`, so the line wraps inside what is left of the row rather than
           measuring itself against the whole of it and running past the edge. */}
-      <Typo variant="text-m" color="grey-500" className="ml-xs flex-1">
+      <Typo variant="body-m" color="grey-500" className="ml-xs flex-1">
         {intl.formatMessage(COPY.placeholder)}
       </Typo>
     </Pressable>

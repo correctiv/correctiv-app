@@ -62,7 +62,7 @@ export function CardGrid({ cards, columns = 2 }: { cards: Card[]; columns?: 2 | 
                 />
               </h2>
               {card.blurb && (
-                <span className="mt-3xs text-m leading-relaxed text-on-canvas-muted">
+                <span className="mt-3xs text-body-m leading-relaxed text-on-canvas-muted">
                   {card.blurb}
                 </span>
               )}

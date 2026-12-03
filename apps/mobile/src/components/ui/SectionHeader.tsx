@@ -38,7 +38,7 @@ export function SectionHeader({ title, actionLabel, onAction, className }: Secti
           accessibilityLabel={actionLabel}
           className="justify-end active:opacity-60"
           /*
-           * One line of `text-s` is a 21 dp target, and `hitSlop={8}` made it 37 on
+           * One line of `body-s` is a 21 dp target, and `hitSlop={8}` made it 37 on
            * the phone and left it at 21 in the browser (#102).
            *
            * `justify-end` inside the box, under the row's own `align="end"`: the
@@ -49,7 +49,7 @@ export function SectionHeader({ title, actionLabel, onAction, className }: Secti
            */
           style={{ minHeight: sizes.tapTarget }}
         >
-          <Typo variant="text-s" color="accent">
+          <Typo variant="body-s" color="accent">
             {actionLabel} →
           </Typo>
         </Pressable>

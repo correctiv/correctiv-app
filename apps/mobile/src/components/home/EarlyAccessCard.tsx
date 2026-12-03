@@ -51,7 +51,7 @@ export function EarlyAccessCard({ onPress }: { onPress?: () => void }) {
       </View>
       <View className="p-m">
         <Typo variant="headline-s">Die Pensionskassen-Recherche, exklusiv vorab</Typo>
-        <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs">
+        <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs">
           Sie lesen jetzt, drei Tage vor allen anderen.
         </Typo>
         <Typo variant="button" color="accent" className="mt-s">

@@ -55,7 +55,7 @@ export function CalloutCard({
       <Typo variant="headline-xs" className="mt-2xs">
         {callout.title}
       </Typo>
-      <Typo variant="text-s" color="on-canvas-muted" numberOfLines={2} className="mt-2xs">
+      <Typo variant="body-s" color="on-canvas-muted" numberOfLines={2} className="mt-2xs">
         {callout.excerpt}
       </Typo>
 
@@ -65,12 +65,12 @@ export function CalloutCard({
       >
         <View className="h-full bg-on-surface" style={{ width: `${percent}%` }} />
       </View>
-      <Typo variant="text-s" color="grey-500" className="mt-3xs">
+      <Typo variant="body-s" color="grey-500" className="mt-3xs">
         {intl.formatMessage(style.count, { count: total })}
       </Typo>
 
       {submitted && (
-        <Typo variant="text-s" color="accent" className="mt-2xs">
+        <Typo variant="body-s" color="accent" className="mt-2xs">
           {intl.formatMessage(COPY.contributed)}
         </Typo>
       )}

@@ -268,7 +268,7 @@ export function AppFrame({
           // for and "did not load" arrives six seconds after they stopped looking.
           // `output` and not `p role="status"`: oxlint asks for the element whose
           // implicit role that is, and the two are the same announcement.
-          <output className="absolute inset-0 grid place-items-center px-s text-center text-s text-on-canvas-muted">
+          <output className="absolute inset-0 grid place-items-center px-s text-center text-body-s text-on-canvas-muted">
             {intl.formatMessage(state === 'booting' ? COPY.booting : COPY.stuck)}
           </output>
         )}

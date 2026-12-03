@@ -204,7 +204,7 @@ export function LoginGate() {
           <View className="grow" />
           <Card tone="surface" className="mt-l">
             <Overline label={intl.formatMessage(COPY.simulatedHeading)} />
-            <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+            <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
               {shortfall
                 ? intl.formatMessage(COPY.noAccessSimulated, {
                     button: intl.formatMessage(
@@ -248,14 +248,14 @@ function SignInForm() {
     'mt-2xs rounded-md border px-s py-s',
     failed ? 'border-accent' : 'border-stroke',
   ].join(' ');
-  const fieldText = [typography['text-m'], { color: colors['on-canvas'] }];
+  const fieldText = [typography['body-m'], { color: colors['on-canvas'] }];
 
   return (
     <>
       <Typo variant="headline-xxl" family="serif" className="mt-l">
         {intl.formatMessage(COPY.headline)}
       </Typo>
-      <Typo variant="text-l" className="mt-s">
+      <Typo variant="body-l" className="mt-s">
         {intl.formatMessage(COPY.lead)}
       </Typo>
 
@@ -309,7 +309,7 @@ function SignInForm() {
               light scheme, below AA for 14 px text, and 5.98:1 in the dark one. The
               colour is not what makes this readable, the words are. */}
           <Ionicons name="alert-circle" size={18} color={colors.accent} />
-          <Typo variant="text-s" color="on-canvas" className="ml-2xs flex-1">
+          <Typo variant="body-s" color="on-canvas" className="ml-2xs flex-1">
             {intl.formatMessage(FAILURE_LABELS[session.failure])}
           </Typo>
         </View>
@@ -322,7 +322,7 @@ function SignInForm() {
             accessibilityLiveRegion="polite"
           >
             <ActivityIndicator color={colors.accent} />
-            <Typo variant="text-m" weight="semibold" className="ml-s">
+            <Typo variant="body-m" weight="semibold" className="ml-s">
               {intl.formatMessage(COPY.checking)}
             </Typo>
           </View>
@@ -372,16 +372,16 @@ function NoAccess({ shortfall }: { shortfall: AccessShortfall }) {
 
   return (
     <>
-      <Typo variant="text-s" color="on-canvas-muted" className="mt-l">
+      <Typo variant="body-s" color="on-canvas-muted" className="mt-l">
         {intl.formatMessage(COPY.noAccessSignedInAs, { email: session.account?.email ?? '' })}
       </Typo>
       <Typo variant="headline-xxl" family="serif" className="mt-2xs">
         {intl.formatMessage(COPY.noAccessHeadline)}
       </Typo>
-      <Typo variant="text-l" className="mt-s">
+      <Typo variant="body-l" className="mt-s">
         {intl.formatMessage(COPY.noAccessLead)}
       </Typo>
-      <Typo variant="text-m" color="on-canvas-muted" className="mt-s">
+      <Typo variant="body-m" color="on-canvas-muted" className="mt-s">
         {lapsedOn
           ? intl.formatMessage(COPY.noAccessLapsed, { date: lapsedOn })
           : intl.formatMessage(COPY.noAccessTier)}
@@ -442,7 +442,7 @@ function NoAccess({ shortfall }: { shortfall: AccessShortfall }) {
 function Row({ label, value }: { label: string; value: string }) {
   return (
     <SplitRow align="baseline">
-      <Typo variant="text-m" color="on-canvas-muted">
+      <Typo variant="body-m" color="on-canvas-muted">
         {label}
       </Typo>
       {/* `shrink` does NOT keep the value on the label's line, and this comment
@@ -456,7 +456,7 @@ function Row({ label, value }: { label: string; value: string }) {
           draws past the card's border instead of wrapping inside its own column,
           and `text-right` is what sets those wrapped lines against the card's
           right edge. */}
-      <Typo variant="text-m" weight="semibold" className="shrink text-right">
+      <Typo variant="body-m" weight="semibold" className="shrink text-right">
         {value}
       </Typo>
     </SplitRow>
@@ -488,7 +488,7 @@ function TextLink({
       style={{ minHeight: sizes.tapTarget }}
     >
       <Typo
-        variant="text-s"
+        variant="body-s"
         weight={strong ? 'semibold' : 'normal'}
         color={strong ? 'accent' : 'on-canvas-muted'}
       >

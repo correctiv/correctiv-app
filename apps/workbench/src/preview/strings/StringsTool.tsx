@@ -214,7 +214,7 @@ const COPY = defineMessages({
 });
 
 const CARD = 'rounded-md border border-stroke bg-canvas';
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
 const CODE = 'font-mono text-[0.8125rem]';
 
 /** How many rows the list prints before it asks for a narrower filter. */
@@ -419,7 +419,10 @@ export function StringsTool({ status, picking, setPicking, pick }: Props) {
 
       {resolution && (
         <div className={cn(CARD, 'flex flex-col gap-2xs px-xs py-2xs')}>
-          <p className="min-w-0 truncate font-mono text-s text-on-canvas" title={resolution.text}>
+          <p
+            className="min-w-0 truncate font-mono text-body-s text-on-canvas"
+            title={resolution.text}
+          >
             {intl.formatMessage(COPY.quoted, { text: resolution.text })}
           </p>
           {resolution.ids.length === 0 && <p className={NOTE}>{intl.formatMessage(COPY.noId)}</p>}
@@ -453,7 +456,7 @@ export function StringsTool({ status, picking, setPicking, pick }: Props) {
 
           <div className="flex flex-col gap-4xs">
             <span className={NOTE}>{intl.formatMessage(COPY.englishSource)}</span>
-            <p className="text-s text-on-canvas">{entry.english}</p>
+            <p className="text-body-s text-on-canvas">{entry.english}</p>
             <p className={NOTE}>
               {intl.formatMessage(COPY.writtenIn, {
                 place: (
@@ -475,7 +478,7 @@ export function StringsTool({ status, picking, setPicking, pick }: Props) {
               aria-invalid={problems.length > 0}
               className={cn(
                 CARD,
-                'w-full resize-y p-xs text-s text-on-canvas',
+                'w-full resize-y p-xs text-body-s text-on-canvas',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 problems.length > 0 && 'border-accent',
               )}
@@ -484,7 +487,7 @@ export function StringsTool({ status, picking, setPicking, pick }: Props) {
                 changes rather than the same sentence again on every keystroke. */}
             <div aria-live="polite" className="flex flex-col gap-4xs">
               {problems.map((problem) => (
-                <p key={problem.code} className="text-s text-accent">
+                <p key={problem.code} className="text-body-s text-accent">
                   {problemWords(intl, problem)}
                 </p>
               ))}
@@ -506,7 +509,7 @@ export function StringsTool({ status, picking, setPicking, pick }: Props) {
 
       {offer && (
         <div className={cn(CARD, 'flex flex-col gap-xs p-xs')}>
-          <p className="text-s font-medium text-on-canvas">
+          <p className="text-body-s font-medium text-on-canvas">
             {intl.formatMessage(COPY.changes, { count: changed })}
           </p>
           {/*
@@ -517,7 +520,7 @@ export function StringsTool({ status, picking, setPicking, pick }: Props) {
           */}
           {copied !== null && (
             <div className="flex flex-col gap-xs">
-              <output className="flex items-start gap-xs text-s text-on-canvas">
+              <output className="flex items-start gap-xs text-body-s text-on-canvas">
                 {copied === 'copied' && (
                   <Check aria-hidden="true" className="mt-4xs size-[0.875rem] shrink-0" />
                 )}
@@ -555,7 +558,7 @@ export function StringsTool({ status, picking, setPicking, pick }: Props) {
         </div>
       )}
       {result && (
-        <output className={cn('block text-s', result.ok ? 'text-on-canvas' : 'text-accent')}>
+        <output className={cn('block text-body-s', result.ok ? 'text-on-canvas' : 'text-accent')}>
           {result.text}
         </output>
       )}
@@ -571,7 +574,7 @@ export function StringsTool({ status, picking, setPicking, pick }: Props) {
             placeholder={intl.formatMessage(COPY.filter)}
             className={cn(
               CARD,
-              'h-[2rem] min-w-0 flex-1 px-xs text-s text-on-canvas',
+              'h-[2rem] min-w-0 flex-1 px-xs text-body-s text-on-canvas',
               'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
             )}
           />

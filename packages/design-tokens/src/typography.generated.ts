@@ -8,34 +8,16 @@
 //
 // `leadingTablet` is present where typography.css overrides the line height at
 // 48rem. Read it or do not — but it is here, rather than dropped in transcription.
+// `trackingPx` stands in for `tracking` where the source wrote a length rather
+// than a token, and `transform` is a `text-transform` keyword.
 export const typographySpecs = {
-  "text-article": {
-    "family": "serif",
-    "weight": "normal",
-    "size": "text-article",
-    "tracking": "wider",
-    "leading": "looser"
-  },
-  "text-s": {
+  "display": {
     "family": "sans",
     "weight": "normal",
-    "size": "text-s",
-    "tracking": "wider",
-    "leading": "loose"
-  },
-  "text-m": {
-    "family": "sans",
-    "weight": "normal",
-    "size": "text-m",
-    "tracking": "wide",
-    "leading": "loose"
-  },
-  "text-l": {
-    "family": "sans",
-    "weight": "normal",
-    "size": "text-l",
-    "tracking": "wide",
-    "leading": "relaxed"
+    "size": "display",
+    "tracking": "normal",
+    "leading": "tight",
+    "leadingTablet": "none"
   },
   "headline-xs": {
     "family": "sans",
@@ -82,10 +64,81 @@ export const typographySpecs = {
     "leading": "tight",
     "leadingTablet": "tighter"
   },
+  "lead": {
+    "family": "sans",
+    "weight": "normal",
+    "size": "lead",
+    "tracking": "wide",
+    "leading": "relaxed"
+  },
+  "body-article": {
+    "family": "serif",
+    "weight": "normal",
+    "size": "body-article",
+    "tracking": "wider",
+    "leading": "looser"
+  },
+  "body-l": {
+    "family": "sans",
+    "weight": "normal",
+    "size": "body-l",
+    "tracking": "wide",
+    "leading": "relaxed"
+  },
+  "body-m": {
+    "family": "sans",
+    "weight": "normal",
+    "size": "body-m",
+    "tracking": "wide",
+    "leading": "loose"
+  },
+  "body-s": {
+    "family": "sans",
+    "weight": "normal",
+    "size": "body-s",
+    "tracking": "wider",
+    "leading": "loose"
+  },
+  "byline": {
+    "family": "sans",
+    "weight": "normal",
+    "size": "byline",
+    "tracking": "normal",
+    "leading": "none"
+  },
+  "caption": {
+    "family": "sans",
+    "weight": "normal",
+    "size": "caption",
+    "tracking": "widest",
+    "leading": "normal"
+  },
+  "kicker-compact": {
+    "family": "sans",
+    "weight": "normal",
+    "size": "kicker-compact",
+    "tracking": "widest",
+    "leading": "none"
+  },
+  "kicker-prominent": {
+    "family": "sans",
+    "weight": "bold",
+    "size": "kicker-prominent",
+    "trackingPx": 1,
+    "leading": "none",
+    "transform": "uppercase"
+  },
   "button": {
     "family": "sans",
     "weight": "bold",
-    "size": "text-button",
+    "size": "button",
+    "tracking": "wider",
+    "leading": "loose"
+  },
+  "interactive-title": {
+    "family": "sans",
+    "weight": "semibold",
+    "size": "interactive-title",
     "tracking": "wider",
     "leading": "loose"
   }

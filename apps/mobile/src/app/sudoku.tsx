@@ -212,7 +212,7 @@ export default function SudokuScreen() {
 
           {playing ? (
             <>
-              <Typo variant="text-s" color="on-canvas-muted" className="mt-s">
+              <Typo variant="body-s" color="on-canvas-muted" className="mt-s">
                 {intl.formatMessage(COPY.status, {
                   kind: playing.daily ? 'daily' : 'free',
                   difficulty: levelWord(playing.difficulty),
@@ -282,7 +282,7 @@ export default function SudokuScreen() {
                   <Typo variant="headline-xl">
                     {intl.formatMessage(COPY.solvedPoints, { points: result.points })}
                   </Typo>
-                  <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+                  <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
                     {intl.formatMessage(COPY.solvedDetail, {
                       time: formatDuration(result.seconds),
                       mistakes: result.mistakes,
@@ -294,7 +294,7 @@ export default function SudokuScreen() {
               )}
 
               {!result && (
-                <Typo variant="text-m" className="mt-s">
+                <Typo variant="body-m" className="mt-s">
                   {intl.formatMessage(COPY.intro)}
                 </Typo>
               )}
@@ -311,7 +311,7 @@ export default function SudokuScreen() {
                   ))}
                 </View>
                 {todays ? (
-                  <Typo variant="text-s" color="on-canvas-muted" className="mt-s">
+                  <Typo variant="body-s" color="on-canvas-muted" className="mt-s">
                     {intl.formatMessage(COPY.dailySolved, {
                       points: todays.points,
                       time: formatDuration(todays.seconds),
@@ -332,7 +332,7 @@ export default function SudokuScreen() {
                   fullWidth
                   onPress={() => actions.sudoku.startFree(level)}
                 />
-                <Typo variant="text-s" color="on-canvas-muted" className="mt-s">
+                <Typo variant="body-s" color="on-canvas-muted" className="mt-s">
                   {intl.formatMessage(COPY.freeNote)}
                 </Typo>
               </SectionCard>
@@ -385,7 +385,7 @@ function HighScores({
         ))}
       </View>
       {rows.length === 0 ? (
-        <Typo variant="text-s" color="on-canvas-muted" className="mt-s">
+        <Typo variant="body-s" color="on-canvas-muted" className="mt-s">
           {intl.formatMessage(COPY.tableEmpty)}
         </Typo>
       ) : (
@@ -395,19 +395,19 @@ function HighScores({
               {i > 0 && <Hairline className="my-2xs" />}
               <SplitRow align="baseline">
                 <View className="shrink">
-                  <Typo variant="text-m" weight="semibold">
+                  <Typo variant="body-m" weight="semibold">
                     {intl.formatMessage(COPY.tableRow, {
                       rank: i + 1,
                       name: score.player ?? intl.formatMessage(COPY.anonymous),
                     })}
                   </Typo>
                   {level === null && (
-                    <Typo variant="text-s" color="on-canvas-muted">
+                    <Typo variant="body-s" color="on-canvas-muted">
                       {levelWord(score.difficulty)}
                     </Typo>
                   )}
                 </View>
-                <Typo variant="text-m" className="shrink text-right">
+                <Typo variant="body-m" className="shrink text-right">
                   {intl.formatMessage(COPY.tableValue, {
                     points: score.points,
                     time: formatDuration(score.seconds),
@@ -418,7 +418,7 @@ function HighScores({
           ))}
         </View>
       )}
-      <Typo variant="text-s" color="on-canvas-muted" className="mt-s">
+      <Typo variant="body-s" color="on-canvas-muted" className="mt-s">
         {intl.formatMessage(COPY.tableNote, {
           name: player ?? intl.formatMessage(COPY.anonymous),
         })}

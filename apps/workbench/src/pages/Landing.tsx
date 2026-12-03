@@ -299,8 +299,8 @@ const FIGURES: { id: string; label: MessageDescriptor; value: number }[] = [
 
 /** The row a directory of this repository gets, and the box its name sits in. */
 const ROW = 'grid gap-2xs py-s md:grid-cols-[16rem_1fr] md:gap-m';
-const PATH = 'rounded-sm border border-stroke bg-surface px-3xs py-4xs font-mono text-s';
-const WHAT = 'max-w-content text-m leading-relaxed text-on-canvas-muted';
+const PATH = 'rounded-sm border border-stroke bg-surface px-3xs py-4xs font-mono text-body-s';
+const WHAT = 'max-w-content text-body-m leading-relaxed text-on-canvas-muted';
 
 /**
  * The front page, which is an introduction and not a dashboard.
@@ -323,14 +323,14 @@ export function Landing() {
           >
             {intl.formatMessage(COPY.title)}
           </h1>
-          <p className="mt-sm max-w-content text-l leading-relaxed">
+          <p className="mt-sm max-w-content text-body-l leading-relaxed">
             {/* `intl.formatMessage` and never `<FormattedMessage>`: that component
                 reads react-intl's own context, which the app's provider shadows
                 inside an `AppHost`. `test/i18n.test.ts` fails on one, and
                 `i18n/Localisation.tsx` carries the measurement. */}
             {intl.formatMessage(COPY.lede)}
           </p>
-          <p className="mt-s max-w-content text-m leading-relaxed text-on-canvas-muted">
+          <p className="mt-s max-w-content text-body-m leading-relaxed text-on-canvas-muted">
             {intl.formatMessage(COPY.note)}
           </p>
         </section>
@@ -347,7 +347,7 @@ export function Landing() {
               <div className="flex items-center gap-xs">
                 <h2
                   id="status-heading"
-                  className="text-s font-semibold uppercase tracking-wider text-on-canvas-muted"
+                  className="text-body-s font-semibold uppercase tracking-wider text-on-canvas-muted"
                 >
                   {intl.formatMessage(COPY.statusHeading)}
                 </h2>
@@ -360,7 +360,7 @@ export function Landing() {
                   one place this site says it, rather than as a second copy of the
                   same plural. It is still a hole in this sentence, so German can
                   put it where German wants it. */}
-              <p className="mt-xs text-m leading-relaxed text-on-canvas-muted">
+              <p className="mt-xs text-body-m leading-relaxed text-on-canvas-muted">
                 {intl.formatMessage(COPY.statusWhen, {
                   measured: MEASURED_ON,
                   age: ageInWords(intl, MEASURED_ON),
@@ -372,7 +372,7 @@ export function Landing() {
                 // The label above and the figure pushed to the bottom, so four
                 // figures share a baseline however many lines their labels take.
                 <div key={figure.id} className="flex h-full flex-col">
-                  <dt className="text-s leading-snug text-on-canvas-muted">
+                  <dt className="text-body-s leading-snug text-on-canvas-muted">
                     {intl.formatMessage(figure.label)}
                   </dt>
                   <dd className="mt-auto pt-3xs text-headline-xl font-bold leading-tight tabular-nums">
@@ -387,7 +387,7 @@ export function Landing() {
         <nav aria-labelledby="doors-heading" className="mt-2xl">
           <h2
             id="doors-heading"
-            className="text-s font-semibold uppercase tracking-wider text-on-canvas-muted"
+            className="text-body-s font-semibold uppercase tracking-wider text-on-canvas-muted"
           >
             {intl.formatMessage(COPY.doorsHeading)}
           </h2>
@@ -418,7 +418,7 @@ export function Landing() {
                       className="size-[1rem] text-on-canvas-muted transition-transform group-hover:translate-x-3xs"
                     />
                   </h3>
-                  <p className="mt-2xs text-m leading-relaxed text-on-canvas-muted">
+                  <p className="mt-2xs text-body-m leading-relaxed text-on-canvas-muted">
                     {intl.formatMessage(door.blurb)}
                   </p>
                 </a>
@@ -430,7 +430,7 @@ export function Landing() {
         <section aria-labelledby="layout-heading" className="mt-2xl">
           <h2
             id="layout-heading"
-            className="text-s font-semibold uppercase tracking-wider text-on-canvas-muted"
+            className="text-body-s font-semibold uppercase tracking-wider text-on-canvas-muted"
           >
             {intl.formatMessage(COPY.layoutHeading)}
           </h2>
@@ -468,7 +468,7 @@ export function Landing() {
           </dl>
         </section>
 
-        <footer className="mt-2xl border-t border-stroke pt-sm text-s text-on-canvas-muted">
+        <footer className="mt-2xl border-t border-stroke pt-sm text-body-s text-on-canvas-muted">
           <p>
             {intl.formatMessage(COPY.footer, {
               licence: LICENCE,

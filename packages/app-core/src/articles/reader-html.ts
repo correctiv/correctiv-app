@@ -370,14 +370,14 @@ h1{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:var(--var-
    contrast in dark mode is 2.38:1 and predates the tiers, so it is a design question
    and not a migration one. */
 .rating--confirmed{background:var(--var-color-on-canvas-muted);color:var(--var-color-white)}
-.meta{font-family:'SourceSans3',sans-serif;font-size:var(--var-font-size-text-s);
+.meta{font-family:'SourceSans3',sans-serif;font-size:var(--var-font-size-body-s);
   color:var(--var-color-on-canvas-muted);margin-bottom:var(--var-spacing-m);
   padding-bottom:var(--var-spacing-m);border-bottom:1px solid var(--var-color-stroke)}
 .excerpt{font-family:'Merriweather',Georgia,serif;font-style:italic;
   color:var(--var-color-on-canvas-muted);
-  font-size:var(--var-font-size-text-l);line-height:var(--var-leading-relaxed);
+  font-size:var(--var-font-size-body-l);line-height:var(--var-leading-relaxed);
   padding:0 var(--var-spacing-m) var(--var-spacing-m)}
-.reader-body{padding:0 var(--var-spacing-m);font-size:var(--var-font-size-text-article);
+.reader-body{padding:0 var(--var-spacing-m);font-size:var(--var-font-size-body-article);
   line-height:var(--var-leading-looser);letter-spacing:var(--var-letter-spacing-wider)}
 .reader-body p{margin-bottom:var(--var-spacing-m)}
 .reader-body h2{font-family:'SourceSans3',sans-serif;font-weight:700;
@@ -390,7 +390,7 @@ h1{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:var(--var-
   margin:var(--var-spacing-xs) 0}
 .reader-body figure{margin:var(--var-spacing-m) 0}
 .reader-body figcaption{font-family:'SourceSans3',sans-serif;
-  font-size:var(--var-font-size-text-s);color:var(--var-color-on-canvas-muted);
+  font-size:var(--var-font-size-body-s);color:var(--var-color-on-canvas-muted);
   margin-top:var(--var-spacing-2xs)}
 .reader-body ul,.reader-body ol{margin:0 0 var(--var-spacing-m) var(--var-spacing-m)}
 .reader-body li{margin-bottom:var(--var-spacing-2xs)}
@@ -411,7 +411,7 @@ h1{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:var(--var-
 .reader-body .embed-fallback{display:block;margin:var(--var-spacing-m) 0;
   padding:var(--var-spacing-s) var(--var-spacing-m);border:1px solid var(--var-color-stroke);
   border-radius:var(--var-radius-md);background:var(--var-color-surface);
-  font-family:'SourceSans3',sans-serif;font-weight:700;font-size:var(--var-font-size-text-m);
+  font-family:'SourceSans3',sans-serif;font-weight:700;font-size:var(--var-font-size-body-m);
   line-height:var(--var-leading-snug);letter-spacing:0;color:var(--var-color-on-canvas-accent)}
 .reader-body .embed-fallback::after{content:' \\2197'}
 .reader-body .embed-fallback--article::after{content:' \\2192'}
@@ -431,12 +431,12 @@ h1{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:var(--var-
 .reader-body .infobox{margin:var(--var-spacing-m) 0;padding:var(--var-spacing-m);
   background:var(--var-color-surface);border:1px solid var(--var-color-stroke);
   border-radius:var(--var-radius-md);font-family:'SourceSans3',sans-serif;
-  font-size:var(--var-font-size-text-m);line-height:var(--var-leading-loose);letter-spacing:0}
+  font-size:var(--var-font-size-body-m);line-height:var(--var-leading-loose);letter-spacing:0}
 .reader-body .infobox>:last-child{margin-bottom:0}
 .reader-footer{margin:var(--var-spacing-xl) var(--var-spacing-m) 0;
   background:var(--var-color-surface);border-radius:var(--var-radius-md);
   padding:var(--var-spacing-l);text-align:center}
 .support-line{font-family:'Merriweather',Georgia,serif;color:var(--var-color-on-canvas);
-  font-size:var(--var-font-size-text-m);line-height:var(--var-leading-loose);
+  font-size:var(--var-font-size-body-m);line-height:var(--var-leading-loose);
   margin-bottom:var(--var-spacing-s)}
 `;

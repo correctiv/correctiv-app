@@ -80,7 +80,7 @@ const CHIP_LINK =
 const SECTION_HEAD = 'text-headline-l font-semibold tracking-tight text-on-canvas';
 /** A section's heading and the ⓘ beside it, which holds what used to be its lede. */
 const HEAD_ROW = 'flex items-center gap-xs';
-const SECTION_LEDE = 'mt-2xs max-w-content text-m text-on-canvas-muted';
+const SECTION_LEDE = 'mt-2xs max-w-content text-body-m text-on-canvas-muted';
 
 /**
  * Everything this board says, in ENGLISH; the German that ships is
@@ -716,7 +716,7 @@ const f = (chunks: ReactNode[]) => <span className={FIGURE}>{chunks}</span>;
 
 /** The used half of an unused card's count, which is the figure the card is about. */
 const big = (chunks: ReactNode[]) => (
-  <span className={cn(FIGURE, 'text-l font-bold text-on-canvas')}>{chunks}</span>
+  <span className={cn(FIGURE, 'text-body-l font-bold text-on-canvas')}>{chunks}</span>
 );
 
 interface StateLook {
@@ -792,7 +792,7 @@ function StateMark({ mark, className }: { mark: Mark; className?: string }) {
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center gap-3xs whitespace-nowrap rounded-full border px-xs py-4xs text-s font-medium',
+        'inline-flex shrink-0 items-center gap-3xs whitespace-nowrap rounded-full border px-xs py-4xs text-body-s font-medium',
         look.chip,
         className,
       )}
@@ -940,7 +940,7 @@ function questionChips(numbers: number[], intl: IntlShape): ReactNode {
 function questionLinks(numbers: number[], intl: IntlShape): ReactNode {
   if (numbers.length === 0) return null;
   return (
-    <p className="flex flex-wrap gap-sm text-m">
+    <p className="flex flex-wrap gap-sm text-body-m">
       {numbers.map((n) => (
         <a className={LINK} href={`#q${n}`} key={n}>
           {intl.formatMessage(COPY.questionLink, { n })}
@@ -983,7 +983,7 @@ function feedRow(feed: Feed, index: number, family: SourceEntry, intl: IntlShape
     measured: (
       <>
         <span className={FIGURE}>{saysCount(intl, figures.posts)}</span>
-        <span className="block text-s text-on-canvas-muted">
+        <span className="block text-body-s text-on-canvas-muted">
           {intl.formatMessage(COPY.feedNewest, { newest: saysNewest(intl, figures.newest), f })}
         </span>
       </>
@@ -1224,7 +1224,7 @@ function Tile({ value, name, count, checked, onSelect, mark, children }: TilePro
           {mark ? (
             <StateMark mark={mark} />
           ) : (
-            <span className="text-m font-medium text-on-canvas">{name}</span>
+            <span className="text-body-m font-medium text-on-canvas">{name}</span>
           )}
         </span>
         <span
@@ -1236,7 +1236,7 @@ function Tile({ value, name, count, checked, onSelect, mark, children }: TilePro
         >
           {count}
         </span>
-        <span className="text-s leading-normal text-on-canvas-muted">{children}</span>
+        <span className="text-body-s leading-normal text-on-canvas-muted">{children}</span>
       </span>
     </label>
   );
@@ -1384,13 +1384,13 @@ export function Sources() {
         <Toc headings={sections} />
       </Slot>
 
-      <Page className="text-m">
+      <Page className="text-body-m">
         {/* No cap of its own any more: the page shell is the column, and the board
           is seven columns wide with a file path in one of them. Prose inside
           still takes `max-w-content`, so nothing here is read at this width. */}
         <div className="flex min-w-0 flex-col gap-2xl">
           <header className="min-w-0">
-            <p className="text-s uppercase tracking-wider text-on-canvas-muted">
+            <p className="text-body-s uppercase tracking-wider text-on-canvas-muted">
               {intl.formatMessage(COPY.eyebrow)}
             </p>
             {/* `hyphens-auto`, because German compounds a heading into one word and
@@ -1403,14 +1403,14 @@ export function Sources() {
             <h1 className="mt-2xs text-headline-xxl font-bold leading-tight tracking-tight hyphens-auto break-words">
               {intl.formatMessage(COPY.title)}
             </h1>
-            <p className="mt-s max-w-content text-l leading-normal text-on-canvas-muted">
+            <p className="mt-s max-w-content text-body-l leading-normal text-on-canvas-muted">
               {intl.formatMessage(COPY.lede)}
             </p>
 
             <div
               role="note"
               aria-label={intl.formatMessage(COPY.measuredLabel)}
-              className="mt-m max-w-content space-y-xs rounded-md border border-stroke border-l-2 border-l-accent bg-surface p-sm text-m text-on-canvas-muted"
+              className="mt-m max-w-content space-y-xs rounded-md border border-stroke border-l-2 border-l-accent bg-surface p-sm text-body-m text-on-canvas-muted"
             >
               {/*
               The day of the run and how long ago it was stay on the page: they are how
@@ -1578,7 +1578,7 @@ export function Sources() {
                       {/* The feed's own name, out of the manifest. */}
                       <span className="font-semibold text-on-canvas">{feed.label}</span>
                     </p>
-                    <p className="text-m text-on-canvas-muted">
+                    <p className="text-body-m text-on-canvas-muted">
                       {intl.formatMessage(COPY.findingsFigures, {
                         category: <span lang="en">{feed.category}</span>,
                         posts: saysCount(intl, feedFigures(feed).posts),
@@ -1586,8 +1586,10 @@ export function Sources() {
                         f,
                       })}
                     </p>
-                    {feed.note && <p className="text-m text-on-canvas-muted">{prose(feed.note)}</p>}
-                    <p className="mt-auto flex flex-wrap gap-sm pt-2xs text-m">
+                    {feed.note && (
+                      <p className="text-body-m text-on-canvas-muted">{prose(feed.note)}</p>
+                    )}
+                    <p className="mt-auto flex flex-wrap gap-sm pt-2xs text-body-m">
                       {row && (
                         <a className={LINK} href={`#${rowId}`} onClick={() => revealRow(rowId)}>
                           {intl.formatMessage(COPY.row)}
@@ -1604,7 +1606,7 @@ export function Sources() {
               })}
             </ul>
 
-            <p className="mt-s max-w-content text-m text-on-canvas-muted">
+            <p className="mt-s max-w-content text-body-m text-on-canvas-muted">
               {intl.formatMessage(COPY.findingsRest, {
                 count: FEEDS.length - AILING.length,
                 measured: MEASURED_ON,
@@ -1636,7 +1638,7 @@ export function Sources() {
                   >
                     {/* The gap's own label, out of the manifest. */}
                     <p className="font-semibold text-on-canvas">{gap.label}</p>
-                    <p className="text-m text-on-canvas-muted">
+                    <p className="text-body-m text-on-canvas-muted">
                       {intl.formatMessage(COPY.gapUsed, {
                         used: gap.used,
                         available: available ?? intl.formatMessage(COPY.gapUnknown),
@@ -1659,7 +1661,7 @@ export function Sources() {
                         ))}
                       </div>
                     )}
-                    <p className="text-s leading-normal text-on-canvas-muted">
+                    <p className="text-body-s leading-normal text-on-canvas-muted">
                       {prose(gap.note)}
                       {sourceId && (
                         <>
@@ -1694,7 +1696,7 @@ export function Sources() {
               <div className="min-w-0 flex-1 basis-[16rem]">
                 <label
                   htmlFor="sources-query"
-                  className="mb-3xs block text-s font-medium text-on-canvas-muted"
+                  className="mb-3xs block text-body-s font-medium text-on-canvas-muted"
                 >
                   {intl.formatMessage(COPY.filter)}
                 </label>
@@ -1705,7 +1707,7 @@ export function Sources() {
                   autoComplete="off"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  className="h-[2.25rem] w-full rounded-md border border-stroke bg-canvas px-xs text-m text-on-canvas placeholder:text-on-canvas-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="h-[2.25rem] w-full rounded-md border border-stroke bg-canvas px-xs text-body-m text-on-canvas placeholder:text-on-canvas-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
               </div>
 
@@ -1722,7 +1724,7 @@ export function Sources() {
                 onChange={(value) => setGroupBy(value as GroupBy)}
               />
 
-              <label className="flex items-center gap-xs text-m text-on-canvas-muted">
+              <label className="flex items-center gap-xs text-body-m text-on-canvas-muted">
                 <input
                   type="checkbox"
                   checked={attentionOnly}
@@ -1751,7 +1753,7 @@ export function Sources() {
                 </Button>
               </div>
 
-              <output className="text-m tabular-nums text-on-canvas-muted">
+              <output className="text-body-m tabular-nums text-on-canvas-muted">
                 {intl.formatMessage(COPY.showing, { shown: visible.length, total: rows.length })}
               </output>
             </div>
@@ -1794,7 +1796,7 @@ export function Sources() {
                 still scrolls.
               */}
               <table className="w-full min-w-[70rem] border-collapse text-left">
-                <caption className="border-b border-stroke bg-surface px-s py-xs text-left text-s text-on-canvas-muted">
+                <caption className="border-b border-stroke bg-surface px-s py-xs text-left text-body-s text-on-canvas-muted">
                   {intl.formatMessage(COPY.caption, { measured: MEASURED_ON, f })}
                 </caption>
                 <thead>
@@ -1814,7 +1816,7 @@ export function Sources() {
                         key={column.head.id}
                         scope="col"
                         className={cn(
-                          'px-s py-xs text-s font-semibold uppercase tracking-wider text-on-canvas-muted',
+                          'px-s py-xs text-body-s font-semibold uppercase tracking-wider text-on-canvas-muted',
                           column.width,
                         )}
                       >
@@ -1823,7 +1825,7 @@ export function Sources() {
                     ))}
                     <th
                       scope="col"
-                      className="px-s py-xs text-s font-semibold uppercase tracking-wider text-on-canvas-muted"
+                      className="px-s py-xs text-body-s font-semibold uppercase tracking-wider text-on-canvas-muted"
                     >
                       {intl.formatMessage(COPY.columnMeasured)}
                       <span className={cn(FIGURE, 'block font-normal normal-case')}>
@@ -1832,7 +1834,7 @@ export function Sources() {
                     </th>
                     <th
                       scope="col"
-                      className="px-s py-xs text-s font-semibold uppercase tracking-wider text-on-canvas-muted"
+                      className="px-s py-xs text-body-s font-semibold uppercase tracking-wider text-on-canvas-muted"
                     >
                       {intl.formatMessage(COPY.columnFlags)}
                     </th>
@@ -1855,10 +1857,10 @@ export function Sources() {
                         <th
                           scope="rowgroup"
                           colSpan={7}
-                          className="border-y border-stroke bg-surface px-s py-2xs text-m font-semibold text-on-canvas"
+                          className="border-y border-stroke bg-surface px-s py-2xs text-body-m font-semibold text-on-canvas"
                         >
                           {group.label}
-                          <span className="ml-xs font-normal text-s text-on-canvas-muted">
+                          <span className="ml-xs font-normal text-body-s text-on-canvas-muted">
                             {groupMeta(members, shown, groupBy, intl)}
                           </span>
                         </th>
@@ -1888,13 +1890,13 @@ export function Sources() {
                               >
                                 <StateMark mark={markOf(row)} />
                               </td>
-                              <td className="whitespace-nowrap px-s py-xs text-m text-on-canvas-muted">
+                              <td className="whitespace-nowrap px-s py-xs text-body-m text-on-canvas-muted">
                                 {intl.formatMessage(KIND_LABELS[row.kind])}
                               </td>
                               <td className="min-w-0 px-s py-xs">
                                 <span className="block font-medium text-on-canvas">{row.name}</span>
                                 {row.sub && (
-                                  <span className="block text-s text-on-canvas-muted">
+                                  <span className="block text-body-s text-on-canvas-muted">
                                     {row.sub}
                                   </span>
                                 )}
@@ -1933,7 +1935,7 @@ export function Sources() {
                               className="border-b border-stroke bg-surface"
                             >
                               <td colSpan={7} className="px-s pb-sm pt-0">
-                                <div className="max-w-content space-y-xs text-m leading-normal text-on-canvas-muted">
+                                <div className="max-w-content space-y-xs text-body-m leading-normal text-on-canvas-muted">
                                   {row.detail}
                                 </div>
                               </td>
@@ -1971,7 +1973,7 @@ export function Sources() {
                     <span
                       className={cn(
                         FIGURE,
-                        'flex size-[1.75rem] shrink-0 items-center justify-center rounded-full border border-stroke-strong text-s font-semibold text-on-canvas',
+                        'flex size-[1.75rem] shrink-0 items-center justify-center rounded-full border border-stroke-strong text-body-s font-semibold text-on-canvas',
                       )}
                     >
                       {intl.formatMessage(COPY.questionChip, { n })}
@@ -1980,8 +1982,8 @@ export function Sources() {
                       {/* The question itself, out of the manifest. ADR 0052 §4
                           names these as the case against its own exception and
                           leaves them English for now. */}
-                      <p className="text-m leading-normal text-on-canvas">{prose(question)}</p>
-                      <p className="mt-2xs flex flex-wrap gap-sm text-m">
+                      <p className="text-body-m leading-normal text-on-canvas">{prose(question)}</p>
+                      <p className="mt-2xs flex flex-wrap gap-sm text-body-m">
                         {raisedBy.map((row) => (
                           <a
                             className={LINK}

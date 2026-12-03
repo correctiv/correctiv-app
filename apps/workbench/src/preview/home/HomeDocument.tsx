@@ -460,10 +460,10 @@ interface Carry {
   y: number;
 }
 
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
 const CODE = 'rounded-sm border border-stroke px-3xs font-mono text-[0.8125rem]';
 const FIELD =
-  'rounded-sm border border-stroke bg-canvas px-3xs py-4xs text-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+  'rounded-sm border border-stroke bg-canvas px-3xs py-4xs text-body-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 /**
  * The address this draft is handed over as, and how long it came out.
@@ -1207,7 +1207,7 @@ export function HomeDocument({
           <>
             {offer && copied !== null && (
               <div className="flex flex-col gap-xs">
-                <output className="flex items-start gap-xs text-s text-on-canvas">
+                <output className="flex items-start gap-xs text-body-s text-on-canvas">
                   {copied === 'copied' && (
                     <Check aria-hidden="true" className="mt-4xs size-[0.875rem] shrink-0" />
                   )}
@@ -1247,7 +1247,7 @@ export function HomeDocument({
             {linked !== null && linked.kind !== 'too-long' && (
               <div className="flex flex-col gap-xs">
                 <output
-                  className="flex items-start gap-xs text-s text-on-canvas"
+                  className="flex items-start gap-xs text-body-s text-on-canvas"
                   data-testid="share-outcome"
                 >
                   {linked.kind === 'copied' && (
@@ -1446,7 +1446,7 @@ export function HomeDocument({
         survives the scheme flipping.
       */}
       {result && (
-        <p className="flex items-start gap-xs text-s text-on-canvas">
+        <p className="flex items-start gap-xs text-body-s text-on-canvas">
           {result.ok ? (
             <Check aria-hidden="true" className="mt-4xs size-[0.875rem] shrink-0" />
           ) : (
@@ -2082,7 +2082,7 @@ function Details({
         about is on screen beside the popover anyway.
       */}
       <div className="flex flex-wrap items-center gap-2xs">
-        <span className="text-m font-semibold text-on-canvas">{say(intl, label)}</span>
+        <span className="text-body-m font-semibold text-on-canvas">{say(intl, label)}</span>
         <InfoTip about={say(intl, label)}>
           <p>{intl.formatMessage(what)}</p>
         </InfoTip>
@@ -2178,7 +2178,7 @@ function Setting({
       )}
     >
       <div className="flex flex-wrap items-center gap-2xs">
-        <span className="text-s font-medium text-on-canvas">{say(intl, label)}</span>
+        <span className="text-body-s font-medium text-on-canvas">{say(intl, label)}</span>
         <InfoTip about={say(intl, label)}>
           <p>{intl.formatMessage(what)}</p>
         </InfoTip>
@@ -2287,7 +2287,7 @@ function Flag({
 }) {
   const on = typeof value === 'boolean' ? value : spec.fallback;
   return (
-    <label className="flex items-center gap-2xs text-s text-on-canvas">
+    <label className="flex items-center gap-2xs text-body-s text-on-canvas">
       <input
         type="checkbox"
         checked={on}
@@ -2348,7 +2348,7 @@ function ScreenId({
           else if (customScreenIdFault(next) === null) onSet(next);
         }}
         onBlur={() => setDraft(null)}
-        className="h-[1.75rem] rounded-md border border-stroke bg-canvas px-2xs text-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="h-[1.75rem] rounded-md border border-stroke bg-canvas px-2xs text-body-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       />
       {invalid && <Warning>{intl.formatMessage(COPY.screenIdInvalid)}</Warning>}
     </div>
@@ -2411,7 +2411,7 @@ function PinSelect({
         onChange={(event) => setQuery(event.target.value)}
         placeholder={intl.formatMessage(COPY.pinSearch)}
         aria-label={intl.formatMessage(COPY.pinSearch)}
-        className="h-[1.75rem] rounded-md border border-stroke bg-canvas px-2xs text-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+        className="h-[1.75rem] rounded-md border border-stroke bg-canvas px-2xs text-body-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
       />
       {query.trim().length >= 2 && (
         <p className={NOTE} aria-live="polite">
@@ -2491,7 +2491,7 @@ function Term({
           onChange={(event) => setQuery(event.target.value)}
           placeholder={intl.formatMessage(COPY.termSearch)}
           aria-label={intl.formatMessage(COPY.termSearch)}
-          className="h-[1.75rem] rounded-md border border-stroke bg-canvas px-2xs text-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="h-[1.75rem] rounded-md border border-stroke bg-canvas px-2xs text-body-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         />
       )}
       <Select
@@ -2563,7 +2563,7 @@ function Count({
       <span
         className={cn(
           CODE,
-          'min-w-[2.5ch] py-4xs text-center text-s font-medium tabular-nums text-on-canvas',
+          'min-w-[2.5ch] py-4xs text-center text-body-s font-medium tabular-nums text-on-canvas',
         )}
       >
         {held}

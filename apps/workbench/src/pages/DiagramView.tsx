@@ -9,7 +9,7 @@ import { href } from '../router';
 import { sectionOf } from '../ui/ActivityBar';
 
 const LINK =
-  'inline-flex items-center gap-2xs rounded-md text-m text-on-canvas underline decoration-accent underline-offset-2 hover:text-on-canvas-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+  'inline-flex items-center gap-2xs rounded-md text-body-m text-on-canvas underline decoration-accent underline-offset-2 hover:text-on-canvas-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 /**
  * Everything this page says, in ENGLISH; the German that ships is
@@ -81,7 +81,7 @@ export function DiagramView({ meta }: { meta: DiagramMeta }) {
     <Page>
       <nav
         aria-label={intl.formatMessage(COPY.breadcrumb)}
-        className="mb-sm text-s text-on-canvas-muted"
+        className="mb-sm text-body-s text-on-canvas-muted"
       >
         <ol className="flex flex-wrap items-center gap-2xs">
           <li>
@@ -112,7 +112,7 @@ export function DiagramView({ meta }: { meta: DiagramMeta }) {
       <h1 className="max-w-content text-headline-xl font-semibold tracking-tight">
         {intl.formatMessage(meta.title)}
       </h1>
-      <p className="mt-xs max-w-content text-l leading-normal text-on-canvas-muted">
+      <p className="mt-xs max-w-content text-body-l leading-normal text-on-canvas-muted">
         {intl.formatMessage(meta.lede, meta.ledeValues)}
       </p>
 

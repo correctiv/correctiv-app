@@ -218,7 +218,7 @@ export function ToolActions() {
             // A clean tool says "Unchanged" and nothing else, which is the first thing to go
             // when the bar is short: the disabled Submit beside it says the same.
             className={cn(
-              'text-s text-on-canvas-muted',
+              'text-body-s text-on-canvas-muted',
               folded && !dirty && count === undefined && 'sr-only',
             )}
             data-testid="tool-actions-status"
@@ -252,7 +252,7 @@ export function ToolActions() {
         <Tooltip>
           <TooltipTrigger asChild>
             <span
-              className="text-s text-on-canvas-muted"
+              className="text-body-s text-on-canvas-muted"
               data-testid="tool-actions-origin"
               aria-describedby={originNoteId}
             >
@@ -579,7 +579,7 @@ export function ShareNotice({
         shortened to fit it — the count and the limit are its numbers and it still says
         what they are.
       */}
-      <p className="line-clamp-2 text-s leading-relaxed text-on-canvas">{text}</p>
+      <p className="line-clamp-2 text-body-s leading-relaxed text-on-canvas">{text}</p>
       <div className="flex items-center gap-xs">
         {submit && (
           <Button asChild variant="outline" size="sm">

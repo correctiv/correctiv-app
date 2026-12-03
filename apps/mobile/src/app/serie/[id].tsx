@@ -87,7 +87,7 @@ export default function SerieScreen() {
               <Typo variant="headline-s" className="text-center">
                 {intl.formatMessage(COPY.notFound)}
               </Typo>
-              <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs text-center">
+              <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs text-center">
                 {id ? intl.formatMessage(COPY.unknownId, { id }) : intl.formatMessage(COPY.noId)}
               </Typo>
             </>
@@ -108,10 +108,10 @@ export default function SerieScreen() {
           ListHeaderComponent={
             <View>
               <Typo variant="headline-l">{series.title}</Typo>
-              <Typo variant="text-s" color="accent" className="mt-4xs">
+              <Typo variant="body-s" color="accent" className="mt-4xs">
                 {series.publisher}
               </Typo>
-              <Typo variant="text-m" color="on-canvas-muted" className="mt-s">
+              <Typo variant="body-m" color="on-canvas-muted" className="mt-s">
                 {series.description}
               </Typo>
 
@@ -121,7 +121,7 @@ export default function SerieScreen() {
                   REST API since ADR 0015), so on the web target
                   this is the normal case, not an edge one. */}
               {status === 'offline' && (
-                <Typo variant="text-s" color="on-canvas-muted" className="mt-s">
+                <Typo variant="body-s" color="on-canvas-muted" className="mt-s">
                   {intl.formatMessage(COPY.offlineEpisodes)}
                 </Typo>
               )}

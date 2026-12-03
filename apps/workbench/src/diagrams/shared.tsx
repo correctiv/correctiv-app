@@ -103,7 +103,7 @@ export const NODE_MOOT = 'fill-surface stroke-stroke-strong [stroke-dasharray:2_
  * Type, in the drawing's own units.
  *
  * These are the one place the theme's named steps are the wrong tool. A step is
- * in rem, which does not scale with the viewBox, so a label set in `text-s` would
+ * in rem, which does not scale with the viewBox, so a label set in `text-body-s` would
  * hold still while the drawing around it grew. Inside an SVG a size in px is a
  * size in user units, and the drawings were laid out against these four.
  */
@@ -174,15 +174,15 @@ export const PROSE_CODE =
  */
 export const SECTION = 'mt-2xl first:mt-0 scroll-mt-m';
 export const HEADING = 'max-w-content text-headline-xl font-semibold tracking-tight text-on-canvas';
-export const LEDE = 'mt-xs max-w-content text-l leading-normal text-on-canvas-muted';
+export const LEDE = 'mt-xs max-w-content text-body-l leading-normal text-on-canvas-muted';
 export const FIGURE = 'mt-m';
 export const CAPTION = cn(
-  'mt-s max-w-content text-m leading-normal text-on-canvas-muted [&_strong]:text-on-canvas',
+  'mt-s max-w-content text-body-m leading-normal text-on-canvas-muted [&_strong]:text-on-canvas',
   PROSE_CODE,
 );
 /** The list under each figure, which is the page for anyone who cannot see it. */
 export const ALT = cn(
-  'mt-m max-w-content rounded-md border border-stroke bg-surface p-sm text-m leading-normal',
+  'mt-m max-w-content rounded-md border border-stroke bg-surface p-sm text-body-m leading-normal',
   '[&_h3]:mb-xs [&_h3]:text-headline-xs [&_h3]:font-semibold [&_h3]:text-on-canvas',
   '[&_dt]:mt-s [&_dt]:font-semibold [&_dt]:text-on-canvas [&_dt:first-of-type]:mt-0',
   '[&_dd]:ml-0 [&_dd]:mt-3xs [&_dd]:text-on-canvas-muted',

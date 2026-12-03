@@ -192,10 +192,10 @@ export default function EinstellungenScreen() {
           {/* The way back out of the door. Signing out closes the app in the same
             tick, because the root layout renders the gate in place of the routes. */}
           <SectionCard label={intl.formatMessage(COPY.accountSection)} className="mt-m">
-            <Typo variant="text-m" weight="semibold">
+            <Typo variant="body-m" weight="semibold">
               {session.account?.email ?? intl.formatMessage(COPY.signedOut)}
             </Typo>
-            <Typo variant="text-s" color="on-canvas-muted" className="mt-3xs">
+            <Typo variant="body-s" color="on-canvas-muted" className="mt-3xs">
               {accessLine}
             </Typo>
             <Button
@@ -206,7 +206,7 @@ export default function EinstellungenScreen() {
               onPress={() => actions.session.signOut()}
             />
             <Hairline className="my-s" />
-            <Typo variant="text-m" weight="semibold">
+            <Typo variant="body-m" weight="semibold">
               {intl.formatMessage(COPY.nicknameLabel)}
             </Typo>
             <ScaledTextInput
@@ -222,9 +222,9 @@ export default function EinstellungenScreen() {
               placeholder={shortName(session.account?.name) ?? undefined}
               placeholderTextColor={colors['on-canvas-muted']}
               className="mt-2xs rounded-md border border-stroke bg-canvas px-s py-s"
-              style={[typography['text-m'], { color: colors['on-canvas'] }]}
+              style={[typography['body-m'], { color: colors['on-canvas'] }]}
             />
-            <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+            <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
               {intl.formatMessage(COPY.nicknameNote)}
             </Typo>
           </SectionCard>
@@ -288,7 +288,7 @@ export default function EinstellungenScreen() {
                           active ? 'border-accent bg-surface' : 'border-stroke',
                         ].join(' ')}
                       >
-                        <Typo variant="text-m" weight={active ? 'bold' : 'normal'}>
+                        <Typo variant="body-m" weight={active ? 'bold' : 'normal'}>
                           {label}
                         </Typo>
                       </Pressable>
@@ -297,7 +297,7 @@ export default function EinstellungenScreen() {
                 </View>
               </>
             )}
-            <Typo variant="text-s" color="on-canvas-muted" className="mt-s">
+            <Typo variant="body-s" color="on-canvas-muted" className="mt-s">
               {intl.formatMessage(
                 textFollowsSystem ? COPY.textSizeNoteSystem : COPY.textSizeNoteManual,
               )}
@@ -305,7 +305,7 @@ export default function EinstellungenScreen() {
           </SectionCard>
 
           <SectionCard label={intl.formatMessage(COPY.aboutSection)} className="mt-m">
-            <Typo variant="text-m">{intl.formatMessage(COPY.aboutBody)}</Typo>
+            <Typo variant="body-m">{intl.formatMessage(COPY.aboutBody)}</Typo>
             {LINKS.map((link) => (
               <Button
                 key={link.url}
@@ -319,7 +319,7 @@ export default function EinstellungenScreen() {
           </SectionCard>
 
           <SectionCard label={intl.formatMessage(COPY.demoSection)} tone="surface" className="mt-m">
-            <Typo variant="text-s" color="on-canvas-muted">
+            <Typo variant="body-s" color="on-canvas-muted">
               {intl.formatMessage(COPY.demoNote)}
             </Typo>
             <Button
@@ -336,7 +336,7 @@ export default function EinstellungenScreen() {
               }}
             />
             {resetDone && (
-              <Typo variant="text-s" color="accent" className="mt-s">
+              <Typo variant="body-s" color="accent" className="mt-s">
                 {intl.formatMessage(COPY.demoDone)}
               </Typo>
             )}

@@ -254,7 +254,7 @@ export function InsertMark({
             'group relative flex w-full shrink-0 items-center focus-visible:outline-none',
             caption === undefined
               ? 'h-[1.25rem]'
-              : 'min-h-[2.25rem] justify-center gap-2xs rounded-md border border-dashed border-accent px-s text-s text-accent hover:bg-accent/10 focus-visible:ring-2 focus-visible:ring-accent',
+              : 'min-h-[2.25rem] justify-center gap-2xs rounded-md border border-dashed border-accent px-s text-body-s text-accent hover:bg-accent/10 focus-visible:ring-2 focus-visible:ring-accent',
           )}
         >
           {caption !== undefined ? (
@@ -305,7 +305,7 @@ export function InsertMark({
 
       {/*
         **80rem rather than 64rem, and the tab row is what asked for it.** Seven German family
-        names measure about 1,150px at `text-s`, which is more than a 64rem dialog has to
+        names measure about 1,150px at `text-body-s`, which is more than a 64rem dialog has to
         give once its own padding is off it — and `scroll` alone then cut „Club und Profil"
         off at the edge, which reads as an unfinished row rather than as one that scrolls. At
         80rem all seven are on the line at this window; the control keeps `scroll` for the
@@ -323,14 +323,14 @@ export function InsertMark({
       */}
       <DialogContent className="flex max-h-[85vh] w-[min(80rem,94vw)] flex-col overflow-hidden">
         <div className="flex items-center gap-2xs">
-          <DialogTitle className="text-l font-semibold text-on-canvas">
+          <DialogTitle className="text-body-l font-semibold text-on-canvas">
             {intl.formatMessage(COPY.title)}
           </DialogTitle>
           <InfoTip about={intl.formatMessage(COPY.title)}>
             <p>{intl.formatMessage(COPY.leadMore)}</p>
           </InfoTip>
         </div>
-        <DialogDescription className="mt-3xs text-s leading-relaxed text-on-canvas-muted">
+        <DialogDescription className="mt-3xs text-body-s leading-relaxed text-on-canvas-muted">
           {intl.formatMessage(COPY.lead, { where })}
         </DialogDescription>
         {/*
@@ -417,7 +417,7 @@ function BlockPicker({
         `scroll` on the control covers the window widths where even that is not enough.
       */}
       <label className="flex w-full min-w-0 flex-col gap-3xs">
-        <span className="text-s font-medium text-on-canvas-muted">
+        <span className="text-body-s font-medium text-on-canvas-muted">
           {intl.formatMessage(COPY.searchLegend)}
         </span>
         <span className="relative flex items-center">
@@ -430,7 +430,7 @@ function BlockPicker({
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={intl.formatMessage(COPY.search)}
-            className="w-full rounded-md border border-stroke bg-canvas py-xs pl-l text-m text-on-canvas placeholder:text-on-canvas-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="w-full rounded-md border border-stroke bg-canvas py-xs pl-l text-body-m text-on-canvas placeholder:text-on-canvas-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
           />
         </span>
       </label>
@@ -485,7 +485,7 @@ function BlockPicker({
       */}
       <div className="min-h-0 flex-1 overflow-y-auto">
         {searching ? (
-          <p className="text-s text-on-canvas-muted">
+          <p className="text-body-s text-on-canvas-muted">
             {found === 0
               ? intl.formatMessage(COPY.none, { query: query.trim() })
               : intl.formatMessage(COPY.found, { found, total: of })}
@@ -647,7 +647,7 @@ function Specimen({
         previewHeight={PREVIEW_HEIGHT}
         appWidth={deviceWidth}
         title={
-          <span className="min-w-0 truncate text-m font-semibold text-on-canvas">
+          <span className="min-w-0 truncate text-body-m font-semibold text-on-canvas">
             {say(intl, label)}
           </span>
         }

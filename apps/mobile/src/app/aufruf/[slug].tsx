@@ -100,7 +100,7 @@ export default function AufrufScreen() {
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.unknownHeadline)}
           </Typo>
-          <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs text-center">
+          <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs text-center">
             {slug
               ? intl.formatMessage(COPY.unknownSlug, { slug })
               : intl.formatMessage(COPY.noSlug)}
@@ -121,32 +121,32 @@ export default function AufrufScreen() {
 
               <View className="mt-s flex-row items-center">
                 <Ionicons name="people-outline" size={16} color={colors['grey-500']} />
-                <Typo variant="text-s" color="grey-500" className="ml-2xs">
+                <Typo variant="body-s" color="grey-500" className="ml-2xs">
                   {intl.formatMessage(COPY.responses, { count: callout.responseCount + extra })}
                 </Typo>
               </View>
 
               {callout.intro.map((paragraph) => (
-                <Typo key={paragraph.slice(0, 24)} variant="text-m" className="mt-s">
+                <Typo key={paragraph.slice(0, 24)} variant="body-m" className="mt-s">
                   {paragraph}
                 </Typo>
               ))}
 
               <Card tone="surface" className="mt-m">
                 <Typo variant="headline-xs">{intl.formatMessage(COPY.whoAsks)}</Typo>
-                <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+                <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
                   {callout.whoAsks}
                 </Typo>
                 <Typo variant="headline-xs" className="mt-s">
                   {intl.formatMessage(COPY.dataUse)}
                 </Typo>
-                <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+                <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
                   {callout.dataUse}
                 </Typo>
               </Card>
 
               {submitted && (
-                <Typo variant="text-s" color="accent" className="mt-s">
+                <Typo variant="body-s" color="accent" className="mt-s">
                   {intl.formatMessage(COPY.contributed)}
                 </Typo>
               )}

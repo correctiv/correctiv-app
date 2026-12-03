@@ -70,7 +70,7 @@ export function MediathekReihe({ onOpenMediathek }: { onOpenMediathek?: () => vo
         />
         <View className="p-s">
           <Badge label={CHANNEL_FUNFACTS} tone="emphasis" className="mb-2xs" />
-          <Typo variant="text-s" weight="semibold" numberOfLines={2}>
+          <Typo variant="body-s" weight="semibold" numberOfLines={2}>
             {videoLabel}
           </Typo>
         </View>
@@ -86,10 +86,10 @@ export function MediathekReihe({ onOpenMediathek }: { onOpenMediathek?: () => vo
         <Badge label={intl.formatMessage(COPY.live)} tone="live" />
         <View>
           <Ionicons name="radio-outline" size={24} color={colors['on-canvas-muted']} />
-          <Typo variant="text-s" weight="semibold" className="mt-2xs">
+          <Typo variant="body-s" weight="semibold" className="mt-2xs">
             {intl.formatMessage(COPY.radioPlaying)}
           </Typo>
-          <Typo variant="text-s" color="on-canvas-muted">
+          <Typo variant="body-s" color="on-canvas-muted">
             {intl.formatMessage(COPY.radioTapToListen)}
           </Typo>
         </View>

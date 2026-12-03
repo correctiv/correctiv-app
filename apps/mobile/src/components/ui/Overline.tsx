@@ -72,7 +72,7 @@ export type OverlineProps = {
 export function Overline({ label, color = 'on-canvas-muted', className }: OverlineProps) {
   return (
     <Typo
-      variant="text-s"
+      variant="body-s"
       weight="bold"
       color={color}
       className={className}

@@ -422,7 +422,7 @@ interface Props {
  * whole panel legible when the scheme flips.
  */
 const CARD = 'rounded-md border border-stroke bg-canvas';
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
 /** An identifier in a sentence. A border rather than a fill, so it reads on both grounds. */
 const CODE = 'rounded-sm border border-stroke px-3xs font-mono text-[0.8125rem]';
 const SEG = 'inline-flex flex-wrap gap-4xs rounded-md border border-stroke bg-canvas p-4xs';
@@ -451,7 +451,7 @@ const b = (chunks: ReactNode[]) => <b className="font-semibold text-on-canvas">{
  */
 function segment(on: boolean): string {
   return cn(
-    'rounded-sm px-xs py-3xs text-s font-medium transition-colors',
+    'rounded-sm px-xs py-3xs text-body-s font-medium transition-colors',
     'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
     on ? 'bg-accent text-white' : 'text-on-canvas-muted hover:bg-surface hover:text-on-canvas',
   );
@@ -594,23 +594,25 @@ export function Appearance({ status, onChange }: Props) {
     <>
       <dl className="grid grid-cols-2 gap-xs">
         <div className={cn(CARD, 'min-w-0 px-xs py-2xs')}>
-          <dt className="text-s text-on-canvas-muted">{intl.formatMessage(COPY.appSetting)}</dt>
+          <dt className="text-body-s text-on-canvas-muted">
+            {intl.formatMessage(COPY.appSetting)}
+          </dt>
           {/* The VALUE of the app's own setting, in the app's own spelling and in
               a monospaced face to say so. `light`, `dark` and `system` are what
               is in the store, not words this site chose. */}
-          <dd className="mt-4xs truncate font-mono text-m text-on-canvas">
+          <dd className="mt-4xs truncate font-mono text-body-m text-on-canvas">
             {status.appTheme ?? unknown}
           </dd>
         </div>
         <div className={cn(CARD, 'min-w-0 px-xs py-2xs')}>
-          <dt className="flex items-center gap-3xs text-s text-on-canvas-muted">
+          <dt className="flex items-center gap-3xs text-body-s text-on-canvas-muted">
             {intl.formatMessage(COPY.deviceReports)}
             {/* Why the device's half cannot be switched from here, which is background. */}
             <InfoTip about={intl.formatMessage(COPY.deviceReports)} align="end">
               <p>{intl.formatMessage(COPY.appearanceNote, { code })}</p>
             </InfoTip>
           </dt>
-          <dd className="mt-4xs flex min-w-0 items-center gap-2xs font-mono text-m text-on-canvas">
+          <dd className="mt-4xs flex min-w-0 items-center gap-2xs font-mono text-body-m text-on-canvas">
             <span
               className="size-[0.625rem] shrink-0 rounded-full border border-stroke-strong"
               style={{ background: SWATCH[status.scheme ?? 'light'] }}
@@ -651,10 +653,10 @@ export function Appearance({ status, onChange }: Props) {
                 active && 'border-accent',
               )}
             >
-              <span className="shrink-0 font-mono text-m tabular-nums text-on-canvas-muted">
+              <span className="shrink-0 font-mono text-body-m tabular-nums text-on-canvas-muted">
                 {c.n}
               </span>
-              <span className="min-w-0 flex-1 text-m text-on-canvas">
+              <span className="min-w-0 flex-1 text-body-m text-on-canvas">
                 {intl.formatMessage(c.label)}
               </span>
               {c.isDefault && <Badge variant="alt">{intl.formatMessage(COPY.default)}</Badge>}
@@ -754,7 +756,7 @@ function Fixture({
         className="mt-4xs size-[0.875rem] shrink-0 accent-accent"
       />
       <div className="min-w-0">
-        <div className="text-m font-semibold text-on-canvas">{label}</div>
+        <div className="text-body-m font-semibold text-on-canvas">{label}</div>
         <div className={NOTE}>{hint}</div>
       </div>
     </label>
@@ -841,7 +843,7 @@ export function Console({ status, logs, onClearLogs }: Props) {
           onChange={(e) => setFilter(e.target.value)}
           className={cn(
             CARD,
-            'min-w-[5rem] flex-1 px-xs py-3xs font-mono text-s text-on-canvas',
+            'min-w-[5rem] flex-1 px-xs py-3xs font-mono text-body-s text-on-canvas',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
           )}
         />
@@ -882,7 +884,7 @@ export function Console({ status, logs, onClearLogs }: Props) {
               </span>
               {/* The app's own output, in whatever words it was written in.
                   `frame/console.ts` says why none of it is a message. */}
-              <span className="min-w-0 flex-1 truncate font-mono text-s" title={entry.text}>
+              <span className="min-w-0 flex-1 truncate font-mono text-body-s" title={entry.text}>
                 {entry.text}
               </span>
             </div>
@@ -953,11 +955,11 @@ export function Tokens({ tools }: Props) {
                 onChange={(e) => setToken(token, e.target.value)}
                 className="size-[1.25rem] shrink-0 cursor-pointer rounded-sm border border-stroke bg-canvas p-0"
               />
-              <code className="min-w-0 flex-1 truncate font-mono text-s text-on-canvas">
+              <code className="min-w-0 flex-1 truncate font-mono text-body-s text-on-canvas">
                 --color-{token}
               </code>
               {override && <Badge variant="outline">{intl.formatMessage(COPY.changed)}</Badge>}
-              <span className="shrink-0 font-mono text-s tabular-nums text-on-canvas-muted">
+              <span className="shrink-0 font-mono text-body-s tabular-nums text-on-canvas-muted">
                 {value}
               </span>
             </label>
@@ -981,7 +983,7 @@ export function Tokens({ tools }: Props) {
       </div>
 
       <div className="flex items-center gap-xs">
-        <label className="flex items-center gap-xs text-m text-on-canvas">
+        <label className="flex items-center gap-xs text-body-m text-on-canvas">
           <input
             type="checkbox"
             checked={tokens.textPass}
@@ -1077,7 +1079,10 @@ export function Measure({ tools }: Props) {
           return (
             <li
               key={check.kind}
-              className={cn(CARD, 'flex items-center gap-xs px-xs py-2xs text-m text-on-canvas')}
+              className={cn(
+                CARD,
+                'flex items-center gap-xs px-xs py-2xs text-body-m text-on-canvas',
+              )}
             >
               <span className="min-w-0 flex-1">
                 {intl.formatMessage(check.title, { minimum: MIN_TAP })}
@@ -1099,7 +1104,7 @@ export function Measure({ tools }: Props) {
           >
             <div className="flex min-w-0 items-center gap-xs">
               <Badge variant="outline">{intl.formatMessage(KIND_LABELS[f.kind])}</Badge>
-              <span className="min-w-0 flex-1 text-s text-on-canvas">
+              <span className="min-w-0 flex-1 text-body-s text-on-canvas">
                 {intl.formatMessage(f.says, f.values)}
               </span>
             </div>
@@ -1172,7 +1177,9 @@ export function Inspect({ status, tools }: Props) {
           </Button>
         </div>
 
-        <p className={cn(CARD, 'min-w-0 truncate px-xs py-2xs font-mono text-s text-on-canvas')}>
+        <p
+          className={cn(CARD, 'min-w-0 truncate px-xs py-2xs font-mono text-body-s text-on-canvas')}
+        >
           {/* The element's OWN text, quoted, and this site's words only where
               there is none of it to quote. */}
           {inspect.hit
@@ -1210,7 +1217,7 @@ export function Inspect({ status, tools }: Props) {
                       className="mt-4xs size-[0.875rem] shrink-0 accent-accent"
                     />
                     <span className="min-w-0 flex-1">
-                      <code className="block truncate font-mono text-s text-on-canvas">
+                      <code className="block truncate font-mono text-body-s text-on-canvas">
                         {frameShort(f)}
                         {f.methodName ? ` · ${f.methodName}` : ''}
                       </code>
@@ -1232,7 +1239,7 @@ export function Inspect({ status, tools }: Props) {
               aria-label={intl.formatMessage(COPY.block)}
               className={cn(
                 CARD,
-                'w-full resize-y p-xs font-mono text-s text-on-canvas',
+                'w-full resize-y p-xs font-mono text-body-s text-on-canvas',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
               )}
             />

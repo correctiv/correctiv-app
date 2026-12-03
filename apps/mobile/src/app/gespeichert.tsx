@@ -56,7 +56,7 @@ const renderSavedRow = ({ item }: ListRenderItemInfo<SavedArticle>) => <SavedRow
 function Empty() {
   const intl = useIntl();
   return (
-    <Typo variant="text-m" color="on-canvas-muted" className="mt-m">
+    <Typo variant="body-m" color="on-canvas-muted" className="mt-m">
       {intl.formatMessage(COPY.empty)}
     </Typo>
   );
@@ -117,10 +117,10 @@ function SavedRow({ article }: { article: SavedArticle }) {
         className="flex-1 pr-s active:opacity-70"
       >
         {article.kicker ? <Overline label={article.kicker} color="accent" /> : null}
-        <Typo variant="text-m" weight="bold" numberOfLines={2} className="mt-4xs">
+        <Typo variant="body-m" weight="bold" numberOfLines={2} className="mt-4xs">
           {article.title}
         </Typo>
-        <Typo variant="text-s" color="grey-500" className="mt-2xs">
+        <Typo variant="body-s" color="grey-500" className="mt-2xs">
           {intl.formatMessage(COPY.savedOn, { date: formatDateShort(article.savedAt, locale) })}
         </Typo>
       </Pressable>

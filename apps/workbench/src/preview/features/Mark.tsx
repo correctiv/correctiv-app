@@ -21,7 +21,7 @@ export function FeatureMark({
   return (
     <p
       className={cn(
-        'flex items-start gap-3xs text-s leading-relaxed text-on-canvas-muted',
+        'flex items-start gap-3xs text-body-s leading-relaxed text-on-canvas-muted',
         className,
       )}
       data-testid="feature-mark"

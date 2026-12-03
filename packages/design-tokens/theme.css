@@ -24,18 +24,26 @@
   --radius-sm: 0.125rem;
   --radius-md: 0.3125rem;
 
-  --text-article: 0.96875rem;
-  --text-s: 0.875rem;
-  --text-m: 0.9375rem;
-  --text-button: 1rem;
-  --text-l: 1.15625rem;
+  --text-display: 1.5rem;
   --text-headline-xs: 1.0625rem;
   --text-headline-s: 1.0625rem;
   --text-headline-m: 1.1875rem;
   --text-headline-l: 1.4375rem;
   --text-headline-xl: 1.75rem;
   --text-headline-xxl: 2rem;
+  --text-lead: 1.15625rem;
+  --text-body-article: 0.96875rem;
+  --text-body-l: 1.15625rem;
+  --text-body-m: 0.9375rem;
+  --text-body-s: 0.875rem;
+  --text-byline: 0.875rem;
+  --text-caption: 0.75rem;
+  --text-kicker-compact: 0.9375rem;
+  --text-kicker-prominent: 0.875rem;
+  --text-button: 1rem;
+  --text-interactive-title: 1.0625rem;
 
+  --leading-none: 1;
   --leading-tighter: 1.1;
   --leading-tight: 1.2;
   --leading-snug: 1.3;
@@ -49,6 +57,7 @@
   --tracking-normal: 0px;
   --tracking-wide: 0.1px;
   --tracking-wider: 0.2px;
+  --tracking-widest: 0.3px;
 
   --font-weight-normal: 400;
   --font-weight-semibold: 600;

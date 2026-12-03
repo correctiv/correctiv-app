@@ -49,10 +49,10 @@ export function SampleHitRow({ hit, onPress }: { hit: SearchSample; onPress?: ()
     <View className="flex-row items-center border-b border-stroke py-s">
       <Ionicons name={ICON[hit.kind]} size={20} color={colors['on-canvas-muted']} />
       <View className="ml-s flex-1">
-        <Typo variant="text-m" weight="bold" numberOfLines={2}>
+        <Typo variant="body-m" weight="bold" numberOfLines={2}>
           {hit.title}
         </Typo>
-        <Typo variant="text-s" color="grey-500" className="mt-4xs">
+        <Typo variant="body-s" color="grey-500" className="mt-4xs">
           {hit.subtitle}
         </Typo>
       </View>

@@ -60,7 +60,7 @@ export function ToolPanel({
       className="flex h-full min-h-0 flex-col bg-canvas"
     >
       <div className="flex h-[2.25rem] shrink-0 items-center border-b border-stroke px-s">
-        <h2 className="truncate text-s font-semibold uppercase tracking-wider text-on-canvas-muted">
+        <h2 className="truncate text-body-s font-semibold uppercase tracking-wider text-on-canvas-muted">
           {intl.formatMessage(tool === null ? view.panelTitle : SECTION_TITLES[tool])}
         </h2>
       </div>

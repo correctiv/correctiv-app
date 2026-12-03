@@ -6,7 +6,7 @@ The binding source of truth for colours, spacing and type, copied from
 | | |
 |---|---|
 | Upstream | `https://github.com/correctiv/wp-design-tokens` |
-| Commit | `8ed7a28601c43c17b099e0d5768c62b228a4ac19` (`main`, after `v0.1.1`) |
+| Commit | `40a2628f7469294ff22b92440bf569749d7ac662` (`main`, after PR #5) |
 | Upstream licence | GPL-2.0-or-later, compatible with this repo's AGPL-3.0-or-later |
 
 ## Why vendored, and not a submodule or an npm dependency

@@ -110,7 +110,7 @@ export function NotificationCenter({
         align="end"
         className="flex w-[min(24rem,92vw)] flex-col gap-xs"
       >
-        <h2 className="text-s font-semibold text-on-canvas">{label}</h2>
+        <h2 className="text-body-s font-semibold text-on-canvas">{label}</h2>
         <NoticeList notices={notices} />
       </PopoverContent>
     </Popover>
@@ -122,7 +122,7 @@ export function NoticeList({ notices }: { notices: readonly Notice[] }) {
   const intl = useWorkbenchIntl();
   if (notices.length === 0) {
     return (
-      <p className="text-s text-on-canvas-muted" data-testid="notifications-empty">
+      <p className="text-body-s text-on-canvas-muted" data-testid="notifications-empty">
         {intl.formatMessage(COPY.empty)}
       </p>
     );
@@ -159,7 +159,7 @@ function NoticeItem({ item: notice }: { item: Notice }) {
         <Icon className="size-[0.75rem]" />
       </span>
       <div className="flex min-w-0 flex-1 flex-col gap-3xs">
-        <p className="text-s leading-relaxed text-on-canvas">
+        <p className="text-body-s leading-relaxed text-on-canvas">
           <span className="sr-only">{intl.formatMessage(name)}: </span>
           {intl.formatMessage(notice.message, notice.values)}
         </p>
@@ -174,7 +174,7 @@ function NoticeItem({ item: notice }: { item: Notice }) {
                 <Button
                   key={action.testId ?? text}
                   variant="outline"
-                  className="h-[1.75rem] px-2xs text-s"
+                  className="h-[1.75rem] px-2xs text-body-s"
                   asChild
                 >
                   <a
@@ -191,7 +191,7 @@ function NoticeItem({ item: notice }: { item: Notice }) {
                 <Button
                   key={action.testId ?? text}
                   variant="outline"
-                  className="h-[1.75rem] px-2xs text-s"
+                  className="h-[1.75rem] px-2xs text-body-s"
                   aria-label={accessible}
                   data-testid={action.testId}
                   onClick={action.onSelect}

@@ -77,10 +77,10 @@ export function EpisodeRow({
         )}
       </View>
       <View className="flex-1 pr-s">
-        <Typo variant="text-m" weight="semibold" numberOfLines={2}>
+        <Typo variant="body-m" weight="semibold" numberOfLines={2}>
           {title}
         </Typo>
-        <Typo variant="text-s" color="grey-500" className="mt-4xs">
+        <Typo variant="body-s" color="grey-500" className="mt-4xs">
           {meta}
         </Typo>
       </View>

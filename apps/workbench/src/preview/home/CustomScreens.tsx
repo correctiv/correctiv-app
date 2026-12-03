@@ -155,11 +155,11 @@ const FAULTS = {
 
 export type { NewScreenFault };
 
-const SMALL = 'h-[1.75rem] gap-3xs px-2xs text-s';
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
-const ERROR = 'text-s leading-relaxed text-red-500';
+const SMALL = 'h-[1.75rem] gap-3xs px-2xs text-body-s';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
+const ERROR = 'text-body-s leading-relaxed text-red-500';
 const FIELD =
-  'h-[1.75rem] w-full rounded-md border border-stroke bg-canvas px-2xs text-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+  'h-[1.75rem] w-full rounded-md border border-stroke bg-canvas px-2xs text-body-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 /** What the bar needs to draw the open layout's screens, and to change them. */
 export interface ScreensControl {
@@ -315,14 +315,14 @@ function NewScreen({ control, disabled }: { control: ScreensControl; disabled: b
           )}
           <div className="flex justify-end gap-2xs">
             <PopoverClose asChild>
-              <Button type="button" variant="ghost" className="h-[1.75rem] px-2xs text-s">
+              <Button type="button" variant="ghost" className="h-[1.75rem] px-2xs text-body-s">
                 {intl.formatMessage(CUSTOM_SCREEN_COPY.cancel)}
               </Button>
             </PopoverClose>
             <Button
               type="submit"
               disabled={control.fault(id) !== null || title.trim() === ''}
-              className="h-[1.75rem] px-2xs text-s"
+              className="h-[1.75rem] px-2xs text-body-s"
               data-testid="new-screen-create"
             >
               {intl.formatMessage(CUSTOM_SCREEN_COPY.create)}
@@ -401,7 +401,7 @@ export function ScreenRow({ screen, disabled }: { screen: OpenScreen; disabled: 
           <TooltipContent side="bottom">{remove}</TooltipContent>
         </Tooltip>
         <PopoverContent side="bottom" align="end" className="flex w-[16rem] flex-col gap-xs">
-          <p className="text-s text-on-canvas">
+          <p className="text-body-s text-on-canvas">
             {intl.formatMessage(CUSTOM_SCREEN_COPY.deleteAsk, { title: screen.title })}
           </p>
           <div className="flex justify-end gap-2xs">

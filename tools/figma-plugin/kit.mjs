@@ -102,7 +102,7 @@ function ty(variant, extra) {
   for (const key of Object.keys(extra || {})) {
     if (extra[key] !== undefined) out[key] = extra[key];
   }
-  // `<Typo variant="text-m" weight="bold">` is a variant with its weight overridden,
+  // `<Typo variant="body-m" weight="bold">` is a variant with its weight overridden,
   // and Figma has no such thing: a text style pins the whole font, cut included. So
   // the pair gets a style of its own, named the way the JSX reads.
   if (out.weight !== (spec.weight === 'normal' ? 'regular' : spec.weight)) {
@@ -226,15 +226,15 @@ const CHEVRON = '›';
  * The label, at the size and tracking `Badge.tsx` overrides, and NOT in bold.
  *
  * It said bold until 2026-09-10, and the app never has: `Badge.tsx` applies
- * `typography['text-s']` and overrides only size, tracking and case, so the cut is
- * `text-s`'s own, which is regular. Measured off the app's rendering rather than
+ * `typography['body-s']` and overrides only size, tracking and case, so the cut is
+ * `body-s`'s own, which is regular. Measured off the app's rendering rather than
  * read off this file, and worth saying how: on web every cut computes as
  * `font-weight: 400` because `theme/fonts.ts` loads one file per weight and puts
  * the weight in the FAMILY name, so the family is the only honest reading. It is
  * `SourceSans3_400Regular`.
  */
 function badgeLabel(color) {
-  return ty('text-s', {
+  return ty('body-s', {
     chars: 'CLUB',
     size: 11,
     tracking: Math.round((0.4 / 11) * 10000) / 100,
@@ -267,7 +267,7 @@ const KIT = [
         w: 'hug',
         gap: S['4xs'],
         children: [
-          ty('text-s', { chars: name, size: 11, color: '@color-grey-500' }),
+          ty('body-s', { chars: name, size: 11, color: '@color-grey-500' }),
           ty(variant, { chars: 'Recherchen, die etwas ändern', weight: weight }),
         ],
       })),
@@ -335,7 +335,7 @@ const KIT = [
         radius: R.md,
         fill: surface,
         children: [
-          ty('text-s', { chars: 'Klima', weight: 'semibold', color: label, bind: 'Label' }),
+          ty('body-s', { chars: 'Klima', weight: 'semibold', color: label, bind: 'Label' }),
         ],
       };
       if (border !== null) option.stroke = border;
@@ -379,7 +379,7 @@ const KIT = [
             align: 'CENTER',
             stroke: '@color-stroke',
             dash: [4, 4],
-            children: [ty('text-s', { chars: 'Inhalt', color: '@color-grey-500' })],
+            children: [ty('body-s', { chars: 'Inhalt', color: '@color-grey-500' })],
           },
         ],
       };
@@ -395,7 +395,7 @@ const KIT = [
     w: 'hug',
     fill: '@color-canvas',
     children: [
-      ty('text-s', {
+      ty('body-s', {
         chars: 'IHRE MITGLIEDSCHAFT',
         weight: 'bold',
         size: 12,
@@ -437,7 +437,7 @@ const KIT = [
         w: 'hug',
         bind: 'Aktion zeigen',
         children: [
-          ty('text-s', { chars: 'Alles ansehen', color: '@color-accent', bind: 'Aktion' }),
+          ty('body-s', { chars: 'Alles ansehen', color: '@color-accent', bind: 'Aktion' }),
         ],
       },
     ],
@@ -458,8 +458,8 @@ const KIT = [
         gap: S['3xs'],
         pad: [S.sm, S.sm, S.s, S.s],
         children: [
-          ty('text-m', { chars: '‹', size: 20, color: '@color-on-canvas' }),
-          ty('text-m', { chars: 'Zurück', color: '@color-on-canvas', bind: 'Zurück' }),
+          ty('body-m', { chars: '‹', size: 20, color: '@color-on-canvas' }),
+          ty('body-m', { chars: 'Zurück', color: '@color-on-canvas', bind: 'Zurück' }),
         ],
       },
       // Without `w: 'fill'` a line keeps the 10px width a fresh frame is born at.
@@ -482,7 +482,7 @@ const KIT = [
     strokeSides: 'bottom',
     fill: '@color-canvas',
     children: [
-      ty('text-m', { chars: '◎', size: 20, color: '@color-on-canvas-muted' }),
+      ty('body-m', { chars: '◎', size: 20, color: '@color-on-canvas-muted' }),
       {
         t: 'frame',
         dir: 'V',
@@ -497,13 +497,13 @@ const KIT = [
             cross: 'CENTER',
             gap: S['2xs'],
             children: [
-              ty('text-m', { chars: 'Backstage', weight: 'bold', bind: 'Titel' }),
+              ty('body-m', { chars: 'Backstage', weight: 'bold', bind: 'Titel' }),
               // A nested instance, because `NavCard.tsx` renders a `<Badge>`. Change
               // the badge once and it changes here too, in Figma as in the app.
               { t: 'instance', of: 'ui/Badge', set: { Ton: 'club', Label: 'CLUB' }, bind: 'Club' },
             ],
           },
-          ty('text-s', {
+          ty('body-s', {
             chars: 'Was gerade in der Redaktion passiert',
             color: '@color-on-canvas-muted',
             w: 'fill',
@@ -511,7 +511,7 @@ const KIT = [
           }),
         ],
       },
-      ty('text-m', { chars: CHEVRON, size: 16, color: '@color-grey-500' }),
+      ty('body-m', { chars: CHEVRON, size: 16, color: '@color-grey-500' }),
     ],
   },
   {
@@ -545,14 +545,14 @@ const KIT = [
           w: 'fill',
           gap: S['4xs'],
           children: [
-            ty('text-m', { chars: 'Push-Mitteilungen', w: 'fill', bind: 'Label' }),
+            ty('body-m', { chars: 'Push-Mitteilungen', w: 'fill', bind: 'Label' }),
             {
               t: 'frame',
               dir: 'V',
               w: 'fill',
               bind: 'Beschreibung zeigen',
               children: [
-                ty('text-s', {
+                ty('body-s', {
                   chars: 'Neue Recherchen und Mitmach-Aufrufe',
                   color: '@color-on-canvas-muted',
                   w: 'fill',
@@ -603,8 +603,8 @@ const KIT = [
         gap: S['4xs'],
         pad: [0, S.s, 0, 0],
         children: [
-          ty('text-m', { chars: 'CrimeTech', weight: 'bold', bind: 'Name' }),
-          ty('text-s', {
+          ty('body-m', { chars: 'CrimeTech', weight: 'bold', bind: 'Name' }),
+          ty('body-s', {
             chars: 'Wie Polizeibehörden mit Technik gegen Kriminalität vorgehen',
             color: '@color-on-canvas-muted',
             w: 'fill',
@@ -612,7 +612,7 @@ const KIT = [
           }),
         ],
       },
-      ty('text-m', { chars: CHEVRON, size: 16, color: '@color-grey-500' }),
+      ty('body-m', { chars: CHEVRON, size: 16, color: '@color-grey-500' }),
     ],
   },
   {
@@ -629,7 +629,7 @@ const KIT = [
         radius: R.xs,
         fill: surface,
         children: [
-          ty('text-s', { chars: text, weight: 'bold', size: 11, color: label, bind: 'Label' }),
+          ty('body-s', { chars: text, weight: 'bold', size: 11, color: label, bind: 'Label' }),
         ],
       };
       if (border !== null) option.stroke = border;
@@ -664,7 +664,7 @@ const KIT = [
           // it passes `color="always-dark"`, and an instance may override text and
           // visibility but never a colour. A colour prop would have to become a
           // variant, and one variant per colour is the worse trade.
-          ty('text-s', {
+          ty('body-s', {
             chars: 'CORRECTIV CLUB',
             weight: 'bold',
             size: 12,
@@ -676,7 +676,7 @@ const KIT = [
           // comes back as a red picture, straight through the grey ramp and into the
           // one page that exists in order not to be about colour. The text-presentation
           // selector does not persuade Figma otherwise. U+2661 has no emoji form.
-          ty('text-m', { chars: '♡', size: 20, color: '@color-always-dark' }),
+          ty('body-m', { chars: '♡', size: 20, color: '@color-always-dark' }),
         ],
       },
       { t: 'space', h: S.m },
@@ -686,7 +686,7 @@ const KIT = [
         w: 'fill',
         bind: 'Name',
       }),
-      ty('text-s', {
+      ty('body-s', {
         chars: 'Mitgliedschaft mit Beitrag · seit 12.03.2024',
         color: '@color-always-dark',
         opacity: 0.7,

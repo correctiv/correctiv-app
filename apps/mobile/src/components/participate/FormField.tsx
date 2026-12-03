@@ -60,7 +60,7 @@ export function FormField({
     <View className="mt-m">
       <Typo variant="headline-xs">{component.label}</Typo>
       {component.description ? (
-        <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+        <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
           {component.description}
         </Typo>
       ) : null}
@@ -86,7 +86,7 @@ export function FormField({
                   size={20}
                   color={selected ? colors.accent : colors['stroke']}
                 />
-                <Typo variant="text-m" className="ml-s flex-1">
+                <Typo variant="body-m" className="ml-s flex-1">
                   {value.label}
                 </Typo>
               </Pressable>
@@ -105,7 +105,7 @@ export function FormField({
           multiline={component.type === 'textarea'}
           className="mt-s rounded-md border border-stroke bg-canvas px-s py-s"
           style={[
-            typography['text-m'],
+            typography['body-m'],
             {
               color: colors['on-canvas'],
               minHeight: component.type === 'textarea' ? 96 : undefined,
@@ -123,7 +123,7 @@ export function FormField({
           className="mt-s flex-row items-center rounded-md border border-stroke bg-surface px-s py-s active:opacity-80"
         >
           <Ionicons name="camera-outline" size={20} color={colors['on-canvas-muted']} />
-          <Typo variant="text-s" color="on-canvas-muted" className="ml-s flex-1">
+          <Typo variant="body-s" color="on-canvas-muted" className="ml-s flex-1">
             {fileAttached
               ? intl.formatMessage(COPY.fileAttached, { file: FAKE_FILE })
               : intl.formatMessage(COPY.filePick)}

@@ -78,7 +78,7 @@ export function Badge({ label, tone = 'emphasis', className }: BadgeProps) {
       <ScaledText
         numberOfLines={1}
         style={[
-          typography['text-s'],
+          typography['body-s'],
           {
             color: colors[TEXT_COLOR[tone]],
             fontSize: 11,

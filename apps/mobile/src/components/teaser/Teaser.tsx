@@ -53,12 +53,12 @@ const list: Drawing = ({ title, author, date }) => (
         Row gap only, and a space either side inside the text. */}
     <View className="mt-3xs flex-row flex-wrap items-center gap-y-2xs">
       {author ? (
-        <Typo variant="text-s" color="on-canvas-muted">
+        <Typo variant="body-s" color="on-canvas-muted">
           {author}
         </Typo>
       ) : null}
       {date ? (
-        <Typo variant="text-s" color="grey-500">
+        <Typo variant="body-s" color="grey-500">
           {author ? ' · ' : ''}
           {date}
         </Typo>
@@ -85,12 +85,12 @@ const lead: Drawing = ({ title, author, date, extra, kicker, excerpt, imageUrl, 
         {title}
       </Typo>
       {excerpt ? (
-        <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs" numberOfLines={3}>
+        <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs" numberOfLines={3}>
           {excerpt}
         </Typo>
       ) : null}
       {byline ? (
-        <Typo variant="text-s" color="grey-500" className="mt-2xs">
+        <Typo variant="body-s" color="grey-500" className="mt-2xs">
           {byline}
         </Typo>
       ) : null}
@@ -122,11 +122,11 @@ const rail: Drawing = ({
         className="rounded-md"
         overlay={imageOverlay}
       />
-      <Typo variant="text-s" weight="semibold" numberOfLines={2} className="mt-2xs">
+      <Typo variant="body-s" weight="semibold" numberOfLines={2} className="mt-2xs">
         {title}
       </Typo>
       {meta ? (
-        <Typo variant="text-s" color="grey-500">
+        <Typo variant="body-s" color="grey-500">
           {meta}
         </Typo>
       ) : null}

@@ -88,13 +88,13 @@ function Appearance() {
               setting === value ? 'bg-accent' : 'bg-surface border border-stroke',
             ].join(' ')}
           >
-            <Typo variant="text-s" color={setting === value ? 'always-light' : 'on-canvas'}>
+            <Typo variant="body-s" color={setting === value ? 'always-light' : 'on-canvas'}>
               {value}
             </Typo>
           </Pressable>
         ))}
       </View>
-      <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+      <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
         {`setting ${setting}, painting ${isDark ? 'dark' : 'light'}`}
       </Typo>
     </View>
@@ -116,7 +116,7 @@ function Surface({
         surface === 'canvas' ? 'bg-canvas' : 'bg-surface',
       ].join(' ')}
     >
-      <Typo variant="text-s" color="on-canvas-muted" className="mb-2xs">
+      <Typo variant="body-s" color="on-canvas-muted" className="mb-2xs">
         {surface}
       </Typo>
       {children}
@@ -153,7 +153,7 @@ function FeatureMark({ feature }: { feature: string }) {
   if (state === 'an') return null;
   const reason = limitReason(FEATURES, feature, override);
   return (
-    <Typo variant="text-s" color="accent" className="mt-4xs">
+    <Typo variant="body-s" color="accent" className="mt-4xs">
       {`Feature "${feature}" is ${state}: ${state === 'vorschau' ? 'preview builds only' : 'in no build'}${reason ? ` (${REASONS[reason]})` : ''}.`}
     </Typo>
   );
@@ -183,7 +183,7 @@ function DataPicker({ entry, value }: { entry: Entry; value: string | undefined 
 
   return (
     <View className="mt-s">
-      <Typo variant="text-s" weight="semibold" color="on-canvas-muted">
+      <Typo variant="body-s" weight="semibold" color="on-canvas-muted">
         Data
       </Typo>
       <Pressable
@@ -192,7 +192,7 @@ function DataPicker({ entry, value }: { entry: Entry; value: string | undefined 
         accessibilityState={{ selected: value === undefined }}
         className="mt-2xs active:opacity-60"
       >
-        <Typo variant="text-s" weight={value === undefined ? 'semibold' : 'normal'}>
+        <Typo variant="body-s" weight={value === undefined ? 'semibold' : 'normal'}>
           Specimens of the catalogue
         </Typo>
       </Pressable>
@@ -200,7 +200,7 @@ function DataPicker({ entry, value }: { entry: Entry; value: string | undefined 
         .filter((group) => group.items.length > 0)
         .map((group) => (
           <View key={group.kind} className="mt-xs">
-            <Typo variant="text-s" color="on-canvas-muted">
+            <Typo variant="body-s" color="on-canvas-muted">
               {group.title}
             </Typo>
             {group.items.map((option) => (
@@ -216,12 +216,12 @@ function DataPicker({ entry, value }: { entry: Entry; value: string | undefined 
                     label={option.kind === 'live' ? 'Live' : 'Beispiel'}
                     tone={option.provenance === 'live' ? 'live' : 'neutral'}
                   />
-                  <Typo variant="text-s" weight={value === option.value ? 'semibold' : 'normal'}>
+                  <Typo variant="body-s" weight={value === option.value ? 'semibold' : 'normal'}>
                     {option.name}
                   </Typo>
                 </View>
                 {option.note ? (
-                  <Typo variant="text-s" color="on-canvas-muted">
+                  <Typo variant="body-s" color="on-canvas-muted">
                     {option.note}
                   </Typo>
                 ) : null}
@@ -244,7 +244,7 @@ function SpecimenBlock({ specimen }: { specimen: Specimen }) {
 
   return (
     <View className="mt-ml">
-      <Typo variant="text-s" weight="semibold" color="on-canvas-muted">
+      <Typo variant="body-s" weight="semibold" color="on-canvas-muted">
         {specimen.label}
       </Typo>
       <Surface surface="canvas">{body}</Surface>
@@ -275,7 +275,7 @@ function Action({
       accessibilityRole={accessibilityRole}
       className="active:opacity-60"
     >
-      <Typo variant="text-s" weight="semibold" color="accent">
+      <Typo variant="body-s" weight="semibold" color="accent">
         {label}
       </Typo>
     </Pressable>
@@ -398,7 +398,7 @@ function seededByTheWorkbench(): boolean {
  */
 function SeededNote() {
   return (
-    <Typo variant="text-s" color="on-canvas-muted" className="mb-2xs">
+    <Typo variant="body-s" color="on-canvas-muted" className="mb-2xs">
       Session seeded by the workbench, not signed in.
     </Typo>
   );
@@ -437,7 +437,7 @@ function SectionHeading({
         nothing beside it. Said in words rather than a bare number, so the reader is not left
         to decide whether 1 is a mistake.
       */}
-      <Typo variant="text-s" color="on-canvas-muted" className="shrink-0">
+      <Typo variant="body-s" color="on-canvas-muted" className="shrink-0">
         {count === 1 ? ONE_COMPONENT : `${count} components`}
       </Typo>
     </View>
@@ -507,7 +507,7 @@ export function Gallery({ only, bare, pick }: { only?: string; bare?: boolean; p
         {bare ? null : (
           <>
             <Typo variant="headline-m">{only ?? 'Component gallery'}</Typo>
-            <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+            <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
               {only ? (found ? BLURB.one : BLURB.none) : BLURB.all}
             </Typo>
             {only ? <Links only={only} found={found} /> : null}
@@ -516,7 +516,7 @@ export function Gallery({ only, bare, pick }: { only?: string; bare?: boolean; p
         )}
 
         {bare && !found ? (
-          <Typo variant="text-s" color="on-canvas-muted">
+          <Typo variant="body-s" color="on-canvas-muted">
             {BLURB.none}
           </Typo>
         ) : null}
@@ -564,13 +564,13 @@ export function Gallery({ only, bare, pick }: { only?: string; bare?: boolean; p
                     gives it, so a reader who has arranged a screen can find the
                     component behind a block and vice versa. */}
                 {bare || entry.block === undefined ? null : (
-                  <Typo variant="text-s" color="on-canvas-muted" className="mt-4xs">
+                  <Typo variant="body-s" color="on-canvas-muted" className="mt-4xs">
                     {entry.block}
                   </Typo>
                 )}
                 {entry.feature ? <FeatureMark feature={entry.feature} /> : null}
                 {entry.note ? (
-                  <Typo variant="text-s" color="on-canvas-muted" className="mt-4xs">
+                  <Typo variant="body-s" color="on-canvas-muted" className="mt-4xs">
                     {entry.note}
                   </Typo>
                 ) : null}

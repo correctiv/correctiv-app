@@ -65,10 +65,10 @@ export function Filter({
           placeholder={placeholder}
           value={value}
           onChange={(event) => onChange(event.target.value)}
-          className="h-[1.75rem] w-full rounded-md border border-stroke bg-canvas pl-m pr-s text-s text-on-canvas placeholder:text-on-canvas-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="h-[1.75rem] w-full rounded-md border border-stroke bg-canvas pl-m pr-s text-body-s text-on-canvas placeholder:text-on-canvas-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         />
       </div>
-      <p aria-live="polite" className="shrink-0 text-s tabular-nums text-on-canvas-muted">
+      <p aria-live="polite" className="shrink-0 text-body-s tabular-nums text-on-canvas-muted">
         {summary}
       </p>
     </div>
@@ -88,7 +88,7 @@ export function Filter({
  * `details` keeps its panel in the DOM and only hides it, so anything expensive
  * in there is paid for by every row at once whether it is open or not.
  *
- * `text-s` on the row was for a child that could not state its own size: the
+ * `text-body-s` on the row was for a child that could not state its own size: the
  * kit's badge carried one that `cn` read as a colour and dropped (#249). Since that
  * was fixed the badge states its own, and every other child already did, so the
  * row's is now a default nothing depends on and costs nothing to keep.
@@ -119,7 +119,7 @@ export function Disclosure({
     >
       <summary
         aria-expanded={open}
-        className="flex cursor-pointer list-none items-center gap-xs px-s py-2xs text-s hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent [&::-webkit-details-marker]:hidden"
+        className="flex cursor-pointer list-none items-center gap-xs px-s py-2xs text-body-s hover:bg-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-accent [&::-webkit-details-marker]:hidden"
       >
         <ChevronRight
           aria-hidden="true"
@@ -149,7 +149,7 @@ export function Source({ file, line }: { file: string; line: number }) {
         href={`${BLOB}/${file}#L${line}`}
         target="_blank"
         rel="noreferrer noopener"
-        className="font-mono text-s text-on-canvas-muted underline decoration-accent underline-offset-2 wrap-anywhere hover:text-on-canvas"
+        className="font-mono text-body-s text-on-canvas-muted underline decoration-accent underline-offset-2 wrap-anywhere hover:text-on-canvas"
       >
         {file}:{line}
         <ExternalLink aria-hidden="true" className="ml-3xs inline size-[0.75rem] align-[-0.1em]" />

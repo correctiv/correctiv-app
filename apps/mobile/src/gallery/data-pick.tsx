@@ -66,7 +66,7 @@ function LiveArticle({ render }: { render: (item: FeedItem) => ReactNode }) {
   }, [actions]);
   if (item) return <>{render(item)}</>;
   return (
-    <Typo variant="text-s" color="on-canvas-muted">
+    <Typo variant="body-s" color="on-canvas-muted">
       {status === 'error' || status === 'offline'
         ? 'The feed did not answer.'
         : 'Loading the current feed…'}

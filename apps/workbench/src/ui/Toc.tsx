@@ -72,12 +72,12 @@ export function Toc({ headings }: Props) {
    * behind a title.
    */
   if (shown.length < 2) {
-    return <p className="p-s text-s text-on-canvas-muted">{intl.formatMessage(COPY.none)}</p>;
+    return <p className="p-s text-body-s text-on-canvas-muted">{intl.formatMessage(COPY.none)}</p>;
   }
 
   return (
     <nav aria-label={intl.formatMessage(SECTION_TITLES.contents)} className="p-s">
-      <ul className="space-y-3xs text-m">
+      <ul className="space-y-3xs text-body-m">
         {shown.map((heading) => (
           <li key={heading.id} className={heading.depth === 3 ? 'pl-s' : undefined}>
             <a

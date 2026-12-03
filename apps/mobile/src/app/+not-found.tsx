@@ -44,7 +44,7 @@ export default function NotFoundScreen() {
         <Typo variant="headline-l" className="mt-2xs text-center">
           {intl.formatMessage(COPY.headline)}
         </Typo>
-        <Typo variant="text-m" color="on-canvas-muted" className="mt-s text-center">
+        <Typo variant="body-m" color="on-canvas-muted" className="mt-s text-center">
           {intl.formatMessage(COPY.lead)}
         </Typo>
         <Button

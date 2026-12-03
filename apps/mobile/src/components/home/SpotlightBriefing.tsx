@@ -68,7 +68,7 @@ export function SpotlightBriefing({ onOpenArchive }: { onOpenArchive: () => void
            */
           style={{ minHeight: sizes.tapTarget }}
         >
-          <Typo variant="text-s" weight="bold" color="accent">
+          <Typo variant="body-s" weight="bold" color="accent">
             {intl.formatMessage(COPY.allIssues)} →
           </Typo>
         </Pressable>
@@ -79,7 +79,7 @@ export function SpotlightBriefing({ onOpenArchive }: { onOpenArchive: () => void
       ))}
 
       {status === 'offline' && (
-        <Typo variant="text-s" color="grey-500" className="mt-s">
+        <Typo variant="body-s" color="grey-500" className="mt-s">
           {intl.formatMessage(COPY.offline)}
         </Typo>
       )}
@@ -108,10 +108,10 @@ function IssueRow({ issue }: { issue: SpotlightIssue }) {
          */
         style={{ minHeight: sizes.tapTarget }}
       >
-        <Typo variant="text-s" weight="bold" color="on-canvas-muted">
+        <Typo variant="body-s" weight="bold" color="on-canvas-muted">
           {formatDateShort(issue.date, locale)}
         </Typo>
-        <Typo variant="text-m" numberOfLines={2} className="flex-1">
+        <Typo variant="body-m" numberOfLines={2} className="flex-1">
           {issue.subject}
         </Typo>
       </Pressable>

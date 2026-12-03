@@ -100,7 +100,7 @@ export function SudokuBoard({
               digit !== 0 && compact ? (
                 <ScaledText
                   style={[
-                    typography['text-s'],
+                    typography['body-s'],
                     { fontSize: 10, lineHeight: 12, color: colors['on-canvas'] },
                   ]}
                 >
@@ -169,7 +169,7 @@ function Notes({ mask, color }: { mask: number; color: string }) {
             const digit = row * 3 + offset;
             return (
               <View key={digit} style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
-                <ScaledText style={[typography['text-s'], { fontSize: 9, lineHeight: 10, color }]}>
+                <ScaledText style={[typography['body-s'], { fontSize: 9, lineHeight: 10, color }]}>
                   {hasNote(mask, digit) ? String(digit) : ''}
                 </ScaledText>
               </View>

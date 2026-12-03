@@ -54,11 +54,11 @@ export function Masthead({
           it was the first thing to leave the right edge. Below it the wordmark
           keeps the line and the date takes the one under it. */}
       <SplitRow>
-        <Typo variant="text-m" weight="bold" style={{ letterSpacing: 1.5 }}>
+        <Typo variant="body-m" weight="bold" style={{ letterSpacing: 1.5 }}>
           CORRECTIV
         </Typo>
         {date && (
-          <Typo variant="text-s" color="on-canvas-muted">
+          <Typo variant="body-s" color="on-canvas-muted">
             {formatDateWeekday(berlinCalendarDate(instant), locale)}
           </Typo>
         )}

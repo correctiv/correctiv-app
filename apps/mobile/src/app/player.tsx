@@ -69,7 +69,7 @@ export default function PlayerScreen() {
 
       {!track ? (
         <View className="flex-1 items-center justify-center px-m">
-          <Typo variant="text-m" color="on-canvas-muted">
+          <Typo variant="body-m" color="on-canvas-muted">
             {intl.formatMessage(COPY.nothingPlaying)}
           </Typo>
         </View>
@@ -89,11 +89,11 @@ export default function PlayerScreen() {
             <Typo variant="headline-l" className="mt-m">
               {track.title}
             </Typo>
-            <Typo variant="text-s" color={live ? 'accent' : 'on-canvas-muted'} className="mt-2xs">
+            <Typo variant="body-s" color={live ? 'accent' : 'on-canvas-muted'} className="mt-2xs">
               {live ? intl.formatMessage(COPY.liveSubtitle) : (track.subtitle ?? '')}
             </Typo>
             {status === 'error' && error && (
-              <Typo variant="text-s" color="accent" className="mt-s">
+              <Typo variant="body-s" color="accent" className="mt-s">
                 {intl.formatMessage(AUDIO_ERROR_LABELS[error])}
               </Typo>
             )}
@@ -101,7 +101,7 @@ export default function PlayerScreen() {
 
           <View className="px-m pb-m">
             {live ? (
-              <Typo variant="text-s" color="on-canvas-muted" className="mb-s">
+              <Typo variant="body-s" color="on-canvas-muted" className="mb-s">
                 {intl.formatMessage(COPY.liveNote)}
               </Typo>
             ) : (
@@ -112,10 +112,10 @@ export default function PlayerScreen() {
                   onSeek={(seconds) => void seekTo(seconds)}
                 />
                 <SplitRow>
-                  <Typo variant="text-s" color="grey-500">
+                  <Typo variant="body-s" color="grey-500">
                     {formatTimeHm(positionSec)}
                   </Typo>
-                  <Typo variant="text-s" color="grey-500">
+                  <Typo variant="body-s" color="grey-500">
                     {formatTimeHm(durationSec)}
                   </Typo>
                 </SplitRow>
@@ -138,7 +138,7 @@ export default function PlayerScreen() {
                    */
                   style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
                 >
-                  <Typo variant="text-m" weight="semibold" color="on-canvas-muted">
+                  <Typo variant="body-m" weight="semibold" color="on-canvas-muted">
                     {speed}×
                   </Typo>
                 </Pressable>

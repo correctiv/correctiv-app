@@ -265,7 +265,7 @@ export function Strings() {
           <h1 className="text-headline-xl font-bold leading-tight tracking-tight">
             {intl.formatMessage(COPY.title)}
           </h1>
-          <p className="mt-xs max-w-content text-m leading-relaxed text-on-canvas-muted">
+          <p className="mt-xs max-w-content text-body-m leading-relaxed text-on-canvas-muted">
             {/* `intl.formatMessage` and never `<FormattedMessage>`: that component
                 reads react-intl's own context, which the app's provider shadows
                 inside an `AppHost`. `test/i18n.test.ts` fails on one, and
@@ -288,7 +288,7 @@ export function Strings() {
           </p>
 
           {groups.length === 0 && (
-            <p className="py-2xl text-center text-m text-on-canvas-muted">
+            <p className="py-2xl text-center text-body-m text-on-canvas-muted">
               {intl.formatMessage(COPY.empty)}
             </p>
           )}
@@ -353,12 +353,12 @@ function Row({ entry }: { entry: StringEntry }) {
   return (
     <div className="grid gap-2xs px-s py-s md:grid-cols-[minmax(0,15rem)_1fr] md:gap-m">
       <div className="min-w-0">
-        <p className="font-mono text-s font-semibold wrap-anywhere">{entry.id}</p>
+        <p className="font-mono text-body-s font-semibold wrap-anywhere">{entry.id}</p>
         {twins && (
           /* The ids and not a count, because the question a shared wording raises
              is "the same as WHICH one" — and the answer is often in another
              namespace, several screens down the page. */
-          <p className="mt-3xs text-s leading-snug text-on-canvas-muted wrap-anywhere">
+          <p className="mt-3xs text-body-s leading-snug text-on-canvas-muted wrap-anywhere">
             {intl.formatMessage(COPY.twins, { ids: twins.join(', ') })}
           </p>
         )}
@@ -372,10 +372,10 @@ function Row({ entry }: { entry: StringEntry }) {
                   the catalogue directory. An identifier, so it is printed. `min-w` and
                   not `w`: two characters is what `de` and `en` need and not what a tag
                   with a script or a region needs. */}
-              <dt className="min-w-[1.5rem] shrink-0 font-mono text-s text-on-canvas-muted">
+              <dt className="min-w-[1.5rem] shrink-0 font-mono text-body-s text-on-canvas-muted">
                 {locale}
               </dt>
-              <dd className="min-w-0 flex-1 text-m leading-relaxed">
+              <dd className="min-w-0 flex-1 text-body-m leading-relaxed">
                 {entry.translations[locale] ?? (
                   <Badge variant="outline">{intl.formatMessage(COPY.untranslated)}</Badge>
                 )}
@@ -390,7 +390,9 @@ function Row({ entry }: { entry: StringEntry }) {
             raises about any of them. Written for a translator, so it is written in
             English and printed in English. */}
         {entry.description && (
-          <p className="mt-2xs text-s leading-relaxed text-on-canvas-muted">{entry.description}</p>
+          <p className="mt-2xs text-body-s leading-relaxed text-on-canvas-muted">
+            {entry.description}
+          </p>
         )}
 
         {/*

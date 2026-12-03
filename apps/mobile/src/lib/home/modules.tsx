@@ -364,7 +364,7 @@ const ScreenHeaderModule: HomeModule = ({ section, words, instant }) => {
     <Place section={section} className={intro === null && !search ? 'mb-s' : undefined}>
       <Typo variant="headline-xl">{resolveText(title, locale)}</Typo>
       {intro !== null && (
-        <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs">
+        <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs">
           {resolveText(intro, locale)}
         </Typo>
       )}
@@ -394,7 +394,7 @@ const FeedStatusModule: HomeModule = ({ section }) => {
   return (
     <Place section={section}>
       {offline && (
-        <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+        <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
           {intl.formatMessage(COPY.offlineArticles)}
         </Typo>
       )}
@@ -614,7 +614,7 @@ const FaktenforumCardModule: HomeModule = ({ section }) => {
     <Place section={section} className="mt-m">
       <SectionCard label={FAKTENFORUM} tone="surface">
         <Typo variant="headline-xs">{intl.formatMessage(PARTICIPATE_COPY.forumHeading)}</Typo>
-        <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+        <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
           {intl.formatMessage(PARTICIPATE_COPY.forumLead, { count: claims.length })}
         </Typo>
         <Button
@@ -634,7 +634,7 @@ const AtlasCardModule: HomeModule = ({ section }) => {
     <Place section={section} className="mt-m">
       <SectionCard label={ABRISS_ATLAS}>
         <Typo variant="headline-xs">{intl.formatMessage(PARTICIPATE_COPY.atlasHeading)}</Typo>
-        <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+        <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
           {intl.formatMessage(PARTICIPATE_COPY.atlasLead, {
             reports: atlasStats.totalReports,
             cities: atlasStats.citiesCovered,
@@ -657,7 +657,7 @@ const TipCardModule: HomeModule = ({ section, screen }) => {
     <Place section={section} className={screen === 'home' ? 'mt-l' : 'mt-m'}>
       <SectionCard label={intl.formatMessage(PARTICIPATE_COPY.tipLabel)} tone="surface">
         <Typo variant="headline-xs">{intl.formatMessage(PARTICIPATE_COPY.tipHeading)}</Typo>
-        <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+        <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
           {intl.formatMessage(PARTICIPATE_COPY.tipLead)}
         </Typo>
         <Button
@@ -715,7 +715,7 @@ const CommunityNoteModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   return (
     <Place section={section} className="mt-l">
-      <Typo variant="text-s" color="grey-500">
+      <Typo variant="body-s" color="grey-500">
         {intl.formatMessage(PARTICIPATE_COPY.communityNote)}
       </Typo>
     </Place>
@@ -752,7 +752,7 @@ const ScreenLinkModule: HomeModule = ({ section }) => {
           size={24}
           color={colors['on-canvas']}
         />
-        <Typo variant="text-m" className="ml-s flex-1">
+        <Typo variant="body-m" className="ml-s flex-1">
           {label}
         </Typo>
         <Ionicons name="chevron-forward" size={18} color={colors['on-canvas-muted']} />
@@ -802,7 +802,7 @@ const PodcastRailModule: HomeModule = ({ section }) => {
     <Place section={section} className="mt-l">
       <SectionHeader title={intl.formatMessage(COPY.podcasts)} className="mb-s" />
       {podcasts.status === 'offline' && (
-        <Typo variant="text-s" color="on-canvas-muted" className="mb-2xs">
+        <Typo variant="body-s" color="on-canvas-muted" className="mb-2xs">
           {intl.formatMessage(COPY.offlineEpisodes)}
         </Typo>
       )}
@@ -838,7 +838,7 @@ function VideoRail({
     <Place section={section} className="mt-l">
       <SectionHeader title={title} className="mb-s" />
       {status === 'error' && videos.length === 0 ? (
-        <Typo variant="text-s" color="on-canvas-muted">
+        <Typo variant="body-s" color="on-canvas-muted">
           {intl.formatMessage(COPY.videosUnavailable)}
         </Typo>
       ) : (
@@ -1103,10 +1103,10 @@ function impactLine(intl: IntlShape, memberSince: string | null, hasArticles: bo
 function MembershipRow({ label, value }: { label: string; value: string }) {
   return (
     <SplitRow align="baseline">
-      <Typo variant="text-m" color="on-canvas-muted">
+      <Typo variant="body-m" color="on-canvas-muted">
         {label}
       </Typo>
-      <Typo variant="text-m" weight="semibold" className="shrink text-right">
+      <Typo variant="body-m" weight="semibold" className="shrink text-right">
         {value}
       </Typo>
     </SplitRow>
@@ -1177,7 +1177,7 @@ const ProfileMembershipModule: HomeModule = ({ section }) => {
           onPress={() => openExternal(ACCOUNT_URL)}
           className="mt-s"
         />
-        <Typo variant="text-s" color="on-canvas-muted" className="mt-s">
+        <Typo variant="body-s" color="on-canvas-muted" className="mt-s">
           {intl.formatMessage(PROFILE_COPY.manageAccountNote)}
         </Typo>
       </SectionCard>
@@ -1197,7 +1197,7 @@ const ProfileImpactModule: HomeModule = ({ section }) => {
   return (
     <Place section={section} className="mt-m">
       <SectionCard label={intl.formatMessage(PROFILE_COPY.impactSection)} tone="surface">
-        <Typo variant="text-m">
+        <Typo variant="body-m">
           {impactLine(intl, entitlement?.memberSince ?? null, impactArticles.length > 0)}
         </Typo>
         {/*
@@ -1212,13 +1212,13 @@ const ProfileImpactModule: HomeModule = ({ section }) => {
             accessibilityLabel={article.title}
             className="mt-s justify-center active:opacity-70"
             /*
-             * One line of `text-m` is 23 dp, and these are stacked directly under one
+             * One line of `body-m` is 23 dp, and these are stacked directly under one
              * another, which is the arrangement a thumb lands between (#102); the box
              * can grow because the gap between them is a margin.
              */
             style={{ minHeight: sizes.tapTarget }}
           >
-            <Typo variant="text-m" weight="semibold" numberOfLines={2}>
+            <Typo variant="body-m" weight="semibold" numberOfLines={2}>
               {article.title}
             </Typo>
           </Pressable>

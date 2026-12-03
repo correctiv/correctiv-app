@@ -159,14 +159,14 @@ export default function OnboardingScreen() {
                 onPress={finish}
                 className="justify-center active:opacity-70"
                 /*
-                 * "Überspringen" was one line of `text-s` — 21 dp — with an 8 dp slop
+                 * "Überspringen" was one line of `body-s` — 21 dp — with an 8 dp slop
                  * around it (#102). It is the only way past this screen other than
                  * answering it, and the row it sits in holds nothing but three 7 dp
                  * dots at the far left, so the box can have the height.
                  */
                 style={{ minHeight: sizes.tapTarget }}
               >
-                <Typo variant="text-s" color="on-canvas-muted">
+                <Typo variant="body-s" color="on-canvas-muted">
                   {intl.formatMessage(COPY.skip)}
                 </Typo>
               </Pressable>
@@ -204,7 +204,7 @@ export default function OnboardingScreen() {
                       className="rounded-full bg-always-light"
                       style={{ width: 8, height: 8, marginTop: 7 }}
                     />
-                    <Typo variant="text-l" color="always-light" className="ml-s flex-1">
+                    <Typo variant="body-l" color="always-light" className="ml-s flex-1">
                       {intl.formatMessage(line)}
                     </Typo>
                   </View>
@@ -216,7 +216,7 @@ export default function OnboardingScreen() {
           {step === 1 && (
             <>
               <Typo variant="headline-xl">{intl.formatMessage(COPY.interestsHeadline)}</Typo>
-              <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs">
+              <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs">
                 {intl.formatMessage(COPY.interestsLead)}
               </Typo>
               <View className="mt-m flex-row flex-wrap gap-2xs">
@@ -235,7 +235,7 @@ export default function OnboardingScreen() {
           {step === 2 && (
             <>
               <Typo variant="headline-xl">{intl.formatMessage(COPY.participateHeadline)}</Typo>
-              <Typo variant="text-m" color="on-canvas-muted" className="mt-s">
+              <Typo variant="body-m" color="on-canvas-muted" className="mt-s">
                 {intl.formatMessage(COPY.participateLead)}
               </Typo>
               <Card className="mt-m">

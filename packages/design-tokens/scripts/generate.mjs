@@ -96,7 +96,7 @@ function firstRootBlock(css) {
 
 /** Follows `--var-font-serif: var(--var-font-merriweather)` to its endpoint. */
 function resolveVar(rawVars, value, seen = new Set()) {
-  const ref = value.match(/^var\((--var-[a-z0-9-]+)\)$/i);
+  const ref = value.match(/^var\((--var-[a-z0-9_-]+)\)$/i);
   if (!ref) return value;
   const name = ref[1];
   if (seen.has(name)) return value; // a cycle: leave the value as written
@@ -116,7 +116,7 @@ function parseVars(css) {
 
   // Collect every --var-* declaration (comments ignored)
   const rawVars = {};
-  const declRe = /(--var-[a-z0-9-]+)\s*:\s*([^;]+);/gi;
+  const declRe = /(--var-[a-z0-9_-]+)\s*:\s*([^;]+);/gi;
   let m;
   while ((m = declRe.exec(rootBody)) !== null) {
     rawVars[m[1]] = m[2].trim();
@@ -234,11 +234,21 @@ function groupScales(vars) {
     if (mm) spacingTokens[mm[1]] = toPx(v);
   }
 
-  // Font sizes: text-* and headline-*, flattened into one scale.
+  // Font sizes: the SEMANTIC tier only (`body-s`, `headline-m`, `caption`, …).
+  // Since wp-design-tokens 06c4b95 each points at a primitive ramp step
+  // (`--var-font-size-sans-14`, `-serif-15_5`), and nothing in the app names a
+  // ramp step: a text is set by what it is, not by how big it happens to be. The
+  // ramp is still read, because the semantic values resolve through it.
   const fontSizePx = {};
   for (const [k, v] of Object.entries(vars)) {
-    const t = k.match(/^--var-font-size-(text|headline)-([a-z]+)$/);
-    if (t) fontSizePx[`${t[1]}-${t[2]}`] = toNumberPx(v);
+    const t = k.match(/^--var-font-size-(?!sans-|serif-)([a-z-]+)$/);
+    if (!t) continue;
+    // A value that is still a `var()` here is a reference the parser could not
+    // follow, which `toNumberPx` would hand back as a string and the app would
+    // multiply by a line height. The `_` in `sans-18_5` did exactly that.
+    const px = toNumberPx(v);
+    if (typeof px !== 'number') throw new Error(`theme.css: ${k} resolves to "${v}", not a length`);
+    fontSizePx[t[1]] = px;
   }
 
   return {
@@ -413,6 +423,26 @@ const TYPO_PROPERTIES = {
  */
 const TYPO_IGNORED = new Set(['word-spacing']);
 
+/**
+ * Properties whose value is a keyword rather than a token, carried over as written.
+ * The keywords are the ones React Native's `textTransform` takes, so an upstream
+ * value outside them fails here and not on a device.
+ */
+const TYPO_KEYWORDS = {
+  'text-transform': {
+    field: 'transform',
+    allowed: ['none', 'uppercase', 'lowercase', 'capitalize'],
+  },
+};
+
+/**
+ * A letter spacing written as a length instead of a token. `ty-kicker-prominent`
+ * has `1px` since wp-design-tokens 06c4b95, with no `--var-letter-spacing-*` for it.
+ * Carried as a number in its own field, so `tracking` keeps meaning a token name;
+ * the upstream draft asks for a token, and with one this branch goes unused.
+ */
+const LITERAL_TRACKING = /^(-?\d+(?:\.\d+)?)px$/;
+
 /** The body of `{ … }` starting at `open`, brace-matched so nested rules survive. */
 function balancedBody(css, open) {
   let depth = 0;
@@ -430,6 +460,22 @@ function readDeclarations(body, variant, where) {
   const spec = {};
   for (const [, property, value] of body.matchAll(/^\s*([a-z-]+)\s*:\s*([^;]+);/gm)) {
     if (TYPO_IGNORED.has(property)) continue;
+    const keyword = TYPO_KEYWORDS[property];
+    if (keyword) {
+      if (!keyword.allowed.includes(value.trim())) {
+        throw new Error(
+          `typography.css: ty-${variant}'s ${property} is "${value.trim()}", which is not ` +
+            `one of ${keyword.allowed.join(', ')}.`,
+        );
+      }
+      spec[keyword.field] = value.trim();
+      continue;
+    }
+    const literal = property === 'letter-spacing' ? LITERAL_TRACKING.exec(value.trim()) : null;
+    if (literal) {
+      spec.trackingPx = Number(literal[1]);
+      continue;
+    }
     const mapping = TYPO_PROPERTIES[property];
     if (!mapping) {
       throw new Error(
@@ -438,7 +484,7 @@ function readDeclarations(body, variant, where) {
           'Add it to TYPO_PROPERTIES or TYPO_IGNORED in scripts/generate.mjs.',
       );
     }
-    const token = /^var\((--var-[a-z0-9-]+)\)$/i.exec(value.trim())?.[1];
+    const token = /^var\((--var-[a-z0-9_-]+)\)$/i.exec(value.trim())?.[1];
     if (!token || !token.startsWith(mapping.prefix)) {
       throw new Error(
         `typography.css: ty-${variant}'s ${property} is "${value.trim()}", not a ` +
@@ -611,11 +657,8 @@ function renderThemeCss(vars, scales, colors, colorsDark) {
     Object.keys(radius).map(
       (k) => `  --radius-${k}: ${raw(`--var-radius-${RADIUS_SOURCE[k] ?? k}`)};`,
     ),
-    // `text-m`, not `text-text-m`: the token names carry their own `text-` prefix
-    // and Tailwind's font-size namespace supplies one too.
-    Object.keys(fontSizePx).map(
-      (k) => `  --text-${k.replace(/^text-/, '')}: ${raw(`--var-font-size-${k}`)};`,
-    ),
+    // `text-body-s`, `text-headline-m`: upstream's own `@theme` names since 06c4b95.
+    Object.keys(fontSizePx).map((k) => `  --text-${k}: ${raw(`--var-font-size-${k}`)};`),
     Object.keys(leading).map((k) => `  --leading-${k}: ${raw(`--var-leading-${k}`)};`),
     Object.keys(letterSpacingPx).map(
       (k) => `  --tracking-${k}: ${raw(`--var-letter-spacing-${k}`)};`,
@@ -728,6 +771,8 @@ function renderTypographyTs(specs) {
 //
 // \`leadingTablet\` is present where typography.css overrides the line height at
 // 48rem. Read it or do not — but it is here, rather than dropped in transcription.
+// \`trackingPx\` stands in for \`tracking\` where the source wrote a length rather
+// than a token, and \`transform\` is a \`text-transform\` keyword.
 export const typographySpecs = ${JSON.stringify(specs, null, 2)} as const;
 
 export type TypoVariant = keyof typeof typographySpecs;

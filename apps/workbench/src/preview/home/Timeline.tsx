@@ -444,7 +444,7 @@ export function Timeline({
         </Button>
         <span
           className={cn(
-            'text-center font-mono text-s tabular-nums text-on-canvas',
+            'text-center font-mono text-body-s tabular-nums text-on-canvas',
             span === 'month' ? 'min-w-[9ch] whitespace-nowrap' : 'min-w-[6.5ch]',
           )}
         >
@@ -553,7 +553,7 @@ export function Timeline({
             const next = parseMinute(event.target.value);
             if (next !== null) goTo(next);
           }}
-          className="rounded-sm border border-stroke bg-canvas px-3xs py-4xs font-mono text-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+          className="rounded-sm border border-stroke bg-canvas px-3xs py-4xs font-mono text-body-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
         />
       </label>
 

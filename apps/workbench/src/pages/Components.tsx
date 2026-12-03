@@ -350,7 +350,7 @@ export function Components() {
           <h1 className="text-headline-xl font-bold leading-tight tracking-tight">
             {intl.formatMessage(COPY.title)}
           </h1>
-          <p className="mt-xs max-w-content text-m leading-relaxed text-on-canvas-muted">
+          <p className="mt-xs max-w-content text-body-m leading-relaxed text-on-canvas-muted">
             {/* `intl.formatMessage` and never `<FormattedMessage>`: that component
                 reads react-intl's own context, and this page mounts the app's
                 provider inside every card through `AppHost`. `test/i18n.test.ts`
@@ -373,12 +373,12 @@ export function Components() {
               already draws every one of them with its settings, beside the running app.
               Somebody reading this page had no reason to know that, which is the one
               thing ADR 0045 §10 was really missing. */}
-          <p className="mt-m max-w-content text-m leading-relaxed text-on-canvas-muted">
+          <p className="mt-m max-w-content text-body-m leading-relaxed text-on-canvas-muted">
             {intl.formatMessage(COPY.modules, { editor })}
           </p>
 
           {filtered.length === 0 && (
-            <p className="py-2xl text-center text-m text-on-canvas-muted">
+            <p className="py-2xl text-center text-body-m text-on-canvas-muted">
               {intl.formatMessage(COPY.empty)}
             </p>
           )}
@@ -391,7 +391,7 @@ export function Components() {
               >
                 {group.name}
               </h2>
-              <p className="mt-3xs flex items-center gap-xs break-words font-mono text-s text-on-canvas-muted">
+              <p className="mt-3xs flex items-center gap-xs break-words font-mono text-body-s text-on-canvas-muted">
                 <span className="min-w-0">
                   {group.barrel
                     ? `import … from '${group.barrel}'`
@@ -448,23 +448,23 @@ export function Components() {
                 <div className="mt-s">
                   {/* Not components, and not hidden either: these are exports of
                       the same files that a screen imports beside the component. */}
-                  <h3 className="text-s font-semibold uppercase tracking-wider text-on-canvas-muted">
+                  <h3 className="text-body-s font-semibold uppercase tracking-wider text-on-canvas-muted">
                     {intl.formatMessage(COPY.alsoExported)}
                   </h3>
                   <ul className="mt-2xs divide-y divide-stroke overflow-hidden rounded-md border border-stroke">
                     {group.helpers.map((helper) => (
                       <li key={helper.name} className="px-s py-2xs">
                         <p className="flex flex-wrap items-baseline gap-xs">
-                          <span className="font-mono text-s text-on-canvas-muted">
+                          <span className="font-mono text-body-s text-on-canvas-muted">
                             {helper.kind}
                           </span>
-                          <span className="font-mono text-m font-semibold">{helper.name}</span>
-                          <span className="min-w-0 flex-1 text-s text-on-canvas-muted">
+                          <span className="font-mono text-body-m font-semibold">{helper.name}</span>
+                          <span className="min-w-0 flex-1 text-body-s text-on-canvas-muted">
                             {helper.summary}
                           </span>
                         </p>
                         {helper.signature && (
-                          <p className="mt-3xs whitespace-pre-wrap break-words font-mono text-s text-on-canvas-muted">
+                          <p className="mt-3xs whitespace-pre-wrap break-words font-mono text-body-s text-on-canvas-muted">
                             {helper.signature}
                           </p>
                         )}
@@ -628,7 +628,7 @@ function BundleState({ id, route }: { id: string; route: string }) {
       className="flex h-full flex-col items-center justify-center gap-2xs px-s text-center"
     >
       <Badge variant="outline">{intl.formatMessage(COPY.cardBundle)}</Badge>
-      <span className="text-s text-on-canvas-muted">
+      <span className="text-body-s text-on-canvas-muted">
         {NOT_DRAWN[id] ?? intl.formatMessage(COPY.cardBundleNote)}
       </span>
     </a>
