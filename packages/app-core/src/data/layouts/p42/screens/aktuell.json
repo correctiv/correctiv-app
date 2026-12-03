@@ -11,7 +11,7 @@
       "module": "latest-research",
       "settings": { "count": 4, "images": true, "leads": 2, "frame": true }
     },
-    { "id": "clips", "module": "mediathek-reihe", "settings": { "frame": true } },
+    { "id": "clips", "module": "clip-rail", "settings": { "frame": true } },
     {
       "id": "callout",
       "module": "callout-teaser",

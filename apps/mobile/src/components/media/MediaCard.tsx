@@ -31,19 +31,32 @@ const COPY = defineMessages({
  * Everything inside the preview is `always-*`: it sits on a photograph, which no
  * appearance setting lightens.
  */
-export function MediaCard({ video, onPress }: { video: Video; onPress: (video: Video) => void }) {
+export function MediaCard({
+  video,
+  onPress,
+  clip = false,
+}: {
+  video: Video;
+  onPress: (video: Video) => void;
+  /**
+   * Drawn as a portrait clip: the `clip` teaser, wider, in the video's own shape and
+   * without the play mark, which the design leaves off a rail of clips.
+   */
+  clip?: boolean;
+}) {
   const intl = useIntl();
   const locale = useLocale();
   const duration = video.durationSec ? formatTimeHm(video.durationSec) : null;
 
   return (
     <Teaser
-      layout="rail"
+      layout={clip ? 'clip' : 'rail'}
       title={video.title}
       date={formatDateShort(video.publishedAt, locale)}
       imageUrl={video.thumbnailUrl}
       imageIcon="videocam-outline"
-      width={sizes.railCardMedia}
+      imageAspectRatio={clip ? video.aspectRatio : undefined}
+      width={clip ? sizes.railClip : sizes.railCardMedia}
       // Prefixed, and not the bare title. For a screen reader it says what the card
       // is before it says what it is about, which a rail of images otherwise leaves
       // to guesswork. For the screenshot tour it is the only stable handle on a video
@@ -53,12 +66,14 @@ export function MediaCard({ video, onPress }: { video: Video; onPress: (video: V
       accessibilityLabel={intl.formatMessage(COPY.label, { title: video.title })}
       imageOverlay={
         <>
-          <View
-            className="items-center justify-center rounded-full bg-always-dark/70"
-            style={{ width: sizes.playOverlay, height: sizes.playOverlay }}
-          >
-            <Ionicons name="play" size={22} color={colors['always-light']} />
-          </View>
+          {clip ? null : (
+            <View
+              className="items-center justify-center rounded-full bg-always-dark/70"
+              style={{ width: sizes.playOverlay, height: sizes.playOverlay }}
+            >
+              <Ionicons name="play" size={22} color={colors['always-light']} />
+            </View>
+          )}
           {duration ? (
             <View className="absolute bottom-2xs right-2xs rounded-sm bg-always-dark/80 px-3xs">
               <Typo variant="body-s" color="always-light" style={{ fontSize: 11 }}>

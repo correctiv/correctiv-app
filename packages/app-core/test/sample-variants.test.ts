@@ -184,6 +184,15 @@ const VIDEO_CLAIMS: Record<VideoSampleName, (video: Video) => string[]> = {
       ['carries a view count', video.views !== undefined],
     ]),
   ],
+  'youtube-short': (video) => [
+    ...videoFaults(video),
+    ...faults([
+      ['source is not youtube', video.source !== 'youtube'],
+      ['is not upright', (video.aspectRatio ?? 16 / 9) >= 1],
+      ['thumbnail is not the portrait cover', !video.thumbnailUrl.endsWith('/oardefault.jpg')],
+      ['carries a duration', video.durationSec !== undefined],
+    ]),
+  ],
 };
 
 function calloutFaults(callout: Callout): string[] {

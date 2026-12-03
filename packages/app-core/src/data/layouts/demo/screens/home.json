@@ -21,7 +21,7 @@
       "module": "callout-teaser",
       "settings": { "heading": true, "brief": true, "frame": true }
     },
-    { "id": "clips", "module": "mediathek-reihe", "settings": { "frame": true } },
+    { "id": "clips", "module": "clip-rail", "settings": { "frame": true } },
     { "id": "briefing", "module": "spotlight-briefing" },
     { "id": "fact-checks", "module": "faktencheck-rail", "settings": { "frame": true } }
   ],

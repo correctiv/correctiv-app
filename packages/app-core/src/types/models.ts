@@ -53,7 +53,7 @@ export interface FeedItem {
 export type { Article, FactcheckRating } from '../articles/types';
 
 /** The media library's channels. See MEDIA_SOURCE for which platform each streams from. */
-export type MediaChannel = 'gespraech' | 'funfacts' | 'hauptkanal';
+export type MediaChannel = 'gespraech' | 'funfacts' | 'hauptkanal' | 'clips';
 
 export interface Video {
   id: string;
@@ -70,6 +70,12 @@ export interface Video {
   durationSec?: number;
   /** View count (PeerTube only). */
   views?: number;
+  /**
+   * The picture's width over its height, where the source says: PeerTube answers it for
+   * every video, and a YouTube feed says it only by addressing a Short as one (9:16).
+   * Absent means the landscape video every source assumed before.
+   */
+  aspectRatio?: number;
   /** HLS master playlist for the native player (PeerTube; set on detail fetch). */
   hlsMasterUrl?: string;
 }

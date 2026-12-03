@@ -51,6 +51,8 @@ export const home: Record<string, string> = {
   'home.module.gespraechRail.what': 'Die neuesten Videos des Kanals CORRECTIV im Gespräch.',
   'home.module.funfactsRail': 'FunFacts-Videos',
   'home.module.funfactsRail.what': 'Die neuesten FunFacts-Videos.',
+  'home.module.clipRail': 'Clips',
+  'home.module.clipRail.what': 'Die neuesten Kurzvideos des CORRECTIV-Kanals, hochkant.',
   'home.module.bonusAudioList': 'Backstage-Audio',
   'home.module.bonusAudioList.what': 'Die Bonus-Tonspuren des Clubs, als Liste.',
   'home.module.calloutList': 'Aufrufe',

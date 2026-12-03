@@ -25,6 +25,7 @@ const initialState: MediaState = {
     gespraech: { videos: [], status: 'idle' },
     funfacts: { videos: [], status: 'idle' },
     hauptkanal: { videos: [], status: 'idle' },
+    clips: { videos: [], status: 'idle' },
   },
 };
 

@@ -87,6 +87,7 @@ export interface ParsedVideo<C extends string = string> {
   description?: string;
   channel?: C;
   source: 'youtube';
+  aspectRatio?: number;
 }
 
 /**
@@ -104,15 +105,24 @@ export function parseYoutubeFeed<C extends string>(xml: string, channel?: C): Pa
     const id = blockTag(block, 'yt:videoId');
     if (!id) continue;
     const thumb = /<media:thumbnail[^>]+url="([^"]+)"/.exec(block);
+    // A Short is addressed as one, and that is all the feed says about its shape. Its
+    // thumbnail in the feed is the 4:3 frame with the portrait picture between two black
+    // bars, so a Short takes the cover YouTube keeps at 9:16 instead.
+    const short = /<link rel="alternate" href="[^"]*\/shorts\//.test(block);
     videos.push({
       id,
       title: blockTag(block, 'title'),
       url: `https://www.youtube.com/watch?v=${id}`,
-      thumbnailUrl: thumb ? thumb[1] : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+      thumbnailUrl: short
+        ? `https://i.ytimg.com/vi/${id}/oardefault.jpg`
+        : thumb
+          ? thumb[1]
+          : `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
       publishedAt: blockTag(block, 'published'),
       description: blockTag(block, 'media:description').slice(0, 300) || undefined,
       channel,
       source: 'youtube',
+      ...(short ? { aspectRatio: 9 / 16 } : {}),
     });
   }
   return videos;

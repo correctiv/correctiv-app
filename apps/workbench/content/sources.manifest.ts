@@ -305,9 +305,9 @@ export const UNUSED: Gap[] = [
   },
   {
     label: 'YouTube feeds',
-    used: 1,
-    available: 3,
-    note: 'Configured in the core and counted from it, not measured. The main channel feed is configured and shown nowhere; one is legacy since FunFacts moved to PeerTube. Each feed’s own `youtube:<key>` row says whether it still answers.',
+    used: 2,
+    available: 4,
+    note: 'Configured in the core and counted from it, not measured. The interview playlist and the main channel’s Shorts are shown; the main channel feed is configured and shown nowhere; one is legacy since FunFacts moved to PeerTube. Each feed’s own `youtube:<key>` row says whether it still answers.',
   },
   {
     label: 'Icecast mounts',

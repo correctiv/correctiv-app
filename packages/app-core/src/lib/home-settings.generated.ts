@@ -26,5 +26,6 @@ export const MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[]>> =
   'podcast-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
   'gespraech-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
   'funfacts-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
+  'clip-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
   'bonus-audio-list': [{ key: 'frame', kind: 'flag', fallback: false }],
 };

@@ -307,6 +307,13 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The latest FunFacts videos.',
     }),
   },
+  'clip-rail': {
+    label: wbMessage({ id: 'home.module.clipRail', defaultMessage: 'Clips' }),
+    what: wbMessage({
+      id: 'home.module.clipRail.what',
+      defaultMessage: 'The latest short videos of the CORRECTIV channel, upright.',
+    }),
+  },
   'bonus-audio-list': {
     label: wbMessage({ id: 'home.module.bonusAudioList', defaultMessage: 'Backstage audio' }),
     what: wbMessage({
@@ -619,6 +626,7 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
   'podcast-rail.frame': FRAME_WORDS,
   'gespraech-rail.frame': FRAME_WORDS,
   'funfacts-rail.frame': FRAME_WORDS,
+  'clip-rail.frame': FRAME_WORDS,
   'bonus-audio-list.frame': FRAME_WORDS,
 };
 

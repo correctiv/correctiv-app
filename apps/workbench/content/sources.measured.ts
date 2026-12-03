@@ -318,5 +318,16 @@ export const MEASURED: MeasuredRun = {
       items: 15,
       newest: '2026-10-03',
     },
+    {
+      id: 'youtube:clips',
+      label: 'YouTube clips',
+      kind: 'youtube',
+      url: 'https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHZ-tUoJJV-18Xtcij_tOgGQ',
+      ok: true,
+      status: 200,
+      ms: 500,
+      items: 15,
+      newest: '2026-12-01',
+    },
   ],
 };

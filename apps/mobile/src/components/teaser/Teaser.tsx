@@ -9,7 +9,7 @@ import { useFrameInset } from '@/components/ui/SectionFrame';
  * (ADR 0085 §2), and `DRAWINGS` below is a `Record` over this union so that a name
  * without a drawing does not compile.
  */
-export type TeaserLayout = 'lead' | 'list' | 'list-image' | 'rail';
+export type TeaserLayout = 'lead' | 'list' | 'list-image' | 'rail' | 'clip';
 
 export interface TeaserProps {
   layout: TeaserLayout;
@@ -169,7 +169,37 @@ const rail: Drawing = ({
   </>
 );
 
-const DRAWINGS: Record<TeaserLayout, Drawing> = { lead, list, 'list-image': listImage, rail };
+/**
+ * A short portrait video in a rail of them: the picture standing upright with rounded
+ * corners, the title in the headline style under it and the date. Unlike `rail`, the
+ * picture is the card's height, so the title gets three lines rather than two.
+ *
+ * The design rounds the picture at 8, which is not on the scale; `md` is the nearest
+ * step under it and the question is open with the other off-scale radii.
+ */
+const clip: Drawing = ({ title, date, imageUrl, imageIcon, imageAspectRatio, imageOverlay }) => (
+  <>
+    <Thumbnail
+      uri={imageUrl}
+      aspectRatio={imageAspectRatio ?? 9 / 16}
+      icon={imageIcon}
+      overlay={imageOverlay}
+      className="rounded-md"
+    />
+    <Typo variant="headline-s" numberOfLines={3} className="mt-xs">
+      {title}
+    </Typo>
+    <Meta parts={[date]} className="mt-2xs" />
+  </>
+);
+
+const DRAWINGS: Record<TeaserLayout, Drawing> = {
+  lead,
+  list,
+  'list-image': listImage,
+  rail,
+  clip,
+};
 
 /** The pressed state and the padding, which are the part of the link a layout owns. */
 const PRESSABLE_CLASS: Record<TeaserLayout, string> = {
@@ -177,6 +207,7 @@ const PRESSABLE_CLASS: Record<TeaserLayout, string> = {
   list: 'py-s active:opacity-70',
   'list-image': 'py-xs active:opacity-70',
   rail: 'active:opacity-80',
+  clip: 'active:opacity-80',
 };
 
 /**
