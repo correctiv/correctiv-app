@@ -85,6 +85,8 @@ import {
   RESEARCH_CATEGORY,
   RESEARCH_COUNT,
   RESEARCH_IMAGES,
+  RESEARCH_LEADS,
+  RESEARCH_PIN,
   RESEARCH_TAG,
 } from '@/lib/home/settings';
 import { useScreenLayout } from '@/lib/home/layout';
@@ -463,17 +465,27 @@ const LatestResearchModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   const under = itemCount(section.settings, RESEARCH_COUNT);
   const images = flagSet(section.settings, RESEARCH_IMAGES);
+  const leadCount = itemCount(section.settings, RESEARCH_LEADS);
   const rule = ruleOf(section.settings, { category: RESEARCH_CATEGORY, tag: RESEARCH_TAG });
-  const neueste =
-    useRuleItems('recherchen', rule, useFeed('recherchen').data ?? undefined)?.slice(
-      1,
-      1 + under,
-    ) ?? [];
-  if (neueste.length === 0) return null;
+  const ruled = useRuleItems('recherchen', rule, useFeed('recherchen').data ?? undefined) ?? [];
+  const pin = leadCount > 0 ? pinnedItem(section.settings, RESEARCH_PIN) : null;
+  const pinned = leadItem(pin, ruled, useLivePin(pin));
+  const items =
+    pin === null || !pinned ? ruled : [pinned, ...ruled.filter((item) => item.id !== pinned.id)];
+  // Without leads of its own, the newest is the lead block's (RESEARCH_LEADS).
+  const start = leadCount > 0 ? 0 : 1;
+  const leads = items.slice(start, start + leadCount);
+  const neueste = items.slice(start + leadCount, start + leadCount + under);
+  if (leads.length + neueste.length === 0) return null;
   return (
     <Place section={section} className="mt-l" frameable>
       <SectionHeader title={intl.formatMessage(COPY.latestResearch)} />
-      <View className={images ? 'mt-xs' : 'mt-2xs'}>
+      {leads.map((item, i) => (
+        <View key={item.id} className={i === 0 ? 'mt-s' : 'mt-m'}>
+          <ArticleHero item={item} compact onPress={openArticle} />
+        </View>
+      ))}
+      <View className={leads.length > 0 ? 'mt-sm' : images ? 'mt-xs' : 'mt-2xs'}>
         {neueste.map((item, i) => (
           <View key={item.id}>
             {i > 0 && !images && <Hairline />}

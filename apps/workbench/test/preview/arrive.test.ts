@@ -71,7 +71,7 @@ const AT = {
 };
 
 /** The edit a newsroom makes before showing it to somebody: the hero off at the day's start. */
-const EDITED = withHidden(SHIPPED, null, 'hero', true);
+const EDITED = withHidden(SHIPPED, null, 'latest-research', true);
 const DRAFT: Draft = { screen: 'home', document: formatLayoutDocument(EDITED) };
 
 /** The fragment of a link to this document, which is all the arrival is given. */

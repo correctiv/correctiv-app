@@ -115,6 +115,28 @@ export const RESEARCH_COUNT: CountSetting = {
  */
 export const RESEARCH_IMAGES: FlagSetting = { key: 'images', kind: 'flag', fallback: false };
 
+/**
+ * How many leads the list of investigations opens with, inside its own section, before
+ * its rows. The design's "Aktuelle Recherchen" is one section with two of them on top.
+ *
+ * With none, the newest item is not the list's: it is the lead block's above it, and the
+ * rows start at the second. With any, the list starts at the newest itself, so a screen
+ * that sets this has no lead block of its own. `count` stays the number of rows.
+ */
+/**
+ * The article the section's first lead draws, as the lead block's pin does (ADR 0036 §8):
+ * the pinned one, or the newest. It means nothing while the section has no leads.
+ */
+export const RESEARCH_PIN: ArticleSetting = { key: 'pin', kind: 'article', fallback: null };
+
+export const RESEARCH_LEADS: CountSetting = {
+  key: 'leads',
+  kind: 'count',
+  min: 0,
+  max: 3,
+  fallback: 0,
+};
+
 export const FACT_CHECK_COUNT: CountSetting = {
   key: 'count',
   kind: 'count',
@@ -181,10 +203,12 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'screen-link': [LINK_SCREEN],
   'article-hero': [HERO_PIN, HERO_CATEGORY],
   'latest-research': [
+    RESEARCH_PIN,
     RESEARCH_COUNT,
     RESEARCH_CATEGORY,
     RESEARCH_TAG,
     RESEARCH_IMAGES,
+    RESEARCH_LEADS,
     SECTION_FRAME,
   ],
   'faktencheck-rail': [FACT_CHECK_COUNT, FACT_CHECK_CATEGORY, SECTION_FRAME],

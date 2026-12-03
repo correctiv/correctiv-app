@@ -6,11 +6,10 @@
     { "id": "header", "module": "screen-header", "settings": { "mark": true, "date": true } },
     { "id": "search", "module": "search-entry" },
     { "id": "feed-status", "module": "feed-status" },
-    { "id": "hero", "module": "article-hero" },
     {
       "id": "latest-research",
       "module": "latest-research",
-      "settings": { "images": true, "frame": true }
+      "settings": { "count": 4, "images": true, "leads": 2, "frame": true }
     },
     { "id": "clips", "module": "mediathek-reihe", "settings": { "frame": true } },
     { "id": "callout", "module": "callout-teaser" }

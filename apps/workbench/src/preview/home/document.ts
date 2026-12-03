@@ -203,7 +203,8 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
     label: wbMessage({ id: 'home.module.latest', defaultMessage: 'Latest investigations' }),
     what: wbMessage({
       id: 'home.module.latest.what',
-      defaultMessage: 'The investigations under the lead, as a list.',
+      defaultMessage:
+        'The newest investigations as a list, under the lead or opened by leads of its own.',
     }),
   },
   'faktencheck-rail': {
@@ -525,6 +526,28 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
     what: wbMessage({
       id: 'home.setting.latestResearch.tag.what',
       defaultMessage: 'Limits the list under the lead article to one tag.',
+    }),
+  },
+  'latest-research.pin': {
+    label: wbMessage({
+      id: 'home.setting.latestResearch.pin',
+      defaultMessage: 'Which article leads first',
+    }),
+    what: wbMessage({
+      id: 'home.setting.latestResearch.pin.what',
+      defaultMessage:
+        'The article the first lead shows. Without one, it is the newest. Only counts while the section opens with a lead.',
+    }),
+  },
+  'latest-research.leads': {
+    label: wbMessage({
+      id: 'home.setting.latestResearch.leads',
+      defaultMessage: 'How many leads open the section',
+    }),
+    what: wbMessage({
+      id: 'home.setting.latestResearch.leads.what',
+      defaultMessage:
+        'Draws the newest investigations large, above the list. With any, the list starts at the newest, so the screen needs no lead block of its own.',
     }),
   },
   'latest-research.images': {

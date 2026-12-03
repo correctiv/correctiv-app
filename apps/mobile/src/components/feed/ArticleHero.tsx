@@ -41,9 +41,12 @@ const COPY = defineMessages({
  */
 export function ArticleHero({
   item,
+  compact = false,
   onPress,
 }: {
   item: FeedItem;
+  /** Topic, title and date only, as a lead inside a section draws it. */
+  compact?: boolean;
   onPress: (item: FeedItem) => void;
 }) {
   const intl = useIntl();
@@ -58,13 +61,19 @@ export function ArticleHero({
     <Teaser
       layout="lead"
       title={item.title}
-      kicker={FEEDS[item.feed]?.badge ?? intl.formatMessage(COPY.kickerFallback)}
-      excerpt={item.teaser}
+      kicker={
+        (compact ? item.categories[0] : undefined) ??
+        FEEDS[item.feed]?.badge ??
+        intl.formatMessage(COPY.kickerFallback)
+      }
+      excerpt={compact ? undefined : item.teaser}
       imageUrl={imageUrl}
-      author={item.author}
+      author={compact ? null : item.author}
       date={formatDateShort(item.publishedAt, locale)}
       extra={
-        readingMinutes ? intl.formatMessage(COPY.readingTime, { count: readingMinutes }) : null
+        !compact && readingMinutes
+          ? intl.formatMessage(COPY.readingTime, { count: readingMinutes })
+          : null
       }
       onPress={() => onPress(item)}
     />

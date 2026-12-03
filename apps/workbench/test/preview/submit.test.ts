@@ -33,7 +33,7 @@ const format = (
   values?: Record<string, string>,
 ) => intl.formatMessage(message, values);
 
-const EDITED = withHidden(SHIPPED, null, 'hero', true);
+const EDITED = withHidden(SHIPPED, null, 'latest-research', true);
 
 describe('a draft that arrived by a link, submitted', () => {
   it('says so in the block the workflow reads, and the workflow reads it back', () => {
