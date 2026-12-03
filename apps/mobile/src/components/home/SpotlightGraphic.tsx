@@ -41,6 +41,13 @@ const STAGE = '#000000';
  */
 const TALLEST = 367 / 470;
 
+/**
+ * Wider than this, the buttons leave the picture and sit in a row under it. The design
+ * lays them over a portrait chart; on a wide one (the newsletter also sends 1240 × 526)
+ * the picture is shorter than the two buttons stacked, and they would cover the data.
+ */
+const OVERLAY_UP_TO = 1;
+
 /** The most a pinch magnifies, where the platform pinches at all. */
 const MAX_ZOOM = 4;
 
@@ -62,6 +69,21 @@ export function SpotlightGraphic({
   const intl = useIntl();
   const [open, setOpen] = useState(false);
   const ratio = Math.max(graphic.width / graphic.height, TALLEST);
+  const overlay = ratio <= OVERLAY_UP_TO;
+  const actions = (
+    <>
+      <RoundAction
+        icon="expand-outline"
+        label={intl.formatMessage(COPY.fullscreen)}
+        onPress={() => setOpen(true)}
+      />
+      <RoundAction
+        icon="share-outline"
+        label={intl.formatMessage(COPY.share)}
+        onPress={() => onShare(graphic)}
+      />
+    </>
+  );
 
   return (
     <View>
@@ -77,33 +99,34 @@ export function SpotlightGraphic({
           </Typo>
         </View>
       </SplitRow>
-      <View className="overflow-hidden bg-always-light" style={{ aspectRatio: ratio }}>
-        <Pressable
-          onPress={() => setOpen(true)}
-          accessibilityRole="imagebutton"
-          accessibilityLabel={graphic.title}
-          accessibilityHint={intl.formatMessage(COPY.fullscreen)}
-          style={{ width: '100%', height: '100%' }}
-        >
-          <Image
-            source={{ uri: graphic.imageUrl }}
-            contentFit="contain"
-            style={{ width: '100%', height: '100%' }}
-            accessible={false}
-          />
-        </Pressable>
-        <View className="absolute bottom-sm right-xs items-center gap-sm" pointerEvents="box-none">
-          <RoundAction
-            icon="expand-outline"
-            label={intl.formatMessage(COPY.fullscreen)}
+      <View className="bg-always-light">
+        <View className="overflow-hidden" style={{ aspectRatio: ratio }}>
+          <Pressable
             onPress={() => setOpen(true)}
-          />
-          <RoundAction
-            icon="share-outline"
-            label={intl.formatMessage(COPY.share)}
-            onPress={() => onShare(graphic)}
-          />
+            accessibilityRole="imagebutton"
+            accessibilityLabel={graphic.title}
+            accessibilityHint={intl.formatMessage(COPY.fullscreen)}
+            style={{ width: '100%', height: '100%' }}
+          >
+            <Image
+              source={{ uri: graphic.imageUrl }}
+              contentFit="contain"
+              style={{ width: '100%', height: '100%' }}
+              accessible={false}
+            />
+          </Pressable>
+          {overlay ? (
+            <View
+              className="absolute bottom-sm right-xs items-center gap-sm"
+              pointerEvents="box-none"
+            >
+              {actions}
+            </View>
+          ) : null}
         </View>
+        {overlay ? null : (
+          <View className="flex-row justify-end gap-sm px-xs pb-xs pt-xs">{actions}</View>
+        )}
       </View>
       <Fullscreen graphic={graphic} visible={open} onClose={() => setOpen(false)} />
     </View>
