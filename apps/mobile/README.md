@@ -113,6 +113,7 @@ Under NativeWind the rule was the exact opposite, and getting it wrong shipped.
 | `npm run fonts` | `src/lib/theme/readerFonts.generated.ts`, base64-subsetted reader fonts (needs `pyftsubset`) |
 | `npm run offline-articles` | `src/lib/articles/offlineBundle.generated.ts`, a snapshot of every content feed plus pre-extracted articles, and `offlineCovers.generated.ts`, their covers inlined as data URIs (needs ImageMagick). On web the snapshots are the floor rather than the ceiling since [ADR 0015](../../adr/0015-reading-correctiv-org-through-its-rest-api.md): the REST API sends a CORS header, the RSS feeds do not |
 | `npm run offline-podcasts` | `src/lib/podcasts/offlineBundle.generated.ts`, the curated Salon5 shows. Without it the Mediathek falls back to the core's sample seed, which is what a browser always gets otherwise, because Castopod still sends no CORS header |
+| `npm run offline-videos` | `src/lib/media/offlineBundle.generated.ts`, the video lists of the YouTube-sourced channels. A browser cannot read `youtube.com/feeds` (no CORS header), so on web this is the only list those rails ever show; without it they read "Videos derzeit nicht erreichbar." |
 
 ## Checks
 

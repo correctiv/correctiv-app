@@ -100,6 +100,7 @@ describe('platform ports', () => {
     expect(empty.article('https://correctiv.org/x/')).toBeNull();
     expect(empty.image('https://correctiv.org/x/')).toBeNull();
     expect(empty.podcastSeries('klima')).toBeNull();
+    expect(empty.videos('clips')).toBeNull();
   });
 });
 

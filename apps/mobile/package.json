@@ -69,6 +69,7 @@
     "home-settings": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/generate-home-settings.mjs",
     "offline-articles": "tsx scripts/fetch-offline-articles.mts",
     "offline-podcasts": "tsx scripts/fetch-offline-podcasts.mts",
+    "offline-videos": "tsx scripts/fetch-offline-videos.mts",
     "i18n:extract": "formatjs extract 'src/**/*.{ts,tsx}' '../../packages/app-core/src/**/*.ts' --ignore '**/*.generated.ts' --additional-function-names coreMessage --throws --out-file ../../packages/catalogue/src/en.json",
     "typecheck": "tsc --noEmit && tsc -p tsconfig.test.json --noEmit && tsc -p tsconfig.scripts.json --noEmit",
     "test": "jest",

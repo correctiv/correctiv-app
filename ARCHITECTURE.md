@@ -224,6 +224,7 @@ PR rather than silent drift.
 | `npm run tokens` | Tailwind v4 `theme.css` (both colour schemes), typed TS constants, reader CSS |
 | `npm run offline-articles` | feed snapshots, pre-extracted articles, inlined covers |
 | `npm run offline-podcasts` | per-show Salon5 snapshots |
+| `npm run offline-videos` | the lists of the YouTube-sourced video channels |
 | `npm run fonts` | base64-subsetted reader fonts (needs `pyftsubset`) |
 
 `npm run offline-articles` additionally needs ImageMagick for the covers. Without it

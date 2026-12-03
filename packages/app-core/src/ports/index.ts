@@ -17,7 +17,7 @@
  * host shipped in its bundle. Neither is required.
  */
 
-import type { FeedItem, FeedKey } from '../types/models';
+import type { FeedItem, FeedKey, MediaChannel, Video } from '../types/models';
 import type { Article } from '../articles/types';
 import type { PodcastSeries } from '../data/podcasts';
 
@@ -82,7 +82,7 @@ export interface BlobStore {
  *
  * The demo must never depend on Wi-Fi, and a host may ship that safety net in any
  * form it likes. This one imports a generated TypeScript module; an earlier one
- * read JSON files out of its app folder. Both answer these four questions, so the
+ * read JSON files out of its app folder. Both answer these questions, so the
  * cascades in the core's stores can ask them without knowing which host they are
  * running in.
  *
@@ -97,6 +97,11 @@ export interface ContentBundle {
   image(url: string): string | null;
   /** A bundled snapshot of one podcast series. */
   podcastSeries(id: string): PodcastSeries | null;
+  /**
+   * A bundled snapshot of one video channel's list. The YouTube feeds send no CORS
+   * header, so on the web target this is the only list such a channel ever shows.
+   */
+  videos(channel: MediaChannel): Video[] | null;
 }
 
 // --- audio --------------------------------------------------------------------
@@ -271,6 +276,7 @@ export function createEmptyContentBundle(): ContentBundle {
     article: () => null,
     image: () => null,
     podcastSeries: () => null,
+    videos: () => null,
   };
 }
 

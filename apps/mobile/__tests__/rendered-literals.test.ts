@@ -136,13 +136,14 @@ const DESCRIPTORS = ['defineMessages', 'coreMessage'];
 /**
  * Bundled CONTENT rather than UI, excluded for the reason and with the wording
  * `localisation-seam.test.ts` uses, so that the two checks read one app rather
- * than two: the offline article and podcast snapshots are CORRECTIV's own German
+ * than two: the offline article, podcast and video snapshots are CORRECTIV's own German
  * journalism as `npm run offline-articles` fetched it, and translating an article
  * is not what this seam is for.
  */
 const CONTENT = new Set([
   'lib/articles/offlineBundle.generated.ts',
   'lib/podcasts/offlineBundle.generated.ts',
+  'lib/media/offlineBundle.generated.ts',
 ]);
 
 /**

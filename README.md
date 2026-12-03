@@ -72,9 +72,9 @@ deeper route renders the app's own 404. [TROUBLESHOOTING.md](TROUBLESHOOTING.md)
 the measurement and what to do instead.
 
 The published demo reads live content and falls back to a snapshot committed in the
-repository, so it works without a network. `npm run offline-articles` and
-`npm run offline-podcasts` refresh that snapshot; run them and commit the result
-before you want the demo to show recent articles.
+repository, so it works without a network. `npm run offline-articles`,
+`npm run offline-podcasts` and `npm run offline-videos` refresh that snapshot; run
+them and commit the result before you want the demo to show recent articles.
 
 ## Where things live
 

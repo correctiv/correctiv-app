@@ -1,4 +1,9 @@
-import { CONTENT_FEEDS, FEEDS, PODCAST_CHANNELS } from '@correctiv/app-core/data/feeds.config';
+import {
+  CONTENT_FEEDS,
+  FEEDS,
+  MEDIA_SOURCE,
+  PODCAST_CHANNELS,
+} from '@correctiv/app-core/data/feeds.config';
 import type { CorePlatform } from '@correctiv/app-core';
 import type { FeedKey } from '@correctiv/app-core/types/models';
 
@@ -379,6 +384,20 @@ describe('content bundle', () => {
       expect(expoPlatform.content.podcastSeries(handle)?.episodes.length ?? 0).toBeGreaterThan(0);
     }
     expect(expoPlatform.content.podcastSeries('gibt-es-nicht')).toBeNull();
+  });
+
+  it('serves a bundled list for every YouTube-sourced video channel', () => {
+    // A browser cannot read the YouTube feeds at all, so on the web target a gap here
+    // is a rail that reads "Videos derzeit nicht erreichbar." on every visit.
+    const youtube = (Object.keys(MEDIA_SOURCE) as (keyof typeof MEDIA_SOURCE)[]).filter(
+      (key) => MEDIA_SOURCE[key] === 'youtube',
+    );
+    expect(youtube.length).toBeGreaterThan(0);
+    for (const key of youtube) {
+      expect(expoPlatform.content.videos(key)?.length ?? 0).toBeGreaterThan(0);
+    }
+    // The Shorts keep their shape through the bundle, or the clip rail draws them wide.
+    expect(expoPlatform.content.videos('clips')?.every((v) => v.aspectRatio === 9 / 16)).toBe(true);
   });
 
   it('serves bundled covers as data URIs, not as the remote URL', () => {
