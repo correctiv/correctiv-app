@@ -150,6 +150,18 @@ export function formatDateWeekday(iso: string | Date, locale: Locale): string {
   return `${weekday}, ${dayMonthYear(d, locale)}`;
 }
 
+/**
+ * "Freitag, 12. Juni" — the day as the title of the home screen, which never shows another
+ * year than the current one and so leaves it out.
+ */
+export function formatDateWeekdayShort(iso: string | Date, locale: Locale): string {
+  const d = typeof iso === 'string' ? new Date(iso) : iso;
+  if (Number.isNaN(d.getTime())) return '';
+  const weekday = assembleDateParts(formatters(locale).weekday, d, (parts) => parts.weekday);
+  // The comma is `formatDateWeekday`'s, for the same reason.
+  return `${weekday}, ${formatDateShort(d, locale)}`;
+}
+
 export function formatDate(iso: string | Date, locale: Locale): string {
   const d = typeof iso === 'string' ? new Date(iso) : iso;
   if (Number.isNaN(d.getTime())) return '';
