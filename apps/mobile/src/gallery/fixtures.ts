@@ -53,6 +53,7 @@ export const FACTCHECKS = (['factcheck-verdict', 'factcheck-number', 'long-title
 
 /** A PeerTube video, which is what the media library draws. */
 export const VIDEO = videoSamples.of('peertube');
+export const VIDEO_SHORT = videoSamples.of('youtube-short');
 
 export const PROJECT = projectGroups[0].projects[0];
 export const SERIES = podcastSamples.of('default');

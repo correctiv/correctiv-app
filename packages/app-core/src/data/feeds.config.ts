@@ -133,6 +133,11 @@ export const YOUTUBE_FEEDS = {
   funfacts: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCA0KeaGDjNAJs0ihc_rAiGA',
   /** CORRECTIV main channel */
   hauptkanal: 'https://www.youtube.com/feeds/videos.xml?channel_id=UCZ-tUoJJV-18Xtcij_tOgGQ',
+  /**
+   * The main channel's Shorts. YouTube keeps a playlist of a channel's Shorts alone under
+   * the channel id with `UC` swapped for `UUSH`, and its Atom feed answers like any other.
+   */
+  clips: 'https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHZ-tUoJJV-18Xtcij_tOgGQ',
 } as const;
 
 /**
@@ -144,6 +149,7 @@ export const MEDIA_SOURCE = {
   gespraech: 'youtube',
   funfacts: 'peertube',
   hauptkanal: 'youtube',
+  clips: 'youtube',
 } as const;
 
 /**

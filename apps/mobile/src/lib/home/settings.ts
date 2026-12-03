@@ -231,5 +231,6 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'podcast-rail': [SECTION_FRAME],
   'gespraech-rail': [SECTION_FRAME],
   'funfacts-rail': [SECTION_FRAME],
+  'clip-rail': [SECTION_FRAME],
   'bonus-audio-list': [SECTION_FRAME],
 };

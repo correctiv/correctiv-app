@@ -12,6 +12,7 @@ import type { Article } from '@correctiv/app-core/articles/types';
 import { OFFLINE_ARTICLES, OFFLINE_FEEDS } from '@/lib/articles/offlineBundle.generated';
 import { OFFLINE_COVERS } from '@/lib/articles/covers';
 import { OFFLINE_PODCASTS } from '@/lib/podcasts/offlineBundle.generated';
+import { OFFLINE_VIDEOS } from '@/lib/media/offlineBundle.generated';
 
 /**
  * The Expo host's half of `@correctiv/app-core`'s platform ports — the only place
@@ -250,6 +251,7 @@ const content: ContentBundle = {
   article: (url) => (OFFLINE_ARTICLES[url] as Article | undefined) ?? null,
   image: (url) => OFFLINE_COVERS[url] ?? null,
   podcastSeries: (id) => OFFLINE_PODCASTS[id] ?? null,
+  videos: (channel) => OFFLINE_VIDEOS[channel] ?? null,
 };
 
 /**

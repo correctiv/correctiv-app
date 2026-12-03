@@ -169,6 +169,11 @@ const COPY = defineMessages({
     defaultMessage: 'No connection. You are seeing sample episodes.',
   },
   fromBackstage: { id: 'mediathek.fromBackstage', defaultMessage: 'From Backstage' },
+  clips: {
+    id: 'home.clips',
+    defaultMessage: 'Clips',
+    description: "The heading over the rail of CORRECTIV's short portrait videos.",
+  },
   videosUnavailable: {
     id: 'mediathek.videosUnavailable',
     defaultMessage: 'Videos cannot be reached at the moment.',
@@ -877,10 +882,15 @@ function VideoRail({
   section,
   title,
   channel,
+  clip = false,
+  onTitle,
 }: {
   section: HomeSection;
   title: string;
   channel: YoutubeKey;
+  clip?: boolean;
+  /** Where the heading leads, when it leads anywhere. */
+  onTitle?: () => void;
 }) {
   const intl = useIntl();
   const { videos, status } = useVideoChannel(channel);
@@ -894,7 +904,12 @@ function VideoRail({
 
   return (
     <Place section={section} className="mt-l" frameable>
-      <SectionHeader title={title} className="mb-s" />
+      <SectionHeader
+        title={title}
+        className="mb-s"
+        actionLabel={onTitle ? intl.formatMessage(COPY.viewEverything) : undefined}
+        onAction={onTitle}
+      />
       {status === 'error' && videos.length === 0 ? (
         <Typo variant="body-s" color="on-canvas-muted">
           {intl.formatMessage(COPY.videosUnavailable)}
@@ -902,7 +917,7 @@ function VideoRail({
       ) : (
         <Rail>
           {videos.slice(0, 6).map((video) => (
-            <MediaCard key={video.id} video={video} onPress={openVideo} />
+            <MediaCard key={video.id} video={video} onPress={openVideo} clip={clip} />
           ))}
         </Rail>
       )}
@@ -917,6 +932,26 @@ const GespraechRailModule: HomeModule = ({ section }) => (
 const FunfactsRailModule: HomeModule = ({ section }) => (
   <VideoRail section={section} title={CHANNEL_FUNFACTS} channel="funfacts" />
 );
+
+/**
+ * CORRECTIV's Shorts, upright, in a rail of their own. The heading leads to the
+ * media screen, as the one over the Mediathek row does, and to nothing when the
+ * reader is on it or the layout has none.
+ */
+const ClipRailModule: HomeModule = ({ section, screen }) => {
+  const intl = useIntl();
+  const media = useScreenLink('media');
+  const link = screen === SCREEN_ROLES.media ? null : media;
+  return (
+    <VideoRail
+      section={section}
+      title={intl.formatMessage(COPY.clips)}
+      channel="clips"
+      clip
+      onTitle={link === null ? undefined : () => router.push(link as never)}
+    />
+  );
+};
 
 const BonusAudioListModule: HomeModule = ({ section }) => {
   const intl = useIntl();
@@ -1374,6 +1409,7 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'podcast-rail': PodcastRailModule,
   'gespraech-rail': GespraechRailModule,
   'funfacts-rail': FunfactsRailModule,
+  'clip-rail': ClipRailModule,
   'bonus-audio-list': BonusAudioListModule,
   'callout-list': CalloutListModule,
   'faktenforum-card': FaktenforumCardModule,

@@ -110,6 +110,7 @@ import {
   SERIES,
   SURVEY,
   VIDEO,
+  VIDEO_SHORT,
 } from './fixtures';
 
 /** One fixed puzzle for every Sudoku specimen, so the pictures do not change between runs. */
@@ -775,6 +776,19 @@ const LISTED = [
               />
             ),
           },
+          {
+            label: 'clip, no image',
+            node: (
+              <Teaser
+                layout="clip"
+                title={ARTICLE_BARE.title}
+                date="02.10.2026"
+                imageIcon="videocam-outline"
+                width={sizes.railClip}
+                onPress={noop}
+              />
+            ),
+          },
         ],
       },
     ],
@@ -919,6 +933,10 @@ const LISTED = [
                 <MediaCard video={VIDEO} onPress={noop} />
               </View>
             ),
+          },
+          {
+            label: 'clip',
+            node: <MediaCard video={VIDEO_SHORT} onPress={noop} clip />,
           },
         ],
       },

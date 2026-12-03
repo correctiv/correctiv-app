@@ -1,6 +1,7 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import { MEDIA_SOURCE, PEERTUBE_CHANNELS, YOUTUBE_FEEDS } from '../data/feeds.config';
+import { platform } from '../ports';
 import { getCached, getStale, setCached } from '../services/cache.service';
 import { fetchPeertubeChannelsAsVideos } from '../services/peertube.service';
 import { fetchYoutubeFeed } from '../services/rss.service';
@@ -25,6 +26,7 @@ const initialState: MediaState = {
     gespraech: { videos: [], status: 'idle' },
     funfacts: { videos: [], status: 'idle' },
     hauptkanal: { videos: [], status: 'idle' },
+    clips: { videos: [], status: 'idle' },
   },
 };
 
@@ -77,7 +79,14 @@ async function fetchVideos(key: YoutubeKey): Promise<Video[]> {
   return fetchPeertubeChannelsAsVideos(channels);
 }
 
-/** One media channel, cache-first with a stale fallback. */
+/**
+ * One media channel: fresh cache, then the network, then the stale cache, then the
+ * host's bundled snapshot.
+ *
+ * The bundle is the last rung because it is the oldest list there is. On the web
+ * target it is the only rung that ever holds for a YouTube channel, since the feeds
+ * send no CORS header and so nothing is ever cached from them there.
+ */
 export const fetchChannel =
   (key: YoutubeKey): AppThunk<Promise<void>> =>
   async (dispatch, getState) => {
@@ -99,7 +108,8 @@ export const fetchChannel =
         err instanceof Error ? err.message : err,
       );
       const stale = await getStale<Video[]>(source, key);
-      if (stale) dispatch(patch(key, { videos: stale, status: 'ready' }));
+      const fallback = stale?.length ? stale : platform().content.videos(key);
+      if (fallback?.length) dispatch(patch(key, { videos: fallback, status: 'ready' }));
       else dispatch(patch(key, { status: 'error' }));
     }
   };

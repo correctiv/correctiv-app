@@ -54,6 +54,7 @@
     "home-settings": "npm run home-settings -w @correctiv/mobile",
     "offline-articles": "npm run offline-articles -w @correctiv/mobile",
     "offline-podcasts": "npm run offline-podcasts -w @correctiv/mobile",
+    "offline-videos": "npm run offline-videos -w @correctiv/mobile",
     "i18n:extract": "npm run i18n:extract -w @correctiv/mobile",
     "adr:new": "node scripts/adr.mjs new",
     "adr:lock": "node scripts/adr.mjs lock",

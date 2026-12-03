@@ -47,6 +47,20 @@ const VIDEO_VARIANTS = [
       source: 'youtube',
     },
   ),
+  variant(
+    'youtube-short',
+    'A YouTube Short from the Shorts playlist: upright, with the portrait cover, and still no duration. The one shape that says its aspect ratio without PeerTube.',
+    {
+      id: 'MZ2BNUtdpzw',
+      title: 'Trailer: Akten des Missbrauchs',
+      url: 'https://www.youtube.com/watch?v=MZ2BNUtdpzw',
+      thumbnailUrl: 'https://i.ytimg.com/vi/MZ2BNUtdpzw/oardefault.jpg',
+      publishedAt: '2026-10-15T10:00:00.000Z',
+      channel: 'clips',
+      source: 'youtube',
+      aspectRatio: 9 / 16,
+    },
+  ),
 ] as const satisfies readonly { name: string; note: string; data: Video }[];
 
 export const videoSamples = sampleDomain('videos', VIDEO_VARIANTS);

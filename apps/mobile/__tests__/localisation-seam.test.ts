@@ -109,7 +109,7 @@ describe('every id exists on both sides', () => {
 const GERMAN_CHARACTERS = /[äöüßÄÖÜ„“]/;
 
 /**
- * Bundled CONTENT rather than UI: the offline article and podcast snapshots, which
+ * Bundled CONTENT rather than UI: the offline article, podcast and video snapshots, which
  * are CORRECTIV's own German journalism as `npm run offline-articles` fetched it.
  * Translating an article is not what this seam is for, and the reader's own copy
  * follows the same rule (ADR 0026 §6, on `packages/app-core/src/data/`).
@@ -117,6 +117,7 @@ const GERMAN_CHARACTERS = /[äöüßÄÖÜ„“]/;
 const CONTENT = new Set([
   'lib/articles/offlineBundle.generated.ts',
   'lib/podcasts/offlineBundle.generated.ts',
+  'lib/media/offlineBundle.generated.ts',
 ]);
 
 /**

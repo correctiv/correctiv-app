@@ -185,16 +185,16 @@ export function ArticlePathDrawing({ alt = false }: { alt?: boolean } = {}) {
         ContentBundle
       </text>
       <text x="706" y="130" className={T11}>
-        the port rung 1 calls. Four methods:
+        the port rung 1 calls. Five methods:
       </text>
       <text x="706" y="150" className={cn(MONO, T11)}>
-        feed, article, image, podcastSeries
+        feed, article, image, podcastSeries, videos
       </text>
       <text x="706" y="176" className={cn(T11, MUTED)}>
         <tspan className={MONO}>createEmptyContentBundle()</tspan> answers null
       </text>
       <text x="706" y="194" className={cn(T11, MUTED)}>
-        to all four and is what the in-memory platform
+        to all five and is what the in-memory platform
       </text>
       <text x="706" y="212" className={cn(T11, MUTED)}>
         takes, so elsewhere rung 1 falls straight through.
@@ -202,7 +202,7 @@ export function ArticlePathDrawing({ alt = false }: { alt?: boolean } = {}) {
 
       <line x1="875" y1="236" x2="875" y2="245" className={WIRE} markerEnd="url(#d6-arrow)" />
 
-      <rect x="690" y="248" width="370" height="204" rx="6" className={CHIP} />
+      <rect x="690" y="248" width="370" height="210" rx="6" className={CHIP} />
       <text x="706" y="272" className={cn(BOLD, T13)}>
         The bundle: what shipped inside the app
       </text>
@@ -216,31 +216,37 @@ export function ArticlePathDrawing({ alt = false }: { alt?: boolean } = {}) {
         real implementation, <tspan className={MONO}>lib/platform/expo.ts</tspan>.
       </text>
       <line x1="706" y1="344" x2="1044" y2="344" className={RULE} />
-      <text x="706" y="362" className={cn(MONO, T11)}>
+      <text x="706" y="360" className={cn(MONO, T11)}>
         OFFLINE_ARTICLES
       </text>
-      <text x="904" y="362" className={T11}>
+      <text x="904" y="360" className={T11}>
         15 articles
       </text>
-      <text x="706" y="380" className={cn(MONO, T11)}>
+      <text x="706" y="377" className={cn(MONO, T11)}>
         OFFLINE_COVERS
       </text>
-      <text x="904" y="380" className={T11}>
+      <text x="904" y="377" className={T11}>
         15 cover images
       </text>
-      <text x="706" y="398" className={cn(MONO, T11)}>
+      <text x="706" y="394" className={cn(MONO, T11)}>
         OFFLINE_FEEDS
       </text>
-      <text x="904" y="398" className={T11}>
+      <text x="904" y="394" className={T11}>
         6 feed snapshots
       </text>
-      <text x="706" y="416" className={cn(MONO, T11)}>
+      <text x="706" y="411" className={cn(MONO, T11)}>
         OFFLINE_PODCASTS
       </text>
-      <text x="904" y="416" className={T11}>
+      <text x="904" y="411" className={T11}>
         7 podcast shows
       </text>
-      <text x="706" y="436" className={cn(T11, MUTED)}>
+      <text x="706" y="428" className={cn(MONO, T11)}>
+        OFFLINE_VIDEOS
+      </text>
+      <text x="904" y="428" className={T11}>
+        3 video channels
+      </text>
+      <text x="706" y="446" className={cn(T11, MUTED)}>
         written by <tspan className={MONO}>apps/mobile/scripts/fetch-offline-*.mts</tspan>
       </text>
 
@@ -437,15 +443,16 @@ export function ArticlePath({ alt = true }: { alt?: boolean }) {
         </dd>
         <dt>The bundle, and the port in front of it</dt>
         <dd>
-          <code>ContentBundle</code> has four methods: <code>feed</code>, <code>article</code>,{' '}
-          <code>image</code> and <code>podcastSeries</code>.{' '}
+          <code>ContentBundle</code> has five methods: <code>feed</code>, <code>article</code>,{' '}
+          <code>image</code>, <code>podcastSeries</code> and <code>videos</code>.{' '}
           <code>apps/mobile/src/lib/platform/expo.ts</code> is the only real implementation, and it
-          is four record lookups into generated TypeScript modules that are committed to the
+          is five record lookups into generated TypeScript modules that are committed to the
           repository and compiled into the app: 15 pre-extracted articles, 15 cover images as data
-          URIs, 6 feed snapshots and 7 podcast shows. They are written by{' '}
-          <code>apps/mobile/scripts/fetch-offline-articles.mts</code> and{' '}
-          <code>apps/mobile/scripts/fetch-offline-podcasts.mts</code>.{' '}
-          <code>createEmptyContentBundle()</code> answers null to all four and is what the in-memory
+          URIs, 6 feed snapshots, 7 podcast shows and 3 video channels. They are written by{' '}
+          <code>apps/mobile/scripts/fetch-offline-articles.mts</code>,{' '}
+          <code>apps/mobile/scripts/fetch-offline-podcasts.mts</code> and{' '}
+          <code>apps/mobile/scripts/fetch-offline-videos.mts</code>.{' '}
+          <code>createEmptyContentBundle()</code> answers null to all five and is what the in-memory
           platform uses, so on any other host the first rung falls straight through.
         </dd>
         <dt>

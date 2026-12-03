@@ -152,6 +152,7 @@ export const en: Record<string, string> = {
   "home.category.mitmachen": "Taking part and community",
   "home.category.recherche": "News and investigations",
   "home.category.struktur": "Structure and notices",
+  "home.clips": "Clips",
   "home.factCheckBadge": "Fact check",
   "home.factChecks": "Fact checks",
   "home.impactBody": "CORRECTIV is non-profit. Your contribution funds the investigations you find here.",

@@ -476,6 +476,10 @@
     "defaultMessage": "Structure and notices",
     "description": "The heading over the blocks that build a screen’s frame rather than its content: the headers, the search field, the loading notice and the footer."
   },
+  "home.clips": {
+    "defaultMessage": "Clips",
+    "description": "The heading over the rail of CORRECTIV's short portrait videos."
+  },
   "home.factCheckBadge": {
     "defaultMessage": "Fact check",
     "description": "The badge on a card in the home screen's fact-check rail. core.reader.factcheckBadge is the same word inside the article document, where it is uppercased."

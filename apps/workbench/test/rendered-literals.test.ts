@@ -230,7 +230,7 @@ const STILL_IN_THE_MARKUP: Record<string, number> = {
   // where a check gets its truth, which is worth paying only for something
   // somebody reads. What would change this is somebody outside development
   // reading one of these pictures, and then the check comes first.
-  'diagrams/ArticlePath.tsx': 117,
+  'diagrams/ArticlePath.tsx': 121,
   'diagrams/DecisionsChain.tsx': 32,
   'diagrams/SignIn.tsx': 151,
   'diagrams/layout.ts': 6,

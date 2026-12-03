@@ -402,7 +402,7 @@ is still on the door or if moving a block does not change what it draws.
     | `correctiv.org/…/feed/` | none | the RSS fallback cannot run in a browser |
     | `salon5.correctiv.net` | none | all seven podcast feeds fail, the bundle answers |
     | `icecast.correctiv.net` | none | the station status fails, the banner keeps its subtitle |
-    | `youtube.com/feeds` | none | "Videos derzeit nicht erreichbar." |
+    | `youtube.com/feeds` | none | the bundled lists from `npm run offline-videos` |
 
     Each degrades as built, so nothing here is a defect — but half the media on the
     web target is a fallback, and two of those hosts are CORRECTIV's own.

@@ -3,11 +3,16 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { CONTENT_FEEDS, PODCAST_CHANNELS } from '@correctiv/app-core/data/feeds.config';
+import {
+  CONTENT_FEEDS,
+  MEDIA_SOURCE,
+  PODCAST_CHANNELS,
+} from '@correctiv/app-core/data/feeds.config';
 import { CACHE_LIMITS } from '@correctiv/app-core/services/cache.service';
 
 import { OFFLINE_ARTICLES, OFFLINE_FEEDS } from '@/lib/articles/offlineBundle.generated';
 import { OFFLINE_COVERS } from '@/lib/articles/offlineCovers.generated';
+import { OFFLINE_VIDEOS } from '@/lib/media/offlineBundle.generated';
 import { OFFLINE_PODCASTS } from '@/lib/podcasts/offlineBundle.generated';
 
 import { ROOT } from '../plugin/collect.ts';
@@ -208,17 +213,26 @@ describe('the cascade drawing, against the bundle', () => {
 
     expect(Object.keys(OFFLINE_FEEDS)).toHaveLength(CONTENT_FEEDS.length);
     expect(Object.keys(OFFLINE_PODCASTS)).toHaveLength(PODCAST_CHANNELS.length);
+    const youtube = Object.values(MEDIA_SOURCE).filter((source) => source === 'youtube');
+    expect(Object.keys(OFFLINE_VIDEOS)).toHaveLength(youtube.length);
     expect(Object.keys(OFFLINE_COVERS)).toHaveLength(Object.keys(OFFLINE_ARTICLES).length);
 
     expect(says(text, `${Object.keys(OFFLINE_ARTICLES).length} articles`)).toBe(true);
     expect(says(text, `${Object.keys(OFFLINE_COVERS).length} cover images`)).toBe(true);
     expect(says(text, `${CONTENT_FEEDS.length} feed snapshots`)).toBe(true);
     expect(says(text, `${PODCAST_CHANNELS.length} podcast shows`)).toBe(true);
+    expect(says(text, `${youtube.length} video channels`)).toBe(true);
   });
 
   it('names the generated modules it is counting', () => {
     const text = drawnText(DRAWING);
-    const wanted = ['OFFLINE_ARTICLES', 'OFFLINE_COVERS', 'OFFLINE_FEEDS', 'OFFLINE_PODCASTS'];
+    const wanted = [
+      'OFFLINE_ARTICLES',
+      'OFFLINE_COVERS',
+      'OFFLINE_FEEDS',
+      'OFFLINE_PODCASTS',
+      'OFFLINE_VIDEOS',
+    ];
     expect(wanted.filter((name) => !drawn(text, name))).toEqual([]);
   });
 });

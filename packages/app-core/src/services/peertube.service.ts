@@ -47,6 +47,8 @@ export interface PeerTubeVideo {
   /** ISO-8601 */
   publishedAt: string;
   thumbnailUrl: string;
+  /** Width over height; PeerTube answers it for every video. */
+  aspectRatio?: number;
   channelName: string;
   channelDisplayName: string;
   /** Canonical watch URL on the instance. */
@@ -78,6 +80,7 @@ function mapListVideo(v: any): PeerTubeVideo {
     views: v.views ?? 0,
     publishedAt: v.publishedAt,
     thumbnailUrl: abs(v.thumbnailPath),
+    aspectRatio: typeof v.aspectRatio === 'number' ? v.aspectRatio : undefined,
     channelName: v.channel?.name ?? '',
     channelDisplayName: v.channel?.displayName ?? v.channel?.name ?? '',
     url: abs(`/w/${short}`),
@@ -124,6 +127,7 @@ export function toVideo(pt: PeerTubeVideo): Video {
     description: pt.description,
     durationSec: pt.durationSec,
     views: pt.views,
+    aspectRatio: pt.aspectRatio,
     source: 'peertube',
     hlsMasterUrl: pt.hlsMasterUrl,
   };
