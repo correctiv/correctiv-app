@@ -4,6 +4,7 @@ import {
   formatDate,
   formatDateShort,
   formatDateWeekday,
+  formatDateWeekdayShort,
   formatMinutesDe,
   minutesOf,
   formatNumber,
@@ -35,6 +36,11 @@ describe('date formatting', () => {
 
   it('formats a German date with weekday', () => {
     expect(formatDateWeekday(d, 'de')).toBe('Freitag, 12. Juni 2026');
+  });
+
+  it('formats a German date with weekday and without the year', () => {
+    expect(formatDateWeekdayShort(d, 'de')).toBe('Freitag, 12. Juni');
+    expect(formatDateWeekdayShort('nope', 'de')).toBe('');
   });
 
   it('formats a short German date', () => {

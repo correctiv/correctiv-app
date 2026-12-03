@@ -13,11 +13,17 @@
  * command failed on CI.
  *
  * Metro resolves an asset import to a numeric asset id; `expo/types` declares no
- * media, so the bundled sample episode needs the second one regardless.
+ * media, so the bundled sample episode needs the second one regardless, and the signet
+ * the third: Metro takes `.svg` as an asset, not as a component.
  */
 declare module '*.css';
 
 declare module '*.mp3' {
+  const assetId: number;
+  export default assetId;
+}
+
+declare module '*.svg' {
   const assetId: number;
   export default assetId;
 }
