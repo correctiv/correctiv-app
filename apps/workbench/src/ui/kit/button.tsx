@@ -18,7 +18,7 @@ import { cn } from '../../lib/cn';
  * not either.
  */
 const button = cva(
-  'inline-flex items-center justify-center gap-xs whitespace-nowrap rounded-md text-m font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-[1rem] [&_svg]:shrink-0',
+  'inline-flex items-center justify-center gap-xs whitespace-nowrap rounded-md text-body-m font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-[1rem] [&_svg]:shrink-0',
   {
     variants: {
       variant: {
@@ -29,7 +29,7 @@ const button = cva(
       },
       size: {
         default: 'h-[2.25rem] px-sm py-xs',
-        sm: 'h-[2rem] rounded-md px-s text-s',
+        sm: 'h-[2rem] rounded-md px-s text-body-s',
         lg: 'h-[2.5rem] rounded-md px-m',
         icon: 'h-[2.25rem] w-[2.25rem]',
       },

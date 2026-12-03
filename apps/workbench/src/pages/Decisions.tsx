@@ -425,7 +425,7 @@ const n = (chunks: ReactNode[]) => (
 );
 
 const w = (chunks: ReactNode[]) => (
-  <span className="ml-3xs text-s text-on-canvas-muted">{chunks}</span>
+  <span className="ml-3xs text-body-s text-on-canvas-muted">{chunks}</span>
 );
 
 const RECORDS: DecisionRecord[] = docsModule.decisions;
@@ -503,7 +503,7 @@ function StandingMark({ standing, className }: { standing: Standing; className?:
   return (
     <span
       className={cn(
-        'inline-flex shrink-0 items-center gap-3xs whitespace-nowrap rounded-full border px-xs py-4xs text-s font-medium',
+        'inline-flex shrink-0 items-center gap-3xs whitespace-nowrap rounded-full border px-xs py-4xs text-body-s font-medium',
         look.chip,
         className,
       )}
@@ -528,7 +528,7 @@ function StandingMark({ standing, className }: { standing: Standing; className?:
  */
 function Caveat({ text }: { text: string }) {
   return (
-    <span className="inline-flex items-center gap-3xs rounded-sm bg-accent-alternative px-3xs py-4xs text-s font-medium text-neutral-700">
+    <span className="inline-flex items-center gap-3xs rounded-sm bg-accent-alternative px-3xs py-4xs text-body-s font-medium text-neutral-700">
       <TriangleAlert aria-hidden="true" className="size-[0.875rem] shrink-0" />
       {text}
     </span>
@@ -561,7 +561,7 @@ function Reason({ record }: { record: DecisionRecord }) {
   const { Icon } = STANDING_LOOK[record.standing];
 
   return (
-    <p className="mt-3xs flex max-w-content items-start gap-3xs text-s leading-normal text-on-canvas-muted">
+    <p className="mt-3xs flex max-w-content items-start gap-3xs text-body-s leading-normal text-on-canvas-muted">
       <Icon aria-hidden="true" className="mt-[0.15rem] size-[0.875rem] shrink-0" />
       <span className="line-clamp-1 min-w-0">
         {/* The line is a fragment of a document without this, and a screen reader
@@ -708,7 +708,7 @@ function Tile({ value, name, count, checked, onSelect, standing, children }: Til
           {standing ? (
             <StandingMark standing={standing} />
           ) : (
-            <span className="text-m font-medium text-on-canvas">{name}</span>
+            <span className="text-body-m font-medium text-on-canvas">{name}</span>
           )}
         </span>
         <span
@@ -720,7 +720,7 @@ function Tile({ value, name, count, checked, onSelect, standing, children }: Til
         >
           {count}
         </span>
-        <span className="text-s leading-normal text-on-canvas-muted">{children}</span>
+        <span className="text-body-s leading-normal text-on-canvas-muted">{children}</span>
       </span>
     </label>
   );
@@ -800,10 +800,10 @@ export function Decisions() {
         <Toc headings={sections} />
       </Slot>
 
-      <Page className="text-m">
+      <Page className="text-body-m">
         <div className="flex min-w-0 flex-col gap-2xl">
           <header className="min-w-0">
-            <p className="text-s uppercase tracking-wider text-on-canvas-muted">
+            <p className="text-body-s uppercase tracking-wider text-on-canvas-muted">
               {intl.formatMessage(COPY.eyebrow)}
             </p>
             {/* `hyphens-auto`, because German compounds a heading into one word and
@@ -816,7 +816,7 @@ export function Decisions() {
             <h1 className="mt-2xs text-headline-xxl font-bold leading-tight tracking-tight hyphens-auto break-words">
               {intl.formatMessage(COPY.title)}
             </h1>
-            <p className="mt-s max-w-content text-l leading-normal text-on-canvas-muted">
+            <p className="mt-s max-w-content text-body-l leading-normal text-on-canvas-muted">
               {/* `intl.formatMessage` and never `<FormattedMessage>`: that component
                   reads react-intl's own context, which the app's provider shadows
                   inside an `AppHost`. `test/i18n.test.ts` fails on one, and
@@ -932,8 +932,8 @@ export function Decisions() {
                   {/* The record's own title and the index's own sentence about it,
                       both printed as the repository wrote them. */}
                   <p className="font-medium text-on-canvas">{record.title}</p>
-                  <p className="text-m text-on-canvas-muted">{record.note}</p>
-                  <p className="mt-auto flex flex-wrap gap-sm pt-2xs text-m">
+                  <p className="text-body-m text-on-canvas-muted">{record.note}</p>
+                  <p className="mt-auto flex flex-wrap gap-sm pt-2xs text-body-m">
                     <a
                       className={LINK}
                       href={`#rec-${record.number}`}
@@ -964,7 +964,7 @@ export function Decisions() {
               <div className="min-w-0 flex-1 basis-[16rem]">
                 <label
                   htmlFor="decisions-query"
-                  className="mb-3xs block text-s font-medium text-on-canvas-muted"
+                  className="mb-3xs block text-body-s font-medium text-on-canvas-muted"
                 >
                   {intl.formatMessage(COPY.filter)}
                 </label>
@@ -975,11 +975,11 @@ export function Decisions() {
                   autoComplete="off"
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
-                  className="h-[2.25rem] w-full rounded-md border border-stroke bg-canvas px-xs text-m text-on-canvas placeholder:text-on-canvas-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+                  className="h-[2.25rem] w-full rounded-md border border-stroke bg-canvas px-xs text-body-m text-on-canvas placeholder:text-on-canvas-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent"
                 />
               </div>
 
-              <label className="flex items-center gap-xs text-m text-on-canvas-muted">
+              <label className="flex items-center gap-xs text-body-m text-on-canvas-muted">
                 <input
                   type="checkbox"
                   checked={caveatOnly}
@@ -1008,7 +1008,7 @@ export function Decisions() {
                 </Button>
               </div>
 
-              <output className="text-m tabular-nums text-on-canvas-muted">
+              <output className="text-body-m tabular-nums text-on-canvas-muted">
                 {intl.formatMessage(COPY.showing, {
                   shown: visible.length,
                   total: RECORDS.length,
@@ -1044,7 +1044,7 @@ export function Decisions() {
                 the widths below still apply and the box still scrolls.
               */}
               <table className="w-full min-w-[56rem] border-collapse text-left">
-                <caption className="border-b border-stroke bg-surface px-s py-xs text-left text-s text-on-canvas-muted">
+                <caption className="border-b border-stroke bg-surface px-s py-xs text-left text-body-s text-on-canvas-muted">
                   {intl.formatMessage(COPY.caption, { code })}
                 </caption>
                 <thead>
@@ -1059,7 +1059,7 @@ export function Decisions() {
                         key={column.head.id}
                         scope="col"
                         className={cn(
-                          'px-s py-xs text-s font-semibold uppercase tracking-wider text-on-canvas-muted',
+                          'px-s py-xs text-body-s font-semibold uppercase tracking-wider text-on-canvas-muted',
                           column.width,
                         )}
                       >
@@ -1102,7 +1102,7 @@ export function Decisions() {
                             <span className={cn(FIGURE, 'block font-semibold text-on-canvas')}>
                               {record.number}
                             </span>
-                            <span className={cn(FIGURE, 'block text-s text-on-canvas-muted')}>
+                            <span className={cn(FIGURE, 'block text-body-s text-on-canvas-muted')}>
                               {record.date}
                             </span>
                           </td>
@@ -1159,7 +1159,7 @@ export function Decisions() {
                                     record.struck.length > 1 && 'mt-3xs',
                                   )}
                                 >
-                                  <span className="text-s text-on-canvas-muted">
+                                  <span className="text-body-s text-on-canvas-muted">
                                     {intl.formatMessage(COPY.struckBy)}
                                   </span>
                                   {record.voidedBy.length > 0 ? (
@@ -1175,7 +1175,7 @@ export function Decisions() {
                                       What is true of all of them is that something
                                       later found it out, and that the finding is
                                       not a record with a number. */
-                                    <span className="text-s text-on-canvas-muted">
+                                    <span className="text-body-s text-on-canvas-muted">
                                       {intl.formatMessage(COPY.struckFinding)}
                                     </span>
                                   )}
@@ -1211,7 +1211,7 @@ export function Decisions() {
                           className="border-b border-stroke bg-surface"
                         >
                           <td colSpan={5} className="px-s pb-sm pt-0">
-                            <div className="max-w-content space-y-sm text-m leading-normal text-on-canvas-muted">
+                            <div className="max-w-content space-y-sm text-body-m leading-normal text-on-canvas-muted">
                               <p>
                                 <span className="text-on-canvas">
                                   {intl.formatMessage(COPY.detailIndex)}
@@ -1254,7 +1254,7 @@ export function Decisions() {
                                              recovers. Said plainly rather than
                                              left as a claim with nothing after it,
                                              which reads as a parser that failed. */
-                                          <span className="block text-s text-on-canvas-muted">
+                                          <span className="block text-body-s text-on-canvas-muted">
                                             {intl.formatMessage(COPY.detailNoClause)}
                                           </span>
                                         )}

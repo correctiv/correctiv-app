@@ -190,7 +190,7 @@ function pinsAnything(edition: HomeEdition): boolean {
  */
 export function Warning({ children }: { children: ReactNode }) {
   return (
-    <p className="flex items-start gap-2xs rounded-sm border border-stroke-strong p-2xs text-s leading-relaxed text-on-canvas">
+    <p className="flex items-start gap-2xs rounded-sm border border-stroke-strong p-2xs text-body-s leading-relaxed text-on-canvas">
       <TriangleAlert aria-hidden="true" className="mt-4xs size-[0.875rem] shrink-0" />
       <span className="min-w-0">{children}</span>
     </p>
@@ -198,8 +198,8 @@ export function Warning({ children }: { children: ReactNode }) {
 }
 
 const FIELD =
-  'rounded-sm border border-stroke bg-canvas px-3xs py-4xs text-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
+  'rounded-sm border border-stroke bg-canvas px-3xs py-4xs text-body-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
 
 /**
  * The head of the panel while an edition is what an edit lands on.
@@ -261,7 +261,9 @@ export function EditionHead({
             <span className="text-[0.6875rem] font-semibold uppercase tracking-wide text-(--edition)">
               {intl.formatMessage(EDITION_COPY.kind)}
             </span>
-            <span className="min-w-0 truncate text-m font-semibold text-on-canvas">{name}</span>
+            <span className="min-w-0 truncate text-body-m font-semibold text-on-canvas">
+              {name}
+            </span>
 
             <PopoverTrigger asChild>
               <Button
@@ -290,7 +292,7 @@ export function EditionHead({
                       onLayout(movedEditionMoment(layout, edition.id, moment.minute, to));
                       onGoTo(to);
                     }}
-                    className={cn(FIELD, 'font-mono text-m font-semibold')}
+                    className={cn(FIELD, 'font-mono text-body-m font-semibold')}
                   />
                 </label>
                 <span className={NOTE}>
@@ -317,7 +319,7 @@ export function EditionHead({
             )}
           </div>
 
-          <p className="text-s font-medium text-on-canvas">
+          <p className="text-body-s font-medium text-on-canvas">
             {intl.formatMessage(EDITION_COPY.landsOn, { edition: name })}
           </p>
         </div>
@@ -351,13 +353,13 @@ function EditionDetails({
   return (
     <div className="flex w-[24rem] max-w-full flex-col gap-xs">
       <div className="flex flex-wrap items-baseline gap-2xs">
-        <span className="text-m font-semibold text-on-canvas">{nameOf(edition)}</span>
+        <span className="text-body-m font-semibold text-on-canvas">{nameOf(edition)}</span>
         <code className="ml-auto rounded-sm border border-stroke px-3xs font-mono text-[0.8125rem] text-on-canvas-muted">
           {edition.id}
         </code>
       </div>
 
-      <label className="flex flex-col gap-4xs text-s text-on-canvas">
+      <label className="flex flex-col gap-4xs text-body-s text-on-canvas">
         {intl.formatMessage(EDITION_COPY.title)}
         <input
           type="text"
@@ -374,7 +376,7 @@ function EditionDetails({
         time, as the label says, whatever zone the browser is in.
       */}
       <div className="flex flex-col gap-2xs">
-        <label className="flex min-w-0 flex-col gap-4xs text-s text-on-canvas">
+        <label className="flex min-w-0 flex-col gap-4xs text-body-s text-on-canvas">
           {intl.formatMessage(EDITION_COPY.from)}
           <input
             type="datetime-local"
@@ -384,7 +386,7 @@ function EditionDetails({
             className={cn(FIELD, 'min-w-0 font-mono')}
           />
         </label>
-        <label className="flex min-w-0 flex-col gap-4xs text-s text-on-canvas">
+        <label className="flex min-w-0 flex-col gap-4xs text-body-s text-on-canvas">
           {intl.formatMessage(EDITION_COPY.until)}
           <input
             type="datetime-local"

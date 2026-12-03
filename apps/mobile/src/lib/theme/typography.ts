@@ -31,9 +31,13 @@ type Spec = {
   family: FontFamily;
   weight: FontWeightName;
   size: keyof typeof fontSizePx;
-  tracking: keyof typeof letterSpacingPx;
   leading: keyof typeof leading;
-};
+  transform?: TextStyle['textTransform'];
+} & (
+  | { tracking: keyof typeof letterSpacingPx; trackingPx?: undefined }
+  // A length the source wrote instead of a token (`ty-kicker-prominent`'s 1px).
+  | { tracking?: undefined; trackingPx: number }
+);
 
 /**
  * The generated specs carry token NAMES as plain strings; this is where they meet
@@ -48,7 +52,8 @@ function buildStyle(spec: Spec): TextStyle {
     fontFamily: fontFamilyFor(spec.family, spec.weight),
     fontSize: size,
     lineHeight: Math.round(size * leading[spec.leading]),
-    letterSpacing: letterSpacingPx[spec.tracking],
+    letterSpacing: spec.trackingPx ?? letterSpacingPx[spec.tracking],
+    ...(spec.transform ? { textTransform: spec.transform } : {}),
   };
 }
 
@@ -59,7 +64,7 @@ export const typography: Record<TypoVariant, TextStyle> = Object.fromEntries(
 /**
  * A variant's typeface and its weight, exposed separately so a caller can
  * override one without losing the other. typography.css treats them as separate
- * axes (`ty-text-m font-sans-semibold`), and the design uses that combination in
+ * axes (`ty-body-m font-sans-semibold`), and the design uses that combination in
  * two places no single variant provides: 15 px sans semibold for list titles, and
  * the mission headline in Merriweather at `headline-xxl` metrics.
  */

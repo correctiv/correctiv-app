@@ -190,7 +190,7 @@ const COPY = defineMessages({
 
 /** The context bar's one field shape, so its selects and inputs agree. */
 const FIELD =
-  'h-[1.75rem] rounded-md border border-stroke bg-canvas px-2xs text-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+  'h-[1.75rem] rounded-md border border-stroke bg-canvas px-2xs text-body-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 interface Props {
   state: PreviewState;

@@ -34,14 +34,14 @@ export default function BerichtScreen() {
           <Typo variant="headline-xl" className="mt-s">
             {quarterlyReport.quarter}
           </Typo>
-          <Typo variant="text-m" color="on-canvas-muted" className="mt-s">
+          <Typo variant="body-m" color="on-canvas-muted" className="mt-s">
             {quarterlyReport.intro}
           </Typo>
 
           {quarterlyReport.sections.map((section) => (
             <View key={section.heading} className="mt-l">
               <Typo variant="headline-m">{section.heading}</Typo>
-              <Typo variant="text-m" className="mt-2xs">
+              <Typo variant="body-m" className="mt-2xs">
                 {section.text}
               </Typo>
               {(section.figures ?? []).map((figure) => (
@@ -49,7 +49,7 @@ export default function BerichtScreen() {
                   <Typo variant="headline-s" color="accent" style={{ minWidth: 64 }}>
                     {figure.value}
                   </Typo>
-                  <Typo variant="text-s" color="on-canvas-muted" className="flex-1">
+                  <Typo variant="body-s" color="on-canvas-muted" className="flex-1">
                     {figure.label}
                   </Typo>
                 </View>

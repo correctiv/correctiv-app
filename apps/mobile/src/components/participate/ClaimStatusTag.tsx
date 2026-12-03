@@ -91,7 +91,7 @@ export function ClaimStatusTag({ claim, className }: { claim: Claim; className?:
         borderColor: tone.border,
       }}
     >
-      <Typo variant="text-s" weight="bold" style={{ fontSize: 11, color: tone.color }}>
+      <Typo variant="body-s" weight="bold" style={{ fontSize: 11, color: tone.color }}>
         {text}
       </Typo>
     </View>

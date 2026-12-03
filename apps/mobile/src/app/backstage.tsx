@@ -98,10 +98,10 @@ export default function BackstageScreen() {
               className="mt-l"
             >
               <Typo variant="headline-xs">{earlyAccess.title}</Typo>
-              <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+              <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
                 {earlyAccess.teaser}
               </Typo>
-              <Typo variant="text-s" color="grey-500" className="mt-s">
+              <Typo variant="body-s" color="grey-500" className="mt-s">
                 {intl.formatMessage(COPY.publicFrom, { date: earlyAccess.publicFromLabel })}
               </Typo>
               <Button
@@ -127,11 +127,11 @@ export default function BackstageScreen() {
 
           <SectionCard label={intl.formatMessage(COPY.letter)} tone="surface" className="mt-m">
             <Typo variant="headline-xs">{clubNewsletter.subject}</Typo>
-            <Typo variant="text-s" color="grey-500" className="mt-4xs">
+            <Typo variant="body-s" color="grey-500" className="mt-4xs">
               {formatDateShort(clubNewsletter.date, locale)}
             </Typo>
             {clubNewsletter.paragraphs.map((paragraph) => (
-              <Typo key={paragraph.slice(0, 24)} variant="text-s" className="mt-s">
+              <Typo key={paragraph.slice(0, 24)} variant="body-s" className="mt-s">
                 {paragraph}
               </Typo>
             ))}
@@ -139,10 +139,10 @@ export default function BackstageScreen() {
 
           <SectionCard label={intl.formatMessage(COPY.qa)} className="mt-m">
             <Typo variant="headline-xs">{qa.title}</Typo>
-            <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+            <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
               {qa.description}
             </Typo>
-            <Typo variant="text-s" color="accent" className="mt-s">
+            <Typo variant="body-s" color="accent" className="mt-s">
               {qa.deadlineLabel}
             </Typo>
           </SectionCard>
@@ -153,10 +153,10 @@ export default function BackstageScreen() {
               {events.map((event) => (
                 <Card key={event.id} className="mt-2xs">
                   <Typo variant="headline-xs">{event.title}</Typo>
-                  <Typo variant="text-s" color="grey-500" className="mt-4xs">
+                  <Typo variant="body-s" color="grey-500" className="mt-4xs">
                     {formatDateShort(event.date, locale)} · {event.location}
                   </Typo>
-                  <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+                  <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
                     {event.description}
                   </Typo>
                 </Card>
@@ -166,7 +166,7 @@ export default function BackstageScreen() {
 
           <SectionCard label={intl.formatMessage(COPY.publisher)} tone="surface" className="mt-m">
             <Typo variant="headline-xs">{verlagPerk.title}</Typo>
-            <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+            <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
               {verlagPerk.description}
             </Typo>
             <Button
@@ -193,10 +193,10 @@ function DiaryRow({ entry }: { entry: DiaryEntry }) {
     >
       <View className="flex-1 pr-s">
         <Overline label={entry.series} />
-        <Typo variant="text-m" weight="bold" className="mt-4xs">
+        <Typo variant="body-m" weight="bold" className="mt-4xs">
           {entry.title}
         </Typo>
-        <Typo variant="text-s" color="on-canvas-muted" numberOfLines={2} className="mt-4xs">
+        <Typo variant="body-s" color="on-canvas-muted" numberOfLines={2} className="mt-4xs">
           {entry.teaser}
         </Typo>
       </View>

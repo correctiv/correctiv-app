@@ -73,7 +73,7 @@ export function ClubCard({
       {/* Not `on-canvas-muted`: club yellow does not follow the scheme, so the
           secondary line is dimmed rather than recoloured — otherwise every fixed
           surface would need a foreground scale of its own. */}
-      <Typo variant="text-s" color="always-dark" className="opacity-70">
+      <Typo variant="body-s" color="always-dark" className="opacity-70">
         {memberSince
           ? intl.formatMessage(COPY.tierSince, {
               tier: tierLabel,

@@ -114,7 +114,7 @@ export default function BehauptungScreen() {
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.unknownHeadline)}
           </Typo>
-          <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs text-center">
+          <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs text-center">
             {id ? intl.formatMessage(COPY.unknownId, { id }) : intl.formatMessage(COPY.noId)}
           </Typo>
         </View>
@@ -129,7 +129,7 @@ export default function BehauptungScreen() {
             <Typo variant="headline-m" className="mt-s">
               {intl.formatMessage(COPY.quote, { quote: claim.quote })}
             </Typo>
-            <Typo variant="text-m" color="on-canvas-muted" className="mt-s">
+            <Typo variant="body-m" color="on-canvas-muted" className="mt-s">
               {claim.synopsis}
             </Typo>
 
@@ -140,7 +140,7 @@ export default function BehauptungScreen() {
             </Typo>
             {claim.sources.length === 0 ? (
               <Card tone="surface" className="mt-s">
-                <Typo variant="text-s" color="on-canvas-muted">
+                <Typo variant="body-s" color="on-canvas-muted">
                   {intl.formatMessage(COPY.noSources)}
                 </Typo>
               </Card>
@@ -154,10 +154,10 @@ export default function BehauptungScreen() {
                   className="mt-s active:opacity-80"
                 >
                   <Card className="flex-row">
-                    <Typo variant="text-m">{credibilityDot(source.credibility)}</Typo>
+                    <Typo variant="body-m">{credibilityDot(source.credibility)}</Typo>
                     <View className="ml-s flex-1">
-                      <Typo variant="text-m">{source.note ?? source.url}</Typo>
-                      <Typo variant="text-s" color="grey-500" className="mt-4xs">
+                      <Typo variant="body-m">{source.note ?? source.url}</Typo>
+                      <Typo variant="body-s" color="grey-500" className="mt-4xs">
                         {intl.formatMessage(COPY.credibility, { level: source.credibility })}
                       </Typo>
                     </View>
@@ -201,7 +201,7 @@ function ReviewProgress({ stage }: { stage: number }) {
               style={{ width: 12, height: 12 }}
             />
             <Typo
-              variant="text-s"
+              variant="body-s"
               color={i <= stage ? 'on-canvas' : 'grey-500'}
               className="mt-3xs text-center"
               style={{ fontSize: 11 }}

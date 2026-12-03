@@ -118,7 +118,7 @@ export function LiveBanner({ subtitle }: { subtitle?: string }) {
           {/* `listenerCount` in the core already answers null for "nobody" and
               for "not known", so there is one condition here rather than two. */}
           {listeners !== null && (
-            <Typo variant="text-s" color="always-light" className="opacity-70">
+            <Typo variant="body-s" color="always-light" className="opacity-70">
               {intl.formatMessage(COPY.listeners, { count: listeners })}
             </Typo>
           )}
@@ -156,7 +156,7 @@ export function LiveBanner({ subtitle }: { subtitle?: string }) {
           characters no longer fit a line at that width. That is the trade, at the
           width where it bites.
         */}
-        <Typo variant="text-s" color="always-light" numberOfLines={1} className="opacity-70">
+        <Typo variant="body-s" color="always-light" numberOfLines={1} className="opacity-70">
           {line}
         </Typo>
       </View>

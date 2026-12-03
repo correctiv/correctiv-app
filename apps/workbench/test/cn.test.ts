@@ -29,28 +29,30 @@ function declared(namespace: string): string[] {
 }
 
 /**
- * Issue #249: `tailwind-merge` read this project's `text-s` as a colour and dropped it
+ * Issue #249: `tailwind-merge` read this project's `text-body-s` as a colour and dropped it
  * whenever a colour class followed, so a note meant to be small rendered at the size of
  * the text around it. Nothing failed, because the class was written correctly in the
  * source; the merge is what took it out.
  */
 describe('cn', () => {
   it('keeps a project text size beside a colour', () => {
-    expect(cn('text-s leading-relaxed text-on-canvas')).toBe(
-      'text-s leading-relaxed text-on-canvas',
+    expect(cn('text-body-s leading-relaxed text-on-canvas')).toBe(
+      'text-body-s leading-relaxed text-on-canvas',
     );
   });
 
   it('still lets a later colour win over an earlier one', () => {
-    expect(cn('text-s text-on-canvas-muted', 'text-on-canvas')).toBe('text-s text-on-canvas');
+    expect(cn('text-body-s text-on-canvas-muted', 'text-on-canvas')).toBe(
+      'text-body-s text-on-canvas',
+    );
   });
 
   it('lets a later project size win over an earlier one', () => {
-    expect(cn('text-m text-on-canvas', 'text-s')).toBe('text-on-canvas text-s');
+    expect(cn('text-body-m text-on-canvas', 'text-body-s')).toBe('text-on-canvas text-body-s');
   });
 
   it('keeps a leading written before a size', () => {
-    expect(cn('leading-relaxed text-s')).toBe('leading-relaxed text-s');
+    expect(cn('leading-relaxed text-body-s')).toBe('leading-relaxed text-body-s');
   });
 
   /*
@@ -81,7 +83,7 @@ describe('cn', () => {
    * A colour and a size share the `text-` prefix, so the pair is the one that cannot be
    * written blind — and it is why `text-headline-*` is in the size scale at all. The
    * headline sizes reach a class as `text-headline-m` beside a `text-on-canvas`, exactly
-   * as `text-s` does, and six of them are in use across the site.
+   * as `text-body-s` does, and six of them are in use across the site.
    */
   it('reads a headline size as a size, not as a colour', () => {
     expect(cn('text-headline-m text-on-canvas', 'font-semibold')).toBe(
@@ -163,7 +165,7 @@ describe('the scales cn knows', () => {
    * remembered one.
    */
   it('needs no configuration for the scales Tailwind already knows whole', () => {
-    expect(declared('tracking')).toEqual(['tighter', 'tight', 'normal', 'wide', 'wider']);
+    expect(declared('tracking')).toEqual(['tighter', 'tight', 'normal', 'wide', 'wider', 'widest']);
     expect(declared('font-weight')).toEqual(['normal', 'semibold', 'bold']);
     expect(cn('tracking-wider tracking-tight')).toBe('tracking-tight');
     expect(cn('font-semibold font-bold')).toBe('font-bold');

@@ -91,7 +91,7 @@ export default function VideoScreen() {
       <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} />
       {!current ? (
         <View className="flex-1 items-center justify-center px-m">
-          <Typo variant="text-m" color="on-canvas-muted">
+          <Typo variant="body-m" color="on-canvas-muted">
             {intl.formatMessage(COPY.none)}
           </Typo>
         </View>
@@ -186,7 +186,7 @@ function PeertubeStage({
         {loading ? (
           <ActivityIndicator color={colors['always-light']} />
         ) : (
-          <Typo variant="text-s" color="always-light">
+          <Typo variant="body-s" color="always-light">
             {intl.formatMessage(failed ? COPY.unavailable : COPY.loading)}
           </Typo>
         )}
@@ -238,7 +238,7 @@ function VideoMeta({ video }: { video: Video }) {
           label={intl.formatMessage(days <= 7 ? COPY.newEpisode : COPY.kicker)}
           color="accent"
         />
-        <Typo variant="text-s" color="grey-500" className="ml-s">
+        <Typo variant="body-s" color="grey-500" className="ml-s">
           {[when, duration].filter(Boolean).join(' · ')}
         </Typo>
       </View>
@@ -246,12 +246,12 @@ function VideoMeta({ video }: { video: Video }) {
       <Typo variant="headline-l" className="mt-2xs">
         {video.title}
       </Typo>
-      <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+      <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
         {[channel, views].filter(Boolean).join(' · ')}
       </Typo>
 
       {video.description ? (
-        <Typo variant="text-m" color="on-canvas-muted" className="mt-s">
+        <Typo variant="body-m" color="on-canvas-muted" className="mt-s">
           {video.description}
         </Typo>
       ) : null}

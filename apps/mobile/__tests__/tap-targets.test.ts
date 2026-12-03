@@ -178,7 +178,7 @@ function verticalPadding(className: string): { top: number; bottom: number } {
  *
  * `undefined` when the control holds anything else — a second element, a glyph, a
  * view, a conditional — because then its height is not this line's and nothing here
- * can say what it is. `Typo` without a `variant` is `text-m`, which is `Typo`'s own
+ * can say what it is. `Typo` without a `variant` is `body-m`, which is `Typo`'s own
  * default and the reason that default is read here rather than assumed away.
  *
  * `numberOfLines` is not consulted, and that is not an oversight: a line count is a
@@ -192,7 +192,7 @@ function soleLine(node: ts.JsxElement): TypoVariant | undefined {
   if (!ts.isJsxElement(only) && !ts.isJsxSelfClosingElement(only)) return undefined;
   if (tagOf(only) !== 'Typo') return undefined;
   const variant = attributeNamed(only, 'variant');
-  if (!variant) return 'text-m';
+  if (!variant) return 'body-m';
   const value = variant.initializer;
   if (!value || !ts.isStringLiteral(value)) return undefined;
   return value.text in typography ? (value.text as TypoVariant) : undefined;

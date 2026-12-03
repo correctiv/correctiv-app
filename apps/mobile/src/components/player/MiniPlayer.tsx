@@ -89,10 +89,10 @@ export function MiniPlayer() {
           onPress={() => router.push('/player')}
           className="ml-s flex-1 active:opacity-70"
         >
-          <Typo variant="text-m" weight="semibold" numberOfLines={1}>
+          <Typo variant="body-m" weight="semibold" numberOfLines={1}>
             {track.title}
           </Typo>
-          <Typo variant="text-s" color={status === 'error' || live ? 'accent' : 'grey-500'}>
+          <Typo variant="body-s" color={status === 'error' || live ? 'accent' : 'grey-500'}>
             {subtitle()}
           </Typo>
         </Pressable>

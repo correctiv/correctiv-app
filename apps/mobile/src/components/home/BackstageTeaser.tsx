@@ -57,7 +57,7 @@ export function BackstageTeaser({
         <Typo variant="headline-s" className="mt-2xs">
           {diary.title}
         </Typo>
-        <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs" numberOfLines={2}>
+        <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs" numberOfLines={2}>
           {diary.teaser}
         </Typo>
       </Pressable>
@@ -65,7 +65,7 @@ export function BackstageTeaser({
       {bonus && (
         <View className="mx-m mb-m flex-row items-center rounded-md bg-surface p-s">
           <Ionicons name="headset-outline" size={20} color={colors['on-canvas-muted']} />
-          <Typo variant="text-s" weight="semibold" className="ml-s flex-1" numberOfLines={2}>
+          <Typo variant="body-s" weight="semibold" className="ml-s flex-1" numberOfLines={2}>
             {bonus.title}
           </Typo>
         </View>

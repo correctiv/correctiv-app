@@ -59,7 +59,7 @@ export default function TagebuchScreen() {
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.notFound)}
           </Typo>
-          <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs text-center">
+          <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs text-center">
             {id ? intl.formatMessage(COPY.unknownId, { id }) : intl.formatMessage(COPY.noId)}
           </Typo>
         </View>
@@ -74,12 +74,12 @@ export default function TagebuchScreen() {
             <Typo variant="headline-l" className="mt-2xs">
               {entry.title}
             </Typo>
-            <Typo variant="text-s" color="grey-500" className="mt-2xs">
+            <Typo variant="body-s" color="grey-500" className="mt-2xs">
               {formatDateShort(entry.date, locale)}
             </Typo>
 
             {entry.body.map((paragraph) => (
-              <Typo key={paragraph.slice(0, 24)} variant="text-article" className="mt-s">
+              <Typo key={paragraph.slice(0, 24)} variant="body-article" className="mt-s">
                 {paragraph}
               </Typo>
             ))}

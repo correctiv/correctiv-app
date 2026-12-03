@@ -59,9 +59,9 @@ import { Tooltip, TooltipContent, TooltipTrigger } from '../../ui/kit/tooltip';
 
 /** The field, whether it is one line or several, and neither of them narrower than its card. */
 const FIELD =
-  'w-full rounded-md border border-stroke bg-canvas px-2xs py-3xs text-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+  'w-full rounded-md border border-stroke bg-canvas px-2xs py-3xs text-body-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
-const NOTE = 'text-s text-on-canvas-muted';
+const NOTE = 'text-body-s text-on-canvas-muted';
 
 /** A compact field shows its count only this close to the bound; the tooltip has it always. */
 const COUNT_SHOWN_AT = 10;
@@ -140,7 +140,7 @@ export function TextSetting({
             {left <= COUNT_SHOWN_AT && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-2xs flex items-center text-s tabular-nums text-on-canvas-muted"
+                className="pointer-events-none absolute inset-y-0 right-2xs flex items-center text-body-s tabular-nums text-on-canvas-muted"
               >
                 {Math.max(0, left)}
               </span>

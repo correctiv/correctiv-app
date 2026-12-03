@@ -54,7 +54,7 @@ export default function FaktenforumScreen() {
       >
         <ContentColumn>
           <Typo variant="headline-l">Faktenforum</Typo>
-          <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs">
+          <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs">
             {intl.formatMessage(COPY.lead)}
           </Typo>
 
@@ -84,7 +84,7 @@ function ClaimRow({ claim }: { claim: Claim }) {
         <Typo variant="headline-xs" className="mt-2xs">
           {intl.formatMessage(COPY.quote, { quote: claim.quote })}
         </Typo>
-        <Typo variant="text-s" color="grey-500" className="mt-2xs">
+        <Typo variant="body-s" color="grey-500" className="mt-2xs">
           {intl.formatMessage(COPY.submitted, {
             shortId: claim.shortId,
             date: formatDateShort(claim.submittedAt, locale),

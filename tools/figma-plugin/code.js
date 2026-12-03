@@ -1046,7 +1046,7 @@ async function draw(spec) {
   resolveScales(spec.screens);
   // The styles too. A text style's `size`, `leading` and `tracking` are numeric
   // positions like any other, and this block was the one place the resolver did not
-  // reach: `size: "@text-m"` would have reached `createTextStyle` as a string, from
+  // reach: `size: "@body-m"` would have reached `createTextStyle` as a string, from
   // outside any page, where nothing else in the document could explain it.
   resolveScales(spec.textStyles);
   const styleCount = await syncTextStyles(spec.textStyles);

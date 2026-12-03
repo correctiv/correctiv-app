@@ -178,7 +178,7 @@ const SHORTCUTS: [string, MessageDescriptor][] = [
   ['Esc', COPY.leaveFull],
 ];
 
-const SECTION = 'text-s font-semibold uppercase tracking-wider text-on-canvas-muted';
+const SECTION = 'text-body-s font-semibold uppercase tracking-wider text-on-canvas-muted';
 
 /**
  * Settings, and the two things that are not settings but belong beside them.
@@ -214,7 +214,7 @@ export function Settings({
         <DialogTitle className="text-headline-s font-semibold">
           {intl.formatMessage(COPY.title)}
         </DialogTitle>
-        <DialogDescription id="settings-lede" className="mt-3xs text-m text-on-canvas-muted">
+        <DialogDescription id="settings-lede" className="mt-3xs text-body-m text-on-canvas-muted">
           {intl.formatMessage(COPY.lede)}
         </DialogDescription>
 
@@ -259,10 +259,10 @@ export function Settings({
                   aria-hidden="true"
                   className="col-start-1 row-start-1 row-span-2 size-[1rem] shrink-0 self-center"
                 />
-                <span className="col-start-2 row-start-1 text-m font-medium">
+                <span className="col-start-2 row-start-1 text-body-m font-medium">
                   {intl.formatMessage(mode.label)}
                 </span>
-                <span className="col-start-2 row-start-2 text-s text-on-canvas-muted">
+                <span className="col-start-2 row-start-2 text-body-s text-on-canvas-muted">
                   {intl.formatMessage(mode.hint)}
                 </span>
               </label>
@@ -321,10 +321,10 @@ export function Settings({
                   aria-hidden="true"
                   className="col-start-1 row-start-1 row-span-2 size-[1rem] shrink-0 self-center"
                 />
-                <span className="col-start-2 row-start-1 text-m font-medium">
+                <span className="col-start-2 row-start-1 text-body-m font-medium">
                   {say(intl, tongue.label)}
                 </span>
-                <span className="col-start-2 row-start-2 text-s text-on-canvas-muted">
+                <span className="col-start-2 row-start-2 text-body-s text-on-canvas-muted">
                   {say(intl, tongue.hint)}
                 </span>
               </label>
@@ -336,11 +336,11 @@ export function Settings({
           <h3 id="s-keys" className={SECTION}>
             {intl.formatMessage(COPY.keyboard)}
           </h3>
-          <dl className="mt-xs space-y-3xs text-m">
+          <dl className="mt-xs space-y-3xs text-body-m">
             {SHORTCUTS.map(([key, what]) => (
               <div key={key} className="flex items-baseline gap-s">
                 <dt className="w-[3rem] shrink-0">
-                  <kbd className="rounded-sm border border-stroke bg-surface px-3xs font-mono text-s">
+                  <kbd className="rounded-sm border border-stroke bg-surface px-3xs font-mono text-body-s">
                     {key}
                   </kbd>
                 </dt>
@@ -360,7 +360,7 @@ export function Settings({
             translator move the link and the date within the sentence: German puts
             the day somewhere else, and a sentence assembled here could not.
           */}
-          <p className="mt-xs text-m leading-relaxed text-on-canvas-muted">
+          <p className="mt-xs text-body-m leading-relaxed text-on-canvas-muted">
             {intl.formatMessage(COPY.buildNote, {
               commit: docsModule.commit.slice(0, 7),
               measured: MEASURED_ON,

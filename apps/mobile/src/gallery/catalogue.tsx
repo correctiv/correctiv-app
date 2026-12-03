@@ -251,7 +251,7 @@ type IdsOf<T extends readonly Folder[]> = {
 /** A visible block, for the components whose own size is zero. */
 const filler = (label: string) => (
   <View className="items-center justify-center bg-accent" style={{ height: 56 }}>
-    <Typo variant="text-s" color="always-light">
+    <Typo variant="body-s" color="always-light">
       {label}
     </Typo>
   </View>
@@ -282,7 +282,7 @@ const LISTED = [
           {
             label: 'color="on-canvas-muted"',
             node: (
-              <Typo variant="text-m" color="on-canvas-muted">
+              <Typo variant="body-m" color="on-canvas-muted">
                 Gedämpfter Text
               </Typo>
             ),
@@ -290,7 +290,7 @@ const LISTED = [
           {
             label: 'color="accent"',
             node: (
-              <Typo variant="text-m" color="accent">
+              <Typo variant="body-m" color="accent">
                 Akzentfarbe
               </Typo>
             ),
@@ -298,7 +298,7 @@ const LISTED = [
           {
             label: 'weight="bold" and family="serif"',
             node: (
-              <Typo variant="text-m" weight="bold" family="serif">
+              <Typo variant="body-m" weight="bold" family="serif">
                 Serif, fett
               </Typo>
             ),
@@ -307,7 +307,7 @@ const LISTED = [
             label: 'color="always-light" on bg-accent',
             node: (
               <View className="bg-accent p-s">
-                <Typo variant="text-m" color="always-light">
+                <Typo variant="body-m" color="always-light">
                   Weiß auf der Markenfarbe, in beiden Schemata
                 </Typo>
               </View>
@@ -357,7 +357,7 @@ const LISTED = [
           label: `tone="${tone}"`,
           node: (
             <Card tone={tone}>
-              <Typo variant="text-m">Inhalt der Karte</Typo>
+              <Typo variant="body-m">Inhalt der Karte</Typo>
             </Card>
           ),
         })),
@@ -394,7 +394,7 @@ const LISTED = [
             label: 'default, tone="outline"',
             node: (
               <SectionCard label="Konto">
-                <Typo variant="text-m">alex.beispiel@example.org</Typo>
+                <Typo variant="body-m">alex.beispiel@example.org</Typo>
               </SectionCard>
             ),
           },
@@ -402,7 +402,7 @@ const LISTED = [
             label: 'tone="surface"',
             node: (
               <SectionCard label="Benachrichtigungen" tone="surface">
-                <Typo variant="text-m">Push-Mitteilungen</Typo>
+                <Typo variant="body-m">Push-Mitteilungen</Typo>
               </SectionCard>
             ),
           },
@@ -416,8 +416,8 @@ const LISTED = [
             label: 'room to spare',
             node: (
               <SplitRow>
-                <Typo variant="text-s">SPOTLIGHT</Typo>
-                <Typo variant="text-s" color="accent">
+                <Typo variant="body-s">SPOTLIGHT</Typo>
+                <Typo variant="body-s" color="accent">
                   Alle Ausgaben
                 </Typo>
               </SplitRow>
@@ -428,8 +428,8 @@ const LISTED = [
             node: (
               <View style={{ width: 150 }}>
                 <SplitRow>
-                  <Typo variant="text-s">Passwort vergessen?</Typo>
-                  <Typo variant="text-s" color="accent">
+                  <Typo variant="body-s">Passwort vergessen?</Typo>
+                  <Typo variant="body-s" color="accent">
                     Mitglied werden
                   </Typo>
                 </SplitRow>
@@ -448,8 +448,8 @@ const LISTED = [
         note: 'The Text under Typo, Button, Badge and Chip: it applies the app text size (ADR 0033). Following the system it is a plain Text; with a size chosen in the settings, it draws at that size in place of the system one.',
         specimens: [
           {
-            label: 'text-m, unstyled otherwise',
-            node: <ScaledText style={typography['text-m']}>ScaledText</ScaledText>,
+            label: 'body-m, unstyled otherwise',
+            node: <ScaledText style={typography['body-m']}>ScaledText</ScaledText>,
           },
         ],
       },
@@ -458,8 +458,8 @@ const LISTED = [
         note: 'The same for a field: the four text fields render this rather than TextInput.',
         specimens: [
           {
-            label: 'text-m, empty',
-            node: <ScaledTextInput placeholder="ScaledTextInput" style={typography['text-m']} />,
+            label: 'body-m, empty',
+            node: <ScaledTextInput placeholder="ScaledTextInput" style={typography['body-m']} />,
           },
         ],
       },
@@ -526,7 +526,7 @@ const LISTED = [
             node: (
               <Screen>
                 <Typo variant="headline-m">Scrollender Inhalt</Typo>
-                <Typo variant="text-m" className="mt-s">
+                <Typo variant="body-m" className="mt-s">
                   Mit der voreingestellten Polsterung px-m.
                 </Typo>
               </Screen>
@@ -582,7 +582,7 @@ const LISTED = [
             ownSurface: true,
             node: (
               <SafeAreaView edges={['top']} className="flex-1 bg-surface">
-                <Typo variant="text-s" className="p-s">
+                <Typo variant="body-s" className="p-s">
                   Inside the safe area
                 </Typo>
               </SafeAreaView>

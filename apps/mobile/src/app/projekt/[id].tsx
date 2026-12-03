@@ -170,7 +170,7 @@ export default function ProjektScreen() {
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.notFound)}
           </Typo>
-          <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs text-center">
+          <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs text-center">
             {id ? intl.formatMessage(COPY.unknownId, { id }) : intl.formatMessage(COPY.noId)}
           </Typo>
         </View>
@@ -193,7 +193,7 @@ function ProjectHead({ project, action }: { project: Project; action: ScreenActi
   return (
     <View>
       <Typo variant="headline-l">{project.name}</Typo>
-      <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs">
+      <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs">
         {project.description}
       </Typo>
 
@@ -222,7 +222,7 @@ function TeaserCard({ project }: { project: Project }) {
   return (
     <Card tone="surface" className="mt-m">
       <Typo variant="headline-xs">{intl.formatMessage(COPY.comingSoon)}</Typo>
-      <Typo variant="text-s" color="on-canvas-muted" className="mt-4xs">
+      <Typo variant="body-s" color="on-canvas-muted" className="mt-4xs">
         {intl.formatMessage(COPY.comingSoonBody, { name: project.name })}
       </Typo>
     </Card>
@@ -291,7 +291,7 @@ function FeedSpinner() {
 function FeedFailed() {
   const intl = useIntl();
   return (
-    <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+    <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
       {intl.formatMessage(COPY.feedFailed)}
     </Typo>
   );
@@ -324,7 +324,7 @@ function FeedFoot({
   if (items === 0 || end === 'unknown') return null;
   if (end === 'end') {
     return (
-      <Typo variant="text-s" color="on-canvas-muted" className="mt-s mb-2xs">
+      <Typo variant="body-s" color="on-canvas-muted" className="mt-s mb-2xs">
         {intl.formatMessage(COPY.endOfFeed)}
       </Typo>
     );

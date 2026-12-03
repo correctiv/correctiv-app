@@ -58,12 +58,12 @@ export default function AtlasScreen() {
             style={{ height: 130 }}
           >
             <Ionicons name="location-outline" size={28} color={colors['grey-500']} />
-            <Typo variant="text-s" color="grey-500" className="mt-2xs">
+            <Typo variant="body-s" color="grey-500" className="mt-2xs">
               {intl.formatMessage(COPY.mapPlaceholder)}
             </Typo>
           </View>
 
-          <Typo variant="text-m" className="mt-s">
+          <Typo variant="body-m" className="mt-s">
             {intl.formatMessage(COPY.stats, {
               reports: atlasStats.totalReports,
               cities: atlasStats.citiesCovered,
@@ -79,12 +79,12 @@ export default function AtlasScreen() {
                 <View className="flex-row items-center py-s">
                   <Ionicons name="location-outline" size={18} color={colors['grey-500']} />
                   <View className="ml-s flex-1">
-                    <Typo variant="text-m">{entry.building}</Typo>
-                    <Typo variant="text-s" color="grey-500" className="mt-4xs">
+                    <Typo variant="body-m">{entry.building}</Typo>
+                    <Typo variant="body-s" color="grey-500" className="mt-4xs">
                       {entry.place} · {entry.year}
                     </Typo>
                   </View>
-                  <Typo variant="text-s" color="grey-500">
+                  <Typo variant="body-s" color="grey-500">
                     {entry.status}
                   </Typo>
                 </View>

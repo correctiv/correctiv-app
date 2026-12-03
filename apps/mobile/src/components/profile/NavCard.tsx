@@ -67,12 +67,12 @@ export function NavCard({
       <Ionicons name={icon} size={20} color={colors['on-canvas-muted']} />
       <View className="ml-s flex-1">
         <View className="flex-row items-center">
-          <Typo variant="text-m" weight="bold">
+          <Typo variant="body-m" weight="bold">
             {title}
           </Typo>
           {club && <Badge label={CLUB} tone="club" className="ml-2xs" />}
         </View>
-        <Typo variant="text-s" color="on-canvas-muted" className="mt-4xs">
+        <Typo variant="body-s" color="on-canvas-muted" className="mt-4xs">
           {subtitle}
         </Typo>
       </View>

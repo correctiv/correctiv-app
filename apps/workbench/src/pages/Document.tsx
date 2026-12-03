@@ -203,7 +203,7 @@ export function Document({ doc }: Props) {
         <article ref={article} className="min-w-0">
           <nav
             aria-label={intl.formatMessage(COPY.breadcrumb)}
-            className="mb-sm max-w-content text-s text-on-canvas-muted"
+            className="mb-sm max-w-content text-body-s text-on-canvas-muted"
           >
             <ol className="flex flex-wrap items-center gap-2xs">
               {/* The section the rail lights, rather than the word "Handbook",
@@ -218,7 +218,7 @@ export function Document({ doc }: Props) {
           </nav>
 
           {doc.retired.length > 0 && (
-            <p className="mb-m flex max-w-content items-center gap-xs text-m text-on-canvas-muted">
+            <p className="mb-m flex max-w-content items-center gap-xs text-body-m text-on-canvas-muted">
               <Badge variant="alt">
                 {intl.formatMessage(COPY.retiredBadge, { count: doc.retired.length })}
               </Badge>
@@ -270,7 +270,7 @@ export function Document({ doc }: Props) {
 
           {record && <Neighbours route={doc.route} />}
 
-          <footer className="mt-xl max-w-content border-t border-stroke pt-sm text-m text-on-canvas-muted">
+          <footer className="mt-xl max-w-content border-t border-stroke pt-sm text-body-m text-on-canvas-muted">
             {/* Two sentences, because there are two kinds of document and the
                 difference is the whole point of the one that is generated: every
                 other page here offers its file as the place to edit, and this one
@@ -329,7 +329,7 @@ function Neighbour({ doc, where }: { doc: RenderedDoc; where: 'before' | 'after'
         after && 'sm:col-start-2 sm:text-right',
       )}
     >
-      <span className="text-s text-on-canvas-muted">
+      <span className="text-body-s text-on-canvas-muted">
         {/* The separator is inside the message, because which side of it the
             record's name goes is a question about the language and not about
             this card. `doc.nav` is the repository's own short name for it. */}
@@ -337,7 +337,7 @@ function Neighbour({ doc, where }: { doc: RenderedDoc; where: 'before' | 'after'
       </span>
       {/* The record's own h1, minus the prefix its number already carries. The
           number alone says which record; the title says whether you want it. */}
-      <span className="mt-4xs text-m font-medium leading-snug text-on-canvas">
+      <span className="mt-4xs text-body-m font-medium leading-snug text-on-canvas">
         {doc.title.replace(/^ADR\s*0\d{3}\s*[—–-]\s*/, '')}
       </span>
     </a>

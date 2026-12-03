@@ -41,7 +41,7 @@ const COPY = defineMessages({
 
 /** The keycap inside `shell.boundary.lead`, at module scope so it is one component. */
 const kbd = (chunks: ReactNode[]) => (
-  <kbd className="rounded-sm border border-stroke px-3xs font-mono text-s">{chunks}</kbd>
+  <kbd className="rounded-sm border border-stroke px-3xs font-mono text-body-s">{chunks}</kbd>
 );
 
 /**
@@ -139,11 +139,11 @@ function Failed({
   return (
     <div data-view-failed={route} className="px-m py-2xl lg:px-ml">
       <h1 className="text-headline-l font-semibold">{intl.formatMessage(COPY.heading)}</h1>
-      <p className="mt-s max-w-content text-m leading-relaxed text-on-canvas-muted">
+      <p className="mt-s max-w-content text-body-m leading-relaxed text-on-canvas-muted">
         {intl.formatMessage(COPY.lead, { kbd })}
       </p>
       {/* The error itself is the browser's or a library's, and is never translated. */}
-      <pre className="mt-m max-w-content overflow-x-auto rounded-md border border-stroke bg-surface p-sm text-s">
+      <pre className="mt-m max-w-content overflow-x-auto rounded-md border border-stroke bg-surface p-sm text-body-s">
         {message}
       </pre>
       <Button variant="outline" className="mt-m" onClick={onRetry}>

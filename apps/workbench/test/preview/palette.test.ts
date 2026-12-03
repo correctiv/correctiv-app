@@ -412,7 +412,9 @@ describe('the marks and the verbs they carry', () => {
     // One line for the name, two RESERVED for the sentence, and the mark as a chip rather
     // than a paragraph — the third of those was the height fault: a card with a feature mark
     // was half again as tall as its neighbours because the mark printed two or three lines.
-    expect(PALETTE).toMatch(/className="min-w-0 truncate text-m font-semibold text-on-canvas"/);
+    expect(PALETTE).toMatch(
+      /className="min-w-0 truncate text-body-m font-semibold text-on-canvas"/,
+    );
     // `min-h-[2lh]` and not only the clamp: `line-clamp-2` holds the long sentences to two
     // and lets the short ones stand at one, which measured as rows of 318px beside rows of
     // 337px in the same grid. Reserving both lines is what makes the rows equal by

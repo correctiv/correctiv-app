@@ -87,7 +87,7 @@ export function ScreenHeaderBar({ onBack, backLabel, children }: ScreenHeaderBar
         >
           <Ionicons name="chevron-back" size={20} color={colors['on-canvas']} />
           {!children && (
-            <Typo variant="text-m" weight="semibold" className="ml-4xs">
+            <Typo variant="body-m" weight="semibold" className="ml-4xs">
               {label}
             </Typo>
           )}

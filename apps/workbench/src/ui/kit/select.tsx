@@ -82,7 +82,7 @@ export function Select({
         title={current?.label}
         className={cn(
           'inline-flex h-[1.75rem] min-w-0 items-center justify-between gap-2xs rounded-md border border-stroke bg-canvas px-2xs',
-          'text-left text-s font-normal text-on-canvas',
+          'text-left text-body-s font-normal text-on-canvas',
           'hover:border-stroke-strong data-[state=open]:border-stroke-strong',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
           'disabled:cursor-default disabled:opacity-60',
@@ -136,7 +136,7 @@ export function Select({
                 textValue={option.label}
                 className={cn(
                   'relative flex cursor-pointer select-none items-start rounded-sm py-3xs pr-l pl-xs',
-                  'text-s leading-snug text-on-canvas outline-none',
+                  'text-body-s leading-snug text-on-canvas outline-none',
                   'data-[highlighted]:bg-surface data-[state=checked]:font-medium',
                   'data-[disabled]:cursor-default data-[disabled]:text-on-canvas-muted',
                 )}

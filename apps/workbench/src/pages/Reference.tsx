@@ -183,7 +183,7 @@ export function Reference() {
           <h1 className="text-headline-xl font-bold leading-tight tracking-tight">
             {intl.formatMessage(COPY.title)}
           </h1>
-          <p className="mt-xs max-w-content text-m leading-relaxed text-on-canvas-muted">
+          <p className="mt-xs max-w-content text-body-m leading-relaxed text-on-canvas-muted">
             {/* `intl.formatMessage` and never `<FormattedMessage>`: that component
                 reads react-intl's own context, which the app's provider shadows
                 inside an `AppHost`. `test/i18n.test.ts` fails on one, and
@@ -195,7 +195,7 @@ export function Reference() {
           </p>
 
           {modules.length === 0 && (
-            <p className="py-2xl text-center text-m text-on-canvas-muted">
+            <p className="py-2xl text-center text-body-m text-on-canvas-muted">
               {intl.formatMessage(COPY.empty)}
             </p>
           )}
@@ -211,7 +211,7 @@ export function Reference() {
               >
                 {module.subpath}
               </h2>
-              <p className="mt-3xs break-words font-mono text-s text-on-canvas-muted">
+              <p className="mt-3xs break-words font-mono text-body-s text-on-canvas-muted">
                 {`import … from '${PACKAGE}/${module.subpath}'`}
               </p>
               {/* A doc comment rendered by `marked` at build time, unsanitised.
@@ -249,11 +249,11 @@ function Symbol({ module, symbol }: { module: ApiModule; symbol: ApiSymbol }) {
       id={symbolId(module.subpath, symbol.name)}
       summary={
         <>
-          <span className="hidden w-[4.5rem] shrink-0 font-mono text-s text-on-canvas-muted sm:block">
+          <span className="hidden w-[4.5rem] shrink-0 font-mono text-body-s text-on-canvas-muted sm:block">
             {symbol.kind}
           </span>
-          <span className="shrink-0 font-mono text-m font-semibold">{symbol.name}</span>
-          <span className="min-w-0 flex-1 truncate text-s text-on-canvas-muted">
+          <span className="shrink-0 font-mono text-body-m font-semibold">{symbol.name}</span>
+          <span className="min-w-0 flex-1 truncate text-body-s text-on-canvas-muted">
             {/* The symbol's OWN prose, out of the core's source through TypeDoc. It
                 is a comment a developer wrote and stays English (ADR 0052 §1); what
                 stands in for a missing one is this site's sentence and does not. */}
@@ -263,7 +263,7 @@ function Symbol({ module, symbol }: { module: ApiModule; symbol: ApiSymbol }) {
       }
     >
       {symbol.signature && (
-        <p className="whitespace-pre-wrap break-words font-mono text-s">{symbol.signature}</p>
+        <p className="whitespace-pre-wrap break-words font-mono text-body-s">{symbol.signature}</p>
       )}
       {symbol.doc && (
         <div

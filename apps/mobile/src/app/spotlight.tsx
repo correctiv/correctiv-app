@@ -52,12 +52,12 @@ export default function SpotlightScreen() {
       >
         <ContentColumn>
           <Typo variant="headline-l">Spotlight</Typo>
-          <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs">
+          <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs">
             {intl.formatMessage(COPY.lead)}
           </Typo>
 
           {status === 'offline' && (
-            <Typo variant="text-s" color="grey-500" className="mt-2xs">
+            <Typo variant="body-s" color="grey-500" className="mt-2xs">
               {intl.formatMessage(COPY.offlineArchive)}
             </Typo>
           )}
@@ -90,14 +90,14 @@ function IssueBlock({ issue }: { issue: SpotlightIssue }) {
         accessibilityLabel={issue.subject}
         className="pt-m active:opacity-70"
       >
-        <Typo variant="text-s" weight="bold" color="accent">
+        <Typo variant="body-s" weight="bold" color="accent">
           {formatDateWeekday(issue.date, locale)}
         </Typo>
         <Typo variant="headline-xs" className="mt-4xs">
           {issue.subject}
         </Typo>
         {issue.teaser ? (
-          <Typo variant="text-m" color="on-canvas-muted" className="mt-4xs">
+          <Typo variant="body-m" color="on-canvas-muted" className="mt-4xs">
             {issue.teaser}
           </Typo>
         ) : null}

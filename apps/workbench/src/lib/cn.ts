@@ -9,14 +9,14 @@ import { extendTailwindMerge } from 'tailwind-merge';
 
 /**
  * The scale keys this theme adds to Tailwind's, as the suffix a class carries:
- * `xs` for `p-xs`, `article` for `text-article`.
+ * `xs` for `p-xs`, `body-s` for `text-body-s`.
  *
  * `tailwind-merge` merges against Tailwind's OWN scale and against nothing else,
  * and a class whose key it does not know lands in no conflict group at all. So it
  * cannot displace anything and nothing can displace it, and the winner of a pair
  * like `px-xs` and `p-0` is whatever order Tailwind emitted the two CSS rules in.
  * Issue #249 is one shape of this and `ui/kit/segmented.tsx` carried the second:
- * a `text-*` class it does not know it takes for a COLOUR, so `text-s` vanished
+ * a `text-*` class it does not know it takes for a COLOUR, so `text-body-s` vanished
  * before `text-on-canvas-muted` without a word, and an icon segment's `p-0` lost
  * to the `px-xs py-3xs` beside it. Both were written correctly in the source; the
  * merge is what took them out.
@@ -38,16 +38,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
  * `cn('rounded-full', 'rounded-sm')` displaces without being told. See the note
  * on `RADII` below.
  */
-export const TEXT_SIZES: readonly string[] = Object.keys(fontSizePx).map((key) =>
-  /*
-   * The token carries its own prefix for the five body sizes (`text-s` in the
-   * theme, so `text-text-s` never happens) and not for the six headline ones,
-   * which the generator flattens into the same `--text-*` namespace. `text-`
-   * therefore goes wherever it is there, and `text-headline-m` is a size the
-   * merge knows, not a colour it lost.
-   */
-  key.replace(/^text-/, ''),
-);
+export const TEXT_SIZES: readonly string[] = Object.keys(fontSizePx);
 
 /** `--spacing-4xs … --spacing-4xl`, the thirteen steps. */
 export const SPACING_SCALE: readonly string[] = Object.keys(spacingPx);
@@ -83,8 +74,8 @@ export const CONTAINER_WIDTHS: readonly string[] = ['content', 'wide'];
 
 /*
  * And a size does not take a leading out. `tailwind-merge` assumes it does, because
- * Tailwind's own `text-sm` sets a line height too, so `leading-relaxed text-s` would have
- * lost its leading. This theme declares no `--text-X--line-height`, so `text-s` compiles to
+ * Tailwind's own `text-sm` sets a line height too, so `leading-relaxed text-body-s` would have
+ * lost its leading. This theme declares no `--text-X--line-height`, so `text-body-s` compiles to
  * a font size and nothing else, and the workbench uses none of Tailwind's own sizes.
  */
 const merge = extendTailwindMerge({

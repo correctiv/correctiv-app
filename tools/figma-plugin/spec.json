@@ -73,7 +73,7 @@
               "children": [
                 {
                   "t": "frame",
-                  "name": "text-article",
+                  "name": "body-article",
                   "dir": "V",
                   "w": "hug",
                   "gap": 2,
@@ -86,11 +86,11 @@
                       "leading": 150,
                       "tracking": 1.43,
                       "color": "@color-grey-500",
-                      "chars": "text-article"
+                      "chars": "body-article"
                     },
                     {
                       "t": "text",
-                      "style": "text-article",
+                      "style": "body-article",
                       "font": "serif",
                       "weight": "regular",
                       "size": 15.5,
@@ -103,7 +103,7 @@
                 },
                 {
                   "t": "frame",
-                  "name": "text-s",
+                  "name": "body-s",
                   "dir": "V",
                   "w": "hug",
                   "gap": 2,
@@ -116,11 +116,11 @@
                       "leading": 150,
                       "tracking": 1.43,
                       "color": "@color-grey-500",
-                      "chars": "text-s"
+                      "chars": "body-s"
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "font": "sans",
                       "weight": "regular",
                       "size": 14,
@@ -133,7 +133,7 @@
                 },
                 {
                   "t": "frame",
-                  "name": "text-m",
+                  "name": "body-m",
                   "dir": "V",
                   "w": "hug",
                   "gap": 2,
@@ -146,11 +146,11 @@
                       "leading": 150,
                       "tracking": 1.43,
                       "color": "@color-grey-500",
-                      "chars": "text-m"
+                      "chars": "body-m"
                     },
                     {
                       "t": "text",
-                      "style": "text-m",
+                      "style": "body-m",
                       "font": "sans",
                       "weight": "regular",
                       "size": 15,
@@ -163,7 +163,7 @@
                 },
                 {
                   "t": "frame",
-                  "name": "text-l",
+                  "name": "body-l",
                   "dir": "V",
                   "w": "hug",
                   "gap": 2,
@@ -176,11 +176,11 @@
                       "leading": 150,
                       "tracking": 1.43,
                       "color": "@color-grey-500",
-                      "chars": "text-l"
+                      "chars": "body-l"
                     },
                     {
                       "t": "text",
-                      "style": "text-l",
+                      "style": "body-l",
                       "font": "sans",
                       "weight": "regular",
                       "size": 18.5,
@@ -403,7 +403,7 @@
                 },
                 {
                   "t": "frame",
-                  "name": "text-m/bold",
+                  "name": "body-m/bold",
                   "dir": "V",
                   "w": "hug",
                   "gap": 2,
@@ -416,11 +416,11 @@
                       "leading": 150,
                       "tracking": 1.43,
                       "color": "@color-grey-500",
-                      "chars": "text-m/bold"
+                      "chars": "body-m/bold"
                     },
                     {
                       "t": "text",
-                      "style": "text-m/bold",
+                      "style": "body-m/bold",
                       "font": "sans",
                       "weight": "bold",
                       "size": 15,
@@ -433,7 +433,7 @@
                 },
                 {
                   "t": "frame",
-                  "name": "text-m/semibold",
+                  "name": "body-m/semibold",
                   "dir": "V",
                   "w": "hug",
                   "gap": 2,
@@ -446,11 +446,11 @@
                       "leading": 150,
                       "tracking": 1.43,
                       "color": "@color-grey-500",
-                      "chars": "text-m/semibold"
+                      "chars": "body-m/semibold"
                     },
                     {
                       "t": "text",
-                      "style": "text-m/semibold",
+                      "style": "body-m/semibold",
                       "font": "sans",
                       "weight": "semibold",
                       "size": 15,
@@ -463,7 +463,7 @@
                 },
                 {
                   "t": "frame",
-                  "name": "text-s/bold",
+                  "name": "body-s/bold",
                   "dir": "V",
                   "w": "hug",
                   "gap": 2,
@@ -476,11 +476,11 @@
                       "leading": 150,
                       "tracking": 1.43,
                       "color": "@color-grey-500",
-                      "chars": "text-s/bold"
+                      "chars": "body-s/bold"
                     },
                     {
                       "t": "text",
-                      "style": "text-s/bold",
+                      "style": "body-s/bold",
                       "font": "sans",
                       "weight": "bold",
                       "size": 14,
@@ -493,7 +493,7 @@
                 },
                 {
                   "t": "frame",
-                  "name": "text-s/semibold",
+                  "name": "body-s/semibold",
                   "dir": "V",
                   "w": "hug",
                   "gap": 2,
@@ -506,11 +506,11 @@
                       "leading": 150,
                       "tracking": 1.43,
                       "color": "@color-grey-500",
-                      "chars": "text-s/semibold"
+                      "chars": "body-s/semibold"
                     },
                     {
                       "t": "text",
-                      "style": "text-s/semibold",
+                      "style": "body-s/semibold",
                       "font": "sans",
                       "weight": "semibold",
                       "size": 14,
@@ -839,7 +839,7 @@
                   "children": [
                     {
                       "t": "text",
-                      "style": "text-s/semibold",
+                      "style": "body-s/semibold",
                       "font": "sans",
                       "weight": "semibold",
                       "size": 14,
@@ -867,7 +867,7 @@
                   "children": [
                     {
                       "t": "text",
-                      "style": "text-s/semibold",
+                      "style": "body-s/semibold",
                       "font": "sans",
                       "weight": "semibold",
                       "size": 14,
@@ -917,7 +917,7 @@
                       "children": [
                         {
                           "t": "text",
-                          "style": "text-s",
+                          "style": "body-s",
                           "font": "sans",
                           "weight": "regular",
                           "size": 14,
@@ -959,7 +959,7 @@
                       "children": [
                         {
                           "t": "text",
-                          "style": "text-s",
+                          "style": "body-s",
                           "font": "sans",
                           "weight": "regular",
                           "size": 14,
@@ -1060,7 +1060,7 @@
                   "children": [
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "font": "sans",
                       "weight": "regular",
                       "size": 14,
@@ -1112,7 +1112,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-m",
+                      "style": "body-m",
                       "font": "sans",
                       "weight": "regular",
                       "size": 15,
@@ -1192,7 +1192,7 @@
                       "children": [
                         {
                           "t": "text",
-                          "style": "text-m/bold",
+                          "style": "body-m/bold",
                           "font": "sans",
                           "weight": "bold",
                           "size": 15,
@@ -1215,7 +1215,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "font": "sans",
                       "weight": "regular",
                       "size": 14,
@@ -1281,7 +1281,7 @@
                       "children": [
                         {
                           "t": "text",
-                          "style": "text-m",
+                          "style": "body-m",
                           "font": "sans",
                           "weight": "regular",
                           "size": 15,
@@ -1300,7 +1300,7 @@
                           "children": [
                             {
                               "t": "text",
-                              "style": "text-s",
+                              "style": "body-s",
                               "font": "sans",
                               "weight": "regular",
                               "size": 14,
@@ -1364,7 +1364,7 @@
                       "children": [
                         {
                           "t": "text",
-                          "style": "text-m",
+                          "style": "body-m",
                           "font": "sans",
                           "weight": "regular",
                           "size": 15,
@@ -1383,7 +1383,7 @@
                           "children": [
                             {
                               "t": "text",
-                              "style": "text-s",
+                              "style": "body-s",
                               "font": "sans",
                               "weight": "regular",
                               "size": 14,
@@ -1467,7 +1467,7 @@
                   "children": [
                     {
                       "t": "text",
-                      "style": "text-m/bold",
+                      "style": "body-m/bold",
                       "font": "sans",
                       "weight": "bold",
                       "size": 15,
@@ -1479,7 +1479,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "font": "sans",
                       "weight": "regular",
                       "size": 14,
@@ -1694,7 +1694,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-s",
+                  "style": "body-s",
                   "font": "sans",
                   "weight": "regular",
                   "size": 14,
@@ -1913,7 +1913,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-m",
+                  "style": "body-m",
                   "chars": "Zehntausende Wohnungen, wenige Eigentümer. Eine Recherche über Konzerne, Briefkastenfirmen und die Frage, wer eine Stadt eigentlich besitzt.",
                   "w": "fill",
                   "size": 15,
@@ -1926,7 +1926,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-s",
+                  "style": "body-s",
                   "chars": "Alex Beispiel · 12. August · 9 Min. Lesezeit",
                   "w": "fill",
                   "size": 14,
@@ -2010,7 +2010,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-m",
+                  "style": "body-m",
                   "chars": "Der Fallback-Pfad liefert nur Titel, Teaser und Datum.",
                   "w": "fill",
                   "size": 15,
@@ -2023,7 +2023,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-s",
+                  "style": "body-s",
                   "chars": "3. August",
                   "w": "fill",
                   "size": 14,
@@ -2249,7 +2249,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-s",
+                          "style": "body-s",
                           "chars": "24/7 aus Bottrop · Tippen zum Hören",
                           "w": "fill",
                           "size": 14,
@@ -2331,7 +2331,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-m",
+                      "style": "body-m",
                       "chars": "Ein anonymer Hinweis, ein Aktenordner und eine Adresse in der Bundesstadt. Wie wir den Verbindungen der Fonds nachgegangen sind.",
                       "w": "fill",
                       "size": 15,
@@ -2450,7 +2450,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-m",
+                      "style": "body-m",
                       "chars": "Steigende Mieten, anonyme Eigentümer: Helfen Sie uns aufzudecken, wem die Häuser in Ihrer Nachbarschaft gehören.",
                       "w": "fill",
                       "size": 15,
@@ -2482,7 +2482,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-s",
+                          "style": "body-s",
                           "chars": "1.857 Beiträge bisher",
                           "w": 126,
                           "size": 14,
@@ -2568,7 +2568,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-m",
+                      "style": "body-m",
                       "chars": "CORRECTIV verändert sich, und Sie gestalten mit. Was sollen wir recherchieren, welche Formate fehlen Ihnen?",
                       "w": "fill",
                       "size": 15,
@@ -2600,7 +2600,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-s",
+                          "style": "body-s",
                           "chars": "2.143 Teilnahmen bisher",
                           "w": 147,
                           "size": 14,
@@ -2673,7 +2673,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-m",
+                  "style": "body-m",
                   "chars": "Recherchen, Faktenchecks, Projekte …",
                   "w": 246,
                   "size": 15,
@@ -2737,7 +2737,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-s",
+                          "style": "body-s",
                           "chars": "Salon5 · Podcast-Serie",
                           "w": "fill",
                           "size": 14,
@@ -2812,7 +2812,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-s",
+                          "style": "body-s",
                           "chars": "CrowdNewsroom · Aufruf",
                           "w": "fill",
                           "size": 14,
@@ -2887,7 +2887,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-s",
+                          "style": "body-s",
                           "chars": "Backstage · Recherchetagebuch",
                           "w": "fill",
                           "size": 14,
@@ -2962,7 +2962,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-s",
+                          "style": "body-s",
                           "chars": "CORRECTIV Verlag · Buch",
                           "w": "fill",
                           "size": 14,
@@ -3031,7 +3031,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "Salon5 · Podcast-Serie",
                       "w": "fill",
                       "size": 14,
@@ -3148,7 +3148,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "24/7 aus Bottrop",
                       "w": "fill",
                       "size": 14,
@@ -3265,7 +3265,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "Sondersendung aus Bottrop",
                       "w": "fill",
                       "size": 14,
@@ -3389,7 +3389,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "28. August",
                       "w": "fill",
                       "size": 14,
@@ -3450,7 +3450,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-s",
+                  "style": "body-s",
                   "chars": "CORRECTIV",
                   "w": "fill",
                   "size": 14,
@@ -3526,7 +3526,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "12. August · 8 Min",
                       "w": "fill",
                       "size": 14,
@@ -3604,7 +3604,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "3. August · 22 Min",
                       "w": "fill",
                       "size": 14,
@@ -3669,7 +3669,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "Eine Antwort.",
                       "w": "fill",
                       "size": 14,
@@ -3716,7 +3716,7 @@
                             },
                             {
                               "t": "text",
-                              "style": "text-m",
+                              "style": "body-m",
                               "chars": "Täglich",
                               "w": 261,
                               "size": 15,
@@ -3759,7 +3759,7 @@
                             },
                             {
                               "t": "text",
-                              "style": "text-m",
+                              "style": "body-m",
                               "chars": "Wöchentlich",
                               "w": 261,
                               "size": 15,
@@ -3802,7 +3802,7 @@
                             },
                             {
                               "t": "text",
-                              "style": "text-m",
+                              "style": "body-m",
                               "chars": "Seltener",
                               "w": 261,
                               "size": 15,
@@ -3837,7 +3837,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "Mehrere Antworten möglich.",
                       "w": "fill",
                       "size": 14,
@@ -3884,7 +3884,7 @@
                             },
                             {
                               "t": "text",
-                              "style": "text-m",
+                              "style": "body-m",
                               "chars": "Klima",
                               "w": 261,
                               "size": 15,
@@ -3927,7 +3927,7 @@
                             },
                             {
                               "t": "text",
-                              "style": "text-m",
+                              "style": "body-m",
                               "chars": "Lokal",
                               "w": 261,
                               "size": 15,
@@ -3970,7 +3970,7 @@
                             },
                             {
                               "t": "text",
-                              "style": "text-m",
+                              "style": "body-m",
                               "chars": "Faktenchecks",
                               "w": 261,
                               "size": 15,
@@ -4044,7 +4044,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "So genau, wie Sie möchten.",
                       "w": "fill",
                       "size": 14,
@@ -4057,7 +4057,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-m",
+                      "style": "body-m",
                       "chars": "Mehr Lokales.",
                       "w": "fill",
                       "size": 15,
@@ -4088,7 +4088,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "PDF oder Foto.",
                       "w": "fill",
                       "size": 14,
@@ -4129,7 +4129,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-s",
+                          "style": "body-s",
                           "chars": "Foto oder Dokument auswählen (simuliert)",
                           "w": 261,
                           "size": 14,
@@ -4221,7 +4221,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-m",
+                      "style": "body-m",
                       "chars": "Sie lesen jetzt, drei Tage vor allen anderen.",
                       "w": "fill",
                       "size": 15,
@@ -4326,7 +4326,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-m",
+                      "style": "body-m",
                       "chars": "Sie lesen jetzt, drei Tage vor allen anderen.",
                       "w": "fill",
                       "size": 15,
@@ -4384,7 +4384,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-m",
+                  "style": "body-m",
                   "chars": "CORRECTIV ist gemeinnützig. Ihr Beitrag finanziert die Recherchen, die hier stehen.",
                   "w": "fill",
                   "size": 15,
@@ -4602,7 +4602,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "Steigende Mieten, anonyme Eigentümer: Helfen Sie uns aufzudecken, wem die Häuser in Ihrer Nachbarschaft gehören.",
                       "w": 269,
                       "size": 14,
@@ -4637,7 +4637,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "1.857 Beiträge",
                       "w": 269,
                       "size": 14,
@@ -4723,7 +4723,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "CORRECTIV verändert sich, und Sie gestalten mit. Was sollen wir recherchieren, welche Formate fehlen Ihnen?",
                       "w": 269,
                       "size": 14,
@@ -4758,7 +4758,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "2.143 Teilnahmen",
                       "w": 269,
                       "size": 14,
@@ -4942,7 +4942,7 @@
                   "children": [
                     {
                       "t": "text",
-                      "style": "text-m",
+                      "style": "body-m",
                       "chars": "alex.beispiel@example.org",
                       "w": 269,
                       "size": 15,
@@ -4989,7 +4989,7 @@
                   "children": [
                     {
                       "t": "text",
-                      "style": "text-m",
+                      "style": "body-m",
                       "chars": "Push-Mitteilungen",
                       "w": "fill",
                       "size": 15,
@@ -5038,7 +5038,7 @@
                   "children": [
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "Alex Beispiel",
                       "w": 76,
                       "size": 14,
@@ -5047,7 +5047,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "· 12. August 2026",
                       "w": 104,
                       "size": 14,
@@ -5096,7 +5096,7 @@
                   "children": [
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "3. August 2026",
                       "w": 87,
                       "size": 14,
@@ -5340,7 +5340,7 @@
                     },
                     {
                       "t": "text",
-                      "style": "text-s",
+                      "style": "body-s",
                       "chars": "Donnerstag, 10. September 2026",
                       "w": 195,
                       "size": 14,
@@ -5454,7 +5454,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-m",
+                          "style": "body-m",
                           "chars": "Hilfe, ein Brillenträger!",
                           "w": 167,
                           "size": 15,
@@ -5506,7 +5506,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-m",
+                          "style": "body-m",
                           "chars": "Wehren sich jetzt die Bürokraten?",
                           "w": 174,
                           "size": 15,
@@ -5558,7 +5558,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-m",
+                          "style": "body-m",
                           "chars": "Jetzt amtlich: Deutschland wird dümmer",
                           "w": 174,
                           "size": 15,
@@ -14692,11 +14692,11 @@
     "radius-xs": 1,
     "radius-sm": 2,
     "radius-md": 5,
-    "text-article": 15.5,
-    "text-s": 14,
-    "text-m": 15,
+    "body-article": 15.5,
+    "body-s": 14,
+    "body-m": 15,
     "text-button": 16,
-    "text-l": 18.5,
+    "body-l": 18.5,
     "text-headline-xs": 17,
     "text-headline-s": 17,
     "text-headline-m": 19,
@@ -14847,7 +14847,7 @@
   "focus": "Screens, nach Screenshots",
   "textStyles": [
     {
-      "name": "text-article",
+      "name": "body-article",
       "font": "serif",
       "weight": "regular",
       "size": 15.5,
@@ -14855,7 +14855,7 @@
       "tracking": 1.29
     },
     {
-      "name": "text-s",
+      "name": "body-s",
       "font": "sans",
       "weight": "regular",
       "size": 14,
@@ -14863,7 +14863,7 @@
       "tracking": 1.43
     },
     {
-      "name": "text-m",
+      "name": "body-m",
       "font": "sans",
       "weight": "regular",
       "size": 15,
@@ -14871,7 +14871,7 @@
       "tracking": 0.67
     },
     {
-      "name": "text-l",
+      "name": "body-l",
       "font": "sans",
       "weight": "regular",
       "size": 18.5,
@@ -14935,7 +14935,7 @@
       "tracking": 1.25
     },
     {
-      "name": "text-m/bold",
+      "name": "body-m/bold",
       "font": "sans",
       "weight": "bold",
       "size": 15,
@@ -14943,7 +14943,7 @@
       "tracking": 0.67
     },
     {
-      "name": "text-m/semibold",
+      "name": "body-m/semibold",
       "font": "sans",
       "weight": "semibold",
       "size": 15,
@@ -14951,7 +14951,7 @@
       "tracking": 0.67
     },
     {
-      "name": "text-s/bold",
+      "name": "body-s/bold",
       "font": "sans",
       "weight": "bold",
       "size": 14,
@@ -14959,7 +14959,7 @@
       "tracking": 1.43
     },
     {
-      "name": "text-s/semibold",
+      "name": "body-s/semibold",
       "font": "sans",
       "weight": "semibold",
       "size": 14,

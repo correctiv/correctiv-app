@@ -197,6 +197,8 @@ export class DrawnBoundary extends Component<
 function Failed({ message }: { message: string }) {
   const intl = useWorkbenchIntl();
   return (
-    <p className="text-s text-on-canvas-muted">{intl.formatMessage(COPY.failed, { message })}</p>
+    <p className="text-body-s text-on-canvas-muted">
+      {intl.formatMessage(COPY.failed, { message })}
+    </p>
   );
 }

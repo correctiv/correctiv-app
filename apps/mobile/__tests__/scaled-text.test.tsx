@@ -29,7 +29,7 @@ beforeEach(() => {
   });
 });
 
-const base = typography['text-m'];
+const base = typography['body-m'];
 
 function drawn(element: React.ReactElement, host: typeof Text | typeof TextInput) {
   const node = render(element).root.findByType(host);
@@ -41,7 +41,7 @@ function drawn(element: React.ReactElement, host: typeof Text | typeof TextInput
 
 describe('the app text size, where it is applied', () => {
   it('leaves the platform to scale while it follows the system', () => {
-    const { allowFontScaling, style } = drawn(<Typo variant="text-m">Probe</Typo>, Text);
+    const { allowFontScaling, style } = drawn(<Typo variant="body-m">Probe</Typo>, Text);
     expect(allowFontScaling).toBe(true);
     expect(style.fontSize).toBe(base.fontSize);
     expect(style.lineHeight).toBe(base.lineHeight);
@@ -51,7 +51,7 @@ describe('the app text size, where it is applied', () => {
     act(() => {
       coreActions.settings.setTextSize(1.15);
     });
-    const { allowFontScaling, style } = drawn(<Typo variant="text-m">Probe</Typo>, Text);
+    const { allowFontScaling, style } = drawn(<Typo variant="body-m">Probe</Typo>, Text);
     expect(allowFontScaling).toBe(false);
     expect(style.fontSize).toBeCloseTo(Number(base.fontSize) * 1.15);
     expect(style.lineHeight).toBeCloseTo(Number(base.lineHeight) * 1.15);
@@ -62,7 +62,7 @@ describe('the app text size, where it is applied', () => {
       coreActions.settings.setTextSize(0.9);
     });
     const { allowFontScaling, style } = drawn(
-      <ScaledTextInput value="" style={[typography['text-m'], { color: 'red' }]} />,
+      <ScaledTextInput value="" style={[typography['body-m'], { color: 'red' }]} />,
       TextInput,
     );
     expect(allowFontScaling).toBe(false);
@@ -95,7 +95,7 @@ describe('the app text size, where it is applied', () => {
     let commits = 0;
     render(
       <Profiler id="probe" onRender={() => (commits += 1)}>
-        <Typo variant="text-m">Probe</Typo>
+        <Typo variant="body-m">Probe</Typo>
       </Profiler>,
     );
     const mounted = commits;

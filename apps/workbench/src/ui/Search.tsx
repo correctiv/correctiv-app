@@ -226,10 +226,10 @@ export function Search({ open, onClose }: Props) {
       <Command.Input
         autoFocus
         placeholder={intl.formatMessage(COPY.placeholder)}
-        className="w-full border-b border-stroke bg-transparent px-sm py-s text-m text-on-canvas outline-none placeholder:text-on-canvas-muted"
+        className="w-full border-b border-stroke bg-transparent px-sm py-s text-body-m text-on-canvas outline-none placeholder:text-on-canvas-muted"
       />
       <Command.List className="max-h-[min(24rem,60vh)] overflow-y-auto p-xs">
-        <Command.Empty className="px-s py-m text-center text-m text-on-canvas-muted">
+        <Command.Empty className="px-s py-m text-center text-body-m text-on-canvas-muted">
           {intl.formatMessage(COPY.empty)}
         </Command.Empty>
 
@@ -239,21 +239,21 @@ export function Search({ open, onClose }: Props) {
             <Command.Group
               key={group}
               heading={intl.formatMessage(GROUP_LABELS[group])}
-              className="[&_[cmdk-group-heading]]:px-xs [&_[cmdk-group-heading]]:py-2xs [&_[cmdk-group-heading]]:text-s [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-on-canvas-muted"
+              className="[&_[cmdk-group-heading]]:px-xs [&_[cmdk-group-heading]]:py-2xs [&_[cmdk-group-heading]]:text-body-s [&_[cmdk-group-heading]]:font-semibold [&_[cmdk-group-heading]]:uppercase [&_[cmdk-group-heading]]:tracking-wider [&_[cmdk-group-heading]]:text-on-canvas-muted"
             >
               {entries.map((entry) => (
                 <Command.Item
                   key={entry.route}
                   value={`${entry.title} ${entry.kind} ${entry.hint}`}
                   onSelect={() => go(entry.route, onClose)}
-                  className="flex cursor-pointer items-center gap-xs rounded-md px-xs py-2xs text-m text-on-canvas data-[selected=true]:bg-surface"
+                  className="flex cursor-pointer items-center gap-xs rounded-md px-xs py-2xs text-body-m text-on-canvas data-[selected=true]:bg-surface"
                 >
                   <Icon
                     aria-hidden="true"
                     className="size-[0.875rem] shrink-0 text-on-canvas-muted"
                   />
                   <span className="truncate font-medium">{entry.title}</span>
-                  <span className="ml-auto truncate pl-s font-mono text-s text-on-canvas-muted">
+                  <span className="ml-auto truncate pl-s font-mono text-body-s text-on-canvas-muted">
                     {entry.kind}
                   </span>
                 </Command.Item>

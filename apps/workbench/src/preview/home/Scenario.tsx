@@ -158,7 +158,7 @@ export function useScenario(
   };
 }
 
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
 
 /**
  * The list, what the open scenario shows, and the question when opening one would cost work.
@@ -177,7 +177,7 @@ export function ScenarioBar({ control }: { control: ScenarioControl }) {
     <div className="flex min-w-0 flex-1 flex-col gap-2xs" data-testid="scenario-bar">
       <div className="flex min-w-0 items-center gap-3xs">
         {/* Drawn, so “None” reads as the answer to a question and not as a stray control. */}
-        <span aria-hidden="true" className="shrink-0 text-s text-on-canvas-muted">
+        <span aria-hidden="true" className="shrink-0 text-body-s text-on-canvas-muted">
           {label}
         </span>
         <Select

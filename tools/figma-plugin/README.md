@@ -218,7 +218,7 @@ first attempt and it is the wrong Figma object: `variant` is not something the a
 instantiates, it is something the app *applies*, and a text style changes every text
 node carrying it across every page — including nodes inside other components, which
 a component can never reach. `<Typo variant weight>` is a pair, and Figma has no
-partial style, so the four pairs the JSX actually writes (`text-m/bold` and three
+partial style, so the four pairs the JSX actually writes (`body-m/bold` and three
 more) become styles of their own. Which four is read off the source, not listed.
 
 Colour is deliberately not part of a text style: the app picks a variant and a colour
@@ -421,8 +421,8 @@ reporting nothing: a line that is wrong teaches the reader to skip the ones that
 not.
 
 `ui/Badge`'s label was drawn **bold** on the board and has never been bold in the
-app: `Badge.tsx` applies `typography['text-s']` and overrides only size, tracking
-and case, so the cut is `text-s`'s own, which is regular.
+app: `Badge.tsx` applies `typography['body-s']` and overrides only size, tracking
+and case, so the cut is `body-s`'s own, which is regular.
 
 Reading that off the app takes one more step than it looks. On web every cut
 computes as `font-weight: 400`, because `theme/fonts.ts` loads one file per weight
@@ -613,11 +613,11 @@ navigation flow belongs in a FigJam board, where connectors are real.
 ## The typeface trap
 
 Every `headline-*` variant in `packages/design-tokens/src/typography.generated.ts` is
-`"family": "sans"`. **`text-article` is the only serif variant**, and it has exactly
+`"family": "sans"`. **`body-article` is the only serif variant**, and it has exactly
 one call site, `app/tagebuch/[id].tsx`. Everything else serif comes from an explicit
 `family="serif"`: `components/gate/LoginGate.tsx` twice and `app/onboarding.tsx` once.
 On the board that is the gate's three states, onboarding's four, the reader's
-paragraphs, the diary entry and the kit's own `text-article` specimen. Serif anywhere
+paragraphs, the diary entry and the kit's own `body-article` specimen. Serif anywhere
 else is a mistake — four headings were, until a review pass counted them.
 
 An earlier version set every screen title in Merriweather, because two comments in
@@ -631,7 +631,7 @@ here. If you are about to trust a comment about typography, read the token inste
 The screen list and the route names come from `apps/mobile/src/app/**`.
 
 **The transcribed text sizes are eyeballed and consistently small.** A group heading
-is 9px on the board where `ui/Overline` is 12; a body line is 13 where `text-m` is 15.
+is 9px on the board where `ui/Overline` is 12; a body line is 13 where `body-m` is 15.
 Every node the kit draws carries the real number, so the board is a mix, and a heading
 written at its correct size next to four measured ones reads as a hierarchy the app
 does not have. New copy therefore matches its neighbours rather than the token, and

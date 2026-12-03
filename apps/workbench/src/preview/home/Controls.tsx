@@ -53,10 +53,10 @@ import type { Notice } from './notices';
 
 /** The card's ground is `surface`, so a card inside the dock steps back to `canvas`. */
 const CARD = 'rounded-md border border-stroke bg-canvas';
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
 /** `Edition.tsx` declares the same field against the same dock; one per file, as there. */
 const FIELD =
-  'rounded-sm border border-stroke bg-canvas px-3xs py-4xs text-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+  'rounded-sm border border-stroke bg-canvas px-3xs py-4xs text-body-s text-on-canvas focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
 /**
  * The controls' own words.
@@ -343,7 +343,7 @@ export function PointChip({
         <Clock aria-hidden="true" className="size-[1rem] shrink-0 text-on-canvas-muted" />
         <span
           className={cn(
-            'shrink-0 font-mono text-m font-semibold tabular-nums',
+            'shrink-0 font-mono text-body-m font-semibold tabular-nums',
             point === null && 'font-sans',
           )}
         >
@@ -355,7 +355,7 @@ export function PointChip({
           from the one before it. Both are worded rather than counted, because the
           same sentence stands in the card underneath.
         */}
-        <span className="min-w-0 flex-1 truncate text-s text-on-canvas-muted">
+        <span className="min-w-0 flex-1 truncate text-body-s text-on-canvas-muted">
           {intl.formatMessage(
             point === null ? CONTROLS_COPY.pointStartUntil : CONTROLS_COPY.pointSpan,
             point === null ? { until } : { until, changes },
@@ -389,7 +389,7 @@ export function PointChip({
                     const next = parseMinute(event.target.value);
                     if (next !== null) onMove(next);
                   }}
-                  className={cn(FIELD, 'font-mono text-m font-semibold')}
+                  className={cn(FIELD, 'font-mono text-body-m font-semibold')}
                   data-testid="point-time"
                 />
               </label>
@@ -422,7 +422,7 @@ export function PointChip({
             edition: a line that appears only sometimes is a line nobody learns to
             look for (ADR 0059 §2). `Edition.tsx` says the other half of it.
           */}
-          <span className="w-full text-s font-medium text-on-canvas">
+          <span className="w-full text-body-s font-medium text-on-canvas">
             {intl.formatMessage(landsOn)}
           </span>
         </div>

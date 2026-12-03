@@ -45,7 +45,7 @@ const LINK =
 
 /** The panel's card, which is the preview's readout card: `canvas` on `canvas`. */
 const CARD = 'rounded-md border border-stroke bg-canvas p-xs';
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
 
 /**
  * Everything this page says, in ENGLISH; the German that ships is
@@ -385,11 +385,11 @@ export function Design({ onAddress, wide, full }: ShellProps) {
                     measurement. */}
                 {intl.formatMessage(COPY.title)}
               </h1>
-              <p className="mt-xs text-m leading-relaxed text-on-canvas">
+              <p className="mt-xs text-body-m leading-relaxed text-on-canvas">
                 {intl.formatMessage(COPY.lede, { file: FIGMA_NAME, b })}
               </p>
 
-              <dl className="mt-m rounded-md border border-stroke bg-canvas p-sm text-s">
+              <dl className="mt-m rounded-md border border-stroke bg-canvas p-sm text-body-s">
                 <dt className="font-semibold text-on-canvas">{intl.formatMessage(COPY.loads)}</dt>
                 <dd className="mt-4xs break-words font-mono text-on-canvas-muted">
                   {FIGMA_EMBED_SHORT}
@@ -466,7 +466,7 @@ export function Design({ onAddress, wide, full }: ShellProps) {
           target="_blank"
           rel="noreferrer noopener"
         >
-          <span className="flex items-center gap-2xs text-m font-medium text-on-canvas">
+          <span className="flex items-center gap-2xs text-body-m font-medium text-on-canvas">
             <ExternalLink aria-hidden="true" className="size-[0.875rem] shrink-0" />
             {intl.formatMessage(COPY.linksFile)}
           </span>
@@ -479,7 +479,7 @@ export function Design({ onAddress, wide, full }: ShellProps) {
             )}
             href={href('/preview')}
           >
-            <span className="text-m font-medium text-on-canvas">
+            <span className="text-body-m font-medium text-on-canvas">
               {intl.formatMessage(COPY.linksApp)}
             </span>
           </a>
@@ -504,7 +504,7 @@ export function Design({ onAddress, wide, full }: ShellProps) {
                   'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent',
                 )}
               >
-                <span className="flex items-center gap-2xs text-m font-medium text-on-canvas">
+                <span className="flex items-center gap-2xs text-body-m font-medium text-on-canvas">
                   <Download aria-hidden="true" className="size-[0.875rem] shrink-0" />
                   {client.label}
                 </span>
@@ -519,7 +519,7 @@ export function Design({ onAddress, wide, full }: ShellProps) {
         <div className={CARD}>
           {/* The card's heading and its records stay; why it is so is behind the ⓘ. */}
           <div className="flex items-center gap-xs">
-            <h4 className="text-m font-semibold text-on-canvas">
+            <h4 className="text-body-m font-semibold text-on-canvas">
               {intl.formatMessage(COPY.colours)}
             </h4>
             <InfoTip about={intl.formatMessage(COPY.colours)} align="end">
@@ -528,7 +528,7 @@ export function Design({ onAddress, wide, full }: ShellProps) {
               </p>
             </InfoTip>
           </div>
-          <p className="mt-2xs text-s">
+          <p className="mt-2xs text-body-s">
             <a className={LINK} href={href('/decisions/0010')}>
               ADR 0010
             </a>
@@ -541,14 +541,14 @@ export function Design({ onAddress, wide, full }: ShellProps) {
 
         <div className={CARD}>
           <div className="flex items-center gap-xs">
-            <h4 className="text-m font-semibold text-on-canvas">
+            <h4 className="text-body-m font-semibold text-on-canvas">
               {intl.formatMessage(COPY.board)}
             </h4>
             <InfoTip about={intl.formatMessage(COPY.board)} align="end">
               <p>{intl.formatMessage(COPY.boardNote, { path: PLUGIN_DIRECTORY, code })}</p>
             </InfoTip>
           </div>
-          <p className="mt-2xs text-s">
+          <p className="mt-2xs text-body-s">
             <a className={LINK} href={href('/decisions/0021')}>
               ADR 0021
             </a>
@@ -557,7 +557,7 @@ export function Design({ onAddress, wide, full }: ShellProps) {
 
         <div className={CARD}>
           <div className="flex items-center gap-xs">
-            <h4 className="text-m font-semibold text-on-canvas">
+            <h4 className="text-body-m font-semibold text-on-canvas">
               {intl.formatMessage(COPY.plugin)}
             </h4>
             <InfoTip about={intl.formatMessage(COPY.plugin)} align="end">
@@ -570,7 +570,7 @@ export function Design({ onAddress, wide, full }: ShellProps) {
               </p>
             </InfoTip>
           </div>
-          <p className="mt-2xs text-s">
+          <p className="mt-2xs text-body-s">
             <a className={LINK} href={href('/design/plugin')}>
               {intl.formatMessage(COPY.pluginDoc)}
             </a>

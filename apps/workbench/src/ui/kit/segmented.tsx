@@ -94,7 +94,7 @@ export function Segmented({
       disabled={disabled}
       className={cn('min-w-0 disabled:opacity-60', scroll && 'max-w-full', className)}
     >
-      <legend className={showLegend ? 'mb-2xs text-s text-on-canvas-muted' : 'sr-only'}>
+      <legend className={showLegend ? 'mb-2xs text-body-s text-on-canvas-muted' : 'sr-only'}>
         {legend}
       </legend>
       <div
@@ -138,7 +138,7 @@ export function Segmented({
                 // are the one thing in a tab row that must not break, and „Mitmachen und
                 // Community" is two words because the German is. `rounded-sm` is the step this
                 // theme's own scale now answers to.
-                'block cursor-pointer whitespace-nowrap rounded-sm text-s font-medium transition-colors',
+                'block cursor-pointer whitespace-nowrap rounded-sm text-body-s font-medium transition-colors',
                 'peer-focus-visible:ring-2 peer-focus-visible:ring-accent',
                 'px-xs py-3xs',
                 /*
@@ -153,7 +153,7 @@ export function Segmented({
                  * scale and not this theme's, so `px-xs` was a class it had no
                  * opinion about and `p-0` had nothing to displace. `lib/cn.ts`
                  * names the theme's scales now and this is its second shape,
-                 * after the `text-s` of issue #249; one fix, both shapes, and
+                 * after the `text-body-s` of issue #249; one fix, both shapes, and
                  * the two variants choose their own padding no longer.
                  */
                 option.icon && 'inline-flex size-[1.75rem] items-center justify-center p-0',

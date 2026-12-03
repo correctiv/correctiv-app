@@ -100,19 +100,27 @@ export const radiusPx = {
   "md": 5
 } as const;
 export const fontSizePx = {
-  "text-article": 15.5,
-  "text-s": 14,
-  "text-m": 15,
-  "text-button": 16,
-  "text-l": 18.5,
+  "display": 24,
   "headline-xs": 17,
   "headline-s": 17,
   "headline-m": 19,
   "headline-l": 23,
   "headline-xl": 28,
-  "headline-xxl": 32
+  "headline-xxl": 32,
+  "lead": 18.5,
+  "body-article": 15.5,
+  "body-l": 18.5,
+  "body-m": 15,
+  "body-s": 14,
+  "byline": 14,
+  "caption": 12,
+  "kicker-compact": 15,
+  "kicker-prominent": 14,
+  "button": 16,
+  "interactive-title": 17
 } as const;
 export const leading = {
+  "none": 1,
   "tighter": 1.1,
   "tight": 1.2,
   "snug": 1.3,
@@ -126,7 +134,8 @@ export const letterSpacingPx = {
   "tight": -0.1,
   "normal": 0,
   "wide": 0.1,
-  "wider": 0.2
+  "wider": 0.2,
+  "widest": 0.3
 } as const;
 export const fontWeights = {
   "normal": "400",

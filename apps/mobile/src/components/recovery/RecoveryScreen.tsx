@@ -74,7 +74,7 @@ export function RecoveryScreen({ detail, onRetry }: RecoveryScreenProps) {
         <Typo variant="headline-l" className="mt-2xs text-center">
           {COPY.headline}
         </Typo>
-        <Typo variant="text-m" color="on-canvas-muted" className="mt-s text-center">
+        <Typo variant="body-m" color="on-canvas-muted" className="mt-s text-center">
           {COPY.lead}
         </Typo>
         <Button title={COPY.retry} className="mt-l self-center" onPress={onRetry} />
@@ -82,7 +82,7 @@ export function RecoveryScreen({ detail, onRetry }: RecoveryScreenProps) {
           <Overline label={COPY.detailHeading} />
           {/* Bounded: the screen is centred and does not scroll, so an unbounded
               message would push the retry button off the top. */}
-          <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs" numberOfLines={4}>
+          <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs" numberOfLines={4}>
             {detail}
           </Typo>
         </View>

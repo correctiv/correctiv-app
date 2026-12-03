@@ -51,7 +51,7 @@
         },
         {
           "t": "text",
-          "style": "text-s",
+          "style": "body-s",
           "chars": "Mitglied mit Beitrag · seit 4. März",
           "w": "fill",
           "size": 14,
@@ -112,7 +112,7 @@
         },
         {
           "t": "text",
-          "style": "text-s",
+          "style": "body-s",
           "chars": "Testphase",
           "w": "fill",
           "size": 14,
@@ -176,7 +176,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "Artikel für später",
               "w": "fill",
               "size": 14,
@@ -272,7 +272,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "Nur für Mitglieder",
               "w": "fill",
               "size": 14,
@@ -622,7 +622,7 @@
                         },
                         {
                           "t": "text",
-                          "style": "text-m",
+                          "style": "body-m",
                           "chars": "Recherchen, Faktenchecks, Projekte …",
                           "w": 219,
                           "size": 15,
@@ -723,7 +723,7 @@
         },
         {
           "t": "text",
-          "style": "text-m",
+          "style": "body-m",
           "chars": "Zehntausende Wohnungen, wenige Eigentümer. Eine Recherche über Konzerne, Briefkastenfirmen und die Frage, wer eine Stadt eigentlich besitzt.",
           "w": "fill",
           "size": 15,
@@ -736,7 +736,7 @@
         },
         {
           "t": "text",
-          "style": "text-s",
+          "style": "body-s",
           "chars": "Alex Beispiel · 12. August · 9 Min. Lesezeit",
           "w": "fill",
           "size": 14,
@@ -820,7 +820,7 @@
         },
         {
           "t": "text",
-          "style": "text-m",
+          "style": "body-m",
           "chars": "Der Fallback-Pfad liefert nur Titel, Teaser und Datum.",
           "w": "fill",
           "size": 15,
@@ -833,7 +833,7 @@
         },
         {
           "t": "text",
-          "style": "text-s",
+          "style": "body-s",
           "chars": "3. August",
           "w": "fill",
           "size": 14,
@@ -1041,7 +1041,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-s",
+                  "style": "body-s",
                   "chars": "24/7 aus Bottrop · Tippen zum Hören",
                   "w": "fill",
                   "size": 14,
@@ -1115,7 +1115,7 @@
             },
             {
               "t": "text",
-              "style": "text-m",
+              "style": "body-m",
               "chars": "Ein anonymer Hinweis, ein Aktenordner und eine Adresse in der Bundesstadt. Wie wir den Verbindungen der Fonds nachgegangen sind.",
               "w": "fill",
               "size": 15,
@@ -1225,7 +1225,7 @@
           },
           {
             "t": "text",
-            "style": "text-m",
+            "style": "body-m",
             "chars": "Steigende Mieten, anonyme Eigentümer: Helfen Sie uns aufzudecken, wem die Häuser in Ihrer Nachbarschaft gehören.",
             "w": "fill",
             "size": 15,
@@ -1257,7 +1257,7 @@
               },
               {
                 "t": "text",
-                "style": "text-s",
+                "style": "body-s",
                 "chars": "1.857 Beiträge bisher",
                 "w": 126,
                 "size": 14,
@@ -1333,7 +1333,7 @@
           },
           {
             "t": "text",
-            "style": "text-m",
+            "style": "body-m",
             "chars": "CORRECTIV verändert sich, und Sie gestalten mit. Was sollen wir recherchieren, welche Formate fehlen Ihnen?",
             "w": "fill",
             "size": 15,
@@ -1365,7 +1365,7 @@
               },
               {
                 "t": "text",
-                "style": "text-s",
+                "style": "body-s",
                 "chars": "2.143 Teilnahmen bisher",
                 "w": 147,
                 "size": 14,
@@ -1429,7 +1429,7 @@
         },
         {
           "t": "text",
-          "style": "text-m",
+          "style": "body-m",
           "chars": "Recherchen, Faktenchecks, Projekte …",
           "w": 246,
           "size": 15,
@@ -1474,7 +1474,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "Investigative Recherchen für die Gesellschaft.",
               "w": "fill",
               "size": 14,
@@ -1544,7 +1544,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-s",
+                  "style": "body-s",
                   "chars": "Salon5 · Podcast-Serie",
                   "w": "fill",
                   "size": 14,
@@ -1614,7 +1614,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-s",
+                  "style": "body-s",
                   "chars": "CrowdNewsroom · Aufruf",
                   "w": "fill",
                   "size": 14,
@@ -1684,7 +1684,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-s",
+                  "style": "body-s",
                   "chars": "Backstage · Recherchetagebuch",
                   "w": "fill",
                   "size": 14,
@@ -1754,7 +1754,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-s",
+                  "style": "body-s",
                   "chars": "CORRECTIV Verlag · Buch",
                   "w": "fill",
                   "size": 14,
@@ -1818,7 +1818,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "Salon5 · Podcast-Serie",
               "w": "fill",
               "size": 14,
@@ -1927,7 +1927,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "24/7 aus Bottrop",
               "w": "fill",
               "size": 14,
@@ -2034,7 +2034,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "Sondersendung aus Bottrop",
               "w": "fill",
               "size": 14,
@@ -2141,7 +2141,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "20260901_Gamescom_Laberpocast_Sophie_Amelie",
               "w": "fill",
               "size": 14,
@@ -2262,7 +2262,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "28. August",
               "w": "fill",
               "size": 14,
@@ -2325,7 +2325,7 @@
         },
         {
           "t": "text",
-          "style": "text-s",
+          "style": "body-s",
           "chars": "CORRECTIV",
           "w": "fill",
           "size": 14,
@@ -2393,7 +2393,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "12. August · 8 Min",
               "w": "fill",
               "size": 14,
@@ -2461,7 +2461,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "3. August · 22 Min",
               "w": "fill",
               "size": 14,
@@ -2522,7 +2522,7 @@
           },
           {
             "t": "text",
-            "style": "text-s",
+            "style": "body-s",
             "chars": "Eine Antwort.",
             "w": "fill",
             "size": 14,
@@ -2564,7 +2564,7 @@
                   },
                   {
                     "t": "text",
-                    "style": "text-m",
+                    "style": "body-m",
                     "chars": "Täglich",
                     "w": 261,
                     "size": 15,
@@ -2602,7 +2602,7 @@
                   },
                   {
                     "t": "text",
-                    "style": "text-m",
+                    "style": "body-m",
                     "chars": "Wöchentlich",
                     "w": 261,
                     "size": 15,
@@ -2640,7 +2640,7 @@
                   },
                   {
                     "t": "text",
-                    "style": "text-m",
+                    "style": "body-m",
                     "chars": "Seltener",
                     "w": 261,
                     "size": 15,
@@ -2675,7 +2675,7 @@
           },
           {
             "t": "text",
-            "style": "text-s",
+            "style": "body-s",
             "chars": "Mehrere Antworten möglich.",
             "w": "fill",
             "size": 14,
@@ -2717,7 +2717,7 @@
                   },
                   {
                     "t": "text",
-                    "style": "text-m",
+                    "style": "body-m",
                     "chars": "Klima",
                     "w": 261,
                     "size": 15,
@@ -2755,7 +2755,7 @@
                   },
                   {
                     "t": "text",
-                    "style": "text-m",
+                    "style": "body-m",
                     "chars": "Lokal",
                     "w": 261,
                     "size": 15,
@@ -2793,7 +2793,7 @@
                   },
                   {
                     "t": "text",
-                    "style": "text-m",
+                    "style": "body-m",
                     "chars": "Faktenchecks",
                     "w": 261,
                     "size": 15,
@@ -2862,7 +2862,7 @@
           },
           {
             "t": "text",
-            "style": "text-s",
+            "style": "body-s",
             "chars": "So genau, wie Sie möchten.",
             "w": "fill",
             "size": 14,
@@ -2875,7 +2875,7 @@
           },
           {
             "t": "text",
-            "style": "text-m",
+            "style": "body-m",
             "chars": "Mehr Lokales.",
             "w": "fill",
             "size": 15,
@@ -2906,7 +2906,7 @@
           },
           {
             "t": "text",
-            "style": "text-s",
+            "style": "body-s",
             "chars": "PDF oder Foto.",
             "w": "fill",
             "size": 14,
@@ -2942,7 +2942,7 @@
               },
               {
                 "t": "text",
-                "style": "text-s",
+                "style": "body-s",
                 "chars": "Foto oder Dokument auswählen (simuliert)",
                 "w": 261,
                 "size": 14,
@@ -3020,7 +3020,7 @@
             },
             {
               "t": "text",
-              "style": "text-m",
+              "style": "body-m",
               "chars": "Sie lesen jetzt, drei Tage vor allen anderen.",
               "w": "fill",
               "size": 15,
@@ -3110,7 +3110,7 @@
             },
             {
               "t": "text",
-              "style": "text-m",
+              "style": "body-m",
               "chars": "Sie lesen jetzt, drei Tage vor allen anderen.",
               "w": "fill",
               "size": 15,
@@ -3165,7 +3165,7 @@
         },
         {
           "t": "text",
-          "style": "text-m",
+          "style": "body-m",
           "chars": "CORRECTIV ist gemeinnützig. Ihr Beitrag finanziert die Recherchen, die hier stehen.",
           "w": "fill",
           "size": 15,
@@ -3358,7 +3358,7 @@
           },
           {
             "t": "text",
-            "style": "text-s",
+            "style": "body-s",
             "chars": "Steigende Mieten, anonyme Eigentümer: Helfen Sie uns aufzudecken, wem die Häuser in Ihrer Nachbarschaft gehören.",
             "w": 269,
             "size": 14,
@@ -3393,7 +3393,7 @@
           },
           {
             "t": "text",
-            "style": "text-s",
+            "style": "body-s",
             "chars": "1.857 Beiträge",
             "w": 269,
             "size": 14,
@@ -3469,7 +3469,7 @@
           },
           {
             "t": "text",
-            "style": "text-s",
+            "style": "body-s",
             "chars": "CORRECTIV verändert sich, und Sie gestalten mit. Was sollen wir recherchieren, welche Formate fehlen Ihnen?",
             "w": 269,
             "size": 14,
@@ -3504,7 +3504,7 @@
           },
           {
             "t": "text",
-            "style": "text-s",
+            "style": "body-s",
             "chars": "2.143 Teilnahmen",
             "w": 269,
             "size": 14,
@@ -3721,7 +3721,7 @@
           "children": [
             {
               "t": "text",
-              "style": "text-m",
+              "style": "body-m",
               "chars": "Push-Nachrichten",
               "w": "fill",
               "size": 15,
@@ -3785,7 +3785,7 @@
           "children": [
             {
               "t": "text",
-              "style": "text-m",
+              "style": "body-m",
               "chars": "Spotlight",
               "w": "fill",
               "size": 15,
@@ -3798,7 +3798,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "Der Newsletter, jeden Freitag.",
               "w": "fill",
               "size": 14,
@@ -4193,7 +4193,7 @@
         "children": [
           {
             "t": "text",
-            "style": "text-m",
+            "style": "body-m",
             "chars": "Inhalt der Karte",
             "w": 269,
             "size": 15,
@@ -4213,7 +4213,7 @@
         "children": [
           {
             "t": "text",
-            "style": "text-m",
+            "style": "body-m",
             "chars": "Inhalt der Karte",
             "w": "fill",
             "size": 15,
@@ -4323,7 +4323,7 @@
           "children": [
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "Alles →",
               "w": "fill",
               "size": 14,
@@ -4369,7 +4369,7 @@
           "children": [
             {
               "t": "text",
-              "style": "text-m",
+              "style": "body-m",
               "chars": "alex.beispiel@example.org",
               "w": 269,
               "size": 15,
@@ -4411,7 +4411,7 @@
           "children": [
             {
               "t": "text",
-              "style": "text-m",
+              "style": "body-m",
               "chars": "Push-Mitteilungen",
               "w": "fill",
               "size": 15,
@@ -4467,7 +4467,7 @@
           "children": [
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "Alex Beispiel",
               "w": 76,
               "size": 14,
@@ -4476,7 +4476,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "· 12. August 2026",
               "w": 104,
               "size": 14,
@@ -4520,7 +4520,7 @@
           "children": [
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "3. August 2026",
               "w": 87,
               "size": 14,
@@ -4733,7 +4733,7 @@
             },
             {
               "t": "text",
-              "style": "text-s",
+              "style": "body-s",
               "chars": "Donnerstag, 10. September 2026",
               "w": 195,
               "size": 14,
@@ -4839,7 +4839,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-m",
+                  "style": "body-m",
                   "chars": "Hilfe, ein Brillenträger!",
                   "w": 167,
                   "size": 15,
@@ -4886,7 +4886,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-m",
+                  "style": "body-m",
                   "chars": "Wehren sich jetzt die Bürokraten?",
                   "w": 174,
                   "size": 15,
@@ -4933,7 +4933,7 @@
                 },
                 {
                   "t": "text",
-                  "style": "text-m",
+                  "style": "body-m",
                   "chars": "Jetzt amtlich: Deutschland wird dümmer",
                   "w": 174,
                   "size": 15,

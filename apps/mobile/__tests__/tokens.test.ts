@@ -124,7 +124,7 @@ describe('token bridge', () => {
 
 describe('typography specs', () => {
   it('carries every ty-* utility the source defines', () => {
-    // Eleven, and the count is the point: these were transcribed by hand, so a
+    // Eighteen, and the count is the point: these were transcribed by hand, so a
     // variant added upstream used to arrive only if somebody noticed it.
     const source = readFileSync(typographyCssPath(), 'utf8');
     const inSource = [...source.matchAll(/@utility\s+ty-([a-z0-9-]+)/g)].map((m) => m[1]).sort();
@@ -145,7 +145,7 @@ describe('typography specs', () => {
       leadingTablet: 'tighter',
     });
     // And a variant with no override must not invent one.
-    expect(typographySpecs['text-m']).not.toHaveProperty('leadingTablet');
+    expect(typographySpecs['body-m']).not.toHaveProperty('leadingTablet');
   });
 
   it('names only tokens the scales actually have', () => {
@@ -154,7 +154,10 @@ describe('typography specs', () => {
     const unknown: string[] = [];
     for (const [variant, spec] of Object.entries(typographySpecs)) {
       if (!(spec.size in fontSizePx)) unknown.push(`${variant}.size = ${spec.size}`);
-      if (!(spec.tracking in letterSpacingPx)) {
+      // A length written in place of a tracking token is a number, not a name.
+      if ('trackingPx' in spec) {
+        if (typeof spec.trackingPx !== 'number') unknown.push(`${variant}.trackingPx`);
+      } else if (!(spec.tracking in letterSpacingPx)) {
         unknown.push(`${variant}.tracking = ${spec.tracking}`);
       }
       if (!(spec.leading in leading)) unknown.push(`${variant}.leading = ${spec.leading}`);

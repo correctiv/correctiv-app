@@ -61,7 +61,7 @@ export function MediaCard({ video, onPress }: { video: Video; onPress: (video: V
           </View>
           {duration ? (
             <View className="absolute bottom-2xs right-2xs rounded-sm bg-always-dark/80 px-3xs">
-              <Typo variant="text-s" color="always-light" style={{ fontSize: 11 }}>
+              <Typo variant="body-s" color="always-light" style={{ fontSize: 11 }}>
                 {duration}
               </Typo>
             </View>

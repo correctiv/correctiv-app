@@ -30,15 +30,15 @@ export type TypoProps = TextProps & {
   color?: ColorToken;
   /**
    * Overrides the weight only; the family and the metrics stay. typography.css
-   * treats weight as its own axis (`ty-text-m font-sans-semibold`) — exactly the
+   * treats weight as its own axis (`ty-body-m font-sans-semibold`) — exactly the
    * combination list titles need.
    */
   weight?: FontWeightName;
   /**
    * Overrides the family only; the metrics stay. The same separate axis as
    * `weight`: the mission screen and the reader set a headline in Merriweather,
-   * which no single variant provides — and inventing a `display` variant would
-   * break this file's 1:1 mirroring of typography.css.
+   * which no single variant provides (upstream's `display` is sans) — and inventing
+   * a serif variant would break this file's 1:1 mirroring of typography.css.
    */
   family?: FontFamily;
   /** Utility classes for layout and spacing, not for typography. */
@@ -62,10 +62,13 @@ export type TypoProps = TextProps & {
  * `typography.button` on a `ScaledText` of its own.
  */
 const HYPHENATION: Record<TypoVariant, 'none' | 'normal'> = {
-  'text-article': 'normal',
-  'text-s': 'normal',
-  'text-m': 'normal',
-  'text-l': 'normal',
+  lead: 'normal',
+  'body-article': 'normal',
+  'body-s': 'normal',
+  'body-m': 'normal',
+  'body-l': 'normal',
+  caption: 'normal',
+  display: 'none',
   'headline-xs': 'none',
   'headline-s': 'none',
   'headline-m': 'none',
@@ -73,6 +76,11 @@ const HYPHENATION: Record<TypoVariant, 'none' | 'normal'> = {
   'headline-xl': 'none',
   'headline-xxl': 'none',
   button: 'none',
+  'interactive-title': 'none',
+  // A name and two labels: divided, they read as a fault, like a control's label.
+  byline: 'none',
+  'kicker-compact': 'none',
+  'kicker-prominent': 'none',
 };
 
 /**
@@ -89,7 +97,7 @@ const HYPHENATION: Record<TypoVariant, 'none' | 'normal'> = {
  * be stated somewhere other than here.
  */
 export function Typo({
-  variant = 'text-m',
+  variant = 'body-m',
   color = 'on-canvas',
   weight,
   family,

@@ -59,7 +59,7 @@ export function DirectPreview({
         {specimens.map((specimen) => (
           <View className="p-s" key={specimen.label}>
             {labels && (
-              <p className="mb-2xs font-mono text-s text-on-canvas-muted">{specimen.label}</p>
+              <p className="mb-2xs font-mono text-body-s text-on-canvas-muted">{specimen.label}</p>
             )}
             {/*
               A component that fills a screen has no height of its own inside a

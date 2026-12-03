@@ -175,7 +175,7 @@ export default function ArtikelScreen() {
               <Typo variant="headline-s" className="text-center">
                 {intl.formatMessage(COPY.loadFailed)}
               </Typo>
-              <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs text-center">
+              <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs text-center">
                 {title ?? intl.formatMessage(COPY.retryHint)}
               </Typo>
               <View className="mt-m flex-row gap-s">

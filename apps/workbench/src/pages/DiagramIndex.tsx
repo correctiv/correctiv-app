@@ -83,7 +83,7 @@ export function DiagramIndex() {
       <h1 className="max-w-content text-headline-xl font-semibold tracking-tight">
         {intl.formatMessage(COPY.title)}
       </h1>
-      <p className="mt-xs max-w-content text-l leading-normal text-on-canvas-muted">
+      <p className="mt-xs max-w-content text-body-l leading-normal text-on-canvas-muted">
         {/* `intl.formatMessage` and never `<FormattedMessage>`: that component reads
             react-intl's own context, which the app's provider shadows inside an
             `AppHost`. `test/i18n.test.ts` fails on one, and `i18n/Localisation.tsx`

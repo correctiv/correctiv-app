@@ -28,7 +28,7 @@ import { FRAME_ROOM, fitScale } from '../preview/scale';
 const { groups } = api.components;
 
 const CARD = 'rounded-md border border-stroke bg-canvas p-xs';
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
 
 /** The two renderings, and the parameter that chooses between them. */
 type Rendering = 'direct' | 'bundle';
@@ -314,7 +314,7 @@ export function ComponentDetail({
         {!full && (
           <nav
             aria-label={intl.formatMessage(COPY.breadcrumb)}
-            className="shrink-0 px-m py-s text-s text-on-canvas-muted"
+            className="shrink-0 px-m py-s text-body-s text-on-canvas-muted"
           >
             <ol className="flex flex-wrap items-center gap-2xs">
               <li>
@@ -356,7 +356,9 @@ export function ComponentDetail({
             <div className="mx-auto" style={{ maxWidth: size.w === 0 ? undefined : size.w }}>
               {specimensFor(entry, choice).map((specimen) => (
                 <section key={specimen.label} className="mb-m last:mb-0">
-                  <h2 className="mb-2xs font-mono text-s text-on-canvas-muted">{specimen.label}</h2>
+                  <h2 className="mb-2xs font-mono text-body-s text-on-canvas-muted">
+                    {specimen.label}
+                  </h2>
                   <div className="overflow-hidden rounded-md border border-stroke">
                     <p className={cn(NOTE, 'border-b border-stroke px-s py-3xs')}>canvas</p>
                     <DirectPreview specimens={[specimen]} ground="canvas" labels={false} />
@@ -546,7 +548,7 @@ export function ComponentDetail({
       </Slot>
 
       <Slot id="source">
-        <p className="break-words font-mono text-s text-on-canvas-muted">
+        <p className="break-words font-mono text-body-s text-on-canvas-muted">
           {`import { ${first.name} } from '${first.import}'`}
         </p>
         {first.doc && (
@@ -571,35 +573,39 @@ function Props({ row, split }: { row: ApiComponent; split: boolean }) {
   return (
     <div>
       {split && (
-        <h4 className="mb-2xs font-mono text-s font-semibold text-on-canvas">
+        <h4 className="mb-2xs font-mono text-body-s font-semibold text-on-canvas">
           {row.platform === 'web' ? '.web.tsx' : '.tsx'}
         </h4>
       )}
-      {row.propsType && <p className="font-mono text-s text-on-canvas-muted">{row.propsType}</p>}
+      {row.propsType && (
+        <p className="font-mono text-body-s text-on-canvas-muted">{row.propsType}</p>
+      )}
       {row.propsDoc && (
         <div className="prose prose-sm mt-2xs" dangerouslySetInnerHTML={{ __html: row.propsDoc }} />
       )}
       {row.props.length === 0 ? (
-        <p className="mt-2xs text-m text-on-canvas-muted">{intl.formatMessage(COPY.propsNone)}</p>
+        <p className="mt-2xs text-body-m text-on-canvas-muted">
+          {intl.formatMessage(COPY.propsNone)}
+        </p>
       ) : (
         <dl className="mt-2xs divide-y divide-stroke border-y border-stroke">
           {row.props.map((prop) => (
             <div key={prop.name} className="py-xs">
               <dt className="min-w-0">
-                <code className={cn(CARD, 'px-3xs py-4xs font-mono text-s wrap-anywhere')}>
+                <code className={cn(CARD, 'px-3xs py-4xs font-mono text-body-s wrap-anywhere')}>
                   {prop.name}
                   {prop.optional && '?'}
                 </code>
-                <p className="mt-3xs font-mono text-s text-on-canvas-muted wrap-anywhere">
+                <p className="mt-3xs font-mono text-body-s text-on-canvas-muted wrap-anywhere">
                   {prop.type}
                   {prop.optional && ` · ${intl.formatMessage(COPY.propOptional)}`}
                 </p>
               </dt>
-              <dd className="mt-2xs min-w-0 text-m text-on-canvas-muted">
+              <dd className="mt-2xs min-w-0 text-body-m text-on-canvas-muted">
                 {prop.doc ? (
                   <div className="prose prose-sm" dangerouslySetInnerHTML={{ __html: prop.doc }} />
                 ) : (
-                  <span className="text-s italic">{intl.formatMessage(COPY.propNoProse)}</span>
+                  <span className="text-body-s italic">{intl.formatMessage(COPY.propNoProse)}</span>
                 )}
               </dd>
             </div>
@@ -607,7 +613,7 @@ function Props({ row, split }: { row: ApiComponent; split: boolean }) {
         </dl>
       )}
       {row.inherits.length > 0 && (
-        <p className="mt-s text-s text-on-canvas-muted">
+        <p className="mt-s text-body-s text-on-canvas-muted">
           {/* The list goes in as a VALUE and not as a tag, because a translation
               may want it anywhere in the sentence and a tag can only wrap what the
               English put inside it. */}
@@ -647,7 +653,7 @@ function DataChoice({
       aria-pressed={selected}
       onClick={onPick}
       className={cn(
-        'flex flex-wrap items-center gap-2xs rounded-sm px-2xs py-3xs text-left text-s',
+        'flex flex-wrap items-center gap-2xs rounded-sm px-2xs py-3xs text-left text-body-s',
         selected ? 'bg-surface font-medium text-on-canvas' : 'text-on-canvas-muted',
       )}
     >

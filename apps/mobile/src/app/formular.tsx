@@ -98,7 +98,7 @@ export default function FormularScreen() {
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.unknownHeadline)}
           </Typo>
-          <Typo variant="text-m" color="on-canvas-muted" className="mt-2xs text-center">
+          <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs text-center">
             {slug
               ? intl.formatMessage(COPY.unknownSlug, { slug })
               : intl.formatMessage(COPY.noSlug)}
@@ -188,7 +188,7 @@ export default function FormularScreen() {
           keyboardDismissMode="on-drag"
         >
           <ContentColumn>
-            <Typo variant="text-s" color="grey-500">
+            <Typo variant="body-s" color="grey-500">
               {intl.formatMessage(COPY.step, { current: step + 1, total: slides.length })}
             </Typo>
             <Typo variant="headline-l" className="mt-2xs">
@@ -253,7 +253,7 @@ function ThankYou({ callout }: { callout: Callout }) {
         <Typo variant="headline-xl" className="mt-m text-center">
           {intl.formatMessage(COPY.thanksHeadline)}
         </Typo>
-        <Typo variant="text-m" color="on-canvas-muted" className="mt-s text-center">
+        <Typo variant="body-m" color="on-canvas-muted" className="mt-s text-center">
           {intl.formatMessage(COPY.thanksLead)}
         </Typo>
         <Typo variant="headline-xs" className="mt-m text-center">

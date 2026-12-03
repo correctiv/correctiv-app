@@ -73,14 +73,14 @@ export function CalloutTeaser({
       <Typo variant="headline-s" color="always-light" className="mt-2xs">
         {callout.title}
       </Typo>
-      <Typo variant="text-m" color="always-light" className="mt-2xs opacity-70" numberOfLines={3}>
+      <Typo variant="body-m" color="always-light" className="mt-2xs opacity-70" numberOfLines={3}>
         {callout.excerpt}
       </Typo>
       {/* The dimming sits on the row so the icon and the number recede together.
           An Ionicon takes no opacity of its own. */}
       <View className="mt-s flex-row items-center opacity-70">
         <Ionicons name="people-outline" size={16} color={colors['always-light']} />
-        <Typo variant="text-s" color="always-light" className="ml-2xs">
+        <Typo variant="body-s" color="always-light" className="ml-2xs">
           {intl.formatMessage(style.countSoFar, { count: callout.responseCount })}
         </Typo>
       </View>

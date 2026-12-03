@@ -125,7 +125,7 @@ export default function SucheScreen() {
           autoCorrect={false}
           returnKeyType="search"
           className="rounded-sm bg-surface px-s py-xs"
-          style={[typography['text-m'], { color: colors['on-canvas'], minHeight: sizes.tapTarget }]}
+          style={[typography['body-m'], { color: colors['on-canvas'], minHeight: sizes.tapTarget }]}
         />
       </ScreenHeader>
 
@@ -144,7 +144,7 @@ export default function SucheScreen() {
         >
           <ContentColumn>
             {tooShort && (
-              <Typo variant="text-m" color="on-canvas-muted">
+              <Typo variant="body-m" color="on-canvas-muted">
                 {intl.formatMessage(COPY.hint)}
               </Typo>
             )}
@@ -188,7 +188,7 @@ export default function SucheScreen() {
             )}
 
             {nothingFound && (
-              <Typo variant="text-m" color="on-canvas-muted">
+              <Typo variant="body-m" color="on-canvas-muted">
                 {intl.formatMessage(COPY.noResults, { query: debounced })}
               </Typo>
             )}

@@ -66,7 +66,7 @@ export function SudokuCard({ givens, values, state, onPress }: SudokuCardProps) 
         </View>
         <View className="flex-1">
           <Typo variant="headline-xs">{intl.formatMessage(COPY.heading)}</Typo>
-          <Typo variant="text-s" color="on-canvas-muted" className="mt-2xs">
+          <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
             {lead}
           </Typo>
         </View>

@@ -45,7 +45,7 @@ export function Chip({ label, selected = false, onPress, className }: ChipProps)
         className ?? '',
       ].join(' ')}
       /*
-       * A floor, not a height. `text-s` plus `py-2xs` either side is 33 dp, which
+       * A floor, not a height. `body-s` plus `py-2xs` either side is 33 dp, which
        * is what every chip on Entdecken and in the onboarding measured before #102;
        * the rail is dense but it is not so dense that nine more dp do not fit.
        *
@@ -57,7 +57,7 @@ export function Chip({ label, selected = false, onPress, className }: ChipProps)
     >
       <ScaledText
         style={[
-          typography['text-s'],
+          typography['body-s'],
           {
             // Selected, the label sits on the brand surface; otherwise on the page.
             color: selected ? colors['always-light'] : colors['on-canvas'],

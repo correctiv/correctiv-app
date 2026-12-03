@@ -75,7 +75,7 @@ export function InfoTip({
         aria-label={showLabel ? undefined : name}
         title={name}
         /*
-         * Joined, not merged. This was written when `twMerge` read this project's `text-s`
+         * Joined, not merged. This was written when `twMerge` read this project's `text-body-s`
          * as a colour and dropped it (#249, fixed in `lib/cn.ts`); it stays a join because
          * nothing here is meant to override anything else here, so a merge has nothing
          * to do.
@@ -87,7 +87,7 @@ export function InfoTip({
           // Sized to the text around it: the icon is one em, and the button is padded out
           // to something a finger can hit without widening the line it sits in.
           '-m-3xs p-3xs',
-          showLabel && 'text-s',
+          showLabel && 'text-body-s',
           className,
         )}
       >
@@ -104,7 +104,7 @@ export function InfoTip({
           className={clsx(
             'z-50 w-[min(24rem,92vw)] max-h-[min(28rem,70vh)] overflow-y-auto',
             'rounded-md border border-stroke bg-canvas p-s shadow-e3',
-            'space-y-xs text-s font-normal normal-case leading-relaxed tracking-normal text-on-canvas',
+            'space-y-xs text-body-s font-normal normal-case leading-relaxed tracking-normal text-on-canvas',
             '[&_a]:underline [&_a]:underline-offset-2',
             'duration-150 data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:zoom-in-95',
             'data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=closed]:zoom-out-95',

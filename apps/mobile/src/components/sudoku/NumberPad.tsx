@@ -50,7 +50,7 @@ export function NumberPad({ placed, onDigit, disabled = false }: NumberPadProps)
             style={{ minHeight: sizes.tapTarget }}
           >
             <Typo variant="headline-m">{String(digit)}</Typo>
-            <Typo variant="text-s" color="on-canvas-muted">
+            <Typo variant="body-s" color="on-canvas-muted">
               {String(remaining)}
             </Typo>
           </Pressable>

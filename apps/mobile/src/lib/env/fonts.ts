@@ -9,7 +9,7 @@
  * the family NAMES — `Typo` writes `fontFamily: 'SourceSans3_400Regular'` into a
  * TextStyle — and for a while loaded no file behind them, so a browser fell back
  * to its standard face, which is a serif. Every drawn component read as Times,
- * `variant="text-article"` was the wrong serif rather than Merriweather, and
+ * `variant="body-article"` was the wrong serif rather than Merriweather, and
  * every bold string lost its weight, because this app names one loaded family per
  * cut (`lib/theme/fonts.ts` says why) and a family that is not there takes the
  * weight with it.

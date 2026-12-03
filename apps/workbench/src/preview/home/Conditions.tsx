@@ -189,8 +189,8 @@ export function conditionOf(module: string): WorkbenchMessage | null {
   return condition ? CONDITION_LABELS[condition] : null;
 }
 
-const NOTE = 'text-s leading-relaxed text-on-canvas-muted';
-const LABEL = 'text-s font-medium text-on-canvas';
+const NOTE = 'text-body-s leading-relaxed text-on-canvas-muted';
+const LABEL = 'text-body-s font-medium text-on-canvas';
 
 /**
  * The popover's conditions: the module's own, read-only, then who the block is for, then,
