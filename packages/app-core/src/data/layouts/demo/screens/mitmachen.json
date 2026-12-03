@@ -1,7 +1,7 @@
 {
   "version": 4,
   "title": { "de": "Mitmachen" },
-  "icon": "people",
+  "icon": "megaphone",
   "sections": [
     { "id": "title", "module": "screen-header" },
     { "id": "callouts", "module": "callout-list" },
