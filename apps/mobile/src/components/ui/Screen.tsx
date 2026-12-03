@@ -1,5 +1,9 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { ScrollView } from 'react-native';
+
+import { useFloatingBarInset } from '@/lib/navigation/floatingBar';
+import { spacingPx } from '@/lib/theme';
+
 import { ContentColumn } from './ContentColumn';
 import { SafeAreaView } from './SafeAreaView';
 
@@ -30,7 +34,10 @@ export function usePageTone(): PageTone {
   return useContext(Tone);
 }
 
-/** The screen scaffold: page surface, top safe area, optionally scrolling. */
+/**
+ * The screen scaffold: page surface, top safe area, optionally scrolling. Under a floating
+ * tab bar the page ends above it (`useFloatingBarInset`), so the last row is not hidden.
+ */
 export function Screen({
   children,
   scroll = true,
@@ -40,12 +47,16 @@ export function Screen({
 }: ScreenProps) {
   const pad = noPadding ? '' : 'px-m';
   const page = tone === 'background' ? 'flex-1 bg-background' : 'flex-1 bg-canvas';
+  const barInset = useFloatingBarInset();
   if (scroll) {
     return (
       <SafeAreaView edges={['top']} className={page}>
         <ScrollView
           className="flex-1"
           contentContainerClassName={[pad, 'pt-m pb-2xl', className ?? ''].join(' ')}
+          contentContainerStyle={
+            barInset > 0 ? { paddingBottom: spacingPx['2xl'] + barInset } : undefined
+          }
           showsVerticalScrollIndicator={false}
         >
           <ContentColumn>
@@ -56,7 +67,11 @@ export function Screen({
     );
   }
   return (
-    <SafeAreaView edges={['top']} className={page}>
+    <SafeAreaView
+      edges={['top']}
+      className={page}
+      style={barInset > 0 ? { paddingBottom: barInset } : undefined}
+    >
       <ContentColumn className={['flex-1', pad, className ?? ''].join(' ')}>
         <Tone.Provider value={tone}>{children}</Tone.Provider>
       </ContentColumn>

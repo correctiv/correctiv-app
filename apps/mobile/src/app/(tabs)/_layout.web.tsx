@@ -2,12 +2,13 @@ import { router, Slot, usePathname } from 'expo-router';
 import { useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { BottomTabBar, TAB_BAR_HEIGHT } from '@/components/ui/BottomTabBar';
+import { BottomTabBar, TAB_BAR_GAP, TAB_BAR_HEIGHT } from '@/components/ui/BottomTabBar';
 import { NavRail } from '@/components/ui/NavRail';
 import { MiniPlayer } from '@/components/player/MiniPlayer';
+import { FloatingBarInset } from '@/lib/navigation/floatingBar';
 import { useTabBarDecision } from '@/lib/navigation/tabBar';
 import { activeTabOf, tabHref } from '@/lib/navigation/tabRoutes';
-import { sizes } from '@/lib/theme';
+import { sizes, spacingPx } from '@/lib/theme';
 
 /**
  * The shell around every screen: the bar, the rail on a tablet, and the mini player.
@@ -39,20 +40,31 @@ export default function TabsLayout() {
   const select = (tab: string) => {
     if (tab !== active) router.navigate(tabHref(tab) as never);
   };
-  const barHeight = drawn && !rail ? TAB_BAR_HEIGHT + insets.bottom : 0;
+  // The pill floats: on the home indicator's inset where the device has one, a short gap
+  // above the edge where it does not.
+  const barBottom = Math.max(insets.bottom, spacingPx.s);
+  const barInset = drawn && !rail ? TAB_BAR_HEIGHT + barBottom : 0;
 
   return (
     <View className="flex-1 flex-row">
       {rail ? <NavRail active={active} onSelect={select} insets={insets} /> : null}
       <View className="flex-1">
         <View className="flex-1">
-          <Slot />
+          <FloatingBarInset.Provider value={barInset}>
+            <Slot />
+          </FloatingBarInset.Provider>
         </View>
         {drawn && !rail ? (
-          <BottomTabBar active={active} onSelect={select} bottomInset={insets.bottom} />
+          <View
+            pointerEvents="box-none"
+            className="absolute left-0 right-0"
+            style={{ bottom: barBottom, paddingHorizontal: TAB_BAR_GAP }}
+          >
+            <BottomTabBar active={active} onSelect={select} />
+          </View>
         ) : null}
         {/*
-          The mini player sits ON TOP of the tab bar, the arrangement the design draft uses,
+          The mini player sits ABOVE the tab bar, the arrangement the design draft uses,
           as an overlay and NOT through a navigator's `tabBar` prop: importing
           `BottomTabBar` from `expo-router/tabs` pulled a second React instance into the bundle
           and the app died on startup with React error #321 (ADR 0004). On the rail it lives in
@@ -63,7 +75,7 @@ export default function TabsLayout() {
           <View
             pointerEvents="box-none"
             className="absolute left-0 right-0"
-            style={{ bottom: barHeight }}
+            style={{ bottom: barInset > 0 ? barInset + spacingPx.xs : 0 }}
           >
             <MiniPlayer />
           </View>

@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Pressable, useWindowDimensions, View } from 'react-native';
+import { Pressable, useWindowDimensions, View, type ViewStyle } from 'react-native';
 
 import { useTabs } from '@/lib/navigation/tabWords';
 import { spacingPx, useColors } from '@/lib/theme';
@@ -7,11 +7,17 @@ import { spacingPx, useColors } from '@/lib/theme';
 import { ScaledText } from './ScaledText';
 
 /**
- * An explicit height, because the mini player has to sit exactly on top of the tab bar and
- * needs a value both sides agree on. Left unset the bar would be as tall as its tallest
- * label, which grows with the text size. The safe area under it is added by the caller.
+ * The pill's height, explicit because the mini player has to sit exactly on top of the bar and
+ * needs a value both sides agree on. Left unset the bar would be as tall as its tallest label,
+ * which grows with the text size. What lies around the pill is `TAB_BAR_GAP` and the caller's.
  */
-export const TAB_BAR_HEIGHT = 56;
+export const TAB_BAR_HEIGHT = 62;
+
+/** The room between the pill and the screen's edges, and above the pill to the mini player. */
+export const TAB_BAR_GAP = spacingPx.sm;
+
+/** The pill's inner padding, which is the ring the selected tab's shape keeps to the edge. */
+const PILL_INSET = spacingPx['3xs'];
 
 /**
  * The system font scale up to which five labels still fit across the bar, and the one
@@ -43,55 +49,71 @@ export type BottomTabBarProps = {
   active: string | null;
   /** Called with the tab's id when it is pressed. */
   onSelect: (tab: string) => void;
-  /** The safe-area inset under the bar, which it pads. */
-  bottomInset?: number;
 };
 
 /**
- * The tab bar on a phone: one control, drawn by the app on every platform.
- *
- * The same words as the rail's (`useTabs`), the same one-line label at size 11 in
- * `SourceSans3_600SemiBold`, the accent for the selected tab and a filled glyph. Page
- * surface and a hairline on top, no shadow, as the design draft has it. It is the app's own
- * because the tabs are screens now and a screen is an address
- * ([ADR 0079](../../../../../adr/0079-the-app-draws-its-tabs-from-the-layout.md)): the
- * platform's bar needs one route file per tab.
+ * `#rrggbb` with an alpha. The bar's fills are the page's own colours seen through, so they
+ * follow the scheme where a fixed grey would not.
  */
-export function BottomTabBar({ active, onSelect, bottomInset = 0 }: BottomTabBarProps) {
+function seeThrough(hex: string, alpha: number): string {
+  const n = Number.parseInt(hex.slice(1, 7), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
+
+/**
+ * The tab bar on a phone: one control, drawn by the app on the web.
+ *
+ * A pill that floats over the page, as the design draft has it: the page scrolls on under it
+ * and shows through, the selected tab sits on a rounded shape of its own, and every tab shows
+ * its filled glyph, the accent marking the selected one. The draft's glass is a translucent
+ * `canvas` with a blur behind it; the browser draws the blur, and a host that cannot sees the
+ * translucent fill alone. The caller places it (`app/(tabs)/_layout.web.tsx`) and keeps the
+ * page clear of it through `FloatingBarInset`.
+ *
+ * The same words as the rail's (`useTabs`), and a one-line label in
+ * `SourceSans3_600SemiBold`. It is the app's own because the tabs are screens now and a screen
+ * is an address ([ADR 0079](../../../../../adr/0079-the-app-draws-its-tabs-from-the-layout.md)):
+ * the platform's bar needs one route file per tab. On iOS the system's bar is the floating
+ * glass one already, which is why the native shell keeps it.
+ */
+export function BottomTabBar({ active, onSelect }: BottomTabBarProps) {
   const colors = useColors();
   const { bar, words } = useTabs();
   const { fontScale } = useWindowDimensions();
   // Above the measured scale only the selected tab keeps its label, which the platform's bar
   // did too: the others are a glyph, and TalkBack still announces them by name.
   const labelsFit = fontScale <= LABELS_FIT_UP_TO;
+  const glass = {
+    backgroundColor: seeThrough(colors.canvas, 0.82),
+    borderColor: seeThrough(colors['on-canvas'], 0.1),
+    boxShadow: '0 8px 15px rgba(0, 0, 0, 0.06)',
+    // Read by the web only; the native style types do not know it.
+    backdropFilter: 'blur(16px) saturate(1.6)',
+  } as ViewStyle;
   return (
     <View
       accessibilityRole="tablist"
-      className="flex-row border-t border-stroke bg-canvas"
-      style={{
-        height: TAB_BAR_HEIGHT + bottomInset,
-        paddingBottom: bottomInset,
-      }}
+      className="flex-row rounded-full border"
+      style={[{ height: TAB_BAR_HEIGHT, padding: PILL_INSET }, glass]}
     >
       {bar.tabs.map((tab) => {
         const word = words[tab]!;
         const selected = active === tab;
-        const tint = selected ? colors.accent : colors['on-canvas-muted'];
+        const tint = selected ? colors.accent : colors['on-canvas'];
         return (
           <Pressable
             key={tab}
             onPress={() => onSelect(tab)}
-            className="flex-1 items-center justify-center"
-            style={{ paddingHorizontal: spacingPx['3xs'] }}
+            className="flex-1 items-center justify-center rounded-full"
+            style={{
+              paddingHorizontal: spacingPx['3xs'],
+              backgroundColor: selected ? seeThrough(colors['on-canvas'], 0.08) : undefined,
+            }}
             accessibilityRole="tab"
             accessibilityLabel={word.label}
             accessibilityState={{ selected }}
           >
-            <Ionicons
-              name={selected ? word.icon.ionicon.active : word.icon.ionicon.inactive}
-              size={24}
-              color={tint}
-            />
+            <Ionicons name={word.icon.ionicon.active} size={24} color={tint} />
             {labelsFit || selected ? (
               <ScaledText
                 numberOfLines={1}
