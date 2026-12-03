@@ -1,5 +1,6 @@
 {
   "version": 1,
   "maxTabs": 5,
-  "tabs": ["aktuell", "dossiers", "mediathek", "mitmachen", "profil"]
+  "tabs": ["aktuell", "dossiers", "video", "mediathek", "mitmachen"],
+  "header": { "start": "entdecken", "end": "profil" }
 }

@@ -2,8 +2,10 @@
   "version": 4,
   "title": { "de": "Video" },
   "icon": "video",
+  "tone": "dark",
   "sections": [
     { "id": "title", "module": "screen-header" },
+    { "id": "youtube", "module": "youtube-rail" },
     { "id": "clips", "module": "mediathek-reihe", "settings": { "frame": true } }
   ]
 }
