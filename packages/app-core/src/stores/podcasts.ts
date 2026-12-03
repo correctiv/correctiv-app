@@ -1,7 +1,11 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import { PODCAST_CHANNELS } from '../data/feeds.config';
-import { podcastSeries as sampleSeries, type PodcastSeries } from '../data/podcasts';
+import {
+  podcastSeries as sampleSeries,
+  type PodcastEpisode,
+  type PodcastSeries,
+} from '../data/podcasts';
 import { platform } from '../ports';
 import { getCached, getStale, setCached } from '../services/cache.service';
 import { fetchPodcastSeries } from '../services/podcast.service';
@@ -48,6 +52,29 @@ const initialState: PodcastsState = { series: [], status: 'idle' };
 /** Pure selector — see the note in stores/interests.ts for why not part of the slice. */
 export function findSeries(state: PodcastsState, id: string): PodcastSeries | null {
   return state.series.find((s) => s.id === id) ?? null;
+}
+
+/** An episode with the show it belongs to, which a list across shows needs for its cover. */
+export interface ListedEpisode {
+  series: PodcastSeries;
+  episode: PodcastEpisode;
+}
+
+/** The newest episodes across every show, newest first. Pure, like `findSeries`. */
+export function newestEpisodes(
+  state: Pick<PodcastsState, 'series'>,
+  count: number,
+): ListedEpisode[] {
+  return state.series
+    .flatMap((series) => series.episodes.map((episode) => ({ series, episode })))
+    .filter(({ episode }) => !Number.isNaN(Date.parse(episode.date)))
+    .sort((a, b) => Date.parse(b.episode.date) - Date.parse(a.episode.date))
+    .slice(0, count);
+}
+
+/** One show's episodes, newest first. The feed's own order is not relied on. */
+export function episodesNewestFirst(series: PodcastSeries): PodcastEpisode[] {
+  return [...series.episodes].sort((a, b) => Date.parse(b.date) - Date.parse(a.date));
 }
 
 const slice = createSlice({

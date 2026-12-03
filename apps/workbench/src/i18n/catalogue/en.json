@@ -1834,6 +1834,12 @@
   "home.module.latest.what": {
     "defaultMessage": "The newest investigations as a list, under the lead or opened by leads of its own."
   },
+  "home.module.listenRail": {
+    "defaultMessage": "Listening rail"
+  },
+  "home.module.listenRail.what": {
+    "defaultMessage": "The newest podcast episodes as compact cards with a play button."
+  },
   "home.module.liveRadioBanner": {
     "defaultMessage": "Live radio banner"
   },
@@ -1858,6 +1864,12 @@
   },
   "home.module.podcastRail.what": {
     "defaultMessage": "The Salon5 podcast series, as a row of tiles."
+  },
+  "home.module.podcastShows": {
+    "defaultMessage": "Podcasts with episodes"
+  },
+  "home.module.podcastShows.what": {
+    "defaultMessage": "Every podcast with its cover and its three newest episodes."
   },
   "home.module.profileArea": {
     "defaultMessage": "Your area"
@@ -2200,6 +2212,12 @@
   },
   "home.setting.latestResearch.tag.what": {
     "defaultMessage": "Limits the list under the lead article to one tag."
+  },
+  "home.setting.listenRail.title": {
+    "defaultMessage": "The heading"
+  },
+  "home.setting.listenRail.title.what": {
+    "defaultMessage": "The words over the rail. Empty leaves the standard heading."
   },
   "home.setting.newsStage.tag": {
     "defaultMessage": "Which tag the news carry"

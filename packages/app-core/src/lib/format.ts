@@ -25,6 +25,7 @@ interface Formatters {
   weekday: Intl.DateTimeFormat;
   dayMonthYear: Intl.DateTimeFormat;
   dayMonth: Intl.DateTimeFormat;
+  numeric: Intl.DateTimeFormat;
   number: Intl.NumberFormat;
 }
 
@@ -71,6 +72,7 @@ function formatters(locale: Locale): Formatters {
     weekday: new Intl.DateTimeFormat(tag, { weekday: 'long' }),
     dayMonthYear: new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'long', year: 'numeric' }),
     dayMonth: new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'long' }),
+    numeric: new Intl.DateTimeFormat(tag, { day: '2-digit', month: '2-digit', year: 'numeric' }),
     number: new Intl.NumberFormat(tag),
   };
   cache.set(locale, built);
@@ -166,6 +168,19 @@ export function formatDate(iso: string | Date, locale: Locale): string {
   const d = typeof iso === 'string' ? new Date(iso) : iso;
   if (Number.isNaN(d.getTime())) return '';
   return dayMonthYear(d, locale);
+}
+
+/** "20.10.2026" in German: the date as digits, for a line that lists many of them. */
+export function formatDateNumeric(iso: string | Date, locale: Locale): string {
+  const d = typeof iso === 'string' ? new Date(iso) : iso;
+  if (Number.isNaN(d.getTime())) return '';
+  return assembleDateParts(
+    formatters(locale).numeric,
+    d,
+    assembled(locale, ({ day, month, year }) =>
+      day && month && year ? `${day}.${month}.${year}` : undefined,
+    ),
+  );
 }
 
 export function formatDateShort(iso: string | Date, locale: Locale): string {

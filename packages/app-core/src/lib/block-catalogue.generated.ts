@@ -30,6 +30,8 @@ export const MODULE_CATEGORIES: Readonly<Record<string, BlockCategory>> = {
   'mediathek-reihe': 'medien',
   'live-radio-banner': 'medien',
   'podcast-rail': 'medien',
+  'listen-rail': 'medien',
+  'podcast-shows': 'medien',
   'gespraech-rail': 'medien',
   'funfacts-rail': 'medien',
   'clip-rail': 'medien',

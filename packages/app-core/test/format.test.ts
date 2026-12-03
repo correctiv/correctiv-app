@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   assembleDateParts,
   formatDate,
+  formatDateNumeric,
   formatDateShort,
   formatDateWeekday,
   formatDateWeekdayShort,
@@ -290,5 +291,15 @@ describe('the other language', () => {
     expect(formatDate('nope', 'en')).toBe('');
     expect(formatDateWeekday('', 'en')).toBe('');
     expect(formatDateShort('nope', 'en')).toBe('');
+  });
+});
+
+describe('formatDateNumeric', () => {
+  it('writes German as dd.mm.yyyy with the zeros', () => {
+    expect(formatDateNumeric('2026-10-02T12:00:00+02:00', 'de')).toBe('02.10.2026');
+  });
+
+  it('answers an unreadable date with nothing', () => {
+    expect(formatDateNumeric('soon', 'de')).toBe('');
   });
 });

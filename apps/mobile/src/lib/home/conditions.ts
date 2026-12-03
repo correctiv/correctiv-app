@@ -83,6 +83,8 @@ export const MODULE_CONDITIONS: Readonly<Record<string, IntrinsicCondition | nul
   // Mediathek's blocks show their own empty and offline states, so none of them is conditional.
   'live-radio-banner': null,
   'podcast-rail': null,
+  'listen-rail': null,
+  'podcast-shows': null,
   'gespraech-rail': null,
   'funfacts-rail': null,
   'clip-rail': null,

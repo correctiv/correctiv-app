@@ -41,6 +41,8 @@ import { KeyboardAvoiding } from '@/components/keyboard/KeyboardAvoiding';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
 import { LiveBanner } from '@/components/media/LiveBanner';
 import { MediaCard } from '@/components/media/MediaCard';
+import { ListenCard } from '@/components/media/ListenCard';
+import { PodcastShow } from '@/components/media/PodcastShow';
 import { SeriesTile } from '@/components/media/SeriesTile';
 import { VideoFrame } from '@/components/media/VideoFrame';
 import { CalloutCard } from '@/components/participate/CalloutCard';
@@ -979,6 +981,29 @@ const LISTED = [
           <SeriesTile series={series} onPress={noop} />
         )),
         specimens: [{ label: 'default', node: <SeriesTile series={SERIES} onPress={noop} /> }],
+      },
+      {
+        name: 'ListenCard',
+        block: 'listen-rail',
+        specimens: [
+          {
+            label: 'default',
+            node: (
+              <ListenCard
+                episodeId={SERIES.episodes[0].id}
+                title={SERIES.episodes[0].title}
+                onPlay={noop}
+              />
+            ),
+          },
+        ],
+      },
+      {
+        name: 'PodcastShow',
+        block: 'podcast-shows',
+        specimens: [
+          { label: 'default', node: <PodcastShow series={SERIES} onPlay={noop} onOpen={noop} /> },
+        ],
       },
       {
         name: 'EpisodeRow',

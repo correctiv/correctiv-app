@@ -36,8 +36,18 @@ const COPY = defineMessages({
     defaultMessage: 'Live stream. Salon5 is on air around the clock.',
   },
   changeSpeed: { id: 'player.changeSpeed', defaultMessage: 'Change the speed' },
-  pause: { id: 'player.pause', defaultMessage: 'Pause' },
-  play: { id: 'player.play', defaultMessage: 'Play' },
+  pause: {
+    id: 'player.pause',
+    defaultMessage: 'Pause',
+    description:
+      "The label of the control that pauses playback, shown on the player's own button and on an episode's button in a podcast block. Same words as `player.play` but the opposite action.",
+  },
+  play: {
+    id: 'player.play',
+    defaultMessage: 'Play',
+    description:
+      "The label of the control that starts playback, shown on the player's own button and on an episode's button in a podcast block. Same words as `player.pause` but the opposite action.",
+  },
 });
 
 /**

@@ -301,6 +301,20 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The Salon5 podcast series, as a row of tiles.',
     }),
   },
+  'listen-rail': {
+    label: wbMessage({ id: 'home.module.listenRail', defaultMessage: 'Listening rail' }),
+    what: wbMessage({
+      id: 'home.module.listenRail.what',
+      defaultMessage: 'The newest podcast episodes as compact cards with a play button.',
+    }),
+  },
+  'podcast-shows': {
+    label: wbMessage({ id: 'home.module.podcastShows', defaultMessage: 'Podcasts with episodes' }),
+    what: wbMessage({
+      id: 'home.module.podcastShows.what',
+      defaultMessage: 'Every podcast with its cover and its three newest episodes.',
+    }),
+  },
   'gespraech-rail': {
     label: wbMessage({ id: 'home.module.gespraechRail', defaultMessage: 'Interview videos' }),
     what: wbMessage({
@@ -652,6 +666,15 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
   'callout-teaser.frame': FRAME_WORDS,
   'mediathek-reihe.frame': FRAME_WORDS,
   'podcast-rail.frame': FRAME_WORDS,
+  'listen-rail.title': {
+    label: wbMessage({ id: 'home.setting.listenRail.title', defaultMessage: 'The heading' }),
+    what: wbMessage({
+      id: 'home.setting.listenRail.title.what',
+      defaultMessage: 'The words over the rail. Empty leaves the standard heading.',
+    }),
+  },
+  'listen-rail.frame': FRAME_WORDS,
+  'podcast-shows.frame': FRAME_WORDS,
   'gespraech-rail.frame': FRAME_WORDS,
   'funfacts-rail.frame': FRAME_WORDS,
   'clip-rail.frame': FRAME_WORDS,

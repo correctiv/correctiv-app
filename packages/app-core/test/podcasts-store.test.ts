@@ -14,7 +14,7 @@ import {
 } from '../src/ports';
 import { clearMemoryCache, setCached } from '../src/services/cache.service';
 import { fetchPodcastSeries } from '../src/services/podcast.service';
-import { fetchAll, findSeries } from '../src/stores/podcasts';
+import { episodesNewestFirst, fetchAll, findSeries, newestEpisodes } from '../src/stores/podcasts';
 import { createAppStore, type AppStore } from '../src/stores/store';
 
 /**
@@ -222,5 +222,41 @@ describe('podcasts store', () => {
     await store.dispatch(fetchAll({ force: true }));
 
     expect(fetchMock).toHaveBeenCalledTimes(PODCAST_CHANNELS.length);
+  });
+});
+
+describe('newest episodes', () => {
+  const dated = (id: string, dates: string[]): PodcastSeries => ({
+    ...series(id, 0),
+    episodes: dates.map((date, i) => ({
+      id: `${id}-${i}`,
+      title: `${id} ${i}`,
+      date,
+      durationLabel: '1 Min.',
+      audio: 'a.mp3',
+    })),
+  });
+
+  it('lists across shows, newest first, and cuts at the count', () => {
+    const a = dated('a', ['2026-06-01T00:00:00Z', '2026-06-09T00:00:00Z']);
+    const b = dated('b', ['2026-06-05T00:00:00Z']);
+
+    const list = newestEpisodes({ series: [a, b] }, 2);
+
+    expect(list.map((l) => l.episode.id)).toEqual(['a-1', 'b-0']);
+    expect(list[0].series).toBe(a);
+  });
+
+  it('drops an episode whose date cannot be read rather than sorting it anywhere', () => {
+    const a = dated('a', ['not a date', '2026-06-09T00:00:00Z']);
+
+    expect(newestEpisodes({ series: [a] }, 5).map((l) => l.episode.id)).toEqual(['a-1']);
+  });
+
+  it('orders one show without touching the original', () => {
+    const a = dated('a', ['2026-06-01T00:00:00Z', '2026-06-09T00:00:00Z']);
+
+    expect(episodesNewestFirst(a).map((e) => e.id)).toEqual(['a-1', 'a-0']);
+    expect(a.episodes.map((e) => e.id)).toEqual(['a-0', 'a-1']);
   });
 });

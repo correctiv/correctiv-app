@@ -206,6 +206,13 @@ export const LINK_SCREEN: ScreenSetting = { key: 'screen', kind: 'screen', fallb
 export const SECTION_FRAME: FlagSetting = { key: 'frame', kind: 'flag', fallback: false };
 
 /**
+ * The heading over the listening rail. The rail shows the newest podcast episodes, which
+ * is all the app has to listen to, so its own words claim nothing more; a newsroom that
+ * fills it with something narrower names it here.
+ */
+export const LISTEN_TITLE: TextSetting = { key: 'title', kind: 'text', fallback: null };
+
+/**
  * Module name, as the document writes it, to the settings it understands.
  *
  * Different blocks want different settings: which article one highlights (the product
@@ -235,6 +242,8 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'callout-teaser': [CALLOUT_HEADING, CALLOUT_BRIEF, SECTION_FRAME],
   'mediathek-reihe': [SECTION_FRAME],
   'podcast-rail': [SECTION_FRAME],
+  'listen-rail': [LISTEN_TITLE, SECTION_FRAME],
+  'podcast-shows': [SECTION_FRAME],
   'gespraech-rail': [SECTION_FRAME],
   'funfacts-rail': [SECTION_FRAME],
   'clip-rail': [SECTION_FRAME],

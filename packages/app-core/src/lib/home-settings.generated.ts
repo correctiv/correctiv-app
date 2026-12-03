@@ -24,6 +24,8 @@ export const MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[]>> =
   'callout-teaser': [{ key: 'heading', kind: 'flag', fallback: false }, { key: 'brief', kind: 'flag', fallback: false }, { key: 'frame', kind: 'flag', fallback: false }],
   'mediathek-reihe': [{ key: 'frame', kind: 'flag', fallback: false }],
   'podcast-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
+  'listen-rail': [{ key: 'title', kind: 'text', fallback: null }, { key: 'frame', kind: 'flag', fallback: false }],
+  'podcast-shows': [{ key: 'frame', kind: 'flag', fallback: false }],
   'gespraech-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
   'funfacts-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
   'clip-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
