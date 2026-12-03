@@ -96,6 +96,11 @@ export const SCREEN_ICONS: Readonly<Record<string, ScreenIcon>> = {
     md: { default: 'headphones', selected: 'headphones' },
     ionicon: { active: 'headset', inactive: 'headset-outline' },
   },
+  'search': {
+    sf: { default: 'magnifyingglass', selected: 'magnifyingglass' },
+    md: { default: 'search', selected: 'search' },
+    ionicon: { active: 'search', inactive: 'search-outline' },
+  },
   'megaphone': {
     sf: { default: 'megaphone', selected: 'megaphone.fill' },
     md: { default: 'campaign', selected: 'campaign' },

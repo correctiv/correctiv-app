@@ -6,8 +6,9 @@ import { BottomTabBar, TAB_BAR_GAP, TAB_BAR_HEIGHT } from '@/components/ui/Botto
 import { NavRail } from '@/components/ui/NavRail';
 import { MiniPlayer } from '@/components/player/MiniPlayer';
 import { FloatingBarInset } from '@/lib/navigation/floatingBar';
-import { useTabBarDecision } from '@/lib/navigation/tabBar';
+import { HeaderButtonsProvider } from '@/lib/navigation/headerButtons';
 import { activeTabOf, tabHref } from '@/lib/navigation/tabRoutes';
+import { useTabs } from '@/lib/navigation/tabWords';
 import { sizes, spacingPx } from '@/lib/theme';
 
 /**
@@ -33,7 +34,8 @@ export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const pathname = usePathname();
-  const { bar } = useTabBarDecision();
+  const tabs = useTabs();
+  const { bar } = tabs;
   const drawn = bar.kind === 'tabs';
   const rail = drawn && width >= sizes.railBreakpoint;
   const active = activeTabOf(pathname, bar);
@@ -51,7 +53,10 @@ export default function TabsLayout() {
       <View className="flex-1">
         <View className="flex-1">
           <FloatingBarInset.Provider value={barInset}>
-            <Slot />
+            {/* Over a tab only: a screen opened from a button is not one, and draws a way back. */}
+            <HeaderButtonsProvider tabs={tabs} off={active === null}>
+              <Slot />
+            </HeaderButtonsProvider>
           </FloatingBarInset.Provider>
         </View>
         {drawn && !rail ? (

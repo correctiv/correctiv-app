@@ -91,7 +91,10 @@ if (navigation === undefined) {
     console.error(`${path}: navigation: refused`);
     failed = true;
   } else {
-    for (const tab of parsed.navigation.tabs) {
+    const { start, end } = parsed.navigation.header ?? { start: null, end: null };
+    // A header button names a screen as a tab does, and is refused on the same terms (ADR 0089 §2).
+    const named = [...parsed.navigation.tabs, start, end].filter((id) => id !== null);
+    for (const tab of named) {
       if (screenDocumentOf(body, tab) === undefined) {
         console.error(
           `${path}: navigation: ${JSON.stringify(tab)}: names no screen of this layout`,

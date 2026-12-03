@@ -7,6 +7,7 @@ import { MORE_TAB, tabSlots } from '@correctiv/app-core/lib/navigation';
 
 import { MiniPlayer } from '@/components/player/MiniPlayer';
 import { LABELS_FIT_UP_TO } from '@/components/ui/BottomTabBar';
+import { HeaderButtonsProvider } from '@/lib/navigation/headerButtons';
 import { useStartTabs } from '@/lib/navigation/tabWords';
 import { useColors } from '@/lib/theme';
 
@@ -73,7 +74,8 @@ export default function TabsLayout() {
   const colors = useColors();
   const insets = useSafeAreaInsets();
   const { fontScale } = useWindowDimensions();
-  const { bar, words } = useStartTabs();
+  const startTabs = useStartTabs();
+  const { bar, words } = startTabs;
   const slots = tabSlots(bar);
   const IS_IOS = Platform.OS === 'ios';
 
@@ -162,11 +164,12 @@ export default function TabsLayout() {
       <Slot />
     );
 
-  if (IS_IOS && bar.kind === 'tabs') return tabs;
+  if (IS_IOS && bar.kind === 'tabs')
+    return <HeaderButtonsProvider tabs={startTabs}>{tabs}</HeaderButtonsProvider>;
 
   return (
     <View className="flex-1">
-      {tabs}
+      <HeaderButtonsProvider tabs={startTabs}>{tabs}</HeaderButtonsProvider>
       {/*
         `box-none` lets taps through while nothing is playing, when MiniPlayer renders null
         and this is an empty, invisible row. Without a bar it sits on the inset alone.

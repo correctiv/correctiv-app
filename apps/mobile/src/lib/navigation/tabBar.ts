@@ -6,6 +6,7 @@ import {
   MORE_TAB,
   NAVIGATION_VERSION,
   MAX_TABS,
+  listedScreens,
   reportNavigationProblems,
   type TabBar,
   type TabBarChoice,
@@ -138,7 +139,7 @@ export function decideTabBar(): TabBarDecision {
   const body = fetchedBody();
   let choice = choose(body, false);
   reportOnce(choice.problems);
-  const listed = new Set(choice.bar.entries);
+  const listed = new Set(listedScreens(choice.bar));
   const state = coreStore.getState();
   const unlisted =
     choice.bar.kind === 'empty'
@@ -148,7 +149,9 @@ export function decideTabBar(): TabBarDecision {
         );
   if (unlisted.length > 0) choice = choose(body, true);
   const words: Record<string, ScreenWords | null> = {};
-  for (const id of [...choice.bar.tabs, ...choice.bar.more, ...unlisted]) {
+  const { start, end } = choice.bar.header;
+  for (const id of [...choice.bar.tabs, ...choice.bar.more, ...unlisted, start, end]) {
+    if (id === null) continue;
     if (id !== MORE_TAB) words[id] = wordsOf(id);
   }
   return { bar: choice.bar, unlisted, words, source: choice.source };

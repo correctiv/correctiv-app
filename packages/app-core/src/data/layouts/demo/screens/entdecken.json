@@ -1,0 +1,11 @@
+{
+  "version": 4,
+  "title": { "de": "Suche" },
+  "icon": "search",
+  "sections": [
+    { "id": "title", "module": "screen-header" },
+    { "id": "search", "module": "search-entry" },
+    { "id": "topics", "module": "topic-rail" },
+    { "id": "projects", "module": "project-directory" }
+  ]
+}

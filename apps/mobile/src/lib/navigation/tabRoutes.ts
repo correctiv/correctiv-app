@@ -23,5 +23,7 @@ export function activeTabOf(pathname: string, bar: TabBar): string | null {
   const id = /^\/s\/([^/?#]+)/.exec(pathname)?.[1];
   if (id === undefined) return null;
   if (bar.tabs.includes(id)) return id;
+  // A header button's screen is on no tab, not behind "Mehr" (ADR 0089).
+  if (id === bar.header.start || id === bar.header.end) return null;
   return bar.tabs.includes(MORE_TAB) ? MORE_TAB : null;
 }

@@ -174,7 +174,10 @@ describe('the navigation editor', () => {
 
   it('reads the file of every layout, and none for a layout with nothing in it', () => {
     expect(shippedNavigationOf('ship').tabs).toEqual([]);
-    expect([...shippedNavigationOf('demo').tabs].sort()).toEqual(DEMO_IDS);
+    const demo = shippedNavigationOf('demo');
+    // Every screen of demo is listed: a tab, or behind a header button (ADR 0089).
+    const listed = [...demo.tabs, demo.header?.start, demo.header?.end].filter(Boolean);
+    expect(listed.sort()).toEqual(DEMO_IDS);
   });
 
   it('offers every screen of the layout it is given, not a fixed five', () => {
@@ -189,6 +192,16 @@ describe('the navigation editor', () => {
     const rest = DEMO_IDS.filter((id) => id !== LAST);
     expect(barOf(SHIPPED_NAVIGATION, rest).entries).not.toContain(LAST);
     expect(barOf(SHIPPED_NAVIGATION, []).kind).toBe('empty');
+  });
+
+  it('keeps the header buttons when it prints, and prints none where there are none', () => {
+    const withButtons = { ...SHIPPED_NAVIGATION, header: { start: 'entdecken', end: null } };
+    expect(formatNavigationDocument(withButtons)).toContain('"header": { "start": "entdecken" }');
+    expect(checkNavigation(JSON.parse(formatNavigationDocument(withButtons))).navigation).toEqual(
+      withButtons,
+    );
+    const { header: _, ...without } = SHIPPED_NAVIGATION;
+    expect(formatNavigationDocument(without)).not.toContain('header');
   });
 
   it('accepts any number of entries and a threshold of two to five, and refuses the rest', () => {

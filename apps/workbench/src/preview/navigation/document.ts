@@ -3,6 +3,7 @@ import {
   MAX_TABS,
   MIN_MAX_TABS,
   NAVIGATION_VERSION,
+  NO_HEADER_BUTTONS,
   parseNavigation,
   type Navigation,
   type NavigationProblem,
@@ -56,7 +57,9 @@ export function problemsOf(navigation: Navigation): readonly EditorProblem[] {
  * the layout carries, not a fixed five (ADR 0080 §4).
  */
 export function unused(navigation: Navigation, screens: readonly string[]): readonly string[] {
-  return screens.filter((id) => !navigation.tabs.includes(id));
+  // A screen behind a header button cannot be a tab as well (ADR 0089 §2).
+  const { start, end } = navigation.header ?? NO_HEADER_BUTTONS;
+  return screens.filter((id) => !navigation.tabs.includes(id) && id !== start && id !== end);
 }
 
 /**
@@ -119,11 +122,19 @@ export function barOf(navigation: Navigation, screens: readonly string[]): TabBa
  */
 export function formatNavigationDocument(navigation: Navigation): string {
   const tabs = navigation.tabs.map((tab) => JSON.stringify(tab)).join(', ');
+  // The editor does not change the header buttons yet, but a save must not drop them (ADR 0089).
+  const { start, end } = navigation.header ?? NO_HEADER_BUTTONS;
+  const buttons = [
+    ...(start === null ? [] : [`"start": ${JSON.stringify(start)}`]),
+    ...(end === null ? [] : [`"end": ${JSON.stringify(end)}`]),
+  ];
   return [
     '{',
     `  "version": ${NAVIGATION_VERSION},`,
     `  "maxTabs": ${navigation.maxTabs},`,
-    `  "tabs": [${tabs}]`,
+    ...(buttons.length === 0
+      ? [`  "tabs": [${tabs}]`]
+      : [`  "tabs": [${tabs}],`, `  "header": { ${buttons.join(', ')} }`]),
     '}',
     '',
   ].join('\n');
