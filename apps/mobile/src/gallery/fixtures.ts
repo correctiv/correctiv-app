@@ -23,6 +23,7 @@
  * The specimens deliberately include the awkward cases. A gallery of
  * well-behaved data hides exactly the layout faults it exists to show.
  */
+import { NEWS_FLOOR } from '@correctiv/app-core/data/news-floor';
 import { articleSamples } from '@correctiv/app-core/data/samples/articles';
 import { calloutFieldSamples } from '@correctiv/app-core/data/samples/callout-fields';
 import { calloutSamples } from '@correctiv/app-core/data/samples/callouts';
@@ -53,6 +54,9 @@ export const FACTCHECKS = (['factcheck-verdict', 'factcheck-number', 'long-title
 
 /** A PeerTube video, which is what the media library draws. */
 export const VIDEO = videoSamples.of('peertube');
+/** Real posts under the tag „Nachrichten“: what the news stage draws offline. */
+export const NEWS = NEWS_FLOOR.slice(0, 3);
+
 export const VIDEO_SHORT = videoSamples.of('youtube-short');
 
 export const PROJECT = projectGroups[0].projects[0];

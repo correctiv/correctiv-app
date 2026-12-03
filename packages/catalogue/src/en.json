@@ -512,6 +512,10 @@
   "home.latestResearch": {
     "defaultMessage": "Latest investigations"
   },
+  "home.news": {
+    "defaultMessage": "News",
+    "description": "The heading over the stage of CORRECTIV's newest short news posts."
+  },
   "home.offlineArticles": {
     "defaultMessage": "No connection. You are seeing saved articles."
   },

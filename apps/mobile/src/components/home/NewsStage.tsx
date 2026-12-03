@@ -1,0 +1,198 @@
+import { useCallback, useEffect, useRef, useState } from 'react';
+import {
+  Animated,
+  AppState,
+  Easing,
+  Pressable,
+  ScrollView,
+  View,
+  type NativeScrollEvent,
+  type NativeSyntheticEvent,
+} from 'react-native';
+import { useFocusEffect } from 'expo-router';
+
+import { Typo } from '@/components/ui';
+import { useReduceMotion } from '@/lib/useReduceMotion';
+import { useLocale } from '@/lib/store/core';
+import {
+  STAGE_MS,
+  datelineOf,
+  nextStageIndex,
+  settledStageIndex,
+  stageRuns,
+} from '@correctiv/app-core/lib/news-stage';
+import type { FeedItem } from '@correctiv/app-core/types/models';
+
+/** The active dot's track; the progress fill grows over it. */
+const PILL = 24;
+const DOT = 6;
+
+/**
+ * One news item at a time, full width, moving on by itself every `STAGE_MS` and under the
+ * finger.
+ *
+ * **The clock is the progress animation.** The active dot fills over the interval and its
+ * completion is what advances the stage, so the dot and the page cannot disagree. Any
+ * change of index, by the clock or by a swipe, starts a fresh interval, which is how a hand
+ * swipe restarts the timer without a drag handler the web target would not send.
+ *
+ * With Reduce Motion, off screen, in the background or with `autoPlay` off, nothing runs:
+ * the active dot stands full and the items stay swipeable. The height is reserved for two
+ * lines of title so the page does not move as the items change.
+ */
+export function NewsStage({
+  items,
+  onOpen,
+  autoPlay = true,
+}: {
+  items: readonly FeedItem[];
+  onOpen: (item: FeedItem) => void;
+  autoPlay?: boolean;
+}) {
+  const locale = useLocale();
+  const reduceMotion = useReduceMotion();
+  const [focused, setFocused] = useState(true);
+  const [foreground, setForeground] = useState(AppState.currentState !== 'background');
+  const [width, setWidth] = useState(0);
+  const [index, setIndex] = useState(0);
+  const scroller = useRef<ScrollView>(null);
+  const progress = useRef(new Animated.Value(0)).current;
+  const count = items.length;
+  const running = stageRuns({ count, autoPlay, reduceMotion, focused, foreground });
+  const now = useRef(Date.now()).current;
+
+  useFocusEffect(
+    useCallback(() => {
+      setFocused(true);
+      return () => setFocused(false);
+    }, []),
+  );
+
+  useEffect(() => {
+    const subscription = AppState.addEventListener('change', (state) =>
+      setForeground(state !== 'background'),
+    );
+    return () => subscription.remove();
+  }, []);
+
+  useEffect(() => {
+    if (!running) {
+      progress.stopAnimation();
+      progress.setValue(count > 1 ? 1 : 0);
+      return;
+    }
+    progress.setValue(0);
+    const animation = Animated.timing(progress, {
+      toValue: 1,
+      duration: STAGE_MS,
+      easing: Easing.linear,
+      useNativeDriver: false,
+    });
+    animation.start(({ finished }) => {
+      if (!finished) return;
+      const next = nextStageIndex(index, count);
+      scroller.current?.scrollTo({ x: next * width, animated: next !== 0 });
+      setIndex(next);
+    });
+    return () => animation.stop();
+  }, [running, index, count, width, progress]);
+
+  const onScroll = (event: NativeSyntheticEvent<NativeScrollEvent>) => {
+    const settled = settledStageIndex(event.nativeEvent.contentOffset.x, width, count);
+    if (settled !== index) setIndex(settled);
+  };
+
+  return (
+    <View className="pt-s">
+      <View onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+        <ScrollView
+          ref={scroller}
+          horizontal
+          pagingEnabled
+          showsHorizontalScrollIndicator={false}
+          scrollEventThrottle={32}
+          onScroll={onScroll}
+        >
+          {items.map((item) => (
+            <StageItem
+              key={item.id}
+              item={item}
+              width={width}
+              dateline={datelineOf(item.publishedAt, now, locale)}
+              onOpen={onOpen}
+            />
+          ))}
+        </ScrollView>
+      </View>
+      {count > 1 && (
+        <View
+          className="flex-row items-center justify-center pt-xs"
+          style={{ gap: 8 }}
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          testID="news-stage-dots"
+        >
+          {items.map((item, i) =>
+            i === index ? (
+              <View
+                key={item.id}
+                className="bg-stroke overflow-hidden rounded-full"
+                style={{ width: PILL, height: DOT }}
+              >
+                <Animated.View
+                  className="bg-on-canvas"
+                  style={{
+                    height: DOT,
+                    width: progress.interpolate({ inputRange: [0, 1], outputRange: [0, PILL] }),
+                  }}
+                />
+              </View>
+            ) : (
+              <View
+                key={item.id}
+                className="bg-stroke-strong rounded-full"
+                style={{ width: DOT, height: DOT }}
+              />
+            ),
+          )}
+        </View>
+      )}
+    </View>
+  );
+}
+
+function StageItem({
+  item,
+  width,
+  dateline,
+  onOpen,
+}: {
+  item: FeedItem;
+  width: number;
+  dateline: string;
+  onOpen: (item: FeedItem) => void;
+}) {
+  return (
+    <Pressable
+      onPress={() => onOpen(item)}
+      accessibilityRole="link"
+      accessibilityLabel={dateline ? `${dateline}, ${item.title}` : item.title}
+      className="rounded-md"
+      style={({ pressed }) => ({ width: width || undefined, opacity: pressed ? 0.7 : 1 })}
+    >
+      <View className="px-sm py-2xs" style={{ gap: 2 }}>
+        <Typo variant="byline" weight="semibold" color="on-canvas-muted">
+          {dateline}
+        </Typo>
+        <Typo
+          variant="body-m"
+          weight="semibold"
+          numberOfLines={2}
+          style={{ fontSize: 16, lineHeight: 21, minHeight: 42 }}
+        >
+          {item.title}
+        </Typo>
+      </View>
+    </Pressable>
+  );
+}

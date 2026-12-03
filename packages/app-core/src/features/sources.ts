@@ -46,6 +46,7 @@ export const DATA_SOURCES = {
   'spotlight-seed': { provenance: 'sample', module: 'packages/app-core/src/data/spotlight.ts' },
   projects: { provenance: 'sample', module: 'packages/app-core/src/data/projects.ts' },
   'home-pins': { provenance: 'sample', module: 'packages/app-core/src/data/home-pins.ts' },
+  'news-floor': { provenance: 'sample', module: 'packages/app-core/src/data/news-floor.ts' },
 } as const satisfies Record<string, DataSource>;
 
 export type DataSourceId = keyof typeof DATA_SOURCES;

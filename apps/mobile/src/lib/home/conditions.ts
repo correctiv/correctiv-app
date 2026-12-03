@@ -66,6 +66,8 @@ export const MODULE_CONDITIONS: Readonly<Record<string, IntrinsicCondition | nul
   'early-access-card': null,
   // It lists the items after the lead, so it needs a second one.
   'latest-research': 'has-more-research',
+  // Nothing to say when the tag has no posts and the stage has no floor: the module returns null.
+  'news-stage': null,
   'faktencheck-rail': 'has-fact-checks',
   // The first callout whose status is `open`.
   'callout-teaser': 'has-open-callout',
