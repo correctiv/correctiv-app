@@ -238,7 +238,6 @@ const STILL_ON_THE_V1_TIER: Record<string, number> = {
   'components/profile/NavCard.tsx: grey-500': 1,
   'components/profile/SettingRow.tsx: grey-300': 1,
   'components/profile/SettingRow.tsx: grey-500': 1,
-  'components/teaser/Teaser.tsx: grey-500': 3,
   'components/ui/Badge.tsx: grey-250': 1,
   'components/ui/Thumbnail.tsx: grey-300': 1,
   'lib/home/modules.tsx: grey-500': 1,

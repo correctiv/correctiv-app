@@ -17,6 +17,11 @@
  * as `leadingTablet` and this file ignores it. That was always the behaviour — it is
  * simply a decision now rather than something lost in transcription. Acting on it
  * needs a width to react to, which a TextStyle built once at module load has not got.
+ *
+ * **Two headlines set tighter than the website.** `APP_LEADING` below is the one place
+ * the app departs from typography.css on purpose, and the design draft marks each entry
+ * as an app deviation. A value there is not a correction of upstream: the website keeps
+ * its line height, and the generated specs stay byte-identical to the source.
  */
 import type { TextStyle } from 'react-native';
 
@@ -44,7 +49,25 @@ type Spec = {
  * the scales. If the source ever names a token the scales do not have, it fails
  * here, at build time, rather than rendering a `NaN` font size.
  */
-const SPECS = typographySpecs as unknown as Record<TypoVariant, Spec>;
+const SOURCE = typographySpecs as unknown as Record<TypoVariant, Spec>;
+
+/**
+ * Line heights the app sets differently from typography.css. `headline-xs` and
+ * `headline-s` are the teaser titles, which the design sets at 1.3 rather than the
+ * website's 1.5 so that a three-line title reads as one block (design decision,
+ * 2026-11-01).
+ */
+const APP_LEADING: Partial<Record<TypoVariant, keyof typeof leading>> = {
+  'headline-xs': 'snug',
+  'headline-s': 'snug',
+};
+
+const SPECS = Object.fromEntries(
+  (Object.keys(SOURCE) as TypoVariant[]).map((v) => [
+    v,
+    { ...SOURCE[v], leading: APP_LEADING[v] ?? SOURCE[v].leading },
+  ]),
+) as Record<TypoVariant, Spec>;
 
 function buildStyle(spec: Spec): TextStyle {
   const size = fontSizePx[spec.size];
