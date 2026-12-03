@@ -23,7 +23,7 @@ const AT = {
   base: 'https://correctiv.github.io/correctiv-app/preview',
   hash: '#/home?d=ipad-mini&tm=18:30',
 };
-const EDITED = withHidden(SHIPPED, null, 'hero', true);
+const EDITED = withHidden(SHIPPED, null, 'latest-research', true);
 const DRAFT = { screen: 'home', document: formatLayoutDocument(EDITED), layout: 'demo' };
 
 /** The fragment of an address, which is where the draft and the frame both live. */
@@ -68,12 +68,12 @@ function noise(length: number): string {
   return out;
 }
 
-/** The draft with `length` characters of noise pinned onto the hero, which is a real edit. */
+/** The draft with `length` characters of noise pinned onto the lead, which is a real edit. */
 const pinned = (length: number) => ({
   ...DRAFT,
   document: DRAFT.document.replace(
-    '"id": "hero", "module": "article-hero"',
-    `"id": "hero", "module": "article-hero", "settings": { "pin": { "post": "${noise(length)}" } }`,
+    '"settings": { "count": 4,',
+    `"settings": { "pin": { "post": "${noise(length)}" }, "count": 4,`,
   ),
 });
 

@@ -171,7 +171,7 @@ describe('the document the editor writes', () => {
     const lifted = withMoment(SHIPPED, AT(6, 30));
     const cases: HomeLayout[] = [
       SHIPPED,
-      moved(SHIPPED, 'hero', -1),
+      moved(SHIPPED, 'latest-research', -1),
       moved(SHIPPED, 'impact', -1),
       // The only documents here that an add or a remove produced, which is the whole of
       // why they are in this list. Not, as this comment claimed until a cold review
@@ -183,17 +183,17 @@ describe('the document the editor writes', () => {
       removed(SHIPPED, 'callout-lifted'),
       withHidden(SHIPPED, null, 'early-access', true),
       withHidden(SHIPPED, AT(11), 'mediathek', true),
-      withSetting(SHIPPED, null, 'hero', 'pin', 'https://correctiv.org/x/'),
+      withSetting(SHIPPED, null, 'latest-research', 'pin', 'https://correctiv.org/x/'),
       withSetting(SHIPPED, AT(14), 'fact-checks', 'count', 3),
       // A word as a setting's value, which is the one value the printer hands to
       // `JSON.stringify` unless `printableValue` catches it. No module declares a `text`
       // yet, so this case exists because the fixture above does: without it, a printer
       // that wrote `{"de":"Mitmachen"}` where oxfmt writes `{ "de": "Mitmachen" }` would
       // meet nothing to be wrong about.
-      withSetting(SHIPPED, null, 'hero', 'title', { de: 'Mitmachen', en: 'Take part' }),
+      withSetting(SHIPPED, null, 'latest-research', 'title', { de: 'Mitmachen', en: 'Take part' }),
       // And the case next to it: one language over the print width, so the group has to
       // break rather than run past the line.
-      withSetting(SHIPPED, null, 'hero', 'title', {
+      withSetting(SHIPPED, null, 'latest-research', 'title', {
         de: 'Ein Titel, der länger ist als die Zeile, in der er steht, damit der Umbau hier greift',
       }),
       lifted,
@@ -228,7 +228,7 @@ describe('the document the editor writes', () => {
       // the case where the list breaks by shape rather than by width.
       planned(),
       writeHidden(planned(), SATURDAY, 'briefing', true),
-      writeSetting(planned(), SATURDAY, 'hero', 'pin', 'https://correctiv.org/x/'),
+      writeSetting(planned(), SATURDAY, 'latest-research', 'pin', 'https://correctiv.org/x/'),
       writeSetting(planned(), SATURDAY, 'fact-checks', 'count', 3),
       writeHidden(
         withEditionMoment(planned(), 'edition-2026-09-27', AT(23)),
@@ -275,15 +275,20 @@ describe('the document the editor writes', () => {
     // and on again" is a diff. The same of a setting written and taken away.
     expect(
       formatLayoutDocument(
-        withHidden(withHidden(SHIPPED, null, 'hero', true), null, 'hero', false),
+        withHidden(
+          withHidden(SHIPPED, null, 'latest-research', true),
+          null,
+          'latest-research',
+          false,
+        ),
       ),
     ).toBe(source(FILE));
     expect(
       formatLayoutDocument(
         withSetting(
-          withSetting(SHIPPED, null, 'hero', 'pin', 'https://x/'),
+          withSetting(SHIPPED, null, 'latest-research', 'pin', 'https://x/'),
           null,
-          'hero',
+          'latest-research',
           'pin',
           undefined,
         ),
@@ -328,7 +333,7 @@ describe('the vocabulary the editor offers', () => {
     // and the justification was wrong rather than the behaviour.
     expect(moved(SHIPPED, SHIPPED.sections[0]!.id, -5)).toBe(SHIPPED);
     expect(moved(SHIPPED, SHIPPED.sections.at(-1)!.id, 5)).toBe(SHIPPED);
-    expect(moved(SHIPPED, 'hero', 0)).toBe(SHIPPED);
+    expect(moved(SHIPPED, 'latest-research', 0)).toBe(SHIPPED);
   });
 
   it('refuses a delta that is not a whole number of places', () => {
@@ -346,11 +351,11 @@ describe('the vocabulary the editor offers', () => {
       Number.POSITIVE_INFINITY,
       Number.NEGATIVE_INFINITY,
     ]) {
-      expect(moved(SHIPPED, 'hero', delta)).toBe(SHIPPED);
+      expect(moved(SHIPPED, 'latest-research', delta)).toBe(SHIPPED);
     }
     // And the whole numbers either side of them still work.
-    expect(ids(moved(SHIPPED, 'hero', -1))[2]).toBe('hero');
-    expect(ids(moved(SHIPPED, 'hero', 1))[4]).toBe('hero');
+    expect(ids(moved(SHIPPED, 'latest-research', -1))[2]).toBe('latest-research');
+    expect(ids(moved(SHIPPED, 'latest-research', 1))[4]).toBe('latest-research');
   });
 
   /**
@@ -381,10 +386,10 @@ describe('the vocabulary the editor offers', () => {
     expect(moved(SHIPPED, first, -1)).toBe(SHIPPED);
     expect(moved(SHIPPED, last, 1)).toBe(SHIPPED);
     expect(moved(SHIPPED, 'nothing-by-this-name', 1)).toBe(SHIPPED);
-    expect(ids(moved(SHIPPED, 'hero', -1)).slice(0, 4)).toEqual([
+    expect(ids(moved(SHIPPED, 'latest-research', -1)).slice(0, 4)).toEqual([
       'header',
       'feed-status',
-      'hero',
+      'latest-research',
       'callout-lifted',
     ]);
   });
@@ -509,26 +514,26 @@ describe('the vocabulary the editor offers', () => {
    * The test above clears a setting with `undefined`, and no control sends that: the
    * picker sends `null` for "The newest investigation (no pin)" and the number field
    * sends a number. Both are values equal to what the point inherits when nothing else
-   * has been chosen — `null` is `HERO_PIN`'s fallback, five is `RESEARCH_COUNT`'s — and
+   * has been chosen — `null` is `RESEARCH_PIN`'s fallback, eight is `FACT_CHECK_COUNT`'s — and
    * both were written into the document and badged SET HERE, because an absent inherited
    * value was read as "nothing to compare against" rather than as the module's default.
    */
   it('writes no setting equal to the module’s own fallback', () => {
     // "The newest investigation (no pin)", at the day's start and at a moment, with
     // nothing pinned anywhere: the state the place is already in, so nothing is written.
-    expect(differs(withSetting(SHIPPED, null, 'hero', 'pin', null))).toBe(false);
-    expect(differs(withSetting(SHIPPED, AT(11), 'hero', 'pin', null))).toBe(false);
+    expect(differs(withSetting(SHIPPED, null, 'latest-research', 'pin', null))).toBe(false);
+    expect(differs(withSetting(SHIPPED, AT(11), 'latest-research', 'pin', null))).toBe(false);
 
     // The counts, typed back to the number the module draws when nobody has chosen.
-    expect(differs(withSetting(SHIPPED, null, 'latest-research', 'count', 5))).toBe(false);
+    expect(differs(withSetting(SHIPPED, null, 'fact-checks', 'count', 8))).toBe(false);
     expect(differs(withSetting(SHIPPED, AT(14), 'fact-checks', 'count', 8))).toBe(false);
 
     // And the direction that must still be written: a pin taken off at a later moment is
     // ADR 0036 §3's rule coming back, which is one change and not the deletion of one.
-    const pinned = withSetting(SHIPPED, null, 'hero', 'pin', 'https://x/');
-    const evening = withSetting(pinned, AT(14), 'hero', 'pin', null);
+    const pinned = withSetting(SHIPPED, null, 'latest-research', 'pin', 'https://x/');
+    const evening = withSetting(pinned, AT(14), 'latest-research', 'pin', null);
     expect(momentAt(evening, AT(14))!.changes).toContainEqual({
-      id: 'hero',
+      id: 'latest-research',
       settings: { pin: null },
     });
   });
@@ -586,13 +591,13 @@ describe('the vocabulary the editor offers', () => {
   });
 
   it('takes a change out of the document when its last field goes', () => {
-    const pinned = withSetting(SHIPPED, AT(14), 'hero', 'pin', 'https://x/');
+    const pinned = withSetting(SHIPPED, AT(14), 'latest-research', 'pin', 'https://x/');
     expect(pinned.moments.find((m) => m.minute === AT(14))!.changes).toContainEqual({
-      id: 'hero',
+      id: 'latest-research',
       settings: { pin: 'https://x/' },
     });
 
-    const cleared = withSetting(pinned, AT(14), 'hero', 'pin', undefined);
+    const cleared = withSetting(pinned, AT(14), 'latest-research', 'pin', undefined);
     expect(cleared.moments.find((m) => m.minute === AT(14))!.changes.map((c) => c.id)).toEqual([
       'callout-lifted',
       'callout',
@@ -678,10 +683,17 @@ describe('the vocabulary the editor offers', () => {
 
   it('is unchanged until something changes, and says so as the file would', () => {
     expect(differs(SHIPPED)).toBe(false);
-    expect(differs(moved(SHIPPED, 'hero', -1))).toBe(true);
-    expect(differs(withHidden(withHidden(SHIPPED, null, 'hero', true), null, 'hero', false))).toBe(
-      false,
-    );
+    expect(differs(moved(SHIPPED, 'latest-research', -1))).toBe(true);
+    expect(
+      differs(
+        withHidden(
+          withHidden(SHIPPED, null, 'latest-research', true),
+          null,
+          'latest-research',
+          false,
+        ),
+      ),
+    ).toBe(false);
   });
 
   /**
@@ -702,7 +714,10 @@ describe('the vocabulary the editor offers', () => {
     // block should not be told they changed four.
     const nine = BERLIN('2026-09-03', 9);
     expect(changedAt(SHIPPED, nine, ANYONE)).toEqual([]);
-    expect(changedAt(moved(SHIPPED, 'hero', -1), nine, ANYONE)).toEqual(['hero', 'callout-lifted']);
+    expect(changedAt(moved(SHIPPED, 'latest-research', -1), nine, ANYONE)).toEqual([
+      'latest-research',
+      'callout-lifted',
+    ]);
   });
 });
 
@@ -876,10 +891,10 @@ describe('a word, the fifth kind of setting', () => {
   });
 
   it('writes a word into the document, prints it, and writes no moment for it twice', () => {
-    const named = withSetting(SHIPPED, null, 'hero', 'title', MITMACHEN);
-    expect(named.sections.find((section) => section.id === 'hero')?.settings?.title).toEqual(
-      MITMACHEN,
-    );
+    const named = withSetting(SHIPPED, null, 'latest-research', 'title', MITMACHEN);
+    expect(
+      named.sections.find((section) => section.id === 'latest-research')?.settings?.title,
+    ).toEqual(MITMACHEN);
     // The printer's object branch, which nothing else reaches: a setting whose value is a
     // word is the one value that is not a scalar.
     expect(formatLayoutDocument(named)).toContain('"title": { "de": "Mitmachen" }');
@@ -890,9 +905,10 @@ describe('a word, the fifth kind of setting', () => {
     // the edited one whatever it does with this one.
     const withPoint = withMoment(named, AT(9));
     expect(
-      momentAt(withSetting(withPoint, AT(9), 'hero', 'title', MITMACHEN), AT(9))?.changes,
+      momentAt(withSetting(withPoint, AT(9), 'latest-research', 'title', MITMACHEN), AT(9))
+        ?.changes,
     ).toEqual([]);
-    const written = withSetting(withPoint, AT(9), 'hero', 'title', {
+    const written = withSetting(withPoint, AT(9), 'latest-research', 'title', {
       de: 'Mitmachen',
       en: 'Take part',
     });
@@ -902,8 +918,8 @@ describe('a word, the fifth kind of setting', () => {
     });
     // A different German is a change, because it is a different word.
     expect(
-      withSetting(withPoint, AT(9), 'hero', 'title', { de: 'Aktuell' }).moments[0]?.changes[0]
-        ?.settings?.title,
+      withSetting(withPoint, AT(9), 'latest-research', 'title', { de: 'Aktuell' }).moments[0]
+        ?.changes[0]?.settings?.title,
     ).toEqual({ de: 'Aktuell' });
   });
 });
@@ -1096,10 +1112,16 @@ describe('an edition, as the editor makes and edits one', () => {
     );
     const both = withEdition(wide, '2026-09-27', AT(18));
     expect(targetAt(both.layout, SATURDAY).edition?.id).toBe(both.id);
-    const edited = writeSetting(both.layout, SATURDAY, 'hero', 'pin', 'https://correctiv.org/x/');
+    const edited = writeSetting(
+      both.layout,
+      SATURDAY,
+      'latest-research',
+      'pin',
+      'https://correctiv.org/x/',
+    );
     expect(edited.editions.map((edition) => edition.changes)).toEqual([
       [],
-      [{ id: 'hero', settings: { pin: 'https://correctiv.org/x/' } }],
+      [{ id: 'latest-research', settings: { pin: 'https://correctiv.org/x/' } }],
     ]);
   });
 
@@ -1113,8 +1135,10 @@ describe('an edition, as the editor makes and edits one', () => {
     expect(back.editions[0]?.changes).toEqual([]);
     expect(formatLayoutDocument(back)).toBe(formatLayoutDocument(planned()));
 
-    const pinned = writeSetting(planned(), SATURDAY, 'hero', 'pin', 'https://x/');
-    expect(writeSetting(pinned, SATURDAY, 'hero', 'pin', null).editions[0]?.changes).toEqual([]);
+    const pinned = writeSetting(planned(), SATURDAY, 'latest-research', 'pin', 'https://x/');
+    expect(
+      writeSetting(pinned, SATURDAY, 'latest-research', 'pin', null).editions[0]?.changes,
+    ).toEqual([]);
   });
 
   it('writes into the edition’s moment in effect, and says what that point inherits', () => {
@@ -1239,11 +1263,14 @@ describe('an edition, where the first version of the editor went wrong', () => {
    * on the shipped file while the frame drew the override, and the first edit overwrote it.
    */
   it('opens a document an older editor saved, renumbered, and refuses a later one', () => {
-    const older = { ...JSON.parse(formatLayoutDocument(moved(SHIPPED, 'hero', -1))), version: 2 };
+    const older = {
+      ...JSON.parse(formatLayoutDocument(moved(SHIPPED, 'latest-research', -1))),
+      version: 2,
+    };
     const opened = restorable(older);
     expect(opened?.version).toBe(HOME_LAYOUT_VERSION);
     expect(opened?.sections.map((section) => section.id)).toEqual(
-      moved(SHIPPED, 'hero', -1).sections.map((section) => section.id),
+      moved(SHIPPED, 'latest-research', -1).sections.map((section) => section.id),
     );
     expect(restorable({ ...older, version: HOME_LAYOUT_VERSION + 1 })).toBeNull();
     expect(restorable({ ...older, sections: [{ id: 'x' }] })).toBeNull();

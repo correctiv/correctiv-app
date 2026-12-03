@@ -1,7 +1,8 @@
 import type { ReactElement, ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
-import { Bleed, Overline, Thumbnail, Typo, type ThumbnailProps } from '@/components/ui';
+import { Bleed, Thumbnail, Typo, type ThumbnailProps } from '@/components/ui';
+import { useFrameInset } from '@/components/ui/SectionFrame';
 
 /**
  * The layouts `Teaser` draws. A name joins with its first caller, never ahead of it
@@ -100,17 +101,33 @@ const listImage: Drawing = ({
 );
 
 /**
- * The lead item, read as an article opening rather than as a card. Three details come
- * from the design draft: the image runs to the screen edge, the kicker is set type
- * rather than a filled badge (the coral surface competed with the headline), and the
- * byline says who did the work.
+ * The lead's picture: to the screen edge on a page, and inside the padding on a section's
+ * own surface, where the design keeps it in line with the words under it.
+ */
+function LeadPicture({
+  uri,
+  icon,
+}: {
+  uri: string | null | undefined;
+  icon: TeaserProps['imageIcon'];
+}) {
+  const picture = <Thumbnail uri={uri} aspectRatio={3 / 2} icon={icon} />;
+  return useFrameInset() === null ? <Bleed>{picture}</Bleed> : picture;
+}
+
+/**
+ * The lead item, read as an article opening rather than as a card. From the design: a
+ * picture at 3:2 with square corners, the topic as plain accent type (`kicker-compact`)
+ * rather than a badge or capitals, then the title, and 6 px between each of the lines.
  */
 const lead: Drawing = ({ title, author, date, extra, kicker, excerpt, imageUrl, imageIcon }) => (
   <>
-    <Bleed>
-      <Thumbnail uri={imageUrl} aspectRatio={16 / 9} icon={imageIcon} />
-    </Bleed>
-    {kicker ? <Overline label={kicker} color="accent" className="mt-s" /> : null}
+    <LeadPicture uri={imageUrl} icon={imageIcon} />
+    {kicker ? (
+      <Typo variant="kicker-compact" color="accent" numberOfLines={2} className="mt-s">
+        {kicker}
+      </Typo>
+    ) : null}
     <Typo variant="headline-l" className="mt-2xs">
       {title}
     </Typo>
@@ -119,7 +136,7 @@ const lead: Drawing = ({ title, author, date, extra, kicker, excerpt, imageUrl, 
         {excerpt}
       </Typo>
     ) : null}
-    <Meta parts={[author, date, extra]} className="mt-xs" />
+    <Meta parts={[author, date, extra]} className="mt-2xs" />
   </>
 );
 

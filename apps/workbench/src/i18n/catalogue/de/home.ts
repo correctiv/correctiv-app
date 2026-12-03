@@ -24,7 +24,8 @@ export const home: Record<string, string> = {
   'home.module.earlyAccess': 'Früher lesen',
   'home.module.earlyAccess.what': 'Was Mitglieder vor allen anderen sehen.',
   'home.module.latest': 'Neueste Recherchen',
-  'home.module.latest.what': 'Die Recherchen unter dem Aufmacher, als Liste.',
+  'home.module.latest.what':
+    'Die neuesten Recherchen als Liste, unter dem Aufmacher oder mit eigenen Aufmachern darüber.',
   'home.module.faktencheck': 'Faktenchecks',
   'home.module.faktencheck.what': 'Die neuesten Faktenchecks, als Reihe, die seitlich scrollt.',
   'home.module.callout': 'Mitmach-Aufruf',
@@ -108,6 +109,12 @@ export const home: Record<string, string> = {
   'home.setting.latestResearch.tag': 'Welches Schlagwort die Recherchen tragen',
   'home.setting.latestResearch.tag.what':
     'Begrenzt die Liste unter dem Aufmacher auf ein Schlagwort.',
+  'home.setting.latestResearch.pin': 'Welcher Artikel zuerst führt',
+  'home.setting.latestResearch.pin.what':
+    'Der Beitrag, den der erste Aufmacher zeigt. Ohne Angabe ist es der neueste. Gilt nur, solange die Sektion mit einem Aufmacher beginnt.',
+  'home.setting.latestResearch.leads': 'Wie viele Aufmacher die Sektion eröffnen',
+  'home.setting.latestResearch.leads.what':
+    'Zeigt die neuesten Recherchen groß über der Liste. Steht hier mehr als null, beginnt die Liste bei der neuesten, und der Bildschirm braucht keinen eigenen Aufmacher-Block.',
   'home.setting.latestResearch.images': 'Mit Bild und Thema',
   'home.setting.latestResearch.images.what':
     'Zeigt jede Recherche mit ihrem Bild rechts und ihrem Thema über dem Titel.',

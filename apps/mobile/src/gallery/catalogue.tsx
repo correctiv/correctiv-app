@@ -677,6 +677,10 @@ const LISTED = [
             node: <ArticleHero item={ARTICLE} onPress={noop} />,
           },
           { label: 'imageUrl: null', node: <ArticleHero item={ARTICLE_BARE} onPress={noop} /> },
+          {
+            label: 'compact, as a lead inside a section',
+            node: <ArticleHero item={ARTICLE} compact onPress={noop} />,
+          },
         ],
       },
       {

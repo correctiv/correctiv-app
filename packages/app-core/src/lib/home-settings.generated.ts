@@ -19,7 +19,7 @@ export const MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[]>> =
   'screen-header': [{ key: 'mark', kind: 'flag', fallback: false }, { key: 'intro', kind: 'text', fallback: null }, { key: 'date', kind: 'flag', fallback: false }, { key: 'search', kind: 'flag', fallback: false }],
   'screen-link': [{ key: 'screen', kind: 'screen', fallback: null }],
   'article-hero': [{ key: 'pin', kind: 'article', fallback: null }, { key: 'category', kind: 'category', fallback: null }],
-  'latest-research': [{ key: 'count', kind: 'count', min: 1, max: 8, fallback: 5 }, { key: 'category', kind: 'category', fallback: null }, { key: 'tag', kind: 'tag', fallback: null }, { key: 'images', kind: 'flag', fallback: false }, { key: 'frame', kind: 'flag', fallback: false }],
+  'latest-research': [{ key: 'pin', kind: 'article', fallback: null }, { key: 'count', kind: 'count', min: 1, max: 8, fallback: 5 }, { key: 'category', kind: 'category', fallback: null }, { key: 'tag', kind: 'tag', fallback: null }, { key: 'images', kind: 'flag', fallback: false }, { key: 'leads', kind: 'count', min: 0, max: 3, fallback: 0 }, { key: 'frame', kind: 'flag', fallback: false }],
   'faktencheck-rail': [{ key: 'count', kind: 'count', min: 1, max: 12, fallback: 8 }, { key: 'category', kind: 'category', fallback: 5 }, { key: 'frame', kind: 'flag', fallback: false }],
   'mediathek-reihe': [{ key: 'frame', kind: 'flag', fallback: false }],
   'podcast-rail': [{ key: 'frame', kind: 'flag', fallback: false }],

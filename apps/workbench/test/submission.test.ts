@@ -84,7 +84,7 @@ function refusedWith(run: () => unknown): Refusal {
   throw new Error('expected a refusal');
 }
 
-const EDITED = withHidden(SHIPPED, null, 'hero', true);
+const EDITED = withHidden(SHIPPED, null, 'latest-research', true);
 
 describe('reading an issue', () => {
   it('takes the payload out of what the workbench writes, and applies it', () => {
@@ -224,7 +224,7 @@ describe('reading an issue', () => {
 describe('the summary a reviewer reads', () => {
   it('names a block switched off where the day starts, by the editor’s name for it', () => {
     expect(summariseHome(SHIPPED, EDITED)).toContain(
-      '„Aufmacher“ (`hero`) ist zu Tagesbeginn ausgeblendet.',
+      '„Neueste Recherchen“ (`latest-research`) ist zu Tagesbeginn ausgeblendet.',
     );
   });
 
@@ -240,7 +240,7 @@ describe('the summary a reviewer reads', () => {
     const after = withSetting(
       SHIPPED,
       null,
-      'hero',
+      'latest-research',
       'pin',
       'https://correctiv.org/faktencheck/2026/08/11/keine-ki-foto-von-voigt-kretschmer-und-schulze-ist-echt/',
     );
@@ -278,12 +278,12 @@ describe('the summary a reviewer reads', () => {
         title: 'Wahlabend',
         from: '2026-09-27T18:00',
         until: '2026-09-28T02:00',
-        changes: [{ id: 'hero', hidden: true }],
+        changes: [{ id: 'latest-research', hidden: true }],
       },
     ];
     const applied = applyHome(JSON.stringify(edition), CURRENT);
     expect(applied.summary).toContain(
-      'Neue Ausgabe `Wahlabend` (`wahlabend`), vom 27.09.2026, 18:00 bis 28.09.2026, 02:00 Uhr: „Aufmacher“ (`hero`) ausgeblendet.',
+      'Neue Ausgabe `Wahlabend` (`wahlabend`), vom 27.09.2026, 18:00 bis 28.09.2026, 02:00 Uhr: „Neueste Recherchen“ (`latest-research`) ausgeblendet.',
     );
   });
 
@@ -333,7 +333,7 @@ describe('what the review of #252 got through', () => {
         title: HOSTILE,
         from: '2026-09-27T18:00',
         until: '2026-09-28T02:00',
-        changes: [{ id: 'hero', hidden: true }],
+        changes: [{ id: 'latest-research', hidden: true }],
       },
     ];
     const { summary } = applyHome(JSON.stringify(document), CURRENT);
@@ -411,7 +411,9 @@ describe('a draft that arrived by a link', () => {
   it('opens a home pull request with the sentence, above the changes', () => {
     const applied = applyHome(homePayload(printed, VIA_LINK), CURRENT);
     expect(applied.summary.startsWith(PROVENANCE_LINK)).toBe(true);
-    expect(applied.summary).toContain('„Aufmacher“ (`hero`) ist zu Tagesbeginn ausgeblendet.');
+    expect(applied.summary).toContain(
+      '„Neueste Recherchen“ (`latest-research`) ist zu Tagesbeginn ausgeblendet.',
+    );
     expect(applied.content).toBe(formatLayoutDocument(EDITED));
   });
 
