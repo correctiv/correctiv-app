@@ -7,18 +7,19 @@
  * the editor's baseline are written against.
  *
  * The tabs follow the design team's prototype: Aktuell, Dossiers, Video, Audio, Mitmachen.
- * Audio is the `mediathek` screen under a new title. The prototype reaches the search and
- * the account from buttons in the navigation bar, which the app does not have yet; a screen
- * without a tab would be listed behind "Mehr" and push Mitmachen there, so the two return
- * with those buttons.
+ * Audio is the `mediathek` screen under a new title. The search (`entdecken`) and the account
+ * (`profil`) are behind the round buttons above the tabs, which the navigation names under
+ * `header` (ADR 0089), so neither puts a "Mehr" on the bar.
  */
 import dossiers from './screens/dossiers.json';
+import entdecken from './screens/entdecken.json';
 import home from './screens/home.json';
 import mediathek from './screens/mediathek.json';
 import mitmachen from './screens/mitmachen.json';
+import profil from './screens/profil.json';
 import video from './screens/video.json';
 import navigation from './navigation.json';
 
-export const DEMO_SCREENS = { home, dossiers, video, mediathek, mitmachen };
+export const DEMO_SCREENS = { home, dossiers, video, mediathek, mitmachen, entdecken, profil };
 
 export const DEMO_NAVIGATION: unknown = navigation;

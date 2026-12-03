@@ -22,7 +22,12 @@ import { Platform } from 'react-native';
 import { act } from 'react-test-renderer';
 
 import { isReachable, type Channel } from '@correctiv/app-core/features/features';
-import { MAX_TABS, MORE_TAB, type TabBar } from '@correctiv/app-core/lib/navigation';
+import {
+  MAX_TABS,
+  MORE_TAB,
+  NO_HEADER_BUTTONS,
+  type TabBar,
+} from '@correctiv/app-core/lib/navigation';
 import { homeLayoutActions } from '@correctiv/app-core/stores/homeLayout';
 import { resetStore } from '@correctiv/app-core/stores/store';
 
@@ -57,11 +62,21 @@ const screen = (title: string) => ({ version: 4, title: { de: title }, sections:
  * Publish a joined document: `carried` screens, and a navigation listing `listed` of them or
  * of ids nothing carries.
  */
-function publish(carried: string[], listed: string[], maxTabs?: number) {
+function publish(
+  carried: string[],
+  listed: string[],
+  maxTabs?: number,
+  header?: Record<string, string>,
+) {
   const body = {
     version: 1,
     screens: Object.fromEntries(carried.map((id) => [id, screen(id.toUpperCase())])),
-    navigation: { version: 1, tabs: listed, ...(maxTabs === undefined ? {} : { maxTabs }) },
+    navigation: {
+      version: 1,
+      tabs: listed,
+      ...(maxTabs === undefined ? {} : { maxTabs }),
+      ...(header === undefined ? {} : { header }),
+    },
   };
   act(() => {
     coreStore.dispatch(
@@ -74,7 +89,14 @@ const barOf = (): TabBar => decideTabBar().bar;
 
 describe('the bar the app draws, by the number of screens the navigation lists', () => {
   it('is the empty state with no layout at all: the bundle is ship, which is empty', () => {
-    expect(barOf()).toEqual({ kind: 'empty', start: null, entries: [], tabs: [], more: [] });
+    expect(barOf()).toEqual({
+      kind: 'empty',
+      start: null,
+      entries: [],
+      tabs: [],
+      more: [],
+      header: NO_HEADER_BUTTONS,
+    });
   });
 
   it('is the empty state for a navigation that lists none', () => {
@@ -90,6 +112,7 @@ describe('the bar the app draws, by the number of screens the navigation lists',
       entries: ['klima'],
       tabs: [],
       more: [],
+      header: NO_HEADER_BUTTONS,
     });
   });
 
@@ -150,6 +173,15 @@ describe('a screen the navigation does not list', () => {
   it('does not make a bar where there is nothing to start on', () => {
     publish(['a'], []);
     expect(barOf().kind).toBe('empty');
+  });
+
+  it('is not one behind a header button, which puts no Mehr on the bar (ADR 0089)', () => {
+    publish(ids(7), ids(5), undefined, { start: 's6', end: 's7' });
+    const { bar, unlisted, words } = decideTabBar();
+    expect(bar.tabs).toEqual(ids(5));
+    expect(bar.header).toEqual({ start: 's6', end: 's7' });
+    expect(unlisted).toEqual([]);
+    expect(words['s6']?.title.de).toBe('S6');
   });
 });
 
@@ -223,6 +255,7 @@ describe('where a tab leads, and which one an address is on', () => {
     entries: ['a', 'b', 'c'],
     tabs: ['a', 'b', MORE_TAB],
     more: ['c'],
+    header: NO_HEADER_BUTTONS,
   };
 
   it('is /s/<id>, and /mehr for Mehr', () => {
@@ -240,5 +273,12 @@ describe('where a tab leads, and which one an address is on', () => {
     expect(activeTabOf('/artikel', bar)).toBeNull();
     expect(activeTabOf('/s/c', { ...bar, tabs: ['a', 'b'], more: [] })).toBeNull();
     expect(activeTabOf('/mehr', { ...bar, tabs: ['a', 'b'], more: [] })).toBeNull();
+  });
+
+  it('is no tab for the screen behind a header button, not even Mehr (ADR 0089)', () => {
+    const withButtons = { ...bar, header: { start: 'suche', end: 'konto' } };
+    expect(activeTabOf('/s/suche', withButtons)).toBeNull();
+    expect(activeTabOf('/s/konto', withButtons)).toBeNull();
+    expect(activeTabOf('/s/b', withButtons)).toBe('b');
   });
 });

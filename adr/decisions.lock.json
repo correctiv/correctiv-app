@@ -886,5 +886,13 @@
       "1": ["The documents the tests were written against are frozen in the core's fixtures"],
       "2": ["Who reads which"]
     }
+  },
+  "0089": {
+    "slugs": ["the-navigation-names-the-header-buttons"],
+    "decisions": {
+      "1": ["`navigation.json` names the screen behind each header button"],
+      "2": ["The same grammar as a tab, and the same refusal"],
+      "3": ["The shell draws the buttons, and only over a tab screen"]
+    }
   }
 }

@@ -56,6 +56,7 @@ import { RecoveryScreen } from '@/components/recovery/RecoveryScreen';
 // What is drawn here is what `ScreenHeader` draws on web, which is the whole of
 // what there is to look at.
 import { BottomTabBar } from '@/components/ui/BottomTabBar';
+import { GlassButton } from '@/components/ui/GlassButton';
 import { NavRail } from '@/components/ui/NavRail';
 import { ScreenHeaderBar } from '@/components/ui/ScreenHeaderBar';
 import {
@@ -608,13 +609,24 @@ const LISTED = [
       },
       {
         name: 'BottomTabBar',
-        note: "The phone's tab bar, drawn by the app on every platform: one cell per tab, the selected one in the accent. The tabs are the layout's navigation, so with nothing published this draws no cell.",
+        note: "The phone's tab bar on the web: a glass pill that floats over the page, one cell per tab, the selected one on a rounded shape and in the accent. The tabs are the layout's navigation, so with nothing published this draws no cell.",
         specimens: [
           {
             label: 'active="home"',
             height: 120,
             ownSurface: true,
             node: <BottomTabBar active="home" onSelect={noop} />,
+          },
+        ],
+      },
+      {
+        name: 'GlassButton',
+        note: 'A round glass button with one glyph, in the same glass as the tab bar: the search and the account above the tabs (ADR 0089). 44 px, the smallest target iOS asks for.',
+        specimens: [
+          {
+            label: 'icon="search"',
+            height: 80,
+            node: <GlassButton icon="search" label="Suche" onPress={noop} />,
           },
         ],
       },

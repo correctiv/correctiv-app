@@ -1,10 +1,12 @@
 import { createContext, useContext, type ReactNode } from 'react';
-import { ScrollView } from 'react-native';
+import { ScrollView, View } from 'react-native';
 
 import { useFloatingBarInset } from '@/lib/navigation/floatingBar';
+import { useHeaderButtons, type HeaderButton } from '@/lib/navigation/headerButtons';
 import { spacingPx } from '@/lib/theme';
 
 import { ContentColumn } from './ContentColumn';
+import { GlassButton, GLASS_BUTTON_SIZE } from './GlassButton';
 import { SafeAreaView } from './SafeAreaView';
 
 export type ScreenProps = {
@@ -48,12 +50,17 @@ export function Screen({
   const pad = noPadding ? '' : 'px-m';
   const page = tone === 'background' ? 'flex-1 bg-background' : 'flex-1 bg-canvas';
   const barInset = useFloatingBarInset();
+  const buttons = useHeaderButtons();
+  const nav = buttons.start !== null || buttons.end !== null ? <NavButtons {...buttons} /> : null;
   if (scroll) {
     return (
       <SafeAreaView edges={['top']} className={page}>
+        {nav}
         <ScrollView
           className="flex-1"
-          contentContainerClassName={[pad, 'pt-m pb-2xl', className ?? ''].join(' ')}
+          contentContainerClassName={[pad, nav ? 'pt-s' : 'pt-m', 'pb-2xl', className ?? ''].join(
+            ' ',
+          )}
           contentContainerStyle={
             barInset > 0 ? { paddingBottom: spacingPx['2xl'] + barInset } : undefined
           }
@@ -72,9 +79,42 @@ export function Screen({
       className={page}
       style={barInset > 0 ? { paddingBottom: barInset } : undefined}
     >
+      {nav}
       <ContentColumn className={['flex-1', pad, className ?? ''].join(' ')}>
         <Tone.Provider value={tone}>{children}</Tone.Provider>
       </ContentColumn>
     </SafeAreaView>
+  );
+}
+
+/**
+ * The row above a tab screen with the navigation's two round buttons
+ * ([ADR 0089](../../../../../adr/0089-the-navigation-names-the-header-buttons.md)). It stays
+ * put while the page scrolls, and an empty side keeps its place so the other button does not
+ * move.
+ */
+function NavButtons({
+  start,
+  end,
+}: {
+  readonly start: HeaderButton | null;
+  readonly end: HeaderButton | null;
+}) {
+  const side = (button: HeaderButton | null) =>
+    button === null ? (
+      <View style={{ width: GLASS_BUTTON_SIZE }} />
+    ) : (
+      <GlassButton
+        icon={button.icon.ionicon.active}
+        label={button.label}
+        onPress={button.onPress}
+      />
+    );
+  return (
+    <ContentColumn className="flex-row px-m pt-xs">
+      {side(start)}
+      <View className="flex-1" />
+      {side(end)}
+    </ContentColumn>
   );
 }

@@ -19,6 +19,7 @@ import {
 import { screenIds, screenLayout } from '@/lib/home/layout';
 import { decideTabBar } from '@/lib/navigation/tabBar';
 import { CONFIGURABLE_SCREENS } from '@correctiv/app-core/lib/screen-layout';
+import { NO_HEADER_BUTTONS } from '@correctiv/app-core/lib/navigation';
 
 const reports: ErrorReport[] = [];
 
@@ -44,6 +45,7 @@ describe('the bundled layout', () => {
       entries: [],
       tabs: [],
       more: [],
+      header: NO_HEADER_BUTTONS,
     });
     expect(reports).toEqual([]);
   });

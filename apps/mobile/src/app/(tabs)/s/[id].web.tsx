@@ -1,6 +1,8 @@
 import { useLocalSearchParams } from 'expo-router';
 
+import { ScreenHeaderBar } from '@/components/ui/ScreenHeaderBar';
 import { ScreenView } from '@/lib/home/ScreenView';
+import { useTabBarDecision } from '@/lib/navigation/tabBar';
 
 /**
  * None are known at build time: an id arrives in a document the newsroom publishes after
@@ -23,8 +25,18 @@ export function generateStaticParams(): { id: string }[] {
  * The web's route: on iOS and Android the system's tab bar takes its triggers by route name,
  * so a screen there is a slot and `/s/<id>` is `app/s/[id].native.tsx`
  * ([ADR 0081](../../../../../../adr/0081-the-system-tab-bar-returns-and-is-decided-at-start.md)).
+ *
+ * A screen behind one of the header's buttons opens with a way back, as it does on a phone
+ * ([ADR 0089](../../../../../../adr/0089-the-navigation-names-the-header-buttons.md) §3).
  */
 export default function ScreenRoute() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  return <ScreenView id={id} />;
+  const { header } = useTabBarDecision().bar;
+  const behindButton = id === header.start || id === header.end;
+  return (
+    <>
+      {behindButton ? <ScreenHeaderBar /> : null}
+      <ScreenView id={id} />
+    </>
+  );
 }

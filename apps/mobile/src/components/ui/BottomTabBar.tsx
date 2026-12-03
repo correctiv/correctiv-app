@@ -1,9 +1,10 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Pressable, useWindowDimensions, View, type ViewStyle } from 'react-native';
+import { Pressable, useWindowDimensions, View } from 'react-native';
 
 import { useTabs } from '@/lib/navigation/tabWords';
 import { spacingPx, useColors } from '@/lib/theme';
 
+import { seeThrough, useGlass } from './glass';
 import { ScaledText } from './ScaledText';
 
 /**
@@ -52,15 +53,6 @@ export type BottomTabBarProps = {
 };
 
 /**
- * `#rrggbb` with an alpha. The bar's fills are the page's own colours seen through, so they
- * follow the scheme where a fixed grey would not.
- */
-function seeThrough(hex: string, alpha: number): string {
-  const n = Number.parseInt(hex.slice(1, 7), 16);
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
-}
-
-/**
  * The tab bar on a phone: one control, drawn by the app on the web.
  *
  * A pill that floats over the page, as the design draft has it: the page scrolls on under it
@@ -83,13 +75,7 @@ export function BottomTabBar({ active, onSelect }: BottomTabBarProps) {
   // Above the measured scale only the selected tab keeps its label, which the platform's bar
   // did too: the others are a glyph, and TalkBack still announces them by name.
   const labelsFit = fontScale <= LABELS_FIT_UP_TO;
-  const glass = {
-    backgroundColor: seeThrough(colors.canvas, 0.82),
-    borderColor: seeThrough(colors['on-canvas'], 0.1),
-    boxShadow: '0 8px 15px rgba(0, 0, 0, 0.06)',
-    // Read by the web only; the native style types do not know it.
-    backdropFilter: 'blur(16px) saturate(1.6)',
-  } as ViewStyle;
+  const glass = useGlass();
   return (
     <View
       accessibilityRole="tablist"

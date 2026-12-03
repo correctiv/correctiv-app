@@ -56,6 +56,7 @@ export type ComponentId =
   | 'ui/Card'
   | 'ui/Chip'
   | 'ui/ContentColumn'
+  | 'ui/GlassButton'
   | 'ui/Hairline'
   | 'ui/NavRail'
   | 'ui/Overline'

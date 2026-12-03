@@ -9,9 +9,13 @@
  *
  * ## The document
  *
- * `{ version: 1, tabs: [...screen ids], maxTabs?: 2..5 }`. `maxTabs` is the most tabs shown
- * at once, "Mehr" included, and defaults to the platform ceiling of five. What a reader
- * sees follows from the number of entries `n` that can be opened:
+ * `{ version: 1, tabs: [...screen ids], maxTabs?: 2..5, header?: { start?, end? } }`.
+ * `maxTabs` is the most tabs shown at once, "Mehr" included, and defaults to the platform
+ * ceiling of five. `header` names the screens behind the round buttons at the start and the
+ * end of the bar above the tabs
+ * ([ADR 0089](../../../../adr/0089-the-navigation-names-the-header-buttons.md)): listed, so
+ * not behind "Mehr", and not tabs. What a reader sees follows from the number of entries `n`
+ * that can be opened:
  *
  * | entries | the app draws |
  * |---|---|
@@ -54,12 +58,22 @@ export const MIN_MAX_TABS = 2;
  */
 export const MAX_TABS = 5;
 
+/** The screens behind the header's two buttons; null where the document names none. */
+export interface HeaderButtons {
+  readonly start: string | null;
+  readonly end: string | null;
+}
+
+export const NO_HEADER_BUTTONS: HeaderButtons = { start: null, end: null };
+
 export interface Navigation {
   readonly version: typeof NAVIGATION_VERSION;
   /** Screen ids in order. The first is the start. */
   readonly tabs: readonly string[];
   /** Most tabs shown, "Mehr" included: `MIN_MAX_TABS` to `MAX_TABS`. */
   readonly maxTabs: number;
+  /** The screens the header's buttons open. Optional so that a document without them reads as before. */
+  readonly header?: HeaderButtons;
 }
 
 export type NavigationProblemCode =
@@ -70,7 +84,10 @@ export type NavigationProblemCode =
   | 'navigation-tab-reserved'
   | 'navigation-tab-malformed'
   | 'navigation-tab-duplicate'
-  | 'navigation-max-tabs-invalid';
+  | 'navigation-max-tabs-invalid'
+  | 'navigation-header-invalid'
+  | 'navigation-header-malformed'
+  | 'navigation-header-on-a-tab';
 
 export interface NavigationProblem {
   readonly code: NavigationProblemCode;
@@ -83,7 +100,8 @@ export interface NavigationParse {
   readonly problems: readonly NavigationProblem[];
 }
 
-const KEYS: ReadonlySet<string> = new Set(['version', 'tabs', 'maxTabs']);
+const KEYS: ReadonlySet<string> = new Set(['version', 'tabs', 'maxTabs', 'header']);
+const HEADER_KEYS = ['start', 'end'] as const;
 
 /** Read a navigation document. */
 export function parseNavigation(document: unknown): NavigationParse {
@@ -138,9 +156,39 @@ export function parseNavigation(document: unknown): NavigationParse {
     }
   }
 
+  let header: HeaderButtons | null = null;
+  const named = record['header'];
+  if (named !== undefined) {
+    if (typeof named !== 'object' || named === null || Array.isArray(named)) {
+      fail('navigation-header-invalid', { key: null });
+    } else {
+      const buttons = named as Record<string, unknown>;
+      for (const key of Object.keys(buttons)) {
+        if (!(HEADER_KEYS as readonly string[]).includes(key))
+          fail('navigation-header-invalid', { key });
+      }
+      const read: Record<(typeof HEADER_KEYS)[number], string | null> = { start: null, end: null };
+      for (const key of HEADER_KEYS) {
+        const screen = buttons[key];
+        if (screen === undefined) continue;
+        if (typeof screen !== 'string') fail('navigation-header-invalid', { key });
+        else if (screen === MORE_TAB || screenIdFault(screen) !== null)
+          fail('navigation-header-malformed', { key, screen });
+        else if (tabs.includes(screen)) fail('navigation-header-on-a-tab', { key, screen });
+        else read[key] = screen;
+      }
+      header = read;
+    }
+  }
+
   if (problems.length > 0) return { navigation: null, problems };
   return {
-    navigation: { version: NAVIGATION_VERSION, tabs, maxTabs },
+    navigation: {
+      version: NAVIGATION_VERSION,
+      tabs,
+      maxTabs,
+      ...(header === null ? {} : { header }),
+    },
     problems,
   };
 }
@@ -157,6 +205,16 @@ export interface TabBar {
   readonly tabs: readonly string[];
   /** The screens behind "Mehr" that the navigation lists, in order. */
   readonly more: readonly string[];
+  /** The header's buttons whose screens can be opened; null for one that is not drawn. */
+  readonly header: HeaderButtons;
+}
+
+/** Every screen the bar lists: its entries and the screens behind the header's buttons. */
+export function listedScreens(bar: TabBar): readonly string[] {
+  return [
+    ...bar.entries,
+    ...[bar.header.start, bar.header.end].filter((id): id is string => id !== null),
+  ];
 }
 
 /**
@@ -171,9 +229,13 @@ export function arrangeTabBar(
 ): TabBar {
   const entries = navigation.tabs.filter(reachable);
   const start = entries[0] ?? null;
-  if (start === null) return { kind: 'empty', start, entries, tabs: [], more: [] };
+  const named = navigation.header ?? NO_HEADER_BUTTONS;
+  const open = (screen: string | null) => (screen !== null && reachable(screen) ? screen : null);
+  const header: HeaderButtons =
+    start === null ? NO_HEADER_BUTTONS : { start: open(named.start), end: open(named.end) };
+  if (start === null) return { kind: 'empty', start, entries, tabs: [], more: [], header };
   if (entries.length === 1 && !unlisted)
-    return { kind: 'single', start, entries, tabs: [], more: [] };
+    return { kind: 'single', start, entries, tabs: [], more: [], header };
   const shown = entries.length + (unlisted ? 1 : 0);
   if (shown <= navigation.maxTabs) {
     return {
@@ -182,6 +244,7 @@ export function arrangeTabBar(
       entries,
       tabs: unlisted ? [...entries, MORE_TAB] : entries,
       more: [],
+      header,
     };
   }
   const kept = navigation.maxTabs - 1;
@@ -191,6 +254,7 @@ export function arrangeTabBar(
     entries,
     tabs: [...entries.slice(0, kept), MORE_TAB],
     more: entries.slice(kept),
+    header,
   };
 }
 
@@ -287,7 +351,14 @@ export function chooseTabBar({
   problems.push(...bundled.problems);
   const bar = bundled.navigation
     ? arrangeTabBar(bundled.navigation, reachable, unlisted)
-    : { kind: 'empty' as const, start: null, entries: [], tabs: [], more: [] };
+    : {
+        kind: 'empty' as const,
+        start: null,
+        entries: [],
+        tabs: [],
+        more: [],
+        header: NO_HEADER_BUTTONS,
+      };
   return { bar, source: 'bundled', problems };
 }
 

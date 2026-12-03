@@ -4,7 +4,9 @@ import {
   MAX_TABS,
   MIN_MAX_TABS,
   MORE_TAB,
+  NO_HEADER_BUTTONS,
   arrangeTabBar,
+  listedScreens,
   chooseTabBar,
   SLOT_ROUTES,
   parseNavigation,
@@ -34,6 +36,7 @@ describe('the bundled navigation', () => {
       entries: [],
       tabs: [],
       more: [],
+      header: NO_HEADER_BUTTONS,
     });
   });
 });
@@ -48,6 +51,7 @@ describe('the demo navigation', () => {
       entries: ['home', 'entdecken', 'mediathek', 'mitmachen', 'profil'],
       tabs: ['home', 'entdecken', 'mediathek', 'mitmachen', 'profil'],
       more: [],
+      header: NO_HEADER_BUTTONS,
     });
   });
 });
@@ -112,6 +116,7 @@ describe('arrangeTabBar', () => {
       entries: [],
       tabs: [],
       more: [],
+      header: NO_HEADER_BUTTONS,
     });
   });
 
@@ -122,6 +127,7 @@ describe('arrangeTabBar', () => {
       entries: ['klima'],
       tabs: [],
       more: [],
+      header: NO_HEADER_BUTTONS,
     });
   });
 
@@ -132,6 +138,7 @@ describe('arrangeTabBar', () => {
       entries: ['profil', 'home'],
       tabs: ['profil', 'home'],
       more: [],
+      header: NO_HEADER_BUTTONS,
     });
   });
 
@@ -164,6 +171,7 @@ describe('arrangeTabBar', () => {
       entries: ['s1', 's4', 's5', 's6'],
       tabs: ['s1', 's4', 's5', 's6'],
       more: [],
+      header: NO_HEADER_BUTTONS,
     });
   });
 
@@ -174,6 +182,7 @@ describe('arrangeTabBar', () => {
       entries: ['s3'],
       tabs: [],
       more: [],
+      header: NO_HEADER_BUTTONS,
     });
   });
 
@@ -189,6 +198,7 @@ describe('arrangeTabBar', () => {
         entries: ['s1', 's2'],
         tabs: ['s1', 's2', MORE_TAB],
         more: [],
+        header: NO_HEADER_BUTTONS,
       });
     });
 
@@ -199,6 +209,7 @@ describe('arrangeTabBar', () => {
         entries: ['s1'],
         tabs: ['s1', MORE_TAB],
         more: [],
+        header: NO_HEADER_BUTTONS,
       });
     });
 
@@ -215,6 +226,69 @@ describe('arrangeTabBar', () => {
     it('draws nothing for a navigation that lists nothing it can open', () => {
       expect(arrangeTabBar(nav(['gone']), () => false, true).kind).toBe('empty');
     });
+  });
+});
+
+describe('the header buttons (ADR 0089)', () => {
+  const header = (named: unknown, tabs = ['home', 'video']) =>
+    parseNavigation(doc(tabs, { header: named }));
+
+  it('reads the screen at each end, and either alone', () => {
+    expect(header({ start: 'suche', end: 'konto' }).navigation?.header).toEqual({
+      start: 'suche',
+      end: 'konto',
+    });
+    expect(header({ end: 'konto' }).navigation?.header).toEqual({ start: null, end: 'konto' });
+    expect(header({}).navigation?.header).toEqual(NO_HEADER_BUTTONS);
+  });
+
+  it('leaves a document without them as it was, with no header key', () => {
+    expect(parseNavigation(doc(['home'])).navigation).toEqual({
+      version: 1,
+      tabs: ['home'],
+      maxTabs: MAX_TABS,
+    });
+  });
+
+  it('refuses what is not an object, an unknown key and an id that is not a string', () => {
+    expect(header('suche').problems.map((p) => p.code)).toEqual(['navigation-header-invalid']);
+    expect(header(['suche']).problems.map((p) => p.code)).toEqual(['navigation-header-invalid']);
+    expect(header({ middle: 'suche' }).problems).toEqual([
+      { code: 'navigation-header-invalid', context: { key: 'middle' } },
+    ]);
+    expect(header({ start: 3 }).problems).toEqual([
+      { code: 'navigation-header-invalid', context: { key: 'start' } },
+    ]);
+  });
+
+  it('refuses a malformed or reserved id, and a screen that is a tab as well', () => {
+    expect(header({ start: 'Suche' }).navigation).toBeNull();
+    expect(header({ end: MORE_TAB }).problems).toEqual([
+      { code: 'navigation-header-malformed', context: { key: 'end', screen: MORE_TAB } },
+    ]);
+    expect(header({ start: 'video' }).problems).toEqual([
+      { code: 'navigation-header-on-a-tab', context: { key: 'start', screen: 'video' } },
+    ]);
+  });
+
+  it('carries the buttons that can be opened onto the bar, and drops the others', () => {
+    const navigation = header({ start: 'suche', end: 'konto' }).navigation!;
+    expect(arrangeTabBar(navigation, all).header).toEqual({ start: 'suche', end: 'konto' });
+    expect(arrangeTabBar(navigation, (id) => id !== 'konto').header).toEqual({
+      start: 'suche',
+      end: null,
+    });
+  });
+
+  it('draws no buttons where there is nothing to open', () => {
+    const navigation = header({ start: 'suche' }).navigation!;
+    expect(arrangeTabBar(navigation, (id) => id === 'suche').header).toEqual(NO_HEADER_BUTTONS);
+  });
+
+  it('counts their screens as listed, so they put no "Mehr" on the bar', () => {
+    const bar = arrangeTabBar(header({ start: 'suche', end: 'konto' }).navigation!, all);
+    expect(listedScreens(bar)).toEqual(['home', 'video', 'suche', 'konto']);
+    expect(bar.tabs).toEqual(['home', 'video']);
   });
 });
 
