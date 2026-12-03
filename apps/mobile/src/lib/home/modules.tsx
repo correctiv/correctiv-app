@@ -13,6 +13,7 @@ import {
   pinnedItem,
   resolveText,
   screenOf,
+  termOf,
   textOf,
 } from '@correctiv/app-core/lib/home-settings';
 import { callouts } from '@correctiv/app-core/data/callouts';
@@ -40,6 +41,7 @@ import { ArticleHero } from '@/components/feed/ArticleHero';
 import { ArticleRow } from '@/components/feed/ArticleRow';
 import { FaktencheckRail } from '@/components/feed/FaktencheckRail';
 import { BackstageTeaser } from '@/components/home/BackstageTeaser';
+import { NewsStage } from '@/components/home/NewsStage';
 import { CalloutTeaser } from '@/components/home/CalloutTeaser';
 import { EarlyAccessCard } from '@/components/home/EarlyAccessCard';
 import { ImpactFooter } from '@/components/home/ImpactFooter';
@@ -85,6 +87,7 @@ import {
   HERO_CATEGORY,
   HERO_PIN,
   LINK_SCREEN,
+  NEWS_TAG,
   RESEARCH_CATEGORY,
   RESEARCH_COUNT,
   RESEARCH_IMAGES,
@@ -93,6 +96,7 @@ import {
   RESEARCH_TAG,
 } from '@/lib/home/settings';
 import { useScreenLayout } from '@/lib/home/layout';
+import { useNewsStage } from '@/lib/home/useNewsStage';
 import { useLivePin, useRuleItems } from '@/lib/home/useRule';
 import { iconOf } from '@/lib/iconOf';
 import { projectTarget } from '@/lib/discover/target';
@@ -172,6 +176,11 @@ const COPY = defineMessages({
     defaultMessage: 'No connection. You are seeing sample episodes.',
   },
   fromBackstage: { id: 'mediathek.fromBackstage', defaultMessage: 'From Backstage' },
+  news: {
+    id: 'home.news',
+    defaultMessage: 'News',
+    description: "The heading over the stage of CORRECTIV's newest short news posts.",
+  },
   clips: {
     id: 'home.clips',
     defaultMessage: 'Clips',
@@ -526,6 +535,23 @@ const LatestResearchModule: HomeModule = ({ section }) => {
           </View>
         ))}
       </View>
+    </Place>
+  );
+};
+
+/**
+ * CORRECTIV's newest short news posts, one at a time. The rule is a tag, the one the
+ * newsroom files them under (`NEWS_TAG`), and an editor can point it at another. The heading
+ * leads nowhere: no screen lists a tag, and a link to the whole site would not be this list.
+ */
+const NewsStageModule: HomeModule = ({ section }) => {
+  const intl = useIntl();
+  const items = useNewsStage(termOf(section.settings, NEWS_TAG));
+  if (!items || items.length === 0) return null;
+  return (
+    <Place section={section} className="mt-l" frameable>
+      <SectionHeader title={intl.formatMessage(COPY.news)} />
+      <NewsStage items={items} onOpen={openArticle} />
     </Place>
   );
 };
@@ -1430,6 +1456,7 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'gespraech-rail': GespraechRailModule,
   'funfacts-rail': FunfactsRailModule,
   'clip-rail': ClipRailModule,
+  'news-stage': NewsStageModule,
   'spotlight-graphic': SpotlightGraphicModule,
   'bonus-audio-list': BonusAudioListModule,
   'callout-list': CalloutListModule,

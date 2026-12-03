@@ -33,6 +33,7 @@ import { EarlyAccessCard } from '@/components/home/EarlyAccessCard';
 import { Masthead } from '@/components/home/Masthead';
 import { ImpactFooter } from '@/components/home/ImpactFooter';
 import { MediathekReihe } from '@/components/home/MediathekReihe';
+import { NewsStage } from '@/components/home/NewsStage';
 import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
 import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
 import { spotlightGraphic } from '@correctiv/app-core/data/spotlight';
@@ -112,6 +113,7 @@ import {
   SERIES,
   SURVEY,
   VIDEO,
+  NEWS,
   VIDEO_SHORT,
 } from './fixtures';
 
@@ -804,6 +806,18 @@ const LISTED = [
         specimens: [
           { label: 'default', node: <Masthead instant={Date.now()} /> },
           { label: 'date={false}', node: <Masthead instant={Date.now()} date={false} /> },
+        ],
+      },
+      {
+        name: 'NewsStage',
+        block: 'news-stage',
+        note: 'One news post at a time. Auto-play is off here so the picture stays still; the dots and the swipe are the real ones.',
+        specimens: [
+          { label: 'three posts', node: <NewsStage items={NEWS} onOpen={noop} autoPlay={false} /> },
+          {
+            label: 'one post',
+            node: <NewsStage items={NEWS.slice(0, 1)} onOpen={noop} autoPlay={false} />,
+          },
         ],
       },
       {

@@ -27,6 +27,7 @@ export const MODULE_FEATURES: Readonly<Record<string, { readonly feature: string
   'spotlight-graphic': { feature: 'spotlight' },
   'early-access-card': { feature: 'early-access' },
   'latest-research': { feature: 'reader' },
+  'news-stage': { feature: 'reader' },
   'faktencheck-rail': { feature: 'reader' },
   'callout-teaser': { feature: 'callouts' },
   'mediathek-reihe': { feature: 'video' },

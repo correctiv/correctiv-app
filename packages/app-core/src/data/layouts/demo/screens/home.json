@@ -5,6 +5,7 @@
   "sections": [
     { "id": "header", "module": "screen-header", "settings": { "mark": true, "date": true } },
     { "id": "feed-status", "module": "feed-status" },
+    { "id": "news", "module": "news-stage", "settings": { "frame": true } },
     {
       "id": "callout-lifted",
       "module": "callout-teaser",

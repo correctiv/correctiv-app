@@ -207,6 +207,14 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
         'The newest investigations as a list, under the lead or opened by leads of its own.',
     }),
   },
+  'news-stage': {
+    label: wbMessage({ id: 'home.module.newsStage', defaultMessage: 'News' }),
+    what: wbMessage({
+      id: 'home.module.newsStage.what',
+      defaultMessage:
+        'The newest short news posts, one at a time, moving on by itself and under the finger.',
+    }),
+  },
   'faktencheck-rail': {
     label: wbMessage({ id: 'home.module.faktencheck', defaultMessage: 'Fact checks' }),
     what: wbMessage({
@@ -543,6 +551,17 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'Limits the list under the lead article to one tag.',
     }),
   },
+  'news-stage.tag': {
+    label: wbMessage({
+      id: 'home.setting.newsStage.tag',
+      defaultMessage: 'Which tag the news carry',
+    }),
+    what: wbMessage({
+      id: 'home.setting.newsStage.tag.what',
+      defaultMessage:
+        'The tag the stage reads its posts from; the newsroom files its short news under „Nachrichten“.',
+    }),
+  },
   'latest-research.pin': {
     label: wbMessage({
       id: 'home.setting.latestResearch.pin',
@@ -628,6 +647,7 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
     }),
   },
   'latest-research.frame': FRAME_WORDS,
+  'news-stage.frame': FRAME_WORDS,
   'faktencheck-rail.frame': FRAME_WORDS,
   'callout-teaser.frame': FRAME_WORDS,
   'mediathek-reihe.frame': FRAME_WORDS,

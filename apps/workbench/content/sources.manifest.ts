@@ -499,6 +499,17 @@ export const SOURCES: SourceEntry[] = [
     note: 'The home document lets a place be pinned to one article (ADR 0039 §4), so an editor picking one has to pick it from something. This is that something: six real articles out of the bundled snapshot, typed as FeedItem, which is what wp.service.ts maps a post into. The editor reads this row to mark the picker, so the marking goes when the query exists.',
     questions: [1],
   },
+  {
+    id: 'news-floor',
+    label: 'The news stage’s offline floor',
+    kind: 'articles',
+    status: 'sample',
+    module: 'packages/app-core/src/data/news-floor.ts',
+    standsIn:
+      'the WordPress query behind Home’s news stage: posts tagged „Nachrichten“ (wp/v2/posts?tags=2316), newest first',
+    note: 'What the stage draws when there is no network and nothing cached: five real posts of that tag with their title, date and link, typed as FeedItem. The first answer from WordPress replaces them. Live, the stage reads the tag itself, so this row goes stale on purpose and only the offline case sees it.',
+    questions: [1],
+  },
 
   {
     id: 'daily-podcast',

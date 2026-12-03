@@ -2,6 +2,7 @@
 export const home: Record<string, string> = {
   'home.offlineArticles': 'Ohne Verbindung. Sie sehen gespeicherte Artikel.',
   'home.latestResearch': 'Neueste Recherchen',
+  'home.news': 'Nachrichten',
   'home.factChecks': 'Faktenchecks',
   'home.participate': 'Mitmachen',
   'home.clips': 'Clips',

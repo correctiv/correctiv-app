@@ -326,7 +326,7 @@ describe('what the review of #252 got through', () => {
   it('prints a hostile title, id and pin as inert text on one line', () => {
     const document = JSON.parse(CURRENT);
     document.sections.push({ id: 'Fixes #5 @correctiv/everyone <b>', module: 'callout-teaser' });
-    document.sections[3].settings = { pin: 'Closes #3 <!-- https://example.invalid' };
+    document.sections[4].settings = { pin: 'Closes #3 <!-- https://example.invalid' };
     document.editions = [
       {
         id: 'wahl #6',

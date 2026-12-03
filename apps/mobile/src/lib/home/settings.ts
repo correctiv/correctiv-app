@@ -94,6 +94,12 @@ export const RESEARCH_CATEGORY: CategorySetting = {
   fallback: null,
 };
 export const RESEARCH_TAG: TagSetting = { key: 'tag', kind: 'tag', fallback: null };
+/**
+ * The tag the news stage reads: „Nachrichten“, which is what the newsroom files its short
+ * posts under. The same number as `NEWS_TAG_ID` in the core, written out because the
+ * generator reads this file as literals.
+ */
+export const NEWS_TAG: TagSetting = { key: 'tag', kind: 'tag', fallback: 2316 };
 export const FACT_CHECK_CATEGORY: CategorySetting = {
   key: 'category',
   kind: 'category',
@@ -232,6 +238,7 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'gespraech-rail': [SECTION_FRAME],
   'funfacts-rail': [SECTION_FRAME],
   'clip-rail': [SECTION_FRAME],
+  'news-stage': [NEWS_TAG, SECTION_FRAME],
   'spotlight-graphic': [SECTION_FRAME],
   'bonus-audio-list': [SECTION_FRAME],
 };

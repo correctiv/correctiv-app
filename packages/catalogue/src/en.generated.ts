@@ -163,6 +163,7 @@ export const en: Record<string, string> = {
   "home.impactBody": "CORRECTIV is non-profit. Your contribution funds the investigations you find here.",
   "home.impactHeadline": "Made possible by supporters like you",
   "home.latestResearch": "Latest investigations",
+  "home.news": "News",
   "home.offlineArticles": "No connection. You are seeing saved articles.",
   "home.participate": "Take part",
   "home.spotlightLead": "The day in brief, every morning in the newsletter.",

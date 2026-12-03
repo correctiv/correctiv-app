@@ -54,6 +54,9 @@ export const home: Record<string, string> = {
   'home.module.spotlightGraphic': 'Grafik des Tages',
   'home.module.spotlightGraphic.what':
     'Die Grafik der neuesten SPOTLIGHT-Ausgabe, mit Vollbild und Teilen.',
+  'home.module.newsStage': 'Nachrichten',
+  'home.module.newsStage.what':
+    'Die neuesten Kurznachrichten, eine nach der anderen, von selbst weiterrückend und mit dem Finger zu wischen.',
   'home.module.clipRail': 'Clips',
   'home.module.clipRail.what': 'Die neuesten Kurzvideos des CORRECTIV-Kanals, hochkant.',
   'home.module.bonusAudioList': 'Backstage-Audio',
@@ -114,6 +117,9 @@ export const home: Record<string, string> = {
   'home.setting.latestResearch.tag': 'Welches Schlagwort die Recherchen tragen',
   'home.setting.latestResearch.tag.what':
     'Begrenzt die Liste unter dem Aufmacher auf ein Schlagwort.',
+  'home.setting.newsStage.tag': 'Welches Schlagwort die Nachrichten tragen',
+  'home.setting.newsStage.tag.what':
+    'Das Schlagwort, aus dem die Bühne ihre Beiträge liest; die Redaktion legt ihre Kurznachrichten unter „Nachrichten“ ab.',
   'home.setting.latestResearch.pin': 'Welcher Artikel zuerst führt',
   'home.setting.latestResearch.pin.what':
     'Der Beitrag, den der erste Aufmacher zeigt. Ohne Angabe ist es der neueste. Gilt nur, solange die Sektion mit einem Aufmacher beginnt.',

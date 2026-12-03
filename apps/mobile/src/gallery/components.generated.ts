@@ -28,6 +28,7 @@ export type ComponentId =
   | 'home/ImpactFooter'
   | 'home/Masthead'
   | 'home/MediathekReihe'
+  | 'home/NewsStage'
   | 'home/SpotlightBriefing'
   | 'home/SpotlightGraphic'
   | 'keyboard/KeyboardAvoiding'
