@@ -86,6 +86,16 @@ export const SCREEN_ICONS: Readonly<Record<string, ScreenIcon>> = {
     md: { default: 'layers', selected: 'layers' },
     ionicon: { active: 'albums', inactive: 'albums-outline' },
   },
+  'video': {
+    sf: { default: 'play.rectangle', selected: 'play.rectangle.fill' },
+    md: { default: 'smart_display', selected: 'smart_display' },
+    ionicon: { active: 'videocam', inactive: 'videocam-outline' },
+  },
+  'headphones': {
+    sf: { default: 'headphones', selected: 'headphones' },
+    md: { default: 'headphones', selected: 'headphones' },
+    ionicon: { active: 'headset', inactive: 'headset-outline' },
+  },
   'more': {
     sf: { default: 'ellipsis.circle', selected: 'ellipsis.circle.fill' },
     md: { default: 'more_horiz', selected: 'more_horiz' },

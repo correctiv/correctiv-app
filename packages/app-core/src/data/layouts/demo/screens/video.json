@@ -1,0 +1,9 @@
+{
+  "version": 4,
+  "title": { "de": "Video" },
+  "icon": "video",
+  "sections": [
+    { "id": "title", "module": "screen-header" },
+    { "id": "clips", "module": "mediathek-reihe", "settings": { "frame": true } }
+  ]
+}

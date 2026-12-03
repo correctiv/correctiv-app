@@ -1,0 +1,9 @@
+{
+  "version": 4,
+  "title": { "de": "Dossiers" },
+  "icon": "stack",
+  "sections": [
+    { "id": "title", "module": "screen-header" },
+    { "id": "dossiers", "module": "project-directory" }
+  ]
+}

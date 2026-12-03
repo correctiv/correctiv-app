@@ -1,21 +1,17 @@
 {
   "version": 4,
-  "title": { "de": "Home" },
+  "title": { "de": "Aktuell" },
   "icon": "home",
   "sections": [
     { "id": "header", "module": "screen-header", "settings": { "mark": true, "date": true } },
     { "id": "feed-status", "module": "feed-status" },
     { "id": "callout-lifted", "module": "callout-teaser", "hidden": true },
     { "id": "hero", "module": "article-hero" },
-    { "id": "briefing", "module": "spotlight-briefing" },
-    { "id": "early-access", "module": "early-access-card" },
-    { "id": "latest-research", "module": "latest-research" },
-    { "id": "fact-checks", "module": "faktencheck-rail" },
+    { "id": "latest-research", "module": "latest-research", "settings": { "frame": true } },
+    { "id": "fact-checks", "module": "faktencheck-rail", "settings": { "frame": true } },
     { "id": "callout", "module": "callout-teaser" },
-    { "id": "mediathek", "module": "mediathek-reihe" },
-    { "id": "backstage", "module": "backstage-teaser" },
-    { "id": "tip", "module": "tip-card" },
-    { "id": "impact", "module": "impact-footer" }
+    { "id": "clips", "module": "mediathek-reihe", "settings": { "frame": true } },
+    { "id": "briefing", "module": "spotlight-briefing" }
   ],
   "moments": [
     {
