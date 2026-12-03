@@ -172,8 +172,8 @@ describe('the scales cn knows', () => {
   });
 
   /*
-   * The radius scale is the third, and all three of its names are Tailwind's own: `xs`,
-   * `sm` and `md`. The middle one was `s` until ADR 0077, which renamed it because in
+   * The radius scale is the third, and all six of its names are Tailwind's own: `xs`,
+   * `sm`, `md`, `lg`, `xl` and `2xl`. The middle one was `s` until ADR 0077, which renamed it because in
    * Tailwind v4 `rounded-s` is the START SIDE — a class of another kind, with a group of
    * its own in the merge, so it could never be taught here. The theme emitted that same
    * class name for the token beside it, and two rules for one class is a collision in the
@@ -184,6 +184,7 @@ describe('the scales cn knows', () => {
     expect(cn('rounded-full', 'rounded-xs')).toBe('rounded-xs');
     expect(cn('rounded', 'rounded-sm')).toBe('rounded-sm');
     expect(cn('rounded', 'rounded-md')).toBe('rounded-md');
+    expect(cn('rounded-md', 'rounded-2xl')).toBe('rounded-2xl');
   });
 
   /*

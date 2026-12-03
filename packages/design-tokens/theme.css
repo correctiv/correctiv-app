@@ -23,6 +23,9 @@
   --radius-xs: 0.0625rem;
   --radius-sm: 0.125rem;
   --radius-md: 0.3125rem;
+  --radius-lg: 0.75rem;
+  --radius-xl: 1.25rem;
+  --radius-2xl: 1.75rem;
 
   --text-display: 1.5rem;
   --text-headline-xs: 1.0625rem;

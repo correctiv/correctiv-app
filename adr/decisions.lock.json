@@ -872,5 +872,12 @@
       "1": ["An address without `ly` opens `demo` until `ship` holds a screen"],
       "2": ["The channel select keeps meaning features only"]
     }
+  },
+  "0087": {
+    "slugs": ["tokens-ahead-of-upstream-live-in-one-file"],
+    "decisions": {
+      "1": ["The radius scale is the design system's six steps, under its names"],
+      "2": ["A token upstream lacks goes into `ahead.js`, and its arrival upstream throws"]
+    }
   }
 }

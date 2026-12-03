@@ -97,7 +97,10 @@ export const spacingPx = {
 export const radiusPx = {
   "xs": 1,
   "sm": 2,
-  "md": 5
+  "md": 5,
+  "lg": 12,
+  "xl": 20,
+  "2xl": 28
 } as const;
 export const fontSizePx = {
   "display": 24,

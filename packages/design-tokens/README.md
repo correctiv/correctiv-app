@@ -14,7 +14,7 @@ The source of truth is `tokens/theme.css` at the repo root, vendored from
 [correctiv/wp-design-tokens](https://github.com/correctiv/wp-design-tokens), see
 [tokens/README.md](../../tokens/README.md).
 
-Three files are written by hand: `palette.js`, `scripts/generate.mjs` and
+Four files are written by hand: `palette.js`, `ahead.js`, `scripts/generate.mjs` and
 `src/index.ts`. Everything else here comes out of the generator and is never edited:
 `npm run tokens` would overwrite the edit, and the drift check in
 `apps/mobile/__tests__/tokens.test.ts` fails the build if it does not. Note that
@@ -87,6 +87,7 @@ than token facts.
 
 ```
 palette.js                the dark values and the two role colours, hand-written
+ahead.js                  tokens the app needs before upstream has them (ADR 0087)
 scripts/generate.mjs      the generator
 theme.css                 the Tailwind v4 theme, what the app imports
 theme.standalone.css      the same, plus the light/dark variant definitions

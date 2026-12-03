@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Eighty-five records shaped this repo. Read them when you want to know *why* something
+Eighty-six records shaped this repo. Read them when you want to know *why* something
 is the way it is; [`../ARCHITECTURE.md`](../ARCHITECTURE.md) describes *what* it is.
 
 | | Decision | Status |
@@ -90,6 +90,7 @@ is the way it is; [`../ARCHITECTURE.md`](../ARCHITECTURE.md) describes *what* it
 | [0084](0084-a-layout-may-be-a-design-that-never-ships.md) | A layout may be a design that never ships | accepted, built; four decisions: a layout may exist to be looked at and is no candidate for `ship` by being there, `p42` arranges the design team's exploration by format as far as today's blocks allow with Video and Audio as one tab, search in the screen and no time block, an empty Dossiers tab is shown rather than left out, and Profil stays a tab; retires the count in ADR 0078 §2 |
 | [0085](0085-a-teaser-is-one-component-and-a-block-places-it.md) | A teaser is one component, and a block places it | accepted, built for the lead, list and rail layouts; five decisions: one `Teaser` in the app draws every teaser and the per-content components bind a model to it, a layout is a prop that exists once something draws it, a block is the placement and a chosen layout would be a block setting, moving a component onto the core changes nothing on screen, and a control such as the episode row is not a teaser |
 | [0086](0086-the-workbench-opens-on-demo-while-ship-is-empty.md) | The workbench opens on `demo` while `ship` is empty | accepted, built; an address without `ly` opens `ship` once it holds a screen and `demo` until then, read from the folder so the switch back needs nobody; the channel select keeps meaning features only; amends 0080 §1 |
+| [0087](0087-tokens-ahead-of-upstream-live-in-one-file.md) | Tokens ahead of upstream live in one file | accepted, built for the radius scale; the radius scale is the design system's six steps (`lg`/`xl`/`2xl` at 12/20/28 added), a token upstream lacks goes into `packages/design-tokens/ahead.js` and the generator throws once upstream defines it |
 
 Ten notes for readers of the older ones:
 
