@@ -44,6 +44,7 @@ export const MODULE_FEATURES: Readonly<Record<string, { readonly feature: string
   'gespraech-rail': { feature: 'video' },
   'funfacts-rail': { feature: 'video' },
   'clip-rail': { feature: 'video' },
+  'youtube-rail': { feature: 'video' },
   'bonus-audio-list': { feature: 'bonus-audio' },
   'callout-list': { feature: 'callouts' },
   'faktenforum-card': { feature: 'faktenforum' },

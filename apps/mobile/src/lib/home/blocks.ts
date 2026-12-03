@@ -79,6 +79,7 @@ export const MODULE_CATEGORIES: Readonly<Record<string, BlockCategory>> = {
   'gespraech-rail': 'medien',
   'funfacts-rail': 'medien',
   'clip-rail': 'medien',
+  'youtube-rail': 'medien',
   'bonus-audio-list': 'medien',
 
   'callout-teaser': 'mitmachen',

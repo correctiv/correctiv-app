@@ -185,7 +185,17 @@ export interface ScreenWords {
    * screen draws {@link SCREEN_ICON_FALLBACK} rather than nothing.
    */
   readonly icon?: ScreenIconKey;
+  /**
+   * The scheme the screen is drawn in whatever the appearance setting says. Only `dark`
+   * exists: the design draws its Video tab dark in both settings. Absent follows the
+   * setting, and so does a value this build does not know, which is reported.
+   */
+  readonly tone?: ScreenTone;
 }
+
+/** The schemes a screen may force. */
+export const SCREEN_TONES = ['dark'] as const;
+export type ScreenTone = (typeof SCREEN_TONES)[number];
 
 /**
  * What could not be read out of a screen's words, one entry per fault.
@@ -210,7 +220,9 @@ export type ScreenProblemCode =
   | 'tab-label-control-character'
   | 'tab-label-line-break'
   | 'icon-invalid'
-  | 'icon-unknown';
+  | 'icon-unknown'
+  | 'tone-invalid'
+  | 'tone-unknown';
 
 export interface ScreenProblem {
   readonly code: ScreenProblemCode;
@@ -341,6 +353,23 @@ function readIcon(raw: unknown, problems: ScreenProblem[]): ScreenIconKey | unde
   return raw;
 }
 
+/** The tone a document names, or undefined with a problem pushed. */
+function readTone(raw: unknown, problems: ScreenProblem[]): ScreenTone | undefined {
+  if (raw === undefined) return undefined;
+  if (typeof raw !== 'string') {
+    problems.push({ code: 'tone-invalid', context: { type: typeOf(raw) } });
+    return undefined;
+  }
+  if (!(SCREEN_TONES as readonly string[]).includes(raw)) {
+    problems.push({
+      code: 'tone-unknown',
+      context: { tone: UNSAFE_KEY.test(raw) ? null : raw },
+    });
+    return undefined;
+  }
+  return raw as ScreenTone;
+}
+
 /**
  * Read the three words out of one screen's document, and say what could not be read.
  *
@@ -376,6 +405,7 @@ export function parseScreenDocument(input: unknown): ScreenWordsParse {
       ? undefined
       : (readWord(input.tabLabel, TAB_LABEL_SPEC, TAB_LABEL_FAULT_CODES, problems) ?? undefined);
   const icon = readIcon(input.icon, problems);
+  const tone = readTone(input.tone, problems);
 
   if (title === null) return { words: null, problems };
 
@@ -384,6 +414,7 @@ export function parseScreenDocument(input: unknown): ScreenWordsParse {
       title,
       ...(tabLabel === undefined ? {} : { tabLabel }),
       ...(icon === undefined ? {} : { icon }),
+      ...(tone === undefined ? {} : { tone }),
     },
     problems,
   };

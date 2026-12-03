@@ -190,6 +190,8 @@ const MARKS: Record<string, string> = {
     'The newsletter, and the briefing named after it. The German catalogue keeps the word (`home.allSpotlightIssues`).',
   SPOTLIGHT:
     'The newsletter’s name in capitals, as the design sets it beside the graphic of the day. The same name as `Spotlight` above, so it needs no id.',
+  YouTube:
+    'The video platform, on the chip of a video tile beside its logo. A product name is the same word in every language; `home.newOnYoutube` carries it inside a sentence.',
   'Spotlight Schweiz':
     'The Swiss edition of that newsletter — a name rather than a phrase, and already in the language it ships in.',
 };

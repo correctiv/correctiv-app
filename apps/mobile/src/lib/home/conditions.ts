@@ -88,6 +88,7 @@ export const MODULE_CONDITIONS: Readonly<Record<string, IntrinsicCondition | nul
   'gespraech-rail': null,
   'funfacts-rail': null,
   'clip-rail': null,
+  'youtube-rail': null,
   'spotlight-graphic': null,
   'bonus-audio-list': null,
   // Mitmachen's blocks are fixed entry points and the sample catalogue: always there.

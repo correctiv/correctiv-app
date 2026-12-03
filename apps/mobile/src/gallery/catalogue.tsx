@@ -972,6 +972,10 @@ const LISTED = [
             label: 'clip',
             node: <MediaCard video={VIDEO_SHORT} onPress={noop} clip />,
           },
+          {
+            label: 'tile',
+            node: <MediaCard video={VIDEO} onPress={noop} tile />,
+          },
         ],
       },
       {

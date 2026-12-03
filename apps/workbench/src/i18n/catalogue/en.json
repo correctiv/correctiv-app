@@ -1955,6 +1955,12 @@
     "defaultMessage": "No description for this block yet.",
     "description": "Under a module the palette is offering that MODULE_LABELS has no entry for, where the label above it is the module’s raw id. home.setting.unknown.what is the same kind of stand-in one level down, for a setting, and says something shorter because the control beside it already names itself."
   },
+  "home.module.youtubeRail": {
+    "defaultMessage": "New on YouTube"
+  },
+  "home.module.youtubeRail.what": {
+    "defaultMessage": "The newest long videos of CORRECTIV, the interviews, as tiles."
+  },
   "home.notices.empty": {
     "defaultMessage": "Nothing to report.",
     "description": "In the list under the bell while the open layout has no notice."

@@ -64,6 +64,9 @@ export const home: Record<string, string> = {
     'Die neuesten Kurznachrichten, eine nach der anderen, von selbst weiterrückend und mit dem Finger zu wischen.',
   'home.module.clipRail': 'Clips',
   'home.module.clipRail.what': 'Die neuesten Kurzvideos des CORRECTIV-Kanals, hochkant.',
+  'home.module.youtubeRail': 'Neu auf YouTube',
+  'home.module.youtubeRail.what':
+    'Die neuesten langen Videos von CORRECTIV, die Interviews, als Kacheln.',
   'home.module.bonusAudioList': 'Backstage-Audio',
   'home.module.bonusAudioList.what': 'Die Bonus-Tonspuren des Clubs, als Liste.',
   'home.module.calloutList': 'Aufrufe',
