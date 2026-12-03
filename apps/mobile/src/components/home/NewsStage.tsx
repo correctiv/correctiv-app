@@ -12,6 +12,8 @@ import {
 import { useFocusEffect } from 'expo-router';
 
 import { Typo } from '@/components/ui';
+import { useFrameInset } from '@/components/ui/SectionFrame';
+import { spacingPx } from '@/lib/theme';
 import { useReduceMotion } from '@/lib/useReduceMotion';
 import { useLocale } from '@/lib/store/core';
 import {
@@ -54,6 +56,10 @@ export function NewsStage({
   const [focused, setFocused] = useState(true);
   const [foreground, setForeground] = useState(AppState.currentState !== 'background');
   const [width, setWidth] = useState(0);
+  // The stage runs to the frame's edge (the window's, unframed) and takes that distance back
+  // as the item's padding, so the text lines up with the heading and a swipe uses the whole
+  // width, as in the design. `Bleed` does the same for a picture.
+  const inset = useFrameInset() ?? spacingPx.m;
   const [index, setIndex] = useState(0);
   const scroller = useRef<ScrollView>(null);
   const progress = useRef(new Animated.Value(0)).current;
@@ -104,7 +110,10 @@ export function NewsStage({
 
   return (
     <View className="pt-s">
-      <View onLayout={(event) => setWidth(event.nativeEvent.layout.width)}>
+      <View
+        style={{ marginHorizontal: -inset }}
+        onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
+      >
         <ScrollView
           ref={scroller}
           horizontal
@@ -118,6 +127,7 @@ export function NewsStage({
               key={item.id}
               item={item}
               width={width}
+              inset={inset}
               dateline={datelineOf(item.publishedAt, now, locale)}
               onOpen={onOpen}
             />
@@ -164,11 +174,13 @@ export function NewsStage({
 function StageItem({
   item,
   width,
+  inset,
   dateline,
   onOpen,
 }: {
   item: FeedItem;
   width: number;
+  inset: number;
   dateline: string;
   onOpen: (item: FeedItem) => void;
 }) {
@@ -180,7 +192,7 @@ function StageItem({
       className="rounded-md"
       style={({ pressed }) => ({ width: width || undefined, opacity: pressed ? 0.7 : 1 })}
     >
-      <View className="px-sm py-2xs" style={{ gap: 2 }}>
+      <View className="py-2xs" style={{ gap: 2, paddingHorizontal: inset }}>
         <Typo variant="byline" weight="semibold" color="on-canvas-muted">
           {dateline}
         </Typo>
