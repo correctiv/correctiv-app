@@ -1,6 +1,6 @@
 # Architecture decisions
 
-Eighty-seven records shaped this repo. Read them when you want to know *why* something
+Eighty-eight records shaped this repo. Read them when you want to know *why* something
 is the way it is; [`../ARCHITECTURE.md`](../ARCHITECTURE.md) describes *what* it is.
 
 | | Decision | Status |
@@ -92,6 +92,7 @@ is the way it is; [`../ARCHITECTURE.md`](../ARCHITECTURE.md) describes *what* it
 | [0086](0086-the-workbench-opens-on-demo-while-ship-is-empty.md) | The workbench opens on `demo` while `ship` is empty | accepted, built; an address without `ly` opens `ship` once it holds a screen and `demo` until then, read from the folder so the switch back needs nobody; the channel select keeps meaning features only; amends 0080 §1 |
 | [0087](0087-tokens-ahead-of-upstream-live-in-one-file.md) | Tokens ahead of upstream live in one file | accepted, built for the radius scale; the radius scale is the design system's six steps (`lg`/`xl`/`2xl` at 12/20/28 added), a token upstream lacks goes into `packages/design-tokens/ahead.js` and the generator throws once upstream defines it |
 | [0088](0088-demo-follows-the-design-and-the-tests-keep-a-copy.md) | `demo` follows the design, and the tests keep a copy | accepted; amends 0078 §3: the tests read a frozen copy of the former `demo` in `packages/app-core/test/__fixtures__/baseline-layout/`, the workbench's suites read the layout's files or that copy |
+| [0089](0089-the-navigation-names-the-header-buttons.md) | The navigation names the header buttons | accepted; `navigation.json` may name the screens behind the round buttons at the start and the end of the bar above the tabs (`header`), which count as listed and so put no "Mehr" on the bar; the shell draws them over tab screens only |
 
 Ten notes for readers of the older ones:
 
