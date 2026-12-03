@@ -879,5 +879,12 @@
       "1": ["The radius scale is the design system's six steps, under its names"],
       "2": ["A token upstream lacks goes into `ahead.js`, and its arrival upstream throws"]
     }
+  },
+  "0088": {
+    "slugs": ["demo-follows-the-design-and-the-tests-keep-a-copy"],
+    "decisions": {
+      "1": ["The documents the tests were written against are frozen in the core's fixtures"],
+      "2": ["Who reads which"]
+    }
   }
 }

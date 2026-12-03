@@ -104,10 +104,9 @@ const DOCUMENT_PATH = join(
   '..',
   'packages',
   'app-core',
-  'src',
-  'data',
-  'layouts',
-  'demo',
+  'test',
+  '__fixtures__',
+  'baseline-layout',
   'screens',
   'home.json',
 );

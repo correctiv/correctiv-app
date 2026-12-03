@@ -34,13 +34,14 @@ jest.mock('@/lib/openExternal', () => ({ openExternal: jest.fn() }));
 
 /**
  * The app bundles the `ship` layout and ships it empty (ADR 0078 §3), so no suite would find
- * a screen to draw. They read the `demo` layout in its place: content for the screens to
- * render, which is what these suites were written against. A suite about the empty bundle
- * mocks this module itself.
+ * a screen to draw. They read the frozen copy of the `demo` layout in its place (ADR 0088):
+ * content for the screens to render, which is what these suites were written against, and
+ * which does not move when `demo` follows the design. A suite about the empty bundle mocks
+ * this module itself.
  */
 jest.mock('@correctiv/app-core/data/layouts/ship/bundle', () => {
-  const demo = jest.requireActual<typeof import('@correctiv/app-core/data/layouts/demo/bundle')>(
-    '@correctiv/app-core/data/layouts/demo/bundle',
-  );
-  return { SHIP_SCREENS: demo.DEMO_SCREENS, SHIP_NAVIGATION: demo.DEMO_NAVIGATION };
+  const baseline = jest.requireActual<
+    typeof import('../../../../packages/app-core/test/__fixtures__/baseline-layout/bundle')
+  >('../../../../packages/app-core/test/__fixtures__/baseline-layout/bundle');
+  return { SHIP_SCREENS: baseline.BASELINE_SCREENS, SHIP_NAVIGATION: baseline.BASELINE_NAVIGATION };
 });
