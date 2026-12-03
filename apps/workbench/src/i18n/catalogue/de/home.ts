@@ -116,6 +116,12 @@ export const home: Record<string, string> = {
   'home.setting.latestResearch.leads.what':
     'Zeigt die neuesten Recherchen groß über der Liste. Steht hier mehr als null, beginnt die Liste bei der neuesten, und der Bildschirm braucht keinen eigenen Aufmacher-Block.',
   'home.setting.latestResearch.images': 'Mit Bild und Thema',
+  'home.setting.calloutTeaser.heading': 'Als Sektion mit Überschrift',
+  'home.setting.calloutTeaser.heading.what':
+    'Setzt über die Karte die Überschrift „Mitmachen“, die zum Mitmachen-Bildschirm führt, und lässt das Wort auf der Karte weg.',
+  'home.setting.calloutTeaser.brief': 'Kurze Karte',
+  'home.setting.calloutTeaser.brief.what':
+    'Zeigt nur Art, Überschrift und Knopf, ohne Anriss und ohne Zahl.',
   'home.setting.latestResearch.images.what':
     'Zeigt jede Recherche mit ihrem Bild rechts und ihrem Thema über dem Titel.',
   'home.setting.faktencheckRail.category': 'Aus welcher Kategorie die Faktenchecks kommen',

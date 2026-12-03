@@ -12,6 +12,10 @@
       "settings": { "count": 4, "images": true, "leads": 2, "frame": true }
     },
     { "id": "clips", "module": "mediathek-reihe", "settings": { "frame": true } },
-    { "id": "callout", "module": "callout-teaser" }
+    {
+      "id": "callout",
+      "module": "callout-teaser",
+      "settings": { "heading": true, "brief": true, "frame": true }
+    }
   ]
 }

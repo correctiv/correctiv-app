@@ -116,6 +116,12 @@ export const RESEARCH_COUNT: CountSetting = {
 export const RESEARCH_IMAGES: FlagSetting = { key: 'images', kind: 'flag', fallback: false };
 
 /**
+ * The article the section's first lead draws, as the lead block's pin does (ADR 0036 §8):
+ * the pinned one, or the newest. It means nothing while the section has no leads.
+ */
+export const RESEARCH_PIN: ArticleSetting = { key: 'pin', kind: 'article', fallback: null };
+
+/**
  * How many leads the list of investigations opens with, inside its own section, before
  * its rows. The design's "Aktuelle Recherchen" is one section with two of them on top.
  *
@@ -123,12 +129,6 @@ export const RESEARCH_IMAGES: FlagSetting = { key: 'images', kind: 'flag', fallb
  * rows start at the second. With any, the list starts at the newest itself, so a screen
  * that sets this has no lead block of its own. `count` stays the number of rows.
  */
-/**
- * The article the section's first lead draws, as the lead block's pin does (ADR 0036 §8):
- * the pinned one, or the newest. It means nothing while the section has no leads.
- */
-export const RESEARCH_PIN: ArticleSetting = { key: 'pin', kind: 'article', fallback: null };
-
 export const RESEARCH_LEADS: CountSetting = {
   key: 'leads',
   kind: 'count',
@@ -136,6 +136,20 @@ export const RESEARCH_LEADS: CountSetting = {
   max: 3,
   fallback: 0,
 };
+
+/**
+ * Whether the callout is a section of its own on Home: framed (`SECTION_FRAME`) and under a
+ * "Take part" heading that leads to the participate screen, as the design draws it. Off
+ * unless the document says so, so a layout that never writes it keeps the bare card.
+ */
+export const CALLOUT_HEADING: FlagSetting = { key: 'heading', kind: 'flag', fallback: false };
+
+/**
+ * Whether the callout card leaves out its excerpt and its count. The design's card is
+ * kind, headline and button; the card it replaced said more, and keeps saying it unless the
+ * document asks for the shorter one.
+ */
+export const CALLOUT_BRIEF: FlagSetting = { key: 'brief', kind: 'flag', fallback: false };
 
 export const FACT_CHECK_COUNT: CountSetting = {
   key: 'count',
@@ -212,6 +226,7 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
     SECTION_FRAME,
   ],
   'faktencheck-rail': [FACT_CHECK_COUNT, FACT_CHECK_CATEGORY, SECTION_FRAME],
+  'callout-teaser': [CALLOUT_HEADING, CALLOUT_BRIEF, SECTION_FRAME],
   'mediathek-reihe': [SECTION_FRAME],
   'podcast-rail': [SECTION_FRAME],
   'gespraech-rail': [SECTION_FRAME],

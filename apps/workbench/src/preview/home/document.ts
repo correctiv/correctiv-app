@@ -561,6 +561,27 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
         'Draws each investigation with its picture on the right and its topic above the title.',
     }),
   },
+  'callout-teaser.heading': {
+    label: wbMessage({
+      id: 'home.setting.calloutTeaser.heading',
+      defaultMessage: 'As a section with a heading',
+    }),
+    what: wbMessage({
+      id: 'home.setting.calloutTeaser.heading.what',
+      defaultMessage:
+        'Puts a “Take part” heading over the card that leads to the participate screen, and leaves that word out of the card.',
+    }),
+  },
+  'callout-teaser.brief': {
+    label: wbMessage({
+      id: 'home.setting.calloutTeaser.brief',
+      defaultMessage: 'Short card',
+    }),
+    what: wbMessage({
+      id: 'home.setting.calloutTeaser.brief.what',
+      defaultMessage: 'Shows kind, headline and button only, without the excerpt and the count.',
+    }),
+  },
   'faktencheck-rail.category': {
     label: wbMessage({
       id: 'home.setting.faktencheckRail.category',
@@ -593,6 +614,7 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
   },
   'latest-research.frame': FRAME_WORDS,
   'faktencheck-rail.frame': FRAME_WORDS,
+  'callout-teaser.frame': FRAME_WORDS,
   'mediathek-reihe.frame': FRAME_WORDS,
   'podcast-rail.frame': FRAME_WORDS,
   'gespraech-rail.frame': FRAME_WORDS,

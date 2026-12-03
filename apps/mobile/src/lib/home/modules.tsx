@@ -72,6 +72,8 @@ import {
   Typo,
 } from '@/components/ui';
 import {
+  CALLOUT_BRIEF,
+  CALLOUT_HEADING,
   FACT_CHECK_CATEGORY,
   FACT_CHECK_COUNT,
   HEADER_DATE,
@@ -149,6 +151,12 @@ const COPY = defineMessages({
   },
   latestResearch: { id: 'home.latestResearch', defaultMessage: 'Latest investigations' },
   factChecks: { id: 'home.factChecks', defaultMessage: 'Fact checks' },
+  participate: {
+    id: 'home.participate',
+    defaultMessage: 'Take part',
+    description:
+      'The heading over the callout section on the home screen, which leads to the participate screen. The same English as the button on a callout, callout.survey.cta and callout.crowdnewsroom.cta, but a section name: German says ‘Mitmachen’ here.',
+  },
   viewAll: { id: 'home.viewAll', defaultMessage: 'See all' },
   viewEverything: { id: 'home.viewEverything', defaultMessage: 'See everything' },
   liveSubtitle: {
@@ -521,12 +529,34 @@ const FaktencheckRailModule: HomeModule = ({ section, screen }) => {
   );
 };
 
-const CalloutTeaserModule: HomeModule = ({ section }) => {
+const CalloutTeaserModule: HomeModule = ({ section, screen }) => {
+  const intl = useIntl();
+  const participate = useScreenLink('participate');
   const callout = callouts.find((entry) => entry.status === 'open');
   if (!callout) return null;
+  const heading = flagSet(section.settings, CALLOUT_HEADING);
+  // No link to the screen the reader is on, nor where the layout has no such screen.
+  const link = screen === SCREEN_ROLES.participate ? null : participate;
   return (
-    <Place section={section} className={section.id === LIFTED_CALLOUT ? 'mt-s mb-m' : 'mt-l'}>
-      <CalloutTeaser callout={callout} onPress={openCallout} />
+    <Place
+      section={section}
+      className={section.id === LIFTED_CALLOUT ? 'mt-s mb-m' : 'mt-l'}
+      frameable
+    >
+      {heading && (
+        <SectionHeader
+          title={intl.formatMessage(COPY.participate)}
+          className="mb-s"
+          actionLabel={link === null ? undefined : intl.formatMessage(COPY.viewAll)}
+          onAction={link === null ? undefined : () => router.push(link as never)}
+        />
+      )}
+      <CalloutTeaser
+        callout={callout}
+        onPress={openCallout}
+        headed={heading}
+        brief={flagSet(section.settings, CALLOUT_BRIEF)}
+      />
     </Place>
   );
 };
