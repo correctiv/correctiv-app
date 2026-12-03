@@ -380,10 +380,11 @@ const LISTED = [
       },
       {
         name: 'SectionHeader',
+        note: "With an action the heading is the link, the arrow beside it; the action's words are the hint a screen reader adds. Pressed, a glass pill shows under it.",
         specimens: [
           { label: 'title only', node: <SectionHeader title="Aus dem Backstage" /> },
           {
-            label: 'with actionLabel',
+            label: 'with onAction',
             node: <SectionHeader title="Aus dem Backstage" actionLabel="Alles" onAction={noop} />,
           },
         ],
