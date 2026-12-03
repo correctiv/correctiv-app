@@ -34,7 +34,7 @@ import { extendTailwindMerge } from 'tailwind-merge';
  * where that costs something. Three namespaces are deliberately absent, and
  * `test/cn.test.ts` says so against the merge rather than in a comment alone:
  * `--tracking-*` and `--font-weight-*`, whose keys Tailwind knows in full, and
- * `--radius-*`, where all three names (`xs`, `sm`, `md`) are Tailwind's own, so
+ * `--radius-*`, where every name (`xs`, `sm`, `md`, `lg`, `xl`, `2xl`) is Tailwind's own, so
  * `cn('rounded-full', 'rounded-sm')` displaces without being told. See the note
  * on `RADII` below.
  */
@@ -44,10 +44,10 @@ export const TEXT_SIZES: readonly string[] = Object.keys(fontSizePx);
 export const SPACING_SCALE: readonly string[] = Object.keys(spacingPx);
 
 /**
- * `--radius-xs … --radius-md`, read out so `test/cn.test.ts` can hold the theme, and
+ * `--radius-xs … --radius-2xl`, read out so `test/cn.test.ts` can hold the theme, and
  * deliberately NOT given to the merge.
  *
- * All three are Tailwind v4 radius values already, so `cn('rounded-full',
+ * All six are Tailwind v4 radius values already (the top three from `ahead.js`, ADR 0087), so `cn('rounded-full',
  * 'rounded-sm')` displaces without being told. The middle one used to be `s`, which
  * could not be registered at all: in Tailwind v4 `rounded-s` is the start side, a class
  * of its own with a group in the merge, and the theme's `--radius-s` emitted the same

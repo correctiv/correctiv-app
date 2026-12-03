@@ -53,6 +53,9 @@ import { themeCssPath, typographyCssPath } from '../../../scripts/tokens-source.
 // role colours — the one part of the colour system that is a decision rather than a
 // design token. The reasoning is in palette.js.
 import { dark, roles, schemeIndependent } from '../palette.js';
+// Tokens the app needs before upstream has them, spelled as theme.css would spell
+// them. Why, and what happens when upstream catches up, is in ahead.js.
+import { ahead } from '../ahead.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const PKG = resolve(__dirname, '..');
@@ -124,6 +127,18 @@ function parseVars(css) {
 
   const vars = {};
   for (const [k, v] of Object.entries(rawVars)) vars[k] = resolveVar(rawVars, v);
+
+  // Upstream owning one of these names is the outcome ahead.js waits for, and it
+  // must not pass in silence: the app's value would win, and nobody would compare.
+  for (const [k, v] of Object.entries(ahead)) {
+    if (k in vars) {
+      throw new Error(
+        `theme.css now defines "${k}", which ahead.js also supplies. ` +
+          'Delete it from ahead.js and run the generator again.',
+      );
+    }
+    vars[k] = v;
+  }
 
   /**
    * Which colours were written as a LITERAL, before resolution flattened that away.
@@ -258,7 +273,7 @@ function groupScales(vars) {
     // (emphasis, alternative, grey-100..700). `var()` references are already
     // resolved by parseVars, so every value here is a hex.
     tokenColors: byPrefix('--var-color-'),
-    radius: byPrefix('--var-radius-', toPx, RADIUS_KEYS), // xs, sm, md
+    radius: byPrefix('--var-radius-', toPx, RADIUS_KEYS), // xs, sm, md; lg, xl, 2xl from ahead.js
     durationsMs: byPrefix('--var-duration-', toMs), // fast, slow
     leading: byPrefix('--var-leading-', (v) => parseFloat(v)), // unitless
     letterSpacingPx: byPrefix('--var-letter-spacing-', toNumberPx),
