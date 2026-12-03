@@ -1,10 +1,11 @@
 import NotFoundScreen from '@/app/+not-found';
 import { Screen } from '@/components/ui';
-import { resolveText } from '@correctiv/app-core/lib/home-settings';
+import { flagSet, resolveText } from '@correctiv/app-core/lib/home-settings';
 import { screenTitleOf } from '@correctiv/app-core/lib/screen-layout';
 import { tabReachable } from '@/lib/features';
 import { useScreenLayout } from '@/lib/home/layout';
 import { ScreenBlocks } from '@/lib/home/ScreenBlocks';
+import { SECTION_FRAME } from '@/lib/home/settings';
 import { useDocumentTitle } from '@/lib/navigation/documentTitle';
 import { useLocale, useReachable } from '@/lib/store/core';
 
@@ -29,7 +30,11 @@ export function ScreenView({ id }: { id: string | undefined }) {
     return <NotFoundScreen />;
   }
   return (
-    <Screen>
+    <Screen
+      tone={
+        layout.sections.some((s) => flagSet(s.settings, SECTION_FRAME)) ? 'background' : 'canvas'
+      }
+    >
       <ScreenBlocks screen={id} layout={layout} />
     </Screen>
   );

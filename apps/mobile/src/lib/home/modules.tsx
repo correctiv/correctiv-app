@@ -66,6 +66,7 @@ import {
   Overline,
   Rail,
   SectionCard,
+  SectionFrame,
   SectionHeader,
   SplitRow,
   Typo,
@@ -77,6 +78,7 @@ import {
   HEADER_INTRO,
   HEADER_MARK,
   HEADER_SEARCH,
+  SECTION_FRAME,
   HERO_CATEGORY,
   HERO_PIN,
   LINK_SCREEN,
@@ -292,17 +294,29 @@ export type HomeModule = (props: HomeModuleProps) => ReactNode;
  * something the newsroom edits (ADR 0036 §1) and because this wrapper is the `<View
  * className="mt-l">` the screen already had around most of these blocks — the same node,
  * now with a name.
+ *
+ * **`frameable` is a section**: a block that opens with a `SectionHeader` and has a list or
+ * a rail under it. Whether it is framed is the document's `frame` setting (`SECTION_FRAME`);
+ * framed, it is drawn on a surface of its own, and its distance to the block above is the
+ * gap between two frames rather than `className`, because the page showing between them
+ * now does the separating. The header and the stage are not sections and stay on the page.
  */
 function Place({
   section,
   className,
+  frameable = false,
   children,
 }: {
   section: HomeSection;
   className?: string;
+  frameable?: boolean;
   children: ReactNode;
 }) {
-  return (
+  return frameable && flagSet(section.settings, SECTION_FRAME) ? (
+    <View testID={placeTestID(section.id)} className="mt-s">
+      <SectionFrame>{children}</SectionFrame>
+    </View>
+  ) : (
     <View testID={placeTestID(section.id)} className={className}>
       {children}
     </View>
@@ -455,7 +469,7 @@ const LatestResearchModule: HomeModule = ({ section }) => {
     ) ?? [];
   if (neueste.length === 0) return null;
   return (
-    <Place section={section} className="mt-l">
+    <Place section={section} className="mt-l" frameable>
       <SectionHeader title={intl.formatMessage(COPY.latestResearch)} />
       <View className="mt-2xs">
         {neueste.map((item, i) => (
@@ -478,7 +492,7 @@ const FaktencheckRailModule: HomeModule = ({ section, screen }) => {
   // No "view all" on the screen it would lead to, nor where there is no such screen.
   const viewAll = screen === SCREEN_ROLES.discover ? null : discover;
   return (
-    <Place section={section} className="mt-l">
+    <Place section={section} className="mt-l" frameable>
       <SectionHeader
         title={intl.formatMessage(COPY.factChecks)}
         className="mb-s"
@@ -508,7 +522,7 @@ const MediathekModule: HomeModule = ({ section }) => {
   const media = useScreenLink('media');
   const open = media === null ? undefined : () => router.push(media as never);
   return (
-    <Place section={section} className="mt-l">
+    <Place section={section} className="mt-l" frameable>
       <SectionHeader
         title={MEDIATHEK}
         className="mb-s"
@@ -799,7 +813,7 @@ const PodcastRailModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   const podcasts = usePodcastLibrary();
   return (
-    <Place section={section} className="mt-l">
+    <Place section={section} className="mt-l" frameable>
       <SectionHeader title={intl.formatMessage(COPY.podcasts)} className="mb-s" />
       {podcasts.status === 'offline' && (
         <Typo variant="body-s" color="on-canvas-muted" className="mb-2xs">
@@ -835,7 +849,7 @@ function VideoRail({
   };
 
   return (
-    <Place section={section} className="mt-l">
+    <Place section={section} className="mt-l" frameable>
       <SectionHeader title={title} className="mb-s" />
       {status === 'error' && videos.length === 0 ? (
         <Typo variant="body-s" color="on-canvas-muted">
@@ -863,7 +877,7 @@ const FunfactsRailModule: HomeModule = ({ section }) => (
 const BonusAudioListModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   return (
-    <Place section={section} className="mt-l">
+    <Place section={section} className="mt-l" frameable>
       <SectionHeader title={intl.formatMessage(COPY.fromBackstage)} />
       {/* No club label here: every row already carries the yellow Club badge, and a
         coral one above them said the same word twice in the wrong colour — coral

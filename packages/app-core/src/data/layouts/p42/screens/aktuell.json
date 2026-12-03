@@ -7,8 +7,8 @@
     { "id": "search", "module": "search-entry" },
     { "id": "feed-status", "module": "feed-status" },
     { "id": "hero", "module": "article-hero" },
-    { "id": "latest-research", "module": "latest-research" },
-    { "id": "clips", "module": "mediathek-reihe" },
+    { "id": "latest-research", "module": "latest-research", "settings": { "frame": true } },
+    { "id": "clips", "module": "mediathek-reihe", "settings": { "frame": true } },
     { "id": "callout", "module": "callout-teaser" }
   ]
 }

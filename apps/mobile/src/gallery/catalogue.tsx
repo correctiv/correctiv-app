@@ -74,6 +74,7 @@ import {
   SplitRow,
   Screen,
   SectionCard,
+  SectionFrame,
   SectionHeader,
   Thumbnail,
   Typo,
@@ -480,6 +481,21 @@ const LISTED = [
         name: 'Bleed',
         note: 'Escapes the screen padding. Here the red block runs wider than the label above it.',
         specimens: [{ label: 'default', node: <Bleed>{filler('edge to edge')}</Bleed> }],
+      },
+      {
+        name: 'SectionFrame',
+        note: 'One section of a document screen on a surface of its own. A Bleed inside it reaches the frame edge, not the window edge.',
+        specimens: [
+          {
+            label: 'with a Bleed inside',
+            node: (
+              <SectionFrame>
+                <Typo variant="headline-m">Nachrichten</Typo>
+                <Bleed>{filler('to the frame edge')}</Bleed>
+              </SectionFrame>
+            ),
+          },
+        ],
       },
       {
         name: 'ContentColumn',

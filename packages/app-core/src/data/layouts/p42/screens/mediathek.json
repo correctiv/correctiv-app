@@ -5,9 +5,9 @@
   "sections": [
     { "id": "title", "module": "screen-header" },
     { "id": "live", "module": "live-radio-banner" },
-    { "id": "podcasts", "module": "podcast-rail" },
-    { "id": "gespraech", "module": "gespraech-rail" },
-    { "id": "funfacts", "module": "funfacts-rail" },
-    { "id": "bonus", "module": "bonus-audio-list" }
+    { "id": "podcasts", "module": "podcast-rail", "settings": { "frame": true } },
+    { "id": "gespraech", "module": "gespraech-rail", "settings": { "frame": true } },
+    { "id": "funfacts", "module": "funfacts-rail", "settings": { "frame": true } },
+    { "id": "bonus", "module": "bonus-audio-list", "settings": { "frame": true } }
   ]
 }

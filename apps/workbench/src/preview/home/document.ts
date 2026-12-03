@@ -423,6 +423,18 @@ export function moduleLabel(module: string): ModuleWords {
  * so a setting added to the core with no words here is a red test rather than a control
  * labelled `count`.
  */
+/**
+ * One question for every block that understands `frame`, since it asks the same thing of
+ * each: whether the block stands on a surface of its own.
+ */
+const FRAME_WORDS: ModuleWords = {
+  label: wbMessage({ id: 'home.setting.frame', defaultMessage: 'On a surface of its own' }),
+  what: wbMessage({
+    id: 'home.setting.frame.what',
+    defaultMessage: 'Draws the block as a section of its own, with the page showing around it.',
+  }),
+};
+
 export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
   'screen-header.mark': {
     label: wbMessage({
@@ -545,6 +557,13 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The row that scrolls sideways.',
     }),
   },
+  'latest-research.frame': FRAME_WORDS,
+  'faktencheck-rail.frame': FRAME_WORDS,
+  'mediathek-reihe.frame': FRAME_WORDS,
+  'podcast-rail.frame': FRAME_WORDS,
+  'gespraech-rail.frame': FRAME_WORDS,
+  'funfacts-rail.frame': FRAME_WORDS,
+  'bonus-audio-list.frame': FRAME_WORDS,
 };
 
 /** The same stand-in one level down, for a setting the core declares and this has no words for. */

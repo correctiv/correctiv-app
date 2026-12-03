@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { useFrameInset } from './SectionFrame';
 import { spacingPx } from '@/lib/theme';
 
 /**
@@ -8,8 +9,10 @@ import { spacingPx } from '@/lib/theme';
  *
  * Same reasoning as `Rail`: the number is the screen's own `px-m`, so it comes
  * from the token rather than being typed as a bare 24 at each call site, and a
- * change to the screen padding cannot leave a hero behind.
+ * change to the screen padding cannot leave a hero behind. Inside a `SectionFrame` the
+ * edge is the frame's, and the frame says how far that is.
  */
 export function Bleed({ children }: { children: ReactNode }) {
-  return <View style={{ marginHorizontal: -spacingPx.m }}>{children}</View>;
+  const inset = useFrameInset() ?? spacingPx.m;
+  return <View style={{ marginHorizontal: -inset }}>{children}</View>;
 }
