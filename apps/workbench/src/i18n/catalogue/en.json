@@ -2117,6 +2117,18 @@
   "home.setting.articleHero.pin.what": {
     "defaultMessage": "Pinned, or the newest investigation when nothing is."
   },
+  "home.setting.calloutTeaser.brief": {
+    "defaultMessage": "Short card"
+  },
+  "home.setting.calloutTeaser.brief.what": {
+    "defaultMessage": "Shows kind, headline and button only, without the excerpt and the count."
+  },
+  "home.setting.calloutTeaser.heading": {
+    "defaultMessage": "As a section with a heading"
+  },
+  "home.setting.calloutTeaser.heading.what": {
+    "defaultMessage": "Puts a “Take part” heading over the card that leads to the participate screen, and leaves that word out of the card."
+  },
   "home.setting.faktencheckRail.category": {
     "defaultMessage": "Which category the fact checks come from"
   },

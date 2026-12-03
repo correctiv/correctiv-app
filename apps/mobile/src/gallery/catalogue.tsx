@@ -827,6 +827,10 @@ const LISTED = [
             node: <CalloutTeaser callout={CROWDNEWSROOM} onPress={noop} />,
           },
           { label: 'kind="survey"', node: <CalloutTeaser callout={SURVEY} onPress={noop} /> },
+          {
+            label: 'headed brief',
+            node: <CalloutTeaser callout={CROWDNEWSROOM} onPress={noop} headed brief />,
+          },
         ],
       },
       {

@@ -158,6 +158,7 @@ export const en: Record<string, string> = {
   "home.impactHeadline": "Made possible by supporters like you",
   "home.latestResearch": "Latest investigations",
   "home.offlineArticles": "No connection. You are seeing saved articles.",
+  "home.participate": "Take part",
   "home.spotlightLead": "The day in brief, every morning in the newsletter.",
   "home.spotlightOffline": "No connection. You are seeing saved issues.",
   "home.spotlightOfflineArchive": "No connection. You are seeing saved issues from the end of the summer.",

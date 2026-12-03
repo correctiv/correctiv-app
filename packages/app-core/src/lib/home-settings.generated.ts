@@ -21,6 +21,7 @@ export const MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[]>> =
   'article-hero': [{ key: 'pin', kind: 'article', fallback: null }, { key: 'category', kind: 'category', fallback: null }],
   'latest-research': [{ key: 'pin', kind: 'article', fallback: null }, { key: 'count', kind: 'count', min: 1, max: 8, fallback: 5 }, { key: 'category', kind: 'category', fallback: null }, { key: 'tag', kind: 'tag', fallback: null }, { key: 'images', kind: 'flag', fallback: false }, { key: 'leads', kind: 'count', min: 0, max: 3, fallback: 0 }, { key: 'frame', kind: 'flag', fallback: false }],
   'faktencheck-rail': [{ key: 'count', kind: 'count', min: 1, max: 12, fallback: 8 }, { key: 'category', kind: 'category', fallback: 5 }, { key: 'frame', kind: 'flag', fallback: false }],
+  'callout-teaser': [{ key: 'heading', kind: 'flag', fallback: false }, { key: 'brief', kind: 'flag', fallback: false }, { key: 'frame', kind: 'flag', fallback: false }],
   'mediathek-reihe': [{ key: 'frame', kind: 'flag', fallback: false }],
   'podcast-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
   'gespraech-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
