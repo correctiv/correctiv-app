@@ -1,5 +1,6 @@
-import type { SpotlightIssue } from '../data/spotlight';
+import type { SpotlightGraphic, SpotlightIssue } from '../data/spotlight';
 import { plainText } from '../lib/html';
+import { parseSpotlightGraphic } from '../lib/spotlight-graphic';
 import { byDate } from '../lib/sort';
 import { fetchJson } from './http';
 
@@ -70,4 +71,29 @@ export async function fetchSpotlightIssues(count: number): Promise<SpotlightIssu
     .filter((post) => post?.link && post?.title?.rendered)
     .map(toIssue)
     .sort(byDate);
+}
+
+/**
+ * The newest "Grafik des Tages", which is in the body of an issue rather than in a
+ * field of it, so this asks for `content` and the list above deliberately does not.
+ *
+ * Three issues are enough: the graphic runs on weekdays and Saturday's issue has
+ * none, so the newest with one is at most a day or two back. Throws when none of
+ * them has one, so the caller can fall back to the seed.
+ */
+export async function fetchSpotlightGraphic(): Promise<SpotlightGraphic> {
+  const params = new URLSearchParams({ per_page: '3', _fields: 'id,date,link,content' });
+  const posts = await fetchJson<(NewsletterPost & { content?: { rendered?: string } })[]>(
+    `${SPOTLIGHT_ENDPOINT}?${params}`,
+    { timeoutMs: TIMEOUT_MS },
+  );
+  const dated = (Array.isArray(posts) ? posts : [])
+    .filter((post) => post?.link && post?.content?.rendered)
+    .map((post) => ({ post, date: toIssue(post).date }))
+    .sort(byDate);
+  for (const { post, date } of dated) {
+    const parsed = parseSpotlightGraphic(post.content?.rendered ?? '');
+    if (parsed) return { issueId: `nl-${post.id}`, date, issueUrl: post.link ?? '', ...parsed };
+  }
+  throw new Error('No Spotlight issue with a graphic');
 }

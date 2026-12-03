@@ -91,3 +91,51 @@ export const spotlightIssues: SpotlightIssue[] = [
     imageUrl: null,
   },
 ];
+
+/**
+ * The newsletter's "Grafik des Tages", one chart a day with a line of caption.
+ *
+ * It is a section inside an issue's body, not a field of its own, so
+ * `lib/spotlight-graphic.ts` finds it by its anchor and
+ * `services/spotlight.service.ts` pairs it with the issue it came from. Saturday's
+ * issue has none, which is why a graphic carries the id and date of the issue that
+ * had one rather than inheriting the archive's newest.
+ */
+export interface SpotlightGraphic {
+  /** The issue it was printed in, in `SpotlightIssue.id`'s spelling. */
+  issueId: string;
+  /** ISO-8601, the issue's. */
+  date: string;
+  /** What the table of contents calls it, without the "Grafik des Tages:" lead. */
+  title: string;
+  imageUrl: string;
+  /** The picture's own size, so a screen can reserve its height before it loads. */
+  width: number;
+  height: number;
+  /** Plain text, without the closing link to the article. */
+  caption: string;
+  /** The article the caption ends on, when it does end on one. */
+  articleUrl: string | null;
+  /** The issue on correctiv.org. */
+  issueUrl: string;
+}
+
+/**
+ * The offline floor for the graphic: the one from the issue of 2026-12-03, real for
+ * the same reason the issues above are. The picture itself is not bundled, so
+ * offline the card shows its caption and the image fills in when a connection does.
+ */
+export const spotlightGraphic: SpotlightGraphic = {
+  issueId: 'nl-302038',
+  date: '2026-12-03T16:48:15.000Z',
+  title: 'Immer mehr Beratungen wegen Medikamentenmissbrauch an der Charité',
+  imageUrl:
+    'https://correctiv.org/wp-content/uploads/2026/12/XYAsr-giftnotruf-der-charite-berlin-.png',
+  width: 1240,
+  height: 526,
+  caption:
+    'Eine Abfrage bei der Charité ergibt, dass die Zahl der Beratungen beim Giftnotruf in den letzten Jahren deutlich gestiegen ist – besonders aufgrund von Medikamentenmissbrauch. Was dahinter steht:',
+  articleUrl:
+    'https://correctiv.org/aktuelles/gesundheit/2026/11/27/pregabalin-wird-zur-droge-und-aerzte-verschreiben-es-weiter/',
+  issueUrl: 'https://correctiv.org/spotlight-newsletter/betrug-mit-nebenkosten/',
+};

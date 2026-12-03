@@ -1,8 +1,13 @@
 import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
-import { spotlightIssues as seed, type SpotlightIssue } from '../data/spotlight';
+import {
+  spotlightGraphic as graphicSeed,
+  spotlightIssues as seed,
+  type SpotlightGraphic,
+  type SpotlightIssue,
+} from '../data/spotlight';
 import { getCached, getStale, setCached } from '../services/cache.service';
-import { fetchSpotlightIssues } from '../services/spotlight.service';
+import { fetchSpotlightGraphic, fetchSpotlightIssues } from '../services/spotlight.service';
 import type { AppThunk } from './store';
 
 const CACHE_NS = 'spotlight';
@@ -22,12 +27,20 @@ export type SpotlightStatus = 'idle' | 'loading' | 'ready' | 'offline';
 export interface SpotlightState {
   issues: SpotlightIssue[];
   status: SpotlightStatus;
+  /** The graphic of the day, which loads on its own: it needs the issue bodies, the list does not. */
+  graphic: SpotlightGraphic | null;
+  graphicStatus: SpotlightStatus;
 }
 
-const initialState: SpotlightState = { issues: [], status: 'idle' };
+const initialState: SpotlightState = {
+  issues: [],
+  status: 'idle',
+  graphic: null,
+  graphicStatus: 'idle',
+};
 
 /** Pure selectors — see the note in stores/interests.ts for why not part of the slice. */
-export function latestIssue(state: SpotlightState): SpotlightIssue | null {
+export function latestIssue(state: Pick<SpotlightState, 'issues'>): SpotlightIssue | null {
   return state.issues[0] ?? null;
 }
 
@@ -38,7 +51,10 @@ export function latestIssue(state: SpotlightState): SpotlightIssue | null {
  * is the caller's, because the card's height is a layout decision and this slice
  * has no business knowing it.
  */
-export function recentIssues(state: SpotlightState, count: number): SpotlightIssue[] {
+export function recentIssues(
+  state: Pick<SpotlightState, 'issues'>,
+  count: number,
+): SpotlightIssue[] {
   return state.issues.slice(0, count);
 }
 
@@ -53,11 +69,21 @@ const slice = createSlice({
       state.issues = action.payload.issues;
       state.status = action.payload.status;
     },
+    graphicStatusChanged(state, action: PayloadAction<SpotlightStatus>) {
+      state.graphicStatus = action.payload;
+    },
+    graphicLoaded(
+      state,
+      action: PayloadAction<{ graphic: SpotlightGraphic; status: SpotlightStatus }>,
+    ) {
+      state.graphic = action.payload.graphic;
+      state.graphicStatus = action.payload.status;
+    },
   },
 });
 
 export const spotlightReducer = slice.reducer;
-export const { statusChanged, loaded } = slice.actions;
+export const { statusChanged, loaded, graphicStatusChanged, graphicLoaded } = slice.actions;
 
 /**
  * The archive: fresh cache → the network → stale cache → the bundled seed.
@@ -93,6 +119,40 @@ export const fetchIssues =
       dispatch(
         loaded(
           stale?.length ? { issues: stale, status: 'ready' } : { issues: seed, status: 'offline' },
+        ),
+      );
+    }
+  };
+
+/**
+ * The graphic of the day, down the same four rungs as the archive and under a cache
+ * key of its own: it is a different request, so a fresh list says nothing about it.
+ *
+ * `offline` means the bundled seed, a graphic from the first days of December 2026
+ * and not today's, the same warning the archive's status carries.
+ */
+export const fetchGraphic =
+  (options: { force?: boolean } = {}): AppThunk<Promise<void>> =>
+  async (dispatch, getState) => {
+    const cached = options.force
+      ? null
+      : await getCached<SpotlightGraphic>(CACHE_NS, 'graphic', TTL_MS);
+    if (cached) {
+      dispatch(graphicLoaded({ graphic: cached, status: 'ready' }));
+      return;
+    }
+    if (getState().spotlight.graphic === null) dispatch(graphicStatusChanged('loading'));
+
+    try {
+      const graphic = await fetchSpotlightGraphic();
+      dispatch(graphicLoaded({ graphic, status: 'ready' }));
+      await setCached(CACHE_NS, 'graphic', graphic);
+    } catch (err) {
+      console.error('Spotlight graphic failed:', err instanceof Error ? err.message : err);
+      const stale = await getStale<SpotlightGraphic>(CACHE_NS, 'graphic');
+      dispatch(
+        graphicLoaded(
+          stale ? { graphic: stale, status: 'ready' } : { graphic: graphicSeed, status: 'offline' },
         ),
       );
     }

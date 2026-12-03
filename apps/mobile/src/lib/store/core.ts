@@ -74,6 +74,7 @@ import { isReachable } from '@correctiv/app-core/features/features';
 import { CHANNEL, previewFeatureOverride, storeChannel } from '@/lib/channel';
 import { previewLocale, SHIPPED_LOCALE } from '@/lib/locale';
 import {
+  fetchGraphic,
   fetchIssues,
   recentIssues as selectRecentIssues,
   type SpotlightStatus,
@@ -388,8 +389,22 @@ export const useSpotlight = (recent = 3) => {
   return {
     issues,
     status,
-    recent: useMemo(() => selectRecentIssues({ issues, status }, recent), [issues, status, recent]),
+    recent: useMemo(() => selectRecentIssues({ issues }, recent), [issues, recent]),
   };
+};
+
+/**
+ * The newsletter's graphic of the day, loaded on first use.
+ *
+ * `graphic` is null until the first answer lands, and then never null again: the
+ * core falls back to a bundled one rather than leave the card empty, and `status`
+ * says which it is (`offline` is the bundled one).
+ */
+export const useSpotlightGraphic = () => {
+  const graphic = useAppSelector((s) => s.spotlight.graphic);
+  const status = useAppSelector((s) => s.spotlight.graphicStatus);
+  useLazyLoad(status, fetchGraphic, undefined);
+  return { graphic, status };
 };
 
 /**
@@ -475,7 +490,7 @@ function bindCoreActions(dispatch: AppDispatch) {
     // screen's own state and nothing else in the app asks about it.
     search: { run: bind(searchWithFallback) },
     podcasts: { fetchAll: bind(fetchAll) },
-    spotlight: { fetchIssues: bind(fetchIssues) },
+    spotlight: { fetchIssues: bind(fetchIssues), fetchGraphic: bind(fetchGraphic) },
     radio: { fetchStatus: bind(fetchRadioStatus) },
     media: { fetch: bind(fetchChannel) },
     sudoku: {
