@@ -307,6 +307,14 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The latest FunFacts videos.',
     }),
   },
+  'spotlight-graphic': {
+    label: wbMessage({ id: 'home.module.spotlightGraphic', defaultMessage: 'Graphic of the day' }),
+    what: wbMessage({
+      id: 'home.module.spotlightGraphic.what',
+      defaultMessage:
+        'The chart from the latest SPOTLIGHT issue, with a full-screen view and sharing.',
+    }),
+  },
   'clip-rail': {
     label: wbMessage({ id: 'home.module.clipRail', defaultMessage: 'Clips' }),
     what: wbMessage({
@@ -627,6 +635,7 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
   'gespraech-rail.frame': FRAME_WORDS,
   'funfacts-rail.frame': FRAME_WORDS,
   'clip-rail.frame': FRAME_WORDS,
+  'spotlight-graphic.frame': FRAME_WORDS,
   'bonus-audio-list.frame': FRAME_WORDS,
 };
 

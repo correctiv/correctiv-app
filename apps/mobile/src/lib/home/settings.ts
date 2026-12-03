@@ -232,5 +232,6 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'gespraech-rail': [SECTION_FRAME],
   'funfacts-rail': [SECTION_FRAME],
   'clip-rail': [SECTION_FRAME],
+  'spotlight-graphic': [SECTION_FRAME],
   'bonus-audio-list': [SECTION_FRAME],
 };

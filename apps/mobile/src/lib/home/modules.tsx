@@ -46,6 +46,7 @@ import { ImpactFooter } from '@/components/home/ImpactFooter';
 import { Masthead } from '@/components/home/Masthead';
 import { MediathekReihe } from '@/components/home/MediathekReihe';
 import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
+import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
 import { ClubCard } from '@/components/profile/ClubCard';
 import { NavCard } from '@/components/profile/NavCard';
 import { SettingRow } from '@/components/profile/SettingRow';
@@ -100,6 +101,7 @@ import { TIER_LABELS } from '@/lib/membership/tierLabel';
 import { openArticle } from '@/lib/openArticle';
 import { openExternal } from '@/lib/openExternal';
 import { openLink } from '@/lib/openLink';
+import { shareArticle } from '@/lib/shareArticle';
 import { screenHref } from '@/lib/navigation/screenHref';
 import { useScreenLink, useScreenLinker } from '@/lib/navigation/screenLink';
 import { SCREEN_ROLES, type ScreenLinker } from '@/lib/navigation/screenRoles';
@@ -111,6 +113,7 @@ import {
   useSavedArticles,
   useSession,
   useSettings,
+  useSpotlightGraphic,
   useSudoku,
   useVideoChannel,
 } from '@/lib/store/core';
@@ -467,6 +470,23 @@ const SpotlightBriefingModule: HomeModule = ({ section }) => (
     <SpotlightBriefing onOpenArchive={() => router.push('/spotlight')} />
   </Place>
 );
+
+/**
+ * The newsletter's chart of the day. Nothing is drawn until the slice has one, which is
+ * the first paint only: the core answers with a bundled graphic when the network fails.
+ */
+const SpotlightGraphicModule: HomeModule = ({ section }) => {
+  const { graphic } = useSpotlightGraphic();
+  if (!graphic) return null;
+  return (
+    <Place section={section} className="mt-l" frameable>
+      <SpotlightGraphic
+        graphic={graphic}
+        onShare={(g) => shareArticle(g.articleUrl ?? g.issueUrl, g.title)}
+      />
+    </Place>
+  );
+};
 
 const EarlyAccessModule: HomeModule = ({ section }) => (
   <Place section={section} className="mt-l">
@@ -1410,6 +1430,7 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'gespraech-rail': GespraechRailModule,
   'funfacts-rail': FunfactsRailModule,
   'clip-rail': ClipRailModule,
+  'spotlight-graphic': SpotlightGraphicModule,
   'bonus-audio-list': BonusAudioListModule,
   'callout-list': CalloutListModule,
   'faktenforum-card': FaktenforumCardModule,

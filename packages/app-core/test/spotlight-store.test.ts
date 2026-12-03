@@ -1,12 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-vi.mock('../src/services/spotlight.service', () => ({ fetchSpotlightIssues: vi.fn() }));
+vi.mock('../src/services/spotlight.service', () => ({
+  fetchSpotlightIssues: vi.fn(),
+  fetchSpotlightGraphic: vi.fn(),
+}));
 
-import { spotlightIssues as seed, type SpotlightIssue } from '../src/data/spotlight';
+import {
+  spotlightGraphic as graphicSeed,
+  spotlightIssues as seed,
+  type SpotlightGraphic,
+  type SpotlightIssue,
+} from '../src/data/spotlight';
 import { configurePlatform, createMemoryPlatform } from '../src/ports';
 import { clearMemoryCache, setCached } from '../src/services/cache.service';
-import { fetchSpotlightIssues } from '../src/services/spotlight.service';
-import { fetchIssues, latestIssue, recentIssues } from '../src/stores/spotlight';
+import { fetchSpotlightGraphic, fetchSpotlightIssues } from '../src/services/spotlight.service';
+import { fetchGraphic, fetchIssues, latestIssue, recentIssues } from '../src/stores/spotlight';
 import { createAppStore, type AppStore } from '../src/stores/store';
 
 /**
@@ -128,7 +136,7 @@ describe('the selectors Home reads', () => {
   });
 
   it('answers null rather than undefined for an empty archive', () => {
-    expect(latestIssue({ issues: [], status: 'idle' })).toBeNull();
+    expect(latestIssue({ issues: [] })).toBeNull();
   });
 });
 
@@ -145,5 +153,78 @@ describe('the seed', () => {
       expect(item.url).toMatch(/^https:\/\/correctiv\.org\/spotlight-newsletter\//);
       expect(() => new Date(item.date).toISOString()).not.toThrow();
     }
+  });
+});
+
+describe('the graphic of the day', () => {
+  const graphicMock = vi.mocked(fetchSpotlightGraphic);
+  const graphic = (issueId: string): SpotlightGraphic => ({ ...graphicSeed, issueId });
+
+  beforeEach(() => {
+    graphicMock.mockReset();
+  });
+
+  it('shows what the archive returns and caches it', async () => {
+    graphicMock.mockResolvedValue(graphic('nl-1'));
+
+    await store.dispatch(fetchGraphic());
+
+    expect(store.getState().spotlight.graphic?.issueId).toBe('nl-1');
+    expect(store.getState().spotlight.graphicStatus).toBe('ready');
+  });
+
+  it('does not hit the network while the cache is fresh, and force does', async () => {
+    graphicMock.mockResolvedValue(graphic('nl-1'));
+    await store.dispatch(fetchGraphic());
+    graphicMock.mockClear();
+
+    await store.dispatch(fetchGraphic());
+    expect(graphicMock).not.toHaveBeenCalled();
+
+    await store.dispatch(fetchGraphic({ force: true }));
+    expect(graphicMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('has a cache of its own, apart from the issue list', async () => {
+    await setCached('spotlight', 'all', [issue('a')]);
+
+    graphicMock.mockResolvedValue(graphic('nl-2'));
+    await store.dispatch(fetchGraphic());
+
+    expect(graphicMock).toHaveBeenCalledTimes(1);
+  });
+
+  it('falls back to the seed and says so', async () => {
+    graphicMock.mockRejectedValue(new Error('Network request failed'));
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await store.dispatch(fetchGraphic());
+
+    expect(store.getState().spotlight.graphic).toEqual(graphicSeed);
+    expect(store.getState().spotlight.graphicStatus).toBe('offline');
+    error.mockRestore();
+  });
+
+  it('prefers a stale cache over the seed, and calls that ready', async () => {
+    await setCached('spotlight', 'graphic', graphic('nl-yesterday'));
+    clearMemoryCache();
+    const clock = vi.spyOn(Date, 'now').mockReturnValue(Date.now() + 60 * 60 * 1000);
+    graphicMock.mockRejectedValue(new Error('Network request failed'));
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+
+    await store.dispatch(fetchGraphic());
+
+    expect(store.getState().spotlight.graphic?.issueId).toBe('nl-yesterday');
+    expect(store.getState().spotlight.graphicStatus).toBe('ready');
+    clock.mockRestore();
+    error.mockRestore();
+  });
+
+  it('keeps a seed worth showing: a picture with a size, a caption and a link', () => {
+    expect(graphicSeed.imageUrl).toMatch(/^https:\/\/correctiv\.org\/wp-content\//);
+    expect(graphicSeed.width).toBeGreaterThan(0);
+    expect(graphicSeed.height).toBeGreaterThan(0);
+    expect(graphicSeed.caption.length).toBeGreaterThan(10);
+    expect(graphicSeed.issueUrl).toMatch(/^https:\/\/correctiv\.org\/spotlight-newsletter\//);
   });
 });

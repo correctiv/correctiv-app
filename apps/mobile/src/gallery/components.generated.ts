@@ -29,6 +29,7 @@ export type ComponentId =
   | 'home/Masthead'
   | 'home/MediathekReihe'
   | 'home/SpotlightBriefing'
+  | 'home/SpotlightGraphic'
   | 'keyboard/KeyboardAvoiding'
   | 'media/EpisodeRow'
   | 'media/LiveBanner'

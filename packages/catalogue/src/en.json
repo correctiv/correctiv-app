@@ -487,6 +487,22 @@
   "home.factChecks": {
     "defaultMessage": "Fact checks"
   },
+  "home.graphic.close": {
+    "defaultMessage": "Close the graphic"
+  },
+  "home.graphic.from": {
+    "defaultMessage": "from",
+    "description": "The small word before the newsletter name in the heading row of the graphic of the day, as in: Graphic of the day, from SPOTLIGHT."
+  },
+  "home.graphic.fullscreen": {
+    "defaultMessage": "Full screen"
+  },
+  "home.graphic.heading": {
+    "defaultMessage": "Graphic of the day"
+  },
+  "home.graphic.share": {
+    "defaultMessage": "Share"
+  },
   "home.impactBody": {
     "defaultMessage": "CORRECTIV is non-profit. Your contribution funds the investigations you find here."
   },

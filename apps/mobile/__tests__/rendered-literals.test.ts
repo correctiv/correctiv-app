@@ -188,6 +188,8 @@ const MARKS: Record<string, string> = {
     'The third newsletter’s name. `(tabs)/profil.tsx` says it where the list is built: a newsletter’s name is its name in every language, and only the line under it is a message.',
   Spotlight:
     'The newsletter, and the briefing named after it. The German catalogue keeps the word (`home.allSpotlightIssues`).',
+  SPOTLIGHT:
+    'The newsletter’s name in capitals, as the design sets it beside the graphic of the day. The same name as `Spotlight` above, so it needs no id.',
   'Spotlight Schweiz':
     'The Swiss edition of that newsletter — a name rather than a phrase, and already in the language it ships in.',
 };
