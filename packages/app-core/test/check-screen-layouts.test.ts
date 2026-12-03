@@ -9,7 +9,7 @@ import { DEMO_SCREENS } from './__fixtures__/demo-layout';
 
 const SCRIPT = new URL('../scripts/check-screen-layouts.ts', import.meta.url).pathname;
 const NAVIGATION = JSON.parse(
-  readFileSync(new URL('../src/data/layouts/demo/navigation.json', import.meta.url), 'utf8'),
+  readFileSync(new URL('./__fixtures__/baseline-layout/navigation.json', import.meta.url), 'utf8'),
 );
 
 const directories: string[] = [];

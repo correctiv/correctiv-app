@@ -259,7 +259,7 @@ describe('the document the editor writes', () => {
 
   it('writes a document the core takes back without a problem', () => {
     const edited = withSetting(
-      withHidden(moved(SHIPPED, 'briefing', 1), AT(11), 'backstage', true),
+      withHidden(moved(SHIPPED, 'briefing', 1), AT(11), 'clips', true),
       AT(14),
       'fact-checks',
       'count',
@@ -312,12 +312,13 @@ describe('the vocabulary the editor offers', () => {
    */
   it('moves a block any distance, and clamps rather than refusing', () => {
     const last = SHIPPED.sections.length - 1;
-    expect(ids(moved(SHIPPED, 'impact', -last))[0]).toBe('impact');
+    const final = SHIPPED.sections.at(-1)!.id;
+    expect(ids(moved(SHIPPED, final, -last))[0]).toBe(final);
     expect(ids(moved(SHIPPED, 'header', last)).at(-1)).toBe('header');
     // Past the end is the end, because a drop below the last block is a drop at the end
     // and not a refusal: the pointer is where it is.
     expect(ids(moved(SHIPPED, 'header', 99))).toEqual(ids(moved(SHIPPED, 'header', last)));
-    expect(ids(moved(SHIPPED, 'impact', -99))).toEqual(ids(moved(SHIPPED, 'impact', -last)));
+    expect(ids(moved(SHIPPED, final, -99))).toEqual(ids(moved(SHIPPED, final, -last)));
   });
 
   it('answers with what it was given when the clamp leaves the block where it was', () => {
@@ -688,11 +689,12 @@ describe('the vocabulary the editor offers', () => {
    * once the document is a day.
    */
   it('counts a change at the minute it happens and not at the others', () => {
-    const edited = withHidden(SHIPPED, AT(11), 'mediathek', true);
+    const block = SHIPPED.sections.at(-1)!.id;
+    const edited = withHidden(SHIPPED, AT(11), block, true);
     const on = (hours: number) => BERLIN('2026-09-03', hours);
     expect(changedAt(edited, on(9), ANYONE)).toEqual([]);
-    expect(changedAt(edited, on(12), ANYONE)).toEqual(['mediathek']);
-    expect(changedAt(edited, on(15), ANYONE)).toEqual(['mediathek']);
+    expect(changedAt(edited, on(12), ANYONE)).toEqual([block]);
+    expect(changedAt(edited, on(15), ANYONE)).toEqual([block]);
   });
 
   it('counts a move as one change and not as two', () => {

@@ -4,7 +4,9 @@ Status: accepted, 2026-10-06, decided by the product side. **Built:** the data m
 scripts and the submission's payload (steps 1 and 2 of 5), the tab bar's rules, the empty state
 and the routes ([ADR 0079](0079-the-app-draws-its-tabs-from-the-layout.md)), and the
 workbench's choice of layout with a whole layout as the frame's override
-([ADR 0080](0080-the-workbench-chooses-a-layout.md)). The last section lists what is still open.
+([ADR 0080](0080-the-workbench-chooses-a-layout.md)). §3's sentence on what the tests read is
+amended by [ADR 0088](0088-demo-follows-the-design-and-the-tests-keep-a-copy.md). The last section
+lists what is still open.
 
 It changes where the documents of [ADR 0071](0071-screens-become-documents-and-the-tab-bar-becomes-one-too.md)
 live, and what [ADR 0075](0075-a-document-carries-its-own-words-and-a-screen-says-what-it-is-called.md) §7
@@ -66,9 +68,10 @@ fetches, and the `ship` bundle is its floor (ADR 0036 §10).
 There is **no pointer and no switch in the app**: it does not know that another layout exists.
 A switch would be a way to open the demo on a phone, and nothing wants that.
 
-The app's own tests read `demo` in `ship`'s place (`apps/mobile/__tests__/support/mocks.ts`),
-since content to draw is what they were written against. A suite about the empty bundle
-puts `ship` back.
+~~The app's own tests read `demo` in `ship`'s place (`apps/mobile/__tests__/support/mocks.ts`),
+since content to draw is what they were written against.~~ They read a frozen copy of it
+since [ADR 0088](0088-demo-follows-the-design-and-the-tests-keep-a-copy.md). A suite about the
+empty bundle puts `ship` back.
 
 ### 4. A screen is a screen, whatever its name
 

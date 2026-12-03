@@ -3,6 +3,8 @@
  */
 import { beforeEach, describe, expect, it } from 'vitest';
 
+import { DEMO_SCREENS } from '@correctiv/app-core/data/layouts/demo/bundle';
+
 import { formatLayoutDocument } from '../../src/preview/home/document';
 import {
   layoutDraftKey,
@@ -46,6 +48,14 @@ import { deletion, forgetMigration, submission } from '../../src/preview/home/wr
  */
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
+/**
+ * The screens the layout carries, taken from it and not spelled out, so that a redesign of
+ * `demo` does not break the suite: `home`, which is the one every test starts on, and two
+ * others to delete and restore.
+ */
+const DEMO_IDS = Object.keys(DEMO_SCREENS);
+const [OTHER = 'home', THIRD = 'home'] = DEMO_IDS.filter((id) => id !== 'home');
+
 /** The frame's whole layout, as the app reads it. */
 function frameSet(): { layout: string; navigation: { tabs: string[] }; screens: object } {
   return JSON.parse(window.localStorage.getItem(LAYOUT_SET_KEY) ?? 'null');
@@ -68,14 +78,7 @@ describe('making a screen', () => {
 
     expect(getScreen()).toBe('kampagne');
     expect(getLayout().words?.title.de).toBe('Kampagne');
-    expect(screenIds()).toEqual([
-      'entdecken',
-      'home',
-      'kampagne',
-      'mediathek',
-      'mitmachen',
-      'profil',
-    ]);
+    expect(screenIds()).toEqual([...DEMO_IDS, 'kampagne'].sort());
     expect(screenTitle('kampagne')).toBe('Kampagne');
     expect(window.localStorage.getItem(layoutDraftKey('demo', 'kampagne'))).toBe(
       formatLayoutDocument(blankScreen('Kampagne')),
@@ -126,28 +129,29 @@ describe('deleting a screen', () => {
   });
 
   it('takes a screen of the repository away as a draft, whatever its name', () => {
-    for (const id of ['home', 'entdecken']) {
+    for (const id of ['home', OTHER]) {
       deleteScreen(id);
       expect(screenIds()).not.toContain(id);
       expect(Object.keys(frameSet().screens)).not.toContain(id);
       expect(deletedScreenIds()).toContain(id);
     }
-    expect(changedScreens().split(',')).toEqual(expect.arrayContaining(['home', 'entdecken']));
+    expect(changedScreens().split(',')).toEqual(expect.arrayContaining(['home', OTHER]));
   });
 
   it('stays deleted after a reload, for as long as the draft is kept', () => {
-    deleteScreen('entdecken');
+    deleteScreen(OTHER);
     // A reload is a new page over the same storage: nothing in memory, the draft on disk.
     selectLayout('ship');
     selectLayout('demo');
-    expect(screenIds()).not.toContain('entdecken');
-    expect(deletedScreenIds()).toEqual(['entdecken']);
-    expect(Object.keys(frameSet().screens)).not.toContain('entdecken');
+    expect(screenIds()).not.toContain(OTHER);
+    expect(deletedScreenIds()).toEqual([OTHER]);
+    expect(Object.keys(frameSet().screens)).not.toContain(OTHER);
   });
 
   it('opens the next screen, and the empty layout once the last one is gone', () => {
+    const next = screenIds().find((id) => id !== 'home');
     deleteScreen('home');
-    expect(getScreen()).toBe('entdecken');
+    expect(getScreen()).toBe(next);
     for (const id of screenIds()) deleteScreen(id);
     expect(screenIds()).toEqual([]);
     expect(screenExists()).toBe(false);
@@ -160,22 +164,22 @@ describe('deleting a screen', () => {
   });
 
   it('drops the tab of the deleted screen, so the layout still checks', () => {
-    expect(getNavigation().tabs).toContain('entdecken');
-    deleteScreen('entdecken');
-    expect(getNavigation().tabs).not.toContain('entdecken');
-    expect(frameSet().navigation.tabs).not.toContain('entdecken');
+    expect(getNavigation().tabs).toContain(OTHER);
+    deleteScreen(OTHER);
+    expect(getNavigation().tabs).not.toContain(OTHER);
+    expect(frameSet().navigation.tabs).not.toContain(OTHER);
   });
 
   it('is taken back by Restore, and by Discard', () => {
-    deleteScreen('mediathek');
-    restoreScreen('mediathek');
-    expect(screenIds()).toContain('mediathek');
+    deleteScreen(THIRD);
+    restoreScreen(THIRD);
+    expect(screenIds()).toContain(THIRD);
     expect(deletedScreenIds()).toEqual([]);
-    expect(Object.keys(frameSet().screens)).toContain('mediathek');
+    expect(Object.keys(frameSet().screens)).toContain(THIRD);
 
-    deleteScreen('profil');
+    deleteScreen(OTHER);
     discardScreens();
-    expect(screenIds()).toContain('profil');
+    expect(screenIds()).toContain(OTHER);
     expect(deletedScreenIds()).toEqual([]);
   });
 });

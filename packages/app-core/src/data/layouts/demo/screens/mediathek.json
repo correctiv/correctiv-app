@@ -1,13 +1,12 @@
 {
   "version": 4,
-  "title": { "de": "Mediathek" },
-  "icon": "play",
+  "title": { "de": "Audio" },
+  "icon": "headphones",
   "sections": [
     { "id": "title", "module": "screen-header" },
-    { "id": "live", "module": "live-radio-banner" },
-    { "id": "podcasts", "module": "podcast-rail" },
-    { "id": "gespraech", "module": "gespraech-rail" },
-    { "id": "funfacts", "module": "funfacts-rail" },
-    { "id": "bonus", "module": "bonus-audio-list" }
+    { "id": "listen", "module": "bonus-audio-list", "settings": { "frame": true } },
+    { "id": "podcasts", "module": "podcast-rail", "settings": { "frame": true } },
+    { "id": "gespraech", "module": "gespraech-rail", "settings": { "frame": true } },
+    { "id": "funfacts", "module": "funfacts-rail", "settings": { "frame": true } }
   ]
 }
