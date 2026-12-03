@@ -1909,6 +1909,12 @@
   "home.module.spotlight.what": {
     "defaultMessage": "The current issue, with a link to the archive."
   },
+  "home.module.spotlightGraphic": {
+    "defaultMessage": "Graphic of the day"
+  },
+  "home.module.spotlightGraphic.what": {
+    "defaultMessage": "The chart from the latest SPOTLIGHT issue, with a full-screen view and sharing."
+  },
   "home.module.sudokuCard": {
     "defaultMessage": "Sudoku card"
   },

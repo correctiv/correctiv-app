@@ -34,6 +34,8 @@ import { Masthead } from '@/components/home/Masthead';
 import { ImpactFooter } from '@/components/home/ImpactFooter';
 import { MediathekReihe } from '@/components/home/MediathekReihe';
 import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
+import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
+import { spotlightGraphic } from '@correctiv/app-core/data/spotlight';
 import { KeyboardAvoiding } from '@/components/keyboard/KeyboardAvoiding';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
 import { LiveBanner } from '@/components/media/LiveBanner';
@@ -809,6 +811,22 @@ const LISTED = [
         block: 'spotlight-briefing',
         note: 'Loads the newsletter archive on first render, so this entry makes a request.',
         specimens: [{ label: 'default', node: <SpotlightBriefing onOpenArchive={noop} /> }],
+      },
+      {
+        name: 'SpotlightGraphic',
+        block: 'spotlight-graphic',
+        specimens: [
+          { label: 'wide', node: <SpotlightGraphic graphic={spotlightGraphic} onShare={noop} /> },
+          {
+            label: 'tall',
+            node: (
+              <SpotlightGraphic
+                graphic={{ ...spotlightGraphic, width: 1954, height: 2560 }}
+                onShare={noop}
+              />
+            ),
+          },
+        ],
       },
       {
         name: 'MediathekReihe',

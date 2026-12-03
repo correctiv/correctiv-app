@@ -24,6 +24,7 @@ export const MODULE_FEATURES: Readonly<Record<string, { readonly feature: string
   'feed-status': { feature: 'reader' },
   'article-hero': { feature: 'reader' },
   'spotlight-briefing': { feature: 'spotlight' },
+  'spotlight-graphic': { feature: 'spotlight' },
   'early-access-card': { feature: 'early-access' },
   'latest-research': { feature: 'reader' },
   'faktencheck-rail': { feature: 'reader' },
