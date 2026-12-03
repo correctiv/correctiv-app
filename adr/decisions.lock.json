@@ -865,5 +865,12 @@
       "4": ["Moving a component onto it changes nothing on screen"],
       "5": ["A control is not a teaser"]
     }
+  },
+  "0086": {
+    "slugs": ["the-workbench-opens-on-demo-while-ship-is-empty"],
+    "decisions": {
+      "1": ["An address without `ly` opens `demo` until `ship` holds a screen"],
+      "2": ["The channel select keeps meaning features only"]
+    }
   }
 }
