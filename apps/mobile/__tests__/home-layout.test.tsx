@@ -437,14 +437,19 @@ describe('what Entdecken draws', () => {
         moments: [],
       }).layout!;
     const cards = (tree: ReturnType<typeof render>) => renderedText(tree).match(/Recherche \d/g);
+    // The heading is the link, and its words are the hint (SectionHeader).
+    const seeAll = (tree: ReturnType<typeof render>) =>
+      tree.root.findAll(
+        (n) => typeof n.type === 'string' && n.props.accessibilityHint === 'Alle ansehen',
+      );
 
     const onEntdecken = render(<ScreenBlocks screen="entdecken" layout={placed(2)} />);
     expect(cards(onEntdecken)).toHaveLength(2);
-    expect(renderedText(onEntdecken)).not.toContain('Alle ansehen');
+    expect(seeAll(onEntdecken)).toHaveLength(0);
 
     const onHome = render(<ScreenBlocks screen="home" layout={placed(3)} />);
     expect(cards(onHome)).toHaveLength(3);
-    expect(renderedText(onHome)).toContain('Alle ansehen');
+    expect(seeAll(onHome)).toHaveLength(1);
   });
 });
 
