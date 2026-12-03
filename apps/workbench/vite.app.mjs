@@ -22,6 +22,9 @@ import { rnw } from 'vite-plugin-rnw';
 /** `apps/mobile/src`, which is what the app's own `@/` means. */
 export const APP_SRC = fileURLToPath(new URL('../mobile/src', import.meta.url));
 
+/** `apps/mobile/assets`, which the app's `@/assets/` means ahead of `@/` (its tsconfig). */
+const APP_ASSETS = fileURLToPath(new URL('../mobile/assets', import.meta.url));
+
 /**
  * The app's stylesheet, as Uniwind wants it: a path it joins onto `process.cwd()`.
  *
@@ -78,9 +81,13 @@ export const appResolve = {
   /*
    * Array form and a regular expression, not `{'@': …}`: Vite matches a string
    * alias as a prefix, and `@` is a prefix of `@radix-ui`, `@tailwindcss` and
-   * every other scoped package the workbench imports.
+   * every other scoped package the workbench imports. `@/assets/` first, as in the
+   * app's tsconfig, where the more specific path has to come before `@/*`.
    */
-  alias: [{ find: /^@\//, replacement: `${APP_SRC}/` }],
+  alias: [
+    { find: /^@\/assets\//, replacement: `${APP_ASSETS}/` },
+    { find: /^@\//, replacement: `${APP_SRC}/` },
+  ],
 };
 
 /**

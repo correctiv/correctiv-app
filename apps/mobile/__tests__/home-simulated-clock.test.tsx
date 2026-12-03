@@ -225,7 +225,7 @@ describe('a simulated time in storage', () => {
   it('moves the header’s date along with the rest of the screen', () => {
     store.set(HOME_TIME_OVERRIDE_KEY, '2026-12-25T10:00');
     const text = renderedText(renderAtNine());
-    expect(text).toContain('Freitag, 25. Dezember 2026');
-    expect(text).not.toContain('Donnerstag, 3. September 2026');
+    expect(text).toContain('Freitag, 25. Dezember');
+    expect(text).not.toContain('Donnerstag, 3. September');
   });
 });

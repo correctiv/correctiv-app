@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { useWindowDimensions, View } from 'react-native';
+import { useWindowDimensions, View, type ViewProps } from 'react-native';
 
 import { sizes, spacingPx } from '@/lib/theme';
 
@@ -14,12 +14,16 @@ import { sizes, spacingPx } from '@/lib/theme';
 export function ContentColumn({
   children,
   className,
+  pointerEvents,
 }: {
   children: ReactNode;
   className?: string;
+  /** `box-none` for a column that floats over the page and must let it be scrolled. */
+  pointerEvents?: ViewProps['pointerEvents'];
 }) {
   return (
     <View
+      pointerEvents={pointerEvents}
       className={['w-full self-center', className ?? ''].join(' ')}
       style={{ maxWidth: sizes.contentColumn }}
     >

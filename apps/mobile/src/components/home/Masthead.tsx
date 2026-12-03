@@ -1,14 +1,27 @@
+import { Image } from 'expo-image';
 import { View } from 'react-native';
 
 import { berlinCalendarDate, type Instant } from '@correctiv/app-core/lib/berlin-time';
-import { formatDateWeekday } from '@correctiv/app-core/lib/format';
+import { formatDateWeekdayShort } from '@correctiv/app-core/lib/format';
 
-import { Hairline, SplitRow, Typo } from '@/components/ui';
+import signet from '@/assets/images/signet.svg';
+import { Typo, useNavBand } from '@/components/ui';
+import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton';
+import { spacingPx, useColors } from '@/lib/theme';
 import { useLocale } from '@/lib/store/core';
 
+/** The signet's size in the design; the file's own proportions (55.4 by 58.6). */
+const SIGNET = { width: 29, height: 31 } as const;
+
 /**
- * The mark a screen can be headed with instead of its name: wordmark left, the fold's
- * date right, hairline below.
+ * The speech bubble without its tail, which is what the design lines up with the buttons'
+ * middle: the tail hangs below it, so centring the whole signet would sit it too high.
+ */
+const SIGNET_BODY = Math.round((SIGNET.height * 37.9) / 58.6);
+
+/**
+ * The mark a screen can be headed with instead of its name: the signet, and the fold's
+ * day under it as the screen's title.
  *
  * It was `HomeHeader`, the one screen's masthead, and it is the `mark` half of the
  * `screen-header` block since [ADR 0075](../../../../../adr/0075-a-document-carries-its-own-words-and-a-screen-says-what-it-is-called.md)
@@ -18,9 +31,9 @@ import { useLocale } from '@/lib/store/core';
  * else.
  *
  * The date is what makes the screen read as today's edition instead of a static
- * list. The design draft carries it, and the core has had `formatDateWeekday`
- * ("Freitag, 12. Juni 2026" in German) waiting for this one spot. It replaces the
- * fixed tagline, which said the same thing on every launch.
+ * list. The design draft carries it, as "Freitag, 12. Juni" in German
+ * (`formatDateWeekdayShort`). It replaces the fixed tagline, which said the same thing
+ * on every launch.
  *
  * **`instant` is the screen's, not this component's own read of the clock.**
  * Reading `new Date()` here answered a different question from the one the fold
@@ -35,35 +48,52 @@ import { useLocale } from '@/lib/store/core';
  * calendar (ADR 0059 §6), and the header names the same day rather than whatever day
  * the device's own zone reads that instant as.
  *
- * **The rule under the row is this component's and not the document's** (ADR 0036 §1,
- * ADR 0075 §6), which is why `date` can be switched off and the hairline cannot.
+ * **The signet sits between the round buttons** where a tab screen has them
+ * ([ADR 0089](../../../../../adr/0089-the-navigation-names-the-header-buttons.md)): the
+ * design draws it in their band, so it pulls itself up into the space `Screen` leaves for
+ * them (`useNavBand`) and scrolls away under them with the page. Without the buttons it
+ * stands on its own line above the day.
+ *
+ * The year is left out, as in the design: the screen only ever shows today.
  */
 export function Masthead({
   instant,
   date = true,
 }: {
   readonly instant: Instant;
-  /** Whether the day is printed beside the mark. The `date` setting of `screen-header`. */
+  /** Whether the day is printed under the mark. The `date` setting of `screen-header`. */
   readonly date?: boolean;
 }) {
   const locale = useLocale();
+  const colors = useColors();
+  const band = useNavBand();
   return (
     <View className="mb-m">
-      {/* A `SplitRow`, not a row of its own: the date is the longest string on
-          this screen that nobody chose the length of, and at a large system font
-          it was the first thing to leave the right edge. Below it the wordmark
-          keeps the line and the date takes the one under it. */}
-      <SplitRow>
-        <Typo variant="body-m" weight="bold" style={{ letterSpacing: 1.5 }}>
-          CORRECTIV
+      <View
+        className={band > 0 ? 'items-center' : 'items-center mb-s'}
+        style={
+          band > 0
+            ? {
+                marginTop: -band,
+                height: band,
+                paddingTop: spacingPx.xs + (GLASS_BUTTON_SIZE - SIGNET_BODY) / 2,
+              }
+            : undefined
+        }
+      >
+        <Image
+          source={signet}
+          style={SIGNET}
+          contentFit="contain"
+          tintColor={colors['on-canvas']}
+          accessibilityLabel="CORRECTIV"
+        />
+      </View>
+      {date && (
+        <Typo variant="headline-l">
+          {formatDateWeekdayShort(berlinCalendarDate(instant), locale)}
         </Typo>
-        {date && (
-          <Typo variant="body-s" color="on-canvas-muted">
-            {formatDateWeekday(berlinCalendarDate(instant), locale)}
-          </Typo>
-        )}
-      </SplitRow>
-      <Hairline className="mt-s" />
+      )}
     </View>
   );
 }

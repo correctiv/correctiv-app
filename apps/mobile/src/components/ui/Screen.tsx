@@ -37,6 +37,23 @@ export function usePageTone(): PageTone {
 }
 
 /**
+ * The height of the band the round buttons float in: their gap to the top, the buttons,
+ * and the gap to the first section below. The page scrolls under it.
+ */
+const NAV_BAND = spacingPx.xs + GLASS_BUTTON_SIZE + spacingPx.s;
+
+const Band = createContext(0);
+
+/**
+ * How far the page's first section sits below the top because the round buttons float
+ * above it, and 0 where there are none. The mark of `screen-header` is drawn in that band,
+ * between the two buttons, and pulls itself up into it by this much.
+ */
+export function useNavBand(): number {
+  return useContext(Band);
+}
+
+/**
  * The screen scaffold: page surface, top safe area, optionally scrolling. Under a floating
  * tab bar the page ends above it (`useFloatingBarInset`), so the last row is not hidden.
  */
@@ -53,23 +70,37 @@ export function Screen({
   const buttons = useHeaderButtons();
   const nav = buttons.start !== null || buttons.end !== null ? <NavButtons {...buttons} /> : null;
   if (scroll) {
+    const band = nav === null ? 0 : NAV_BAND;
     return (
       <SafeAreaView edges={['top']} className={page}>
-        {nav}
-        <ScrollView
-          className="flex-1"
-          contentContainerClassName={[pad, nav ? 'pt-s' : 'pt-m', 'pb-2xl', className ?? ''].join(
-            ' ',
+        {/* Its own box, so that the floating row is placed under the safe area and not in it. */}
+        <View className="flex-1">
+          <ScrollView
+            className="flex-1"
+            contentContainerClassName={[
+              pad,
+              band > 0 ? '' : 'pt-m',
+              'pb-2xl',
+              className ?? '',
+            ].join(' ')}
+            contentContainerStyle={{
+              ...(band > 0 ? { paddingTop: band } : {}),
+              ...(barInset > 0 ? { paddingBottom: spacingPx['2xl'] + barInset } : {}),
+            }}
+            showsVerticalScrollIndicator={false}
+          >
+            <ContentColumn>
+              <Band.Provider value={band}>
+                <Tone.Provider value={tone}>{children}</Tone.Provider>
+              </Band.Provider>
+            </ContentColumn>
+          </ScrollView>
+          {nav !== null && (
+            <View pointerEvents="box-none" className="absolute inset-x-0 top-0">
+              {nav}
+            </View>
           )}
-          contentContainerStyle={
-            barInset > 0 ? { paddingBottom: spacingPx['2xl'] + barInset } : undefined
-          }
-          showsVerticalScrollIndicator={false}
-        >
-          <ContentColumn>
-            <Tone.Provider value={tone}>{children}</Tone.Provider>
-          </ContentColumn>
-        </ScrollView>
+        </View>
       </SafeAreaView>
     );
   }
@@ -89,9 +120,9 @@ export function Screen({
 
 /**
  * The row above a tab screen with the navigation's two round buttons
- * ([ADR 0089](../../../../../adr/0089-the-navigation-names-the-header-buttons.md)). It stays
- * put while the page scrolls, and an empty side keeps its place so the other button does not
- * move.
+ * ([ADR 0089](../../../../../adr/0089-the-navigation-names-the-header-buttons.md)). On a
+ * scrolling page it floats and the page passes under its glass, as in the design; an empty
+ * side keeps its place so the other button does not move.
  */
 function NavButtons({
   start,
@@ -100,21 +131,19 @@ function NavButtons({
   readonly start: HeaderButton | null;
   readonly end: HeaderButton | null;
 }) {
-  const side = (button: HeaderButton | null) =>
-    button === null ? (
-      <View style={{ width: GLASS_BUTTON_SIZE }} />
-    ) : (
-      <GlassButton
-        icon={button.icon.ionicon.active}
-        label={button.label}
-        onPress={button.onPress}
-      />
-    );
   return (
-    <ContentColumn className="flex-row px-m pt-xs">
-      {side(start)}
-      <View className="flex-1" />
-      {side(end)}
+    <ContentColumn pointerEvents="box-none" className="flex-row px-m pt-xs">
+      <NavSide button={start} />
+      <View pointerEvents="none" className="flex-1" />
+      <NavSide button={end} />
     </ContentColumn>
+  );
+}
+
+function NavSide({ button }: { readonly button: HeaderButton | null }) {
+  return button === null ? (
+    <View style={{ width: GLASS_BUTTON_SIZE }} />
+  ) : (
+    <GlassButton icon={button.icon.ionicon.active} label={button.label} onPress={button.onPress} />
   );
 }
