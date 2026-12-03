@@ -84,6 +84,7 @@ import {
   LINK_SCREEN,
   RESEARCH_CATEGORY,
   RESEARCH_COUNT,
+  RESEARCH_IMAGES,
   RESEARCH_TAG,
 } from '@/lib/home/settings';
 import { useScreenLayout } from '@/lib/home/layout';
@@ -461,6 +462,7 @@ const EarlyAccessModule: HomeModule = ({ section }) => (
 const LatestResearchModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   const under = itemCount(section.settings, RESEARCH_COUNT);
+  const images = flagSet(section.settings, RESEARCH_IMAGES);
   const rule = ruleOf(section.settings, { category: RESEARCH_CATEGORY, tag: RESEARCH_TAG });
   const neueste =
     useRuleItems('recherchen', rule, useFeed('recherchen').data ?? undefined)?.slice(
@@ -471,11 +473,11 @@ const LatestResearchModule: HomeModule = ({ section }) => {
   return (
     <Place section={section} className="mt-l" frameable>
       <SectionHeader title={intl.formatMessage(COPY.latestResearch)} />
-      <View className="mt-2xs">
+      <View className={images ? 'mt-xs' : 'mt-2xs'}>
         {neueste.map((item, i) => (
           <View key={item.id}>
-            {i > 0 && <Hairline />}
-            <ArticleRow item={item} onPress={openArticle} />
+            {i > 0 && !images && <Hairline />}
+            <ArticleRow item={item} image={images} onPress={openArticle} />
           </View>
         ))}
       </View>

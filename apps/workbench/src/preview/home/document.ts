@@ -527,6 +527,17 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'Limits the list under the lead article to one tag.',
     }),
   },
+  'latest-research.images': {
+    label: wbMessage({
+      id: 'home.setting.latestResearch.images',
+      defaultMessage: 'With picture and topic',
+    }),
+    what: wbMessage({
+      id: 'home.setting.latestResearch.images.what',
+      defaultMessage:
+        'Draws each investigation with its picture on the right and its topic above the title.',
+    }),
+  },
   'faktencheck-rail.category': {
     label: wbMessage({
       id: 'home.setting.faktencheckRail.category',

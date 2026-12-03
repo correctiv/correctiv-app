@@ -741,6 +741,23 @@ const LISTED = [
             node: <Teaser layout="list" title={ARTICLE_BARE.title} onPress={noop} />,
           },
           {
+            label: 'list-image',
+            node: (
+              <Teaser
+                layout="list-image"
+                title={ARTICLE.title}
+                kicker="Russland/Ukraine"
+                imageUrl={ARTICLE.imageUrl}
+                date={formatDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
+                onPress={noop}
+              />
+            ),
+          },
+          {
+            label: 'list-image, no topic, no image',
+            node: <Teaser layout="list-image" title={ARTICLE_BARE.title} onPress={noop} />,
+          },
+          {
             label: 'rail, square, no image',
             node: (
               <Teaser

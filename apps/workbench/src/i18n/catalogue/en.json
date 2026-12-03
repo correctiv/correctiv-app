@@ -2147,6 +2147,12 @@
   "home.setting.latestResearch.count.what": {
     "defaultMessage": "The list under the lead article."
   },
+  "home.setting.latestResearch.images": {
+    "defaultMessage": "With picture and topic"
+  },
+  "home.setting.latestResearch.images.what": {
+    "defaultMessage": "Draws each investigation with its picture on the right and its topic above the title."
+  },
   "home.setting.latestResearch.tag": {
     "defaultMessage": "Which tag the investigations carry"
   },

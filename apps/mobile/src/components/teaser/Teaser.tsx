@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
-import { Pressable } from 'react-native';
+import { Pressable, View } from 'react-native';
 
 import { Bleed, Overline, Thumbnail, Typo, type ThumbnailProps } from '@/components/ui';
 
@@ -8,7 +8,7 @@ import { Bleed, Overline, Thumbnail, Typo, type ThumbnailProps } from '@/compone
  * (ADR 0085 §2), and `DRAWINGS` below is a `Record` over this union so that a name
  * without a drawing does not compile.
  */
-export type TeaserLayout = 'lead' | 'list' | 'rail';
+export type TeaserLayout = 'lead' | 'list' | 'list-image' | 'rail';
 
 export interface TeaserProps {
   layout: TeaserLayout;
@@ -61,6 +61,42 @@ const list: Drawing = ({ title, author, date }) => (
     </Typo>
     <Meta parts={[author, date]} className="mt-2xs" />
   </>
+);
+
+/** The width of the picture beside a `list-image` row, as the design draws it. */
+const LIST_IMAGE_WIDTH = 96;
+
+/**
+ * A list row with its picture: the topic over the title and the meta line in a column,
+ * and the picture on the right at 96 by 64, 16 px off the text. No hairline between
+ * rows, which is why its padding is half the design's 16 px gap on each side.
+ */
+const listImage: Drawing = ({
+  title,
+  author,
+  date,
+  extra,
+  kicker,
+  imageUrl,
+  imageIcon,
+  imageAspectRatio,
+}) => (
+  <View className="flex-row gap-sm">
+    <View className="flex-1">
+      {kicker ? (
+        <Typo variant="kicker-compact" color="accent" numberOfLines={2} className="mb-2xs">
+          {kicker}
+        </Typo>
+      ) : null}
+      <Typo variant="headline-s" numberOfLines={4}>
+        {title}
+      </Typo>
+      <Meta parts={[author, date, extra]} className="mt-2xs" />
+    </View>
+    <View style={{ width: LIST_IMAGE_WIDTH }}>
+      <Thumbnail uri={imageUrl} aspectRatio={imageAspectRatio ?? 3 / 2} icon={imageIcon} />
+    </View>
+  </View>
 );
 
 /**
@@ -116,12 +152,13 @@ const rail: Drawing = ({
   </>
 );
 
-const DRAWINGS: Record<TeaserLayout, Drawing> = { lead, list, rail };
+const DRAWINGS: Record<TeaserLayout, Drawing> = { lead, list, 'list-image': listImage, rail };
 
 /** The pressed state and the padding, which are the part of the link a layout owns. */
 const PRESSABLE_CLASS: Record<TeaserLayout, string> = {
   lead: 'active:opacity-90',
   list: 'py-s active:opacity-70',
+  'list-image': 'py-xs active:opacity-70',
   rail: 'active:opacity-80',
 };
 

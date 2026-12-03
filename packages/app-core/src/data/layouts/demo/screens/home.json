@@ -7,7 +7,11 @@
     { "id": "feed-status", "module": "feed-status" },
     { "id": "callout-lifted", "module": "callout-teaser", "hidden": true },
     { "id": "hero", "module": "article-hero" },
-    { "id": "latest-research", "module": "latest-research", "settings": { "frame": true } },
+    {
+      "id": "latest-research",
+      "module": "latest-research",
+      "settings": { "images": true, "frame": true }
+    },
     { "id": "fact-checks", "module": "faktencheck-rail", "settings": { "frame": true } },
     { "id": "callout", "module": "callout-teaser" },
     { "id": "clips", "module": "mediathek-reihe", "settings": { "frame": true } },
