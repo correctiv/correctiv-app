@@ -61,6 +61,10 @@ const APP = (path: string) => read(`apps/mobile/src/${path}`);
 const shippedOf = (screen: string) => shippedIn(screen, 'demo');
 const SHIPPED_NAVIGATION = shippedNavigationOf('demo');
 const DEMO_IDS = Object.keys(DEMO_SCREENS).sort();
+
+/** Screens other than `home`, taken from the layout so that a redesign of `demo` does not break the suite. */
+const [OTHER = 'home', THIRD = 'home'] = Object.keys(DEMO_SCREENS).filter((id) => id !== 'home');
+const LAST = shippedNavigationOf('demo').tabs.at(-1)!;
 const layoutFile = (screen: string) => layoutFileIn(screen, 'demo');
 const layoutDir = () => layoutDirIn('demo');
 const NAVIGATION_FILE = navigationFile('demo');
@@ -118,7 +122,7 @@ describe('the screen picker and its palette', () => {
       `export const LAYOUT_SET_KEY = '${LAYOUT_SET_KEY}';`,
     );
     expect(APP('lib/navigation/tabBar.ts')).toContain(`'${NAVIGATION_KEY}'`);
-    for (const screen of CONFIGURABLE_SCREENS)
+    for (const screen of DEMO_IDS)
       expect(read(layoutFile(screen))).toBe(formatLayoutDocument(shippedOf(screen)));
   });
 });
@@ -142,22 +146,22 @@ describe('the editor follows the frame', () => {
   });
 
   it('goes both ways without a loop: the picker’s screen is already the one its route maps to', () => {
-    setScreen('mitmachen');
+    setScreen(THIRD);
     expect(screenOfRoute(routeOf(getScreen()))).toBe(getScreen());
     const before = getScreen();
-    const followed = screenOfRoute(routeOf('mitmachen'));
+    const followed = screenOfRoute(routeOf(THIRD));
     if (followed) setScreen(followed);
     expect(getScreen()).toBe(before);
     setScreen('home');
   });
 
   it('keeps an unsaved draft per screen while the editor moves with the frame', () => {
-    setScreen('entdecken');
-    const draft = moved(shippedOf('entdecken'), shippedOf('entdecken').sections[0]!.id, 1);
+    setScreen(OTHER);
+    const draft = moved(shippedOf(OTHER), shippedOf(OTHER).sections[0]!.id, 1);
     setLayout(draft);
-    setScreen('mitmachen');
+    setScreen(THIRD);
     expect(getLayout()).not.toBe(draft);
-    setScreen('entdecken');
+    setScreen(OTHER);
     expect(getLayout()).toBe(draft);
   });
 });
@@ -174,7 +178,7 @@ describe('the navigation editor', () => {
   });
 
   it('offers every screen of the layout it is given, not a fixed five', () => {
-    const own = ['kampagne', 'profil'];
+    const own = ['kampagne', LAST];
     expect(unused(SHIPPED_NAVIGATION, own)).toEqual(['kampagne']);
     expect(withTab(SHIPPED_NAVIGATION, 'kampagne', true, own).tabs.at(-1)).toBe('kampagne');
     // A screen the layout does not carry cannot be put on; one that is listed can always come off.
@@ -182,8 +186,8 @@ describe('the navigation editor', () => {
   });
 
   it('draws no tab for a screen the layout no longer carries', () => {
-    const rest = DEMO_IDS.filter((id) => id !== 'profil');
-    expect(barOf(SHIPPED_NAVIGATION, rest).entries).not.toContain('profil');
+    const rest = DEMO_IDS.filter((id) => id !== LAST);
+    expect(barOf(SHIPPED_NAVIGATION, rest).entries).not.toContain(LAST);
     expect(barOf(SHIPPED_NAVIGATION, []).kind).toBe('empty');
   });
 
@@ -205,8 +209,8 @@ describe('the navigation editor', () => {
     expect(SHIPPED_NAVIGATION.tabs[0]).toBe('home');
     expect(barOf(SHIPPED_NAVIGATION, DEMO_IDS).start).toBe('home');
     const homeSecond = movedTab(SHIPPED_NAVIGATION, 'home', 1);
-    expect(homeSecond.tabs.slice(0, 2)).toEqual(['entdecken', 'home']);
-    expect(barOf(homeSecond, DEMO_IDS).start).toBe('entdecken');
+    expect(homeSecond.tabs.slice(0, 2)).toEqual([SHIPPED_NAVIGATION.tabs[1], 'home']);
+    expect(barOf(homeSecond, DEMO_IDS).start).toBe(SHIPPED_NAVIGATION.tabs[1]);
     expect(withTab(SHIPPED_NAVIGATION, 'home', false, DEMO_IDS).tabs).not.toContain('home');
     expect(withTab(SHIPPED_NAVIGATION, 'index', true, DEMO_IDS)).toBe(SHIPPED_NAVIGATION);
   });
@@ -218,9 +222,9 @@ describe('the navigation editor', () => {
     );
     expect(none.tabs).toEqual([]);
     expect(barOf(none, DEMO_IDS).kind).toBe('empty');
-    expect(barOf(withTab(none, 'profil', true, DEMO_IDS), ['profil'])).toMatchObject({
+    expect(barOf(withTab(none, LAST, true, DEMO_IDS), [LAST])).toMatchObject({
       kind: 'single',
-      start: 'profil',
+      start: LAST,
     });
     expect(checkNavigation(none).navigation).not.toBeNull();
   });
@@ -231,22 +235,22 @@ describe('the navigation editor', () => {
         (nav, id) => withTab(nav, id, false, DEMO_IDS),
         SHIPPED_NAVIGATION,
       ),
-      'profil',
+      LAST,
       true,
       DEMO_IDS,
     );
-    expect(barOf(one, DEMO_IDS)).toMatchObject({ kind: 'tabs', tabs: ['profil', 'mehr'] });
-    expect(barOf(one, ['profil', 'kampagne'])).toMatchObject({ tabs: ['profil', 'mehr'] });
-    expect(barOf(one, ['profil']).kind).toBe('single');
+    expect(barOf(one, DEMO_IDS)).toMatchObject({ kind: 'tabs', tabs: [LAST, 'mehr'] });
+    expect(barOf(one, [LAST, 'kampagne'])).toMatchObject({ tabs: [LAST, 'mehr'] });
+    expect(barOf(one, [LAST]).kind).toBe('single');
   });
 
   it('moves, adds and removes entries and clamps the threshold', () => {
     const moved1 = movedTab(SHIPPED_NAVIGATION, SHIPPED_NAVIGATION.tabs[1]!, -1);
     expect(moved1.tabs[0]).toBe(SHIPPED_NAVIGATION.tabs[1]);
     expect(movedTab(SHIPPED_NAVIGATION, SHIPPED_NAVIGATION.tabs[0]!, -1)).toBe(SHIPPED_NAVIGATION);
-    const without = withTab(SHIPPED_NAVIGATION, 'profil', false, DEMO_IDS);
-    expect(unused(without, DEMO_IDS)).toEqual(['profil']);
-    expect(withTab(without, 'profil', true, DEMO_IDS).tabs.at(-1)).toBe('profil');
+    const without = withTab(SHIPPED_NAVIGATION, LAST, false, DEMO_IDS);
+    expect(unused(without, DEMO_IDS)).toEqual([LAST]);
+    expect(withTab(without, LAST, true, DEMO_IDS).tabs.at(-1)).toBe(LAST);
     expect(withMaxTabs(SHIPPED_NAVIGATION, 1).maxTabs).toBe(MIN_MAX_TABS);
     expect(withMaxTabs(SHIPPED_NAVIGATION, 9).maxTabs).toBe(MAX_TABS);
     expect(navigationDiffers(withMaxTabs(SHIPPED_NAVIGATION, 3), SHIPPED_NAVIGATION)).toBe(true);
@@ -261,18 +265,15 @@ describe('the navigation editor', () => {
 });
 
 describe('the layout submission', () => {
-  const entdecken = shippedOf('entdecken');
-  const edited = moved(entdecken, entdecken.sections[0]!.id, 1);
+  const other = shippedOf(OTHER);
+  const edited = moved(other, other.sections[0]!.id, 1);
 
   it('writes a screen to its own file and nowhere else', () => {
-    const payload = layoutPayload(
-      'entdecken',
-      JSON.stringify(JSON.parse(formatLayoutDocument(edited))),
-    );
+    const payload = layoutPayload(OTHER, JSON.stringify(JSON.parse(formatLayoutDocument(edited))));
     const applied = applyLayout(payload, repo);
-    expect(applied.file).toBe(layoutFile('entdecken'));
+    expect(applied.file).toBe(layoutFile(OTHER));
     expect(applied.content).toBe(formatLayoutDocument(edited));
-    expect(targetFile(payload)).toBe(layoutFile('entdecken'));
+    expect(targetFile(payload)).toBe(layoutFile(OTHER));
   });
 
   it('writes the navigation to its file', () => {
@@ -313,11 +314,11 @@ describe('the layout submission', () => {
   });
 
   it('refuses a layout whose id is not one, whatever it would spell as a path', () => {
-    const same = JSON.stringify(JSON.parse(formatLayoutDocument(entdecken)));
+    const same = JSON.stringify(JSON.parse(formatLayoutDocument(other)));
     for (const id of ['Demo', '../demo', 'a/b', 'a.b', '', 'a'.repeat(41)])
-      expect(
-        refusal(() => applyLayout(layoutPayload('entdecken', same, undefined, id), repo)),
-      ).toBe('layout-id');
+      expect(refusal(() => applyLayout(layoutPayload(OTHER, same, undefined, id), repo))).toBe(
+        'layout-id',
+      );
     expect(fileOf('../demo', 'entdecken')).toBeNull();
     for (const path of [
       'packages/app-core/src/data/layouts/../x/navigation.json',
@@ -330,12 +331,12 @@ describe('the layout submission', () => {
   });
 
   it('refuses a payload without a layout, and a layout the repository does not hold', () => {
-    const same = JSON.stringify(JSON.parse(formatLayoutDocument(entdecken)));
+    const same = JSON.stringify(JSON.parse(formatLayoutDocument(other)));
     expect(refusal(() => applyLayout(`{"target":"entdecken","document":${same}}`, repo))).toBe(
       'layout-target',
     );
     expect(
-      refusal(() => applyLayout(layoutPayload('entdecken', same, undefined, 'elsewhere'), repo)),
+      refusal(() => applyLayout(layoutPayload(OTHER, same, undefined, 'elsewhere'), repo)),
     ).toBe('layout-unknown');
   });
 
@@ -350,8 +351,8 @@ describe('the layout submission', () => {
   });
 
   it('refuses an unchanged document, an unknown target and a refused document', () => {
-    const same = JSON.stringify(JSON.parse(formatLayoutDocument(entdecken)));
-    expect(refusal(() => applyLayout(layoutPayload('entdecken', same), repo))).toBe('unchanged');
+    const same = JSON.stringify(JSON.parse(formatLayoutDocument(other)));
+    expect(refusal(() => applyLayout(layoutPayload(OTHER, same), repo))).toBe('unchanged');
     expect(refusal(() => applyLayout(layoutPayload('../x', same), repo))).toBe('layout-target');
     expect(refusal(() => applyLayout('{"document":{}}', repo))).toBe('layout-target');
     expect(
@@ -364,20 +365,20 @@ describe('the layout submission', () => {
     // screen's own title — is gone with ADR 0075 §6's one header.
     const unknown = JSON.parse(same) as { sections: { id: string; module: string }[] };
     unknown.sections[0]!.module = 'quiz-of-the-day';
-    expect(
-      refusal(() => applyLayout(layoutPayload('entdecken', JSON.stringify(unknown)), repo)),
-    ).toBe('refused');
+    expect(refusal(() => applyLayout(layoutPayload(OTHER, JSON.stringify(unknown)), repo))).toBe(
+      'refused',
+    );
   });
 
   it('allows the kind to write every screen and the navigation of a layout, and nothing else', () => {
     expect(fileOf('demo', 'home')).toBe(layoutFile('home'));
-    expect(mayWriteLayout(layoutFile('profil'))).toBe(true);
+    expect(mayWriteLayout(layoutFile(LAST))).toBe(true);
     expect(mayWriteLayout(NAVIGATION_FILE)).toBe(true);
     expect(mayWriteLayout(layoutFile('home'))).toBe(true);
     expect(mayWriteLayout(`${layoutDir()}/screens/../../x.json`)).toBe(false);
-    expect(mayWrite('layout', layoutFile('entdecken'))).toBe(true);
+    expect(mayWrite('layout', layoutFile(OTHER))).toBe(true);
     expect(mayWrite('layout', layoutFile('home'))).toBe(true);
-    expect(mayWrite('home', layoutFile('entdecken'))).toBe(false);
+    expect(mayWrite('home', layoutFile(OTHER))).toBe(false);
   });
 
   it('goes the whole way from an issue to a file', () => {
@@ -401,7 +402,7 @@ const code = (fn: () => unknown) => {
 
 describe('the layout submission for a screen the newsroom made (ADR 0075 §7)', () => {
   const campaign = {
-    ...shippedOf('entdecken'),
+    ...shippedOf(OTHER),
     words: { title: { de: 'Kampagne' } },
   };
   const document = JSON.stringify(JSON.parse(formatLayoutDocument(campaign)));
@@ -455,7 +456,7 @@ describe('the layout submission for a screen the newsroom made (ADR 0075 §7)', 
     expect(applied.file).toBe(layoutFile('kampagne'));
     expect(applied.summary).toContain('gelöscht');
     expect(code(() => applyLayout(payload, without))).toBe('unchanged');
-    for (const built of ['entdecken', 'home'])
+    for (const built of [OTHER, 'home'])
       expect(applyLayout(layoutPayload(built, 'null'), withIt).content).toBeNull();
     // The navigation is the one document a layout cannot be without.
     expect(code(() => applyLayout(layoutPayload('navigation', 'null'), withIt))).toBe(
@@ -478,7 +479,7 @@ describe('the layout submission for a screen the newsroom made (ADR 0075 §7)', 
     expect(verify(create, ' D')).not.toEqual([]);
     expect(verify(remove, ' D')).toEqual([]);
     expect(verify(remove, '??')).not.toEqual([]);
-    expect(verify(create, '??', layoutFile('profil'))).not.toEqual([]);
+    expect(verify(create, '??', layoutFile(LAST))).not.toEqual([]);
   });
 
   it('goes the whole way from an issue to a created file', () => {

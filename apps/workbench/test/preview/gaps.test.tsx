@@ -3,14 +3,15 @@
  */
 import { describe, expect, it } from 'vitest';
 
-import type { HomeLayout } from '@correctiv/app-core/lib/home-layout';
+import { parseHomeLayout, type HomeLayout } from '@correctiv/app-core/lib/home-layout';
 import type { LocalisedText } from '@correctiv/app-core/lib/home-settings';
 
+import { BASELINE_SCREENS } from '../../../../packages/app-core/test/__fixtures__/baseline-layout/bundle';
 import { SOURCE_LANGUAGE, type Language } from '../../src/i18n/language';
 import { drawnNotices } from './drawn-notices';
 import { SHIPPED } from '../../src/preview/home/document';
 import { gapsOf } from '../../src/preview/home/gaps';
-import { blankScreen, shippedOf } from '../../src/preview/home/screens';
+import { blankScreen } from '../../src/preview/home/screens';
 import { de } from '../../src/i18n/catalogue/de';
 
 /**
@@ -22,8 +23,12 @@ import { de } from '../../src/i18n/catalogue/de';
  */
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
+/**
+ * Mitmachen as the frozen copy of `demo` has it (ADR 0088), because the one block that
+ * carries an intro is the point and the design the layout follows now has none.
+ */
 const withIntro = (words: LocalisedText): HomeLayout => {
-  const layout = shippedOf('mitmachen', 'demo');
+  const layout = parseHomeLayout(BASELINE_SCREENS.mitmachen).layout!;
   const section = layout.sections.find((one) => 'intro' in (one.settings ?? {}));
   if (!section) throw new Error('fixture: mitmachen has no section with an intro');
   return {

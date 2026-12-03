@@ -15,6 +15,7 @@ import {
 } from '@correctiv/app-core/lib/home-layout';
 import { MODULE_SETTINGS } from '@correctiv/app-core/lib/home-settings.generated';
 
+import { BASELINE_SCREENS } from '../../../../packages/app-core/test/__fixtures__/baseline-layout/bundle';
 import { ROOT } from '../../plugin/collect.ts';
 import { parseAddress, writeAddress } from '../../src/shell/address';
 import { VIEWS } from '../../src/shell/views';
@@ -221,9 +222,12 @@ describe('the election night', () => {
   });
 
   it('keeps the day a whole home screen on its own (ADR 0059 §5)', () => {
+    // The scenario is a copy of the home screen as it stood when it was written, which is
+    // the frozen copy of `demo` (ADR 0088) and not what `demo` follows the design to today.
     const day = { ...layout, editions: [] };
+    const baseline = parseHomeLayout(BASELINE_SCREENS.home, RENDERABLE).layout!;
     expect(sectionsAtInstant(day, instant(scenario.opensAt), member).map((s) => s.id)).toEqual(
-      sectionsAtInstant(SHIPPED, instant(scenario.opensAt), member).map((s) => s.id),
+      sectionsAtInstant(baseline, instant(scenario.opensAt), member).map((s) => s.id),
     );
   });
 });

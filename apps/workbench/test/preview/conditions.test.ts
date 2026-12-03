@@ -22,7 +22,6 @@ import {
   changeHeldAt,
   editableAt,
   formatLayoutDocument,
-  SHIPPED,
   withAudience,
   withEdition,
   withHidden,
@@ -39,8 +38,16 @@ import {
   FIXTURES,
   sessionSnapshot,
 } from '../../src/preview/frame/seed';
+import { BASELINE_SCREENS } from '../../../../packages/app-core/test/__fixtures__/baseline-layout/bundle';
 // The parser `main` shipped before audiences, frozen: what a version 3 app does.
 import * as older from '../../../../packages/app-core/test/__fixtures__/home-layout-v3';
+
+/**
+ * The home screen as it stood when audiences were written (ADR 0088): a `backstage` for
+ * paying members, an early-access card, a `mediathek` section and a moment at 11:00. `demo`
+ * follows the design now and has none of them, so this suite reads the frozen copy.
+ */
+const BASELINE: HomeLayout = parseHomeLayout(BASELINE_SCREENS.home).layout!;
 
 /**
  * When a block appears and for whom, as the configurator shows and writes it (ADR 0060).
@@ -93,24 +100,24 @@ describe('the words for a condition', () => {
 
 describe('who a block is for, as the editor writes it', () => {
   it('writes an audience only where it differs from the module default', () => {
-    const club = withAudience(SHIPPED, 'backstage', 'paying-members');
+    const club = withAudience(BASELINE, 'backstage', 'paying-members');
     expect(club.sections.find((section) => section.id === 'backstage')?.audience).toBe(
       'paying-members',
     );
     // The early-access card is for paying members by default, so choosing that writes nothing.
-    expect(withAudience(SHIPPED, 'early-access', 'paying-members')).toEqual(SHIPPED);
-    const opened = withAudience(SHIPPED, 'early-access', 'everyone');
+    expect(withAudience(BASELINE, 'early-access', 'paying-members')).toEqual(BASELINE);
+    const opened = withAudience(BASELINE, 'early-access', 'everyone');
     expect(opened.sections.find((section) => section.id === 'early-access')?.audience).toBe(
       'everyone',
     );
     // And choosing the default back takes the key out again.
     expect(formatLayoutDocument(withAudience(opened, 'early-access', 'paying-members'))).toBe(
-      formatLayoutDocument(SHIPPED),
+      formatLayoutDocument(BASELINE),
     );
   });
 
   it('retargets the change at the playhead, and leaves a place with none alone', () => {
-    const edited = withHidden(SHIPPED, AT(11), 'mediathek', true);
+    const edited = withHidden(BASELINE, AT(11), 'mediathek', true);
     const noon = DAY(12);
     expect(changeHeldAt(edited, noon, 'mediathek')).toEqual({ id: 'mediathek', hidden: true });
 
@@ -123,7 +130,7 @@ describe('who a block is for, as the editor writes it', () => {
   });
 
   it('retargets a change in an edition the same way', () => {
-    const made = withEdition(SHIPPED, '2026-09-27', AT(18));
+    const made = withEdition(BASELINE, '2026-09-27', AT(18));
     const saturday = berlinInstant('2026-09-27', AT(19))!;
     const edited = writeHidden(made.layout, saturday, 'briefing', true);
     const club = writeChangeAudience(edited, saturday, 'briefing', 'free-members');
@@ -134,7 +141,7 @@ describe('who a block is for, as the editor writes it', () => {
 
   it('keeps an audience on a change when the change is edited again', () => {
     const edited = writeChangeAudience(
-      withHidden(SHIPPED, AT(11), 'mediathek', true),
+      withHidden(BASELINE, AT(11), 'mediathek', true),
       DAY(12),
       'mediathek',
       'paying-members',
@@ -152,7 +159,7 @@ describe('who a block is for, as the editor writes it', () => {
    */
   it('does not prune a change for everybody that one audience still needs', () => {
     const eleven = writeChangeAudience(
-      withHidden(SHIPPED, AT(11), 'mediathek', true),
+      withHidden(BASELINE, AT(11), 'mediathek', true),
       DAY(12),
       'mediathek',
       'paying-members',
@@ -162,10 +169,10 @@ describe('who a block is for, as the editor writes it', () => {
   });
 
   it('breaks a map of twelve audiences across lines, one place to a line', () => {
-    const every = SHIPPED.sections.reduce(
+    const every = BASELINE.sections.reduce(
       (layout, section, index) =>
         withAudience(layout, section.id, index % 2 === 0 ? 'paying-members' : 'free-members'),
-      SHIPPED,
+      BASELINE,
     );
     expect(every.sections.every((section) => section.audience !== undefined)).toBe(true);
     const printed = formatLayoutDocument(every);
@@ -174,18 +181,18 @@ describe('who a block is for, as the editor writes it', () => {
   });
 
   it('prints what oxfmt would print, with audiences on sections and on changes', () => {
-    const lifted = withMoment(SHIPPED, AT(6, 30));
+    const lifted = withMoment(BASELINE, AT(6, 30));
     const cases: HomeLayout[] = [
-      withAudience(SHIPPED, 'backstage', 'paying-members'),
-      withAudience(SHIPPED, 'early-access', 'everyone'),
+      withAudience(BASELINE, 'backstage', 'paying-members'),
+      withAudience(BASELINE, 'early-access', 'everyone'),
       // Every place given an audience: a map of twelve entries, which has to break.
-      SHIPPED.sections.reduce(
+      BASELINE.sections.reduce(
         (layout, section, index) =>
           withAudience(layout, section.id, index % 2 === 0 ? 'paying-members' : 'free-members'),
-        SHIPPED,
+        BASELINE,
       ),
       writeChangeAudience(
-        withHidden(SHIPPED, AT(11), 'mediathek', true),
+        withHidden(BASELINE, AT(11), 'mediathek', true),
         DAY(12),
         'mediathek',
         'free-members',
@@ -316,7 +323,7 @@ describe('two changes for one place, and the reader in the frame', () => {
 
   it('locks the controls where the only change here is for somebody else', () => {
     const paying = writeChangeAudience(
-      withHidden(SHIPPED, AT(11), 'mediathek', true),
+      withHidden(BASELINE, AT(11), 'mediathek', true),
       DAY(12),
       'mediathek',
       'paying-members',
@@ -324,7 +331,7 @@ describe('two changes for one place, and the reader in the frame', () => {
     expect(editableAt(paying, DAY(12), 'mediathek', PAYING)).toBe(true);
     expect(editableAt(paying, DAY(12), 'mediathek', FREE)).toBe(false);
     // Nothing here at all is editable: the first edit makes a change for everybody.
-    expect(editableAt(SHIPPED, DAY(12), 'mediathek', FREE)).toBe(true);
+    expect(editableAt(BASELINE, DAY(12), 'mediathek', FREE)).toBe(true);
     expect(writeHidden(paying, DAY(12), 'mediathek', false, FREE)).toBe(paying);
   });
 
@@ -350,12 +357,12 @@ describe('what an older app does with what the editor writes', () => {
   it('keeps a place an editor chose an audience for, in an app that knows none', () => {
     const READS = ['version-unknown', 'section-setting-invalid', 'section-setting-invalid'];
     for (const audience of ['everyone', 'free-members'] as const) {
-      const printed = formatLayoutDocument(withAudience(SHIPPED, 'early-access', audience));
+      const printed = formatLayoutDocument(withAudience(BASELINE, 'early-access', audience));
       const read = older.parseHomeLayout(JSON.parse(printed));
       expect(read.problems.map((problem) => problem.code)).toEqual(READS);
       expect(read.layout?.sections.map((section) => section.id)).toContain('early-access');
     }
-    const callout = formatLayoutDocument(withAudience(SHIPPED, 'callout', 'paying-members'));
+    const callout = formatLayoutDocument(withAudience(BASELINE, 'callout', 'paying-members'));
     const drawn = older.sectionsAtInstant(
       older.parseHomeLayout(JSON.parse(callout)).layout!,
       DAY(9),
@@ -364,7 +371,7 @@ describe('what an older app does with what the editor writes', () => {
   });
 
   it('draws the place for the audience in this app, as the document says', () => {
-    const layout = withAudience(SHIPPED, 'early-access', 'everyone');
+    const layout = withAudience(BASELINE, 'early-access', 'everyone');
     const back = parseHomeLayout(JSON.parse(formatLayoutDocument(layout)));
     expect(back.problems).toEqual([]);
     const ids = sectionsAtInstant(back.layout!, DAY(9), FREE).map((section) => section.id);
@@ -386,16 +393,16 @@ describe('a retarget that would strand one half of a swap', () => {
       .map((section) => section.id);
 
   it('is refused, so every reader still gets one callout at eleven', () => {
-    const edited = writeChangeAudience(SHIPPED, ELEVEN, 'callout-lifted', 'paying-members');
-    expect(edited).toBe(SHIPPED);
+    const edited = writeChangeAudience(BASELINE, ELEVEN, 'callout-lifted', 'paying-members');
+    expect(edited).toBe(BASELINE);
     for (const reader of [readerOf(null), FREE, PAYING]) {
       expect(callouts(edited, reader)).toHaveLength(1);
     }
-    expect(strandingAudiences(SHIPPED, ELEVEN, 'callout-lifted').has('paying-members')).toBe(true);
+    expect(strandingAudiences(BASELINE, ELEVEN, 'callout-lifted').has('paying-members')).toBe(true);
   });
 
   it('is refused inside an edition too', () => {
-    const made = withEdition(SHIPPED, '2026-09-27', AT(18));
+    const made = withEdition(BASELINE, '2026-09-27', AT(18));
     const saturday = berlinInstant('2026-09-27', AT(19))!;
     const swapped = writeHidden(
       writeHidden(made.layout, saturday, 'callout-lifted', false),
@@ -408,8 +415,8 @@ describe('a retarget that would strand one half of a swap', () => {
 
   it('still allows a retarget that takes nothing away from anybody', () => {
     // Hiding the other callout only for paying members leaves everybody else with it.
-    const edited = writeChangeAudience(SHIPPED, ELEVEN, 'callout', 'paying-members');
-    expect(edited).not.toBe(SHIPPED);
-    expect(strandingAudiences(SHIPPED, ELEVEN, 'callout').size).toBe(0);
+    const edited = writeChangeAudience(BASELINE, ELEVEN, 'callout', 'paying-members');
+    expect(edited).not.toBe(BASELINE);
+    expect(strandingAudiences(BASELINE, ELEVEN, 'callout').size).toBe(0);
   });
 });

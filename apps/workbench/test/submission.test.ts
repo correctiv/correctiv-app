@@ -3,9 +3,10 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { HOME_LAYOUT_VERSION } from '@correctiv/app-core/lib/home-layout';
+import { HOME_LAYOUT_VERSION, parseHomeLayout } from '@correctiv/app-core/lib/home-layout';
 import { HOME_LAYOUT_MAX_CHARS } from '@correctiv/app-core/stores/homeLayout';
 
+import { BASELINE_SCREENS } from '../../../packages/app-core/test/__fixtures__/baseline-layout/bundle';
 import { ROOT } from '../plugin/collect.ts';
 import { applyIssue, KINDS } from '../scripts/submission-kinds.ts';
 import {
@@ -48,6 +49,13 @@ const SHIPPED_NAVIGATION = shippedNavigationOf('demo');
  */
 
 const CURRENT = formatLayoutDocument(SHIPPED);
+
+/**
+ * The home screen as it stood when these summaries were written (ADR 0088): thirteen blocks,
+ * a `backstage` and an `impact` among them. `demo` follows the design now, so the tests that
+ * name a block or count the blocks read the frozen copy and hand it to the function under test.
+ */
+const BASELINE = parseHomeLayout(BASELINE_SCREENS.home).layout!;
 const LEAD = { heading: 'Änderungen an der Startseite', lead: 'Aus der Workbench.' };
 
 /** What the workbench opens, for a given document. */
@@ -221,8 +229,8 @@ describe('the summary a reviewer reads', () => {
   });
 
   it('names the block that was moved, and not every block it pushed along', () => {
-    const after = moved(SHIPPED, 'impact', -5);
-    const summary = summariseHome(SHIPPED, after);
+    const after = moved(BASELINE, 'impact', -5);
+    const summary = summariseHome(BASELINE, after);
     const lines = summary.split('\n').filter((line) => line.startsWith('- '));
     expect(lines).toHaveLength(1);
     expect(lines[0]).toContain('ist verschoben, jetzt an Stelle 8 von 13.');
@@ -251,13 +259,13 @@ describe('the summary a reviewer reads', () => {
 
   it('names a block added and one taken away', () => {
     const after = {
-      ...SHIPPED,
+      ...BASELINE,
       sections: [
-        ...SHIPPED.sections.filter((section) => section.id !== 'backstage'),
+        ...BASELINE.sections.filter((section) => section.id !== 'backstage'),
         { id: 'fact-checks-2', module: 'faktencheck-rail' },
       ],
     };
-    const summary = summariseHome(SHIPPED, after);
+    const summary = summariseHome(BASELINE, after);
     expect(summary).toContain('„Backstage“ (`backstage`) ist entfernt.');
     expect(summary).toContain('„Faktenchecks“ (`fact-checks-2`) ist neu, an Stelle 13 von 13.');
   });
@@ -359,19 +367,21 @@ describe('what the review of #252 got through', () => {
 
   it('warns in bold when nothing is left to see', () => {
     const allHidden = {
-      ...SHIPPED,
-      sections: SHIPPED.sections.map((section) => ({ ...section, hidden: true })),
+      ...BASELINE,
+      sections: BASELINE.sections.map((section) => ({ ...section, hidden: true })),
       moments: [],
     };
-    expect(summariseHome(SHIPPED, allHidden)).toContain(
+    expect(summariseHome(BASELINE, allHidden)).toContain(
       '**Achtung: Die Startseite zeigt zu Tagesbeginn keinen Inhalt.**',
     );
-    const onlyHeader = { ...SHIPPED, sections: [SHIPPED.sections[0]], moments: [] };
-    const warned = summariseHome(SHIPPED, onlyHeader);
+    const onlyHeader = { ...BASELINE, sections: [BASELINE.sections[0]], moments: [] };
+    const warned = summariseHome(BASELINE, onlyHeader);
     expect(warned).toContain('keinen Inhalt');
     expect(warned).toContain('**Achtung: Von 13 Blöcken sind nur 1 übrig.**');
     expect(warned.indexOf('Achtung')).toBeLessThan(warned.indexOf('### Was sich'));
-    expect(summariseHome(SHIPPED, EDITED)).not.toContain('Achtung');
+    expect(summariseHome(BASELINE, withHidden(BASELINE, null, 'hero', true))).not.toContain(
+      'Achtung',
+    );
   });
 
   it('refuses a module the app cannot draw', () => {

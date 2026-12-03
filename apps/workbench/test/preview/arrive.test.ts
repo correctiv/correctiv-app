@@ -30,6 +30,7 @@ import {
   setScreen,
 } from '../../src/preview/home/store';
 import { EXAMPLE_LAYOUT } from '@correctiv/app-core/data/layouts/registry';
+import { DEMO_SCREENS } from '@correctiv/app-core/data/layouts/demo/bundle';
 import { packedIn, shareLink, type Draft } from '../../src/preview/share';
 import { getState, set } from '../../src/preview/store';
 
@@ -49,6 +50,8 @@ import { getState, set } from '../../src/preview/store';
 const shippedOf = (screen: string) => shippedIn(screen, 'demo');
 const SHIPPED_NAVIGATION = shippedNavigationOf('demo');
 const HOME_KEY = layoutDraftKey('demo', 'home');
+/** A screen other than `home`, taken from the layout so that a redesign of `demo` does not break this. */
+const OTHER = Object.keys(DEMO_SCREENS).find((id) => id !== 'home')!;
 
 /**
  * What the machine holds of its own: every key but the frame's. `workbench:layout-set` is
@@ -77,8 +80,12 @@ async function linkTo(draft: Draft = DRAFT): Promise<string> {
   return (link ?? '').slice((link ?? '').indexOf('#'));
 }
 
-/** What the machine held before the link was opened: a document of its own, unsubmitted. */
-const LOCAL = formatLayoutDocument(withHidden(SHIPPED, null, 'tip', true));
+/**
+ * What the machine held before the link was opened: a document of its own, unsubmitted. It
+ * switches off the last block of the home screen, which every layout has, and not a block
+ * of a particular design.
+ */
+const LOCAL = formatLayoutDocument(withHidden(SHIPPED, null, SHIPPED.sections.at(-1)!.id, true));
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -138,26 +145,26 @@ describe('a link carrying a draft, on a machine that holds one of its own', () =
 describe('a link carrying a draft for another screen', () => {
   /*
    * The other screen's own document, because the core parses a document for the screen it
-   * is for: Home's twelve blocks under Entdecken are not a document that screen can open,
+   * is for: Home's blocks under another screen's name are not a document that screen can open,
    * and this is not the place to find that out.
    */
   const other = {
-    screen: 'entdecken' as const,
-    document: formatLayoutDocument(shippedOf('entdecken')),
+    screen: OTHER,
+    document: formatLayoutDocument(shippedOf(OTHER)),
   };
 
   it('opens that screen’s document and takes the frame to it', async () => {
     await arriveFrom(await linkTo(other));
 
-    expect(getScreen()).toBe('entdecken');
-    expect(getState().route).toBe('/s/entdecken');
-    expect(incomingOf('entdecken')).toBe(true);
+    expect(getScreen()).toBe(OTHER);
+    expect(getState().route).toBe(`/s/${OTHER}`);
+    expect(incomingOf(OTHER)).toBe(true);
   });
 });
 
 describe('a link carrying a draft for a screen the newsroom made (ADR 0075 §7)', () => {
   it('opens it as a screen of its own and takes the frame to /s/<id>', async () => {
-    const draft = { screen: 'kampagne', document: formatLayoutDocument(shippedOf('entdecken')) };
+    const draft = { screen: 'kampagne', document: formatLayoutDocument(shippedOf(OTHER)) };
     await arriveFrom(await linkTo(draft));
 
     expect(getScreen()).toBe('kampagne');
