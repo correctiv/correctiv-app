@@ -11,10 +11,10 @@
       "module": "latest-research",
       "settings": { "count": 4, "images": true, "leads": 2, "frame": true }
     },
-    { "id": "fact-checks", "module": "faktencheck-rail", "settings": { "frame": true } },
     { "id": "callout", "module": "callout-teaser" },
     { "id": "clips", "module": "mediathek-reihe", "settings": { "frame": true } },
-    { "id": "briefing", "module": "spotlight-briefing" }
+    { "id": "briefing", "module": "spotlight-briefing" },
+    { "id": "fact-checks", "module": "faktencheck-rail", "settings": { "frame": true } }
   ],
   "moments": [
     {
