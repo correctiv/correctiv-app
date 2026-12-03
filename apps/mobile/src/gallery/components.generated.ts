@@ -67,6 +67,7 @@ export type ComponentId =
   | 'ui/ScreenHeader'
   | 'ui/ScreenHeaderBar'
   | 'ui/SectionCard'
+  | 'ui/SectionFrame'
   | 'ui/SectionHeader'
   | 'ui/SplitRow'
   | 'ui/Thumbnail'

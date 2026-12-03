@@ -115,6 +115,9 @@ export const home: Record<string, string> = {
   'home.setting.latestResearch.count.what': 'Die Liste unter dem Aufmacher.',
   'home.setting.faktencheckRail.count': 'Wie viele Faktenchecks',
   'home.setting.faktencheckRail.count.what': 'Die Reihe, die seitlich scrollt.',
+  'home.setting.frame': 'Auf eigener Fläche',
+  'home.setting.frame.what':
+    'Zeigt den Block als eigene Sektion, um die herum die Seite sichtbar bleibt.',
   'home.setting.unknown.what': 'Keine Beschreibung dafür.',
 
   // --- a word, which is the fifth kind of setting -------------------------------

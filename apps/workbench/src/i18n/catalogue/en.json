@@ -2129,6 +2129,12 @@
   "home.setting.faktencheckRail.count.what": {
     "defaultMessage": "The row that scrolls sideways."
   },
+  "home.setting.frame": {
+    "defaultMessage": "On a surface of its own"
+  },
+  "home.setting.frame.what": {
+    "defaultMessage": "Draws the block as a section of its own, with the page showing around it."
+  },
   "home.setting.latestResearch.category": {
     "defaultMessage": "Which category the investigations come from"
   },

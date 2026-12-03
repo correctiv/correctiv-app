@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { useColumnGutter } from './ContentColumn';
+import { useFrameInset } from './SectionFrame';
 import { useRailDrag } from '@/lib/rail/useRailDrag';
 import { spacingPx } from '@/lib/theme';
 
@@ -19,7 +20,8 @@ export type RailProps = {
  * — the arrangement the draft uses (`overflow-x-auto` with `px-[16px]`). Kept
  * inside the column instead, the row clips its content 24px early: the next card
  * ends in mid-air short of the edge, which reads as a layout fault rather than as
- * "there is more this way".
+ * "there is more this way". Inside a `SectionFrame` the row runs to the frame's edge
+ * instead, which is where a rail in a card ends.
  *
  * **`useRailDrag` is the whole of the web target's difference**, and on iOS and
  * Android it is a no-op that hands `ScrollView` no ref. A finger scrolls this
@@ -28,7 +30,8 @@ export type RailProps = {
  */
 export function Rail({ children, gap = 's' }: RailProps) {
   const drag = useRailDrag();
-  const gutter = useColumnGutter();
+  const column = useColumnGutter();
+  const gutter = useFrameInset() ?? column;
   return (
     <View style={{ marginHorizontal: -gutter }}>
       <ScrollView

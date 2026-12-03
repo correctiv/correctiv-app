@@ -148,6 +148,15 @@ export const HEADER_INTRO: TextSetting = { key: 'intro', kind: 'text', fallback:
 export const LINK_SCREEN: ScreenSetting = { key: 'screen', kind: 'screen', fallback: null };
 
 /**
+ * Whether a section is drawn on a surface of its own, with the page showing between it and
+ * the next (`SectionFrame`). Off unless the document says so, so a layout that never writes
+ * it draws exactly what it drew before; the screen turns its page to `background` when one
+ * of its blocks is framed. Only the blocks that are a section, a heading over a list or a
+ * rail, understand it.
+ */
+export const SECTION_FRAME: FlagSetting = { key: 'frame', kind: 'flag', fallback: false };
+
+/**
  * Module name, as the document writes it, to the settings it understands.
  *
  * Different blocks want different settings: which article one highlights (the product
@@ -164,6 +173,11 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'screen-header': [HEADER_MARK, HEADER_INTRO, HEADER_DATE, HEADER_SEARCH],
   'screen-link': [LINK_SCREEN],
   'article-hero': [HERO_PIN, HERO_CATEGORY],
-  'latest-research': [RESEARCH_COUNT, RESEARCH_CATEGORY, RESEARCH_TAG],
-  'faktencheck-rail': [FACT_CHECK_COUNT, FACT_CHECK_CATEGORY],
+  'latest-research': [RESEARCH_COUNT, RESEARCH_CATEGORY, RESEARCH_TAG, SECTION_FRAME],
+  'faktencheck-rail': [FACT_CHECK_COUNT, FACT_CHECK_CATEGORY, SECTION_FRAME],
+  'mediathek-reihe': [SECTION_FRAME],
+  'podcast-rail': [SECTION_FRAME],
+  'gespraech-rail': [SECTION_FRAME],
+  'funfacts-rail': [SECTION_FRAME],
+  'bonus-audio-list': [SECTION_FRAME],
 };

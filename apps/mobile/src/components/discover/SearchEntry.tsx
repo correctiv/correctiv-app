@@ -2,7 +2,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { defineMessages, useIntl } from 'react-intl';
 import { Pressable } from 'react-native';
 
-import { Typo } from '@/components/ui';
+import { Typo, usePageTone } from '@/components/ui';
 import { useColors } from '@/lib/theme';
 
 /**
@@ -26,12 +26,13 @@ const COPY = defineMessages({
 export function SearchEntry({ onPress }: { onPress: () => void }) {
   const intl = useIntl();
   const colors = useColors();
+  const fill = usePageTone() === 'background' ? 'bg-canvas' : 'bg-surface';
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={intl.formatMessage(COPY.openSearch)}
-      className="flex-row items-center rounded-md bg-surface px-s py-xs active:opacity-80"
+      className={`flex-row items-center rounded-md ${fill} px-s py-xs active:opacity-80`}
       /*
        * A MINIMUM height, and it was a fixed one. 44 dp is the target size the
        * empty field has to keep; it is not the size the line inside it is
