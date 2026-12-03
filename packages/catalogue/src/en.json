@@ -495,13 +495,15 @@
     "description": "The small word before the newsletter name in the heading row of the graphic of the day, as in: Graphic of the day, from SPOTLIGHT."
   },
   "home.graphic.fullscreen": {
-    "defaultMessage": "Full screen"
+    "defaultMessage": "Full screen",
+    "description": "The button that opens the graphic of the day full screen, and its accessible name. `video.clipFullscreen` is the same English on a clip."
   },
   "home.graphic.heading": {
     "defaultMessage": "Graphic of the day"
   },
   "home.graphic.share": {
-    "defaultMessage": "Share"
+    "defaultMessage": "Share",
+    "description": "The button that hands the graphic of the day to the system share sheet, and its accessible name. `video.clipShare` is the same English on a clip."
   },
   "home.impactBody": {
     "defaultMessage": "CORRECTIV is non-profit. Your contribution funds the investigations you find here."
@@ -1220,6 +1222,26 @@
   "video.cardLabel": {
     "defaultMessage": "Video: {title}",
     "description": "The accessible name of a video card, read aloud and never seen. {title} is the video's title."
+  },
+  "video.clipFullscreen": {
+    "defaultMessage": "Full screen",
+    "description": "The label under the round button that opens a clip on the video screen, and its accessible name."
+  },
+  "video.clipHint": {
+    "defaultMessage": "Scroll for more clips",
+    "description": "The hint on the first clip of the feed, beside a downward arrow, that there are more clips below."
+  },
+  "video.clipPlay": {
+    "defaultMessage": "Play clip: {title}",
+    "description": "The accessible name of the play mark over a clip that has not started, which appears instead of autoplay when the reader asked for less motion. {title} is the clip's title."
+  },
+  "video.clipShare": {
+    "defaultMessage": "Share",
+    "description": "The label under the round button that hands a clip to the system share sheet, and its accessible name."
+  },
+  "video.clipSound": {
+    "defaultMessage": "Sound",
+    "description": "The label under the round button that switches the sound of the clips on and off. Read aloud with the state of the switch, so it names the thing and not the action."
   },
   "video.duration": {
     "defaultMessage": "{count, plural, one {# min} other {# min}}",

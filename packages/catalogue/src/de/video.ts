@@ -14,4 +14,9 @@ export const video: Record<string, string> = {
   'video.watchOriginal': 'Original ansehen',
   'video.cardLabel': 'Video: {title}',
   'video.frameTitle': 'Video',
+  'video.clipFullscreen': 'Vollbild',
+  'video.clipSound': 'Ton',
+  'video.clipShare': 'Teilen',
+  'video.clipHint': 'Scrollen für mehr Clips',
+  'video.clipPlay': 'Clip abspielen: {title}',
 };

@@ -32,6 +32,7 @@ export type ComponentId =
   | 'home/SpotlightBriefing'
   | 'home/SpotlightGraphic'
   | 'keyboard/KeyboardAvoiding'
+  | 'media/ClipPage'
   | 'media/EpisodeRow'
   | 'media/ListenCard'
   | 'media/LiveBanner'

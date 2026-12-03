@@ -99,6 +99,7 @@ import {
   RESEARCH_PIN,
   RESEARCH_TAG,
 } from '@/lib/home/settings';
+import { ClipFeed } from '@/lib/home/ClipFeed';
 import { useScreenLayout } from '@/lib/home/layout';
 import { useNewsStage } from '@/lib/home/useNewsStage';
 import { useLivePin, useRuleItems } from '@/lib/home/useRule';
@@ -1102,6 +1103,38 @@ const YoutubeRailModule: HomeModule = ({ section, screen }) => {
   );
 };
 
+/**
+ * The clips as a full-screen feed, one page after another under the rest of the screen.
+ * The player, the sound and the page height are `ClipFeed`'s; this is the channel and what
+ * a page's two buttons lead to: the video screen, and the system share sheet.
+ */
+const ClipFeedModule: HomeModule = ({ section }) => {
+  const intl = useIntl();
+  const { videos, status } = useVideoChannel('clips');
+  const actions = useCoreActions();
+
+  const openVideo = (video: Video) => {
+    void actions.video.play(video);
+    router.push('/video');
+  };
+
+  return (
+    <View testID={placeTestID(section.id)} className="mt-l">
+      {videos.length > 0 ? (
+        <ClipFeed
+          videos={videos.slice(0, 10)}
+          onFullscreen={openVideo}
+          onShare={(video) => shareArticle(video.url, video.title)}
+        />
+      ) : status === 'error' ? (
+        <Typo variant="body-s" color="on-canvas-muted">
+          {intl.formatMessage(COPY.videosUnavailable)}
+        </Typo>
+      ) : null}
+    </View>
+  );
+};
+
 const BonusAudioListModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   return (
@@ -1561,6 +1594,7 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'gespraech-rail': GespraechRailModule,
   'funfacts-rail': FunfactsRailModule,
   'clip-rail': ClipRailModule,
+  'clip-feed': ClipFeedModule,
   'youtube-rail': YoutubeRailModule,
   'news-stage': NewsStageModule,
   'spotlight-graphic': SpotlightGraphicModule,

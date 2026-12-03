@@ -1,7 +1,8 @@
+import { useEffect, useRef } from 'react';
 import { WebView as UpstreamWebView } from 'react-native-webview';
 import { withUniwind } from 'uniwind';
 
-import type { VideoFrameProps } from './videoFrameTypes';
+import { muteCommand, type VideoFrameProps } from './videoFrameTypes';
 
 /** The origin the embed claims to be on. Any https origin will do; ours is honest. */
 const EMBED_ORIGIN = 'https://correctiv.org';
@@ -41,7 +42,17 @@ function escapeAttribute(value: string): string {
  * every check stays green while they do.
  */
 const WebView = withUniwind(UpstreamWebView);
-export function VideoFrame({ uri, className }: VideoFrameProps) {
+export function VideoFrame({ uri, className, muted, passive = false }: VideoFrameProps) {
+  const ref = useRef<UpstreamWebView>(null);
+  useEffect(() => {
+    if (muted === undefined) return;
+    // The page's only iframe is the player; the command goes in through the page because
+    // the player's origin is not ours to post from.
+    ref.current?.injectJavaScript(
+      `(function(){var f=document.querySelector('iframe');if(f)f.contentWindow.postMessage(${JSON.stringify(muteCommand(muted))},'*');})();true;`,
+    );
+  }, [muted]);
+
   const html = `<!doctype html>
 <html>
   <head><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"></head>
@@ -57,6 +68,8 @@ export function VideoFrame({ uri, className }: VideoFrameProps) {
 
   return (
     <WebView
+      ref={ref as never}
+      pointerEvents={passive ? 'none' : undefined}
       source={{ html, baseUrl: EMBED_ORIGIN }}
       className={className}
       allowsFullscreenVideo

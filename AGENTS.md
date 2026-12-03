@@ -84,7 +84,7 @@ The primitives behind them — `white`, `black`, `neutral-100…700`, `red-500`,
 `yellow-400` — do **not**, so `bg-white` where you meant `bg-canvas` is a white page on
 a dark phone. Use one only where a colour must not follow the scheme: text on the brand
 red, a label on club yellow, a fill on a photograph. In `apps/mobile` that case is
-still spelled `always-light` / `always-dark`, which is what all 51 existing call sites
+still spelled `always-light` / `always-dark`, which is what all 62 existing call sites
 use — a line of `apps/mobile/src` outside a comment that writes one of the two names,
 which is the count a rename pass would have to make, and
 `apps/mobile/__tests__/tokens.test.ts` takes it so this sentence cannot drift off the

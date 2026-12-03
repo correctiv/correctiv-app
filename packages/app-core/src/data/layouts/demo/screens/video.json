@@ -6,6 +6,6 @@
   "sections": [
     { "id": "title", "module": "screen-header" },
     { "id": "youtube", "module": "youtube-rail" },
-    { "id": "clips", "module": "mediathek-reihe", "settings": { "frame": true } }
+    { "id": "clips", "module": "clip-feed" }
   ]
 }

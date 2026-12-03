@@ -22,8 +22,18 @@ const COPY = defineMessages({
     description:
       'The small word before the newsletter name in the heading row of the graphic of the day, as in: Graphic of the day, from SPOTLIGHT.',
   },
-  fullscreen: { id: 'home.graphic.fullscreen', defaultMessage: 'Full screen' },
-  share: { id: 'home.graphic.share', defaultMessage: 'Share' },
+  fullscreen: {
+    id: 'home.graphic.fullscreen',
+    defaultMessage: 'Full screen',
+    description:
+      'The button that opens the graphic of the day full screen, and its accessible name. `video.clipFullscreen` is the same English on a clip.',
+  },
+  share: {
+    id: 'home.graphic.share',
+    defaultMessage: 'Share',
+    description:
+      'The button that hands the graphic of the day to the system share sheet, and its accessible name. `video.clipShare` is the same English on a clip.',
+  },
   close: { id: 'home.graphic.close', defaultMessage: 'Close the graphic' },
 });
 
