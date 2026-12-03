@@ -108,6 +108,13 @@ export const RESEARCH_COUNT: CountSetting = {
   fallback: 5,
 };
 
+/**
+ * Whether the list of investigations draws each row with its picture and topic (the
+ * design's list) or as title and byline alone (the list it replaced). Off unless the
+ * document says so, so a layout that never writes it draws what it drew before.
+ */
+export const RESEARCH_IMAGES: FlagSetting = { key: 'images', kind: 'flag', fallback: false };
+
 export const FACT_CHECK_COUNT: CountSetting = {
   key: 'count',
   kind: 'count',
@@ -173,7 +180,13 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'screen-header': [HEADER_MARK, HEADER_INTRO, HEADER_DATE, HEADER_SEARCH],
   'screen-link': [LINK_SCREEN],
   'article-hero': [HERO_PIN, HERO_CATEGORY],
-  'latest-research': [RESEARCH_COUNT, RESEARCH_CATEGORY, RESEARCH_TAG, SECTION_FRAME],
+  'latest-research': [
+    RESEARCH_COUNT,
+    RESEARCH_CATEGORY,
+    RESEARCH_TAG,
+    RESEARCH_IMAGES,
+    SECTION_FRAME,
+  ],
   'faktencheck-rail': [FACT_CHECK_COUNT, FACT_CHECK_CATEGORY, SECTION_FRAME],
   'mediathek-reihe': [SECTION_FRAME],
   'podcast-rail': [SECTION_FRAME],

@@ -108,6 +108,9 @@ export const home: Record<string, string> = {
   'home.setting.latestResearch.tag': 'Welches Schlagwort die Recherchen tragen',
   'home.setting.latestResearch.tag.what':
     'Begrenzt die Liste unter dem Aufmacher auf ein Schlagwort.',
+  'home.setting.latestResearch.images': 'Mit Bild und Thema',
+  'home.setting.latestResearch.images.what':
+    'Zeigt jede Recherche mit ihrem Bild rechts und ihrem Thema über dem Titel.',
   'home.setting.faktencheckRail.category': 'Aus welcher Kategorie die Faktenchecks kommen',
   'home.setting.faktencheckRail.category.what':
     'Die Kategorie, die die Reihe liest; Faktenchecks, solange nichts geändert wird.',
