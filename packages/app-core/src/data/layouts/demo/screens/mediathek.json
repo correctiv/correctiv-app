@@ -4,9 +4,7 @@
   "icon": "headphones",
   "sections": [
     { "id": "title", "module": "screen-header" },
-    { "id": "listen", "module": "bonus-audio-list", "settings": { "frame": true } },
-    { "id": "podcasts", "module": "podcast-rail", "settings": { "frame": true } },
-    { "id": "gespraech", "module": "gespraech-rail", "settings": { "frame": true } },
-    { "id": "funfacts", "module": "funfacts-rail", "settings": { "frame": true } }
+    { "id": "listen", "module": "listen-rail", "settings": { "frame": true } },
+    { "id": "podcasts", "module": "podcast-shows", "settings": { "frame": true } }
   ]
 }

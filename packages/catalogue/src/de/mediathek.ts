@@ -13,6 +13,13 @@ export const mediathek: Record<string, string> = {
   'mediathek.streamUnavailable': 'Stream nicht erreichbar',
   'mediathek.pauseRadio': 'Radio pausieren',
   'mediathek.playRadio': 'Radio abspielen',
+  'mediathek.listenPlay': '{title} abspielen',
+  'mediathek.listenPause': '{title} pausieren',
+  'mediathek.podcastEpisodeCount': '{count, plural, one {# Folge} other {# Folgen}}',
+  'mediathek.podcastPlayEpisode': '{title} abspielen',
+  'mediathek.podcastPauseEpisode': '{title} pausieren',
+  'mediathek.podcastAllEpisodes': 'Alle Folgen',
+  'mediathek.podcastAllEpisodesOf': 'Alle Folgen von {title}',
   'mediathek.pauseEpisode': '{title} pausieren',
   'mediathek.playEpisode': '{title} abspielen',
 };

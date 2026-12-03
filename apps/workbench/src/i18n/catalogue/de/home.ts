@@ -47,6 +47,11 @@ export const home: Record<string, string> = {
   'home.module.liveRadioBanner.what': 'Das Salon5-Radio mit dem, was gerade läuft.',
   'home.module.podcastRail': 'Podcast-Reihe',
   'home.module.podcastRail.what': 'Die Salon5-Podcasts, als Reihe von Kacheln.',
+  'home.module.listenRail': 'Hör-Reihe',
+  'home.module.listenRail.what':
+    'Die neuesten Podcast-Folgen als kompakte Karten mit Abspielknopf.',
+  'home.module.podcastShows': 'Podcasts mit Folgen',
+  'home.module.podcastShows.what': 'Jeder Podcast mit Cover und seinen drei neuesten Folgen.',
   'home.module.gespraechRail': 'Gesprächs-Videos',
   'home.module.gespraechRail.what': 'Die neuesten Videos des Kanals CORRECTIV im Gespräch.',
   'home.module.funfactsRail': 'FunFacts-Videos',
@@ -93,6 +98,9 @@ export const home: Record<string, string> = {
   'home.setting.screenHeader.mark': 'Wortmarke statt Titel zeigen',
   'home.setting.screenHeader.mark.what':
     'Die Wortmarke CORRECTIV mit einer Linie darunter, wie auf dem Home-Bildschirm.',
+  'home.setting.listenRail.title': 'Die Überschrift',
+  'home.setting.listenRail.title.what':
+    'Die Worte über der Reihe. Leer lässt die Standardüberschrift stehen.',
   'home.setting.screenHeader.intro': 'Der Satz unter dem Titel',
   'home.setting.screenHeader.intro.what':
     'Eine Zeile dazu, wofür der Bildschirm da ist. Leer lässt sie weg.',

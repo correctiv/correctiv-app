@@ -32,8 +32,18 @@ const COPY = defineMessages({
   },
   error: { id: 'player.error', defaultMessage: 'Error' },
   live: { id: 'player.live', defaultMessage: '● LIVE' },
-  pause: { id: 'player.pause', defaultMessage: 'Pause' },
-  play: { id: 'player.play', defaultMessage: 'Play' },
+  pause: {
+    id: 'player.pause',
+    defaultMessage: 'Pause',
+    description:
+      "The label of the control that pauses playback, shown on the player's own button and on an episode's button in a podcast block. Same words as `player.play` but the opposite action.",
+  },
+  play: {
+    id: 'player.play',
+    defaultMessage: 'Play',
+    description:
+      "The label of the control that starts playback, shown on the player's own button and on an episode's button in a podcast block. Same words as `player.pause` but the opposite action.",
+  },
   open: { id: 'player.open', defaultMessage: 'Open the player' },
   stop: { id: 'player.stop', defaultMessage: 'Stop playback' },
 });

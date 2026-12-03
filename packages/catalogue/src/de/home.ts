@@ -6,6 +6,7 @@ export const home: Record<string, string> = {
   'home.factChecks': 'Faktenchecks',
   'home.participate': 'Mitmachen',
   'home.clips': 'Clips',
+  'home.listenTitle': 'Neu zum Hören',
   'home.graphic.heading': 'Grafik des Tages',
   'home.graphic.from': 'aus',
   'home.graphic.fullscreen': 'Vollbild',

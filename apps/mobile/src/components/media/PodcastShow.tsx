@@ -1,0 +1,149 @@
+import { Ionicons } from '@expo/vector-icons';
+import { defineMessages, useIntl } from 'react-intl';
+import { Pressable, View } from 'react-native';
+
+import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
+import { formatDateNumeric } from '@correctiv/app-core/lib/format';
+import { episodesNewestFirst } from '@correctiv/app-core/stores/podcasts';
+import { Hairline, Thumbnail, Typo } from '@/components/ui';
+import { togglePlay } from '@/lib/audio/player';
+import { useEpisodeStatus } from '@/lib/audio/useAudio';
+import { useLocale } from '@/lib/store/core';
+import { sizes, useColors } from '@/lib/theme';
+
+const COPY = defineMessages({
+  episodeCount: {
+    id: 'mediathek.podcastEpisodeCount',
+    defaultMessage: '{count, plural, one {# episode} other {# episodes}}',
+    description:
+      "The line under a podcast's title. {count} is how many episodes the show has in the app.",
+  },
+  play: {
+    id: 'player.play',
+    defaultMessage: 'Play',
+    description:
+      "The label of the control that starts playback, shown on the player's own button and on an episode's button in a podcast block. Same words as `player.pause` but the opposite action.",
+  },
+  pause: {
+    id: 'player.pause',
+    defaultMessage: 'Pause',
+    description:
+      "The label of the control that pauses playback, shown on the player's own button and on an episode's button in a podcast block. Same words as `player.play` but the opposite action.",
+  },
+  playEpisode: {
+    id: 'mediathek.podcastPlayEpisode',
+    defaultMessage: 'Play {title}',
+    description:
+      "The accessible name of an episode's play button, read aloud and never seen. {title} is the episode's title.",
+  },
+  pauseEpisode: {
+    id: 'mediathek.podcastPauseEpisode',
+    defaultMessage: 'Pause {title}',
+    description:
+      "The accessible name of an episode's play button while it plays, read aloud and never seen. {title} is the episode's title.",
+  },
+  allEpisodes: { id: 'mediathek.podcastAllEpisodes', defaultMessage: 'All episodes' },
+  allEpisodesOf: {
+    id: 'mediathek.podcastAllEpisodesOf',
+    defaultMessage: 'All episodes of {title}',
+    description:
+      "The accessible name of the link under a podcast's newest episodes, read aloud and never seen. {title} is the podcast's title.",
+  },
+});
+
+/** How many of a show's newest episodes the block lists before it links to the rest. */
+const LISTED = 3;
+
+/**
+ * One podcast as a block: its title and episode count, then a card with the cover, the
+ * three newest episodes and a link to all of them.
+ *
+ * The design sets some titles in white over a dark cover. That needs the cover's own
+ * colour, which the feed does not carry, so the heading follows the scheme instead.
+ * The design's follow button has nothing to act on: the app keeps no subscriptions.
+ */
+export function PodcastShow({
+  series,
+  onPlay,
+  onOpen,
+}: {
+  series: PodcastSeries;
+  onPlay: (series: PodcastSeries, episode: PodcastEpisode) => void;
+  onOpen: (series: PodcastSeries) => void;
+}) {
+  const intl = useIntl();
+  const colors = useColors();
+  const episodes = episodesNewestFirst(series).slice(0, LISTED);
+
+  return (
+    <View>
+      <Typo variant="headline-l">{series.title}</Typo>
+      <Typo variant="body-s" color="on-canvas-muted" className="mt-3xs">
+        {intl.formatMessage(COPY.episodeCount, { count: series.episodes.length })}
+      </Typo>
+      <View
+        className="mt-s rounded-lg bg-surface"
+        style={{ paddingHorizontal: 16, paddingTop: 16 }}
+      >
+        <Thumbnail
+          uri={series.imageUrl}
+          aspectRatio={1}
+          icon="mic-outline"
+          className="rounded-md"
+        />
+        <View style={{ height: 16 }} />
+        <Hairline />
+        {episodes.map((episode) => (
+          <View key={episode.id}>
+            <EpisodeBlock episode={episode} onPlay={() => onPlay(series, episode)} />
+            <Hairline />
+          </View>
+        ))}
+        <Pressable
+          onPress={() => onOpen(series)}
+          accessibilityRole="link"
+          accessibilityLabel={intl.formatMessage(COPY.allEpisodesOf, { title: series.title })}
+          className="flex-row items-center self-start active:opacity-70"
+          style={{ paddingTop: 12, paddingBottom: 12 }}
+        >
+          <Typo variant="headline-s">{intl.formatMessage(COPY.allEpisodes)}</Typo>
+          <Ionicons name="chevron-forward" size={18} color={colors['on-canvas']} />
+        </Pressable>
+      </View>
+    </View>
+  );
+}
+
+function EpisodeBlock({ episode, onPlay }: { episode: PodcastEpisode; onPlay: () => void }) {
+  const intl = useIntl();
+  const colors = useColors();
+  const locale = useLocale();
+  const status = useEpisodeStatus(episode.id);
+  const playing = status === 'playing';
+
+  return (
+    <View style={{ paddingVertical: 12, gap: 10 }}>
+      <View style={{ gap: 4 }}>
+        <Typo variant="headline-s">{episode.title}</Typo>
+        <Typo variant="byline" color="on-canvas-muted">
+          {formatDateNumeric(episode.date, locale)}
+        </Typo>
+      </View>
+      <Pressable
+        // An episode already loaded is play/pause, not a restart.
+        onPress={status === 'off' ? onPlay : togglePlay}
+        accessibilityRole="button"
+        accessibilityLabel={intl.formatMessage(playing ? COPY.pauseEpisode : COPY.playEpisode, {
+          title: episode.title,
+        })}
+        className="flex-row items-center self-start rounded-full bg-on-surface active:opacity-80"
+        style={{ minHeight: sizes.tapTarget, gap: 6, paddingLeft: 14, paddingRight: 16 }}
+      >
+        <Ionicons name={playing ? 'pause' : 'play'} size={18} color={colors.surface} />
+        <Typo variant="body-m" weight="bold" color="surface">
+          {intl.formatMessage(playing ? COPY.pause : COPY.play)}
+        </Typo>
+      </Pressable>
+    </View>
+  );
+}

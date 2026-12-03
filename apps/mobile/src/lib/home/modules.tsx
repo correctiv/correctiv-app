@@ -21,7 +21,8 @@ import { atlasStats } from '@correctiv/app-core/data/abriss-atlas';
 import { claims } from '@correctiv/app-core/data/claims';
 import { projectGroups, type Project } from '@correctiv/app-core/data/projects';
 import { bonusMedia, type BonusMedia } from '@correctiv/app-core/data/backstage';
-import type { PodcastSeries } from '@correctiv/app-core/data/podcasts';
+import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
+import { newestEpisodes } from '@correctiv/app-core/stores/podcasts';
 import type { YoutubeKey } from '@correctiv/app-core/stores/media';
 import type { Video } from '@correctiv/app-core/types/models';
 import {
@@ -56,7 +57,9 @@ import { ProjectRow } from '@/components/discover/ProjectRow';
 import { SearchEntry } from '@/components/discover/SearchEntry';
 import { TopicRail } from '@/components/discover/TopicRail';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
+import { ListenCard } from '@/components/media/ListenCard';
 import { LiveBanner } from '@/components/media/LiveBanner';
+import { PodcastShow } from '@/components/media/PodcastShow';
 import { MediaCard } from '@/components/media/MediaCard';
 import { SeriesTile } from '@/components/media/SeriesTile';
 import { playEpisode, togglePlay } from '@/lib/audio/player';
@@ -87,6 +90,7 @@ import {
   HERO_CATEGORY,
   HERO_PIN,
   LINK_SCREEN,
+  LISTEN_TITLE,
   NEWS_TAG,
   RESEARCH_CATEGORY,
   RESEARCH_COUNT,
@@ -174,6 +178,11 @@ const COPY = defineMessages({
   offlineEpisodes: {
     id: 'mediathek.offlineEpisodes',
     defaultMessage: 'No connection. You are seeing sample episodes.',
+  },
+  listenTitle: {
+    id: 'home.listenTitle',
+    defaultMessage: 'New to listen to',
+    description: 'The heading over the rail of the newest podcast episodes, as cards.',
   },
   fromBackstage: { id: 'mediathek.fromBackstage', defaultMessage: 'From Backstage' },
   news: {
@@ -924,6 +933,73 @@ const PodcastRailModule: HomeModule = ({ section }) => {
   );
 };
 
+/** How many cards the listening rail holds. */
+const LISTEN_COUNT = 6;
+
+function playListed(series: PodcastSeries, episode: PodcastEpisode): void {
+  void playEpisode({
+    title: episode.title,
+    subtitle: `${series.title} · ${series.publisher}`,
+    url: episode.audio,
+    episodeId: episode.id,
+    artworkUrl: series.imageUrl ?? undefined,
+  });
+}
+
+/**
+ * The newest podcast episodes as compact cards. The app has no audio version of an
+ * article, so this is the one thing it can offer to listen to; the heading is the
+ * newsroom's to set, and says so plainly when it is not.
+ */
+const ListenRailModule: HomeModule = ({ section }) => {
+  const intl = useIntl();
+  const locale = useLocale();
+  const { series } = usePodcastLibrary();
+  const listed = useMemo(() => newestEpisodes({ series }, LISTEN_COUNT), [series]);
+  if (listed.length === 0) return null;
+  const words = textOf(section.settings, LISTEN_TITLE);
+  return (
+    <Place section={section} className="mt-l" frameable>
+      <SectionHeader
+        title={words === null ? intl.formatMessage(COPY.listenTitle) : resolveText(words, locale)}
+        className="mb-s"
+      />
+      <Rail>
+        {listed.map(({ series: show, episode }) => (
+          <ListenCard
+            key={episode.id}
+            episodeId={episode.id}
+            title={episode.title}
+            imageUrl={show.imageUrl}
+            onPlay={() => playListed(show, episode)}
+          />
+        ))}
+      </Rail>
+    </Place>
+  );
+};
+
+/** Every podcast as a block of its own, under one heading. */
+const PodcastShowsModule: HomeModule = ({ section }) => {
+  const intl = useIntl();
+  const podcasts = usePodcastLibrary();
+  return (
+    <Place section={section} className="mt-l" frameable>
+      <SectionHeader title={intl.formatMessage(COPY.podcasts)} className="mb-s" />
+      {podcasts.status === 'offline' && (
+        <Typo variant="body-s" color="on-canvas-muted" className="mb-2xs">
+          {intl.formatMessage(COPY.offlineEpisodes)}
+        </Typo>
+      )}
+      <View style={{ gap: 24 }}>
+        {podcasts.series.map((show) => (
+          <PodcastShow key={show.id} series={show} onPlay={playListed} onOpen={openSeries} />
+        ))}
+      </View>
+    </Place>
+  );
+};
+
 function VideoRail({
   section,
   title,
@@ -1453,6 +1529,8 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'project-directory': ProjectDirectoryModule,
   'live-radio-banner': LiveRadioBannerModule,
   'podcast-rail': PodcastRailModule,
+  'listen-rail': ListenRailModule,
+  'podcast-shows': PodcastShowsModule,
   'gespraech-rail': GespraechRailModule,
   'funfacts-rail': FunfactsRailModule,
   'clip-rail': ClipRailModule,
