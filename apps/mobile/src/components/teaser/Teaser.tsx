@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable } from 'react-native';
 
 import { Bleed, Overline, Thumbnail, Typo, type ThumbnailProps } from '@/components/ui';
 
@@ -40,30 +40,26 @@ export interface TeaserProps {
 
 type Drawing = (props: TeaserProps) => ReactElement;
 
+/**
+ * The meta line every layout ends on: who, when, and what follows. `byline` is the
+ * design's meta style, 14 px on a line of its own height, one muted colour.
+ */
+function Meta({ parts, className }: { parts: (string | null | undefined)[]; className?: string }) {
+  const meta = parts.filter(Boolean).join(' · ');
+  return meta ? (
+    <Typo variant="byline" color="on-canvas-muted" className={className}>
+      {meta}
+    </Typo>
+  ) : null;
+}
+
 /** A title and a meta line, no image: the "Neueste Recherchen" row. */
 const list: Drawing = ({ title, author, date }) => (
   <>
     <Typo variant="headline-s" numberOfLines={3}>
       {title}
     </Typo>
-    {/* Two colours, so this cannot be one string like the other meta lines
-        (`[a, b].join(' · ')`). The separator therefore has to carry its own
-        spacing: a flex `gap` sits only BEFORE it, which left 6px on one side of the
-        middot and the 4px of a space character on the other — visibly off-centre.
-        Row gap only, and a space either side inside the text. */}
-    <View className="mt-3xs flex-row flex-wrap items-center gap-y-2xs">
-      {author ? (
-        <Typo variant="body-s" color="on-canvas-muted">
-          {author}
-        </Typo>
-      ) : null}
-      {date ? (
-        <Typo variant="body-s" color="grey-500">
-          {author ? ' · ' : ''}
-          {date}
-        </Typo>
-      ) : null}
-    </View>
+    <Meta parts={[author, date]} className="mt-2xs" />
   </>
 );
 
@@ -73,34 +69,28 @@ const list: Drawing = ({ title, author, date }) => (
  * rather than a filled badge (the coral surface competed with the headline), and the
  * byline says who did the work.
  */
-const lead: Drawing = ({ title, author, date, extra, kicker, excerpt, imageUrl, imageIcon }) => {
-  const byline = [author, date, extra].filter(Boolean).join(' · ');
-  return (
-    <>
-      <Bleed>
-        <Thumbnail uri={imageUrl} aspectRatio={16 / 9} icon={imageIcon} />
-      </Bleed>
-      {kicker ? <Overline label={kicker} color="accent" className="mt-s" /> : null}
-      <Typo variant="headline-l" className="mt-2xs">
-        {title}
+const lead: Drawing = ({ title, author, date, extra, kicker, excerpt, imageUrl, imageIcon }) => (
+  <>
+    <Bleed>
+      <Thumbnail uri={imageUrl} aspectRatio={16 / 9} icon={imageIcon} />
+    </Bleed>
+    {kicker ? <Overline label={kicker} color="accent" className="mt-s" /> : null}
+    <Typo variant="headline-l" className="mt-2xs">
+      {title}
+    </Typo>
+    {excerpt ? (
+      <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs" numberOfLines={3}>
+        {excerpt}
       </Typo>
-      {excerpt ? (
-        <Typo variant="body-m" color="on-canvas-muted" className="mt-2xs" numberOfLines={3}>
-          {excerpt}
-        </Typo>
-      ) : null}
-      {byline ? (
-        <Typo variant="body-s" color="grey-500" className="mt-2xs">
-          {byline}
-        </Typo>
-      ) : null}
-    </>
-  );
-};
+    ) : null}
+    <Meta parts={[author, date, extra]} className="mt-xs" />
+  </>
+);
 
 /**
- * One item of a horizontal rail: a rounded picture, a short title and one grey line
- * under it. The rail decides the width, the content the picture's shape.
+ * One item of a horizontal rail: a picture with square corners, as every teaser
+ * picture in the design has, a short title and the meta line under it. The rail
+ * decides the width, the content the picture's shape.
  */
 const rail: Drawing = ({
   title,
@@ -111,28 +101,20 @@ const rail: Drawing = ({
   imageIcon,
   imageAspectRatio,
   imageOverlay,
-}) => {
-  const meta = [author, date, extra].filter(Boolean).join(' · ');
-  return (
-    <>
-      <Thumbnail
-        uri={imageUrl}
-        aspectRatio={imageAspectRatio ?? 16 / 9}
-        icon={imageIcon}
-        className="rounded-md"
-        overlay={imageOverlay}
-      />
-      <Typo variant="body-s" weight="semibold" numberOfLines={2} className="mt-2xs">
-        {title}
-      </Typo>
-      {meta ? (
-        <Typo variant="body-s" color="grey-500">
-          {meta}
-        </Typo>
-      ) : null}
-    </>
-  );
-};
+}) => (
+  <>
+    <Thumbnail
+      uri={imageUrl}
+      aspectRatio={imageAspectRatio ?? 16 / 9}
+      icon={imageIcon}
+      overlay={imageOverlay}
+    />
+    <Typo variant="body-s" weight="semibold" numberOfLines={2} className="mt-2xs">
+      {title}
+    </Typo>
+    <Meta parts={[author, date, extra]} className="mt-3xs" />
+  </>
+);
 
 const DRAWINGS: Record<TeaserLayout, Drawing> = { lead, list, rail };
 
