@@ -1,11 +1,20 @@
-import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ScrollView, View } from 'react-native';
+import {
+  createContext,
+  useContext,
+  useMemo,
+  useRef,
+  useState,
+  type ReactNode,
+  type RefObject,
+} from 'react';
+import { Platform, ScrollView, View, type ScrollViewProps } from 'react-native';
 
 import { useFloatingBarInset } from '@/lib/navigation/floatingBar';
 import { useHeaderButtons, type HeaderButton } from '@/lib/navigation/headerButtons';
 import {
   createScrollTicks,
   ScrollTicksContext,
+  SNAP_SCROLLER,
   ViewportHeightContext,
 } from '@/lib/navigation/scrollTicks';
 import { spacingPx } from '@/lib/theme';
@@ -74,7 +83,9 @@ export function Screen({
   const barInset = useFloatingBarInset();
   const buttons = useHeaderButtons();
   const viewport = useRef<View>(null);
-  const ticks = useMemo(() => createScrollTicks(viewport), []);
+  const content = useRef<View>(null);
+  const [snapPoints, setSnapPoints] = useState<readonly number[]>([]);
+  const ticks = useMemo(() => createScrollTicks(viewport, content, setSnapPoints), []);
   const [viewportHeight, setViewportHeight] = useState(0);
   const nav = buttons.start !== null || buttons.end !== null ? <NavButtons {...buttons} /> : null;
   if (scroll) {
@@ -100,6 +111,8 @@ export function Screen({
               ...(barInset > 0 ? { paddingBottom: spacingPx['2xl'] + barInset } : {}),
             }}
             showsVerticalScrollIndicator={false}
+            style={SNAP_SCROLLER}
+            {...nativeSnapping(content, snapPoints)}
             onScroll={ticks.emit}
             onMomentumScrollEnd={ticks.emit}
             onScrollEndDrag={ticks.emit}
@@ -136,6 +149,30 @@ export function Screen({
       </ContentColumn>
     </SafeAreaView>
   );
+}
+
+/**
+ * The scroller's snapping on a device: rest at the offsets the blocks named, and scroll
+ * freely above the first and below the last, so only the stretch between them snaps.
+ * `fast` only while there are offsets, since it changes how every fling on the screen ends.
+ * On web the scroller snaps by CSS (`SNAP_SCROLLER`) and gets none of this.
+ */
+function nativeSnapping(
+  content: RefObject<View | null>,
+  points: readonly number[],
+): Partial<ScrollViewProps> {
+  if (Platform.OS === 'web') return {};
+  return {
+    innerViewRef: content as RefObject<View>,
+    ...(points.length > 0
+      ? {
+          snapToOffsets: [...points],
+          snapToStart: false,
+          snapToEnd: false,
+          decelerationRate: 'fast',
+        }
+      : {}),
+  };
 }
 
 /**
