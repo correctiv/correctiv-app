@@ -88,7 +88,7 @@ export type CalloutStyle = {
  * in two files they would be two truths free to drift apart, which is how all three
  * callouts ended up labelled CROWDNEWSROOM with the same loud coral button.
  */
-export function calloutStyle(callout: Callout): CalloutStyle {
+export function calloutStyle(callout: Pick<Callout, 'kind'>): CalloutStyle {
   if (callout.kind === 'survey') {
     return {
       kicker: COPY.surveyKicker,

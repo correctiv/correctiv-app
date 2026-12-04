@@ -27,6 +27,8 @@ import { ArticleHero } from '@/components/feed/ArticleHero';
 import { ArticleRow } from '@/components/feed/ArticleRow';
 import { FaktencheckRail } from '@/components/feed/FaktencheckRail';
 import { LoginGate } from '@/components/gate/LoginGate';
+import { sampleEvents } from '@correctiv/app-core/data/events-sample';
+import { participateStage } from '@correctiv/app-core/data/participate-stage';
 import { BackstageTeaser } from '@/components/home/BackstageTeaser';
 import { CalloutTeaser } from '@/components/home/CalloutTeaser';
 import { EarlyAccessCard } from '@/components/home/EarlyAccessCard';
@@ -37,6 +39,8 @@ import { NewsStage } from '@/components/home/NewsStage';
 import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
 import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
 import { DossierStack } from '@/components/home/DossierStack';
+import { EventCalendar } from '@/components/home/EventCalendar';
+import { ParticipateStage } from '@/components/home/ParticipateStage';
 import { spotlightGraphic } from '@correctiv/app-core/data/spotlight';
 import { KeyboardAvoiding } from '@/components/keyboard/KeyboardAvoiding';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
@@ -139,6 +143,8 @@ const SUDOKU_PLAYED = (() => {
 
 /** Every handler in the gallery. Nothing here navigates or plays. */
 const noop = () => {};
+/** Dated from a fixed day, so the specimen reads the same whenever the gallery opens. */
+const GALLERY_EVENTS = sampleEvents(new Date('2026-11-21T12:00:00'));
 /** `onNavigate` must answer whether the embedded document may follow a link. */
 const block = () => false;
 
@@ -860,6 +866,27 @@ const LISTED = [
                 onPress={noop}
               />
             ),
+          },
+        ],
+      },
+      {
+        name: 'ParticipateStage',
+        block: 'participate-stage',
+        feature: 'callouts',
+        specimens: [
+          {
+            label: 'all kinds',
+            node: <ParticipateStage cards={participateStage} onPress={noop} />,
+          },
+        ],
+      },
+      {
+        name: 'EventCalendar',
+        block: 'event-calendar',
+        specimens: [
+          {
+            label: 'two months',
+            node: <EventCalendar events={GALLERY_EVENTS} onRegister={noop} />,
           },
         ],
       },

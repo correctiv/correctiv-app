@@ -734,6 +734,30 @@
   "participate.communityNote": {
     "defaultMessage": "In the community area you discuss investigations with other members, and soon in the app as well."
   },
+  "participate.events.register": {
+    "defaultMessage": "Sign up",
+    "description": "The button under an event that opens its registration page in the browser."
+  },
+  "participate.events.registerFor": {
+    "defaultMessage": "Sign up for {title}",
+    "description": "The accessible name of the sign-up button, read aloud and never seen. {title} is the event's title."
+  },
+  "participate.events.time": {
+    "defaultMessage": "{date} at {start, time, short}",
+    "description": "When an event starts, under its picture. {date} is the day and month in words, {start} the time it begins."
+  },
+  "participate.events.timeRange": {
+    "defaultMessage": "{date} at {start, time, short} – {end, time, short}",
+    "description": "When an event runs, under its picture. {date} is the day and month in words, {start} and {end} the times it begins and ends."
+  },
+  "participate.events.upcoming": {
+    "defaultMessage": "Upcoming",
+    "description": "The heading inside the events calendar, over the events still to come."
+  },
+  "participate.eventsHeading": {
+    "defaultMessage": "Events",
+    "description": "The section heading over the events calendar on the participation tab."
+  },
   "participate.forumAction": {
     "defaultMessage": "See the claims"
   },
@@ -743,6 +767,34 @@
   "participate.forumLead": {
     "defaultMessage": "The community checks claims from around the web, guided by the newsroom. Right now {count, plural, one {one claim is} other {# claims are}} being worked on.",
     "description": "The paragraph about the Faktenforum on the participation tab. {count} is how many claims the Faktenforum holds altogether, the finished ones included, not only the ones still open."
+  },
+  "participate.stage.cardLabel": {
+    "defaultMessage": "{label}: {title}",
+    "description": "The accessible name of a card in the participation stage, read aloud and never seen. {label} is the small label on its picture, {title} the line under it."
+  },
+  "participate.stage.donate": {
+    "defaultMessage": "Donate",
+    "description": "The label on the donation card in the participation stage."
+  },
+  "participate.stage.donateTitle": {
+    "defaultMessage": "Your donation makes investigations possible",
+    "description": "The title of the donation card in the participation stage. The card opens the donation page in the browser."
+  },
+  "participate.stage.forumTitle": {
+    "defaultMessage": "Check facts together with us",
+    "description": "The title of the Faktenforum's card in the participation stage."
+  },
+  "participate.stage.petition": {
+    "defaultMessage": "{status, select, running {Petition · running} other {Petition · closed}}",
+    "description": "The label on a petition card in the participation stage. {status} is `running` while the petition still collects signatures and anything else once it has closed."
+  },
+  "participate.stage.poll": {
+    "defaultMessage": "Poll · result",
+    "description": "The label on a poll card in the participation stage, which shows the answer most readers gave."
+  },
+  "participate.stage.pollLabel": {
+    "defaultMessage": "{label}: {title} {share} answered {answer}.",
+    "description": "The accessible name of a poll card, read aloud and never seen. {label} is its small label, {title} the question, {share} the share of readers as a percentage and {answer} the answer they gave."
   },
   "participate.tipAction": {
     "defaultMessage": "Open WhatsApp"
