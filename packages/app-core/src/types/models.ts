@@ -150,3 +150,26 @@ export interface Account {
   email: string;
   name: string;
 }
+
+/** What a dossier's articles are, as far as the data says so. */
+export type DossierKind = 'research' | 'factcheck';
+
+/**
+ * One dossier as its teaser draws it: the newest article's picture on top, the pictures of
+ * the next newest behind it, and what the line under the title says.
+ */
+export interface DossierStack {
+  /** The id of the definition in `data/dossiers.ts`. */
+  id: string;
+  title: string;
+  kicker: string;
+  /** The newest article's picture, or `null` when it has none. */
+  cover: string | null;
+  /** The pictures of the next newest articles, newest first, at most five. */
+  sheets: string[];
+  /** ISO-8601, the newest article's date. */
+  updatedAt: string;
+  /** Every article under the dossier's term, not only the ones read for the teaser. */
+  count: number;
+  kinds: DossierKind[];
+}
