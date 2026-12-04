@@ -8,6 +8,7 @@ import { VideoFrame } from '@/components/media/VideoFrame';
 import { Typo } from '@/components/ui';
 import { formatDateNumeric } from '@correctiv/app-core/lib/format';
 import type { Video } from '@correctiv/app-core/types/models';
+import { useFloatingBarInset } from '@/lib/navigation/floatingBar';
 import { useLocale } from '@/lib/store/core';
 import { colors, sizes, spacingPx } from '@/lib/theme';
 
@@ -106,6 +107,8 @@ export function ClipPage({
 }) {
   const intl = useIntl();
   const locale = useLocale();
+  // The page runs under the floating tab bar on web, so what sits at its foot moves above it.
+  const barInset = useFloatingBarInset();
 
   return (
     <View className="w-full overflow-hidden bg-always-dark" style={{ height }}>
@@ -143,7 +146,7 @@ export function ClipPage({
       <View
         pointerEvents="box-none"
         className="absolute inset-x-0 flex-row items-end gap-s px-m"
-        style={{ bottom: first ? spacingPx.xl : spacingPx.m }}
+        style={{ bottom: barInset + (first ? spacingPx.xl : spacingPx.m) }}
       >
         <View className="flex-1 gap-2xs" style={{ maxWidth: sizes.clipText }}>
           <Typo variant="headline-s" color="always-light" numberOfLines={4}>
@@ -172,7 +175,8 @@ export function ClipPage({
       {first ? (
         <View
           pointerEvents="none"
-          className="absolute inset-x-0 bottom-xs flex-row justify-center"
+          className="absolute inset-x-0 flex-row justify-center"
+          style={{ bottom: barInset + spacingPx.xs }}
           importantForAccessibility="no-hide-descendants"
         >
           <View className="flex-row items-center gap-3xs rounded-full bg-always-dark py-3xs pl-xs pr-2xs">
