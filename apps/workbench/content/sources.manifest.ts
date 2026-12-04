@@ -500,6 +500,27 @@ export const SOURCES: SourceEntry[] = [
     questions: [1],
   },
   {
+    id: 'dossiers',
+    label: 'The dossier definitions',
+    kind: 'directory',
+    status: 'sample',
+    module: 'packages/app-core/src/data/dossiers.ts',
+    standsIn: 'the dossier content type, which WordPress does not have yet',
+    note: 'Five dossiers, each a WordPress tag or category with an editorial title and topic. The topics of two of them are a guess. When the dossier plugin exists, the loader reads its endpoint and this list goes.',
+    questions: [1],
+  },
+  {
+    id: 'dossiers-floor',
+    label: 'The dossier teasers’ offline floor',
+    kind: 'articles',
+    status: 'sample',
+    module: 'packages/app-core/src/data/dossiers-floor.ts',
+    standsIn:
+      'the newest posts under each dossier’s term (wp/v2/posts?tags=… or ?categories=…), newest first',
+    note: 'What the Dossiers tab draws when there is no network and nothing cached: the real pictures, newest date and post count of each dossier, read on 2026-12-04. The first answer from WordPress replaces them, so this row goes stale on purpose.',
+    questions: [1],
+  },
+  {
     id: 'news-floor',
     label: 'The news stage’s offline floor',
     kind: 'articles',

@@ -23,6 +23,7 @@
  * The specimens deliberately include the awkward cases. A gallery of
  * well-behaved data hides exactly the layout faults it exists to show.
  */
+import { DOSSIERS_FLOOR } from '@correctiv/app-core/data/dossiers-floor';
 import { NEWS_FLOOR } from '@correctiv/app-core/data/news-floor';
 import { articleSamples } from '@correctiv/app-core/data/samples/articles';
 import { calloutFieldSamples } from '@correctiv/app-core/data/samples/callout-fields';
@@ -108,3 +109,6 @@ export const EMBED_URI = 'https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ?pla
  */
 export const LONG_ERROR =
   "TypeError: Cannot read properties of undefined (reading 'entitlement') at useIsAdmitted (session.ts:118:24) at AppShell (_layout.tsx:241:19) at renderWithHooks (react-dom.production.min.js:4312:16)";
+
+/** The first bundled dossier: real pictures, so the stack has something to show. */
+export const DOSSIER_STACK = DOSSIERS_FLOOR[0];

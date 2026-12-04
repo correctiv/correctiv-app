@@ -6,6 +6,10 @@ export const home: Record<string, string> = {
   'home.factChecks': 'Faktenchecks',
   'home.participate': 'Mitmachen',
   'home.clips': 'Clips',
+  'home.dossier.meta':
+    'Letztes Update {date} · {count, plural, one {# Beitrag} other {# Beiträge}}',
+  'home.dossier.label':
+    '{title}, {kicker}. Letztes Update {date}, {count, plural, one {# Beitrag} other {# Beiträge}}',
   'home.newOnYoutube': 'Neu auf YouTube',
   'home.listenTitle': 'Neu zum Hören',
   'home.graphic.heading': 'Grafik des Tages',

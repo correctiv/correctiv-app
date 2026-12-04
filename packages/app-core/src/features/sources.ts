@@ -46,6 +46,11 @@ export const DATA_SOURCES = {
   'spotlight-seed': { provenance: 'sample', module: 'packages/app-core/src/data/spotlight.ts' },
   projects: { provenance: 'sample', module: 'packages/app-core/src/data/projects.ts' },
   'home-pins': { provenance: 'sample', module: 'packages/app-core/src/data/home-pins.ts' },
+  dossiers: { provenance: 'sample', module: 'packages/app-core/src/data/dossiers.ts' },
+  'dossiers-floor': {
+    provenance: 'sample',
+    module: 'packages/app-core/src/data/dossiers-floor.ts',
+  },
   'news-floor': { provenance: 'sample', module: 'packages/app-core/src/data/news-floor.ts' },
 } as const satisfies Record<string, DataSource>;
 

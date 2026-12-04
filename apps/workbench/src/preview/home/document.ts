@@ -358,6 +358,14 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The short videos of the CORRECTIV channel, one full screen after another.',
     }),
   },
+  'dossier-stack': {
+    label: wbMessage({ id: 'home.module.dossierStack', defaultMessage: 'Dossier stacks' }),
+    what: wbMessage({
+      id: 'home.module.dossierStack.what',
+      defaultMessage:
+        'One teaser per dossier, with the pictures of its next articles stacked behind it.',
+    }),
+  },
   'bonus-audio-list': {
     label: wbMessage({ id: 'home.module.bonusAudioList', defaultMessage: 'Backstage audio' }),
     what: wbMessage({

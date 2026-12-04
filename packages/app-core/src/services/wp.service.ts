@@ -42,7 +42,7 @@ import type { ExtractedArticle } from '../articles/types';
 import { FEED_PRIORITY, type FeedPriority } from '../data/feeds.config';
 import { plainText, sanitizeArticleHtml, stripTags } from '../lib/html';
 import type { FeedItem, FeedKey } from '../types/models';
-import { fetchJson } from './http';
+import { fetchJson, fetchTextResponse } from './http';
 import { SPOTLIGHT_ENDPOINT } from './spotlight.service';
 
 const API = 'https://correctiv.org/wp-json/wp/v2';
@@ -538,4 +538,46 @@ export async function fetchWpArticle(
   );
   if (masthead) article.heroImageUrl = masthead[1];
   return article.bodyHtml ? article : null;
+}
+
+export interface WpTermPosts {
+  items: FeedItem[];
+  /** `X-WP-Total`: every post under the term, whatever `perPage` was. `null` without the header. */
+  total: number | null;
+}
+
+/**
+ * The newest posts under one category or tag, and how many there are in all.
+ *
+ * Each card carries the feed `wpFeedKey` buckets it into, so a caller can tell a fact check
+ * from the rest. `X-WP-Total` is readable across origins because the API lists it in
+ * `Access-Control-Expose-Headers`, measured 2026-12-04.
+ */
+export async function fetchWpTermPosts(
+  term: { taxonomy: 'tags' | 'categories'; id: number },
+  perPage: number,
+): Promise<WpTermPosts> {
+  const query = feedQuery({
+    perPage,
+    ...(term.taxonomy === 'tags' ? { tagId: term.id } : { categoryId: term.id }),
+  });
+  const response = await fetchTextResponse(`${API}/posts?${query}`, {
+    timeoutMs: LIST_TIMEOUT_MS,
+    browserAgent: false,
+    headers: { Accept: 'application/json' },
+  });
+  let posts: unknown;
+  try {
+    posts = JSON.parse(response.body);
+  } catch {
+    throw new Error('Not JSON from wp/v2/posts');
+  }
+  if (!Array.isArray(posts)) return { items: [], total: null };
+  const total = Number.parseInt(response.header('x-wp-total') ?? '', 10);
+  return {
+    items: (posts as WpPost[])
+      .filter((post) => post?.link)
+      .map((post) => toFeedItem(post, wpFeedKey(post, FEED_PRIORITY))),
+    total: Number.isFinite(total) ? total : null,
+  };
 }

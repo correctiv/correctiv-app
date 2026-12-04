@@ -18,6 +18,7 @@ import { claim } from './claim';
 import { core } from './core';
 import { diary } from './diary';
 import { discover } from './discover';
+import { dossier } from './dossier';
 import { empty } from './empty';
 import { faktenforum } from './faktenforum';
 import { form } from './form';
@@ -48,6 +49,7 @@ export const de: Record<string, string> = {
   ...core,
   ...diary,
   ...discover,
+  ...dossier,
   ...empty,
   ...faktenforum,
   ...form,

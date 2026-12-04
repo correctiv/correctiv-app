@@ -89,6 +89,8 @@ export const MODULE_CONDITIONS: Readonly<Record<string, IntrinsicCondition | nul
   'funfacts-rail': null,
   'clip-rail': null,
   'clip-feed': null,
+  // Draws its floor when WordPress cannot be reached, so it is never absent.
+  'dossier-stack': null,
   'youtube-rail': null,
   'spotlight-graphic': null,
   'bonus-audio-list': null,

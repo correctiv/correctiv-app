@@ -36,6 +36,7 @@ import { MediathekReihe } from '@/components/home/MediathekReihe';
 import { NewsStage } from '@/components/home/NewsStage';
 import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
 import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
+import { DossierStack } from '@/components/home/DossierStack';
 import { spotlightGraphic } from '@correctiv/app-core/data/spotlight';
 import { KeyboardAvoiding } from '@/components/keyboard/KeyboardAvoiding';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
@@ -118,6 +119,7 @@ import {
   VIDEO,
   NEWS,
   VIDEO_SHORT,
+  DOSSIER_STACK,
 } from './fixtures';
 
 /** One fixed puzzle for every Sudoku specimen, so the pictures do not change between runs. */
@@ -840,6 +842,22 @@ const LISTED = [
               <SpotlightGraphic
                 graphic={{ ...spotlightGraphic, width: 1954, height: 2560 }}
                 onShare={noop}
+              />
+            ),
+          },
+        ],
+      },
+      {
+        name: 'DossierStack',
+        block: 'dossier-stack',
+        specimens: [
+          { label: '5 sheets', node: <DossierStack stack={DOSSIER_STACK} onPress={noop} /> },
+          {
+            label: '1 sheet',
+            node: (
+              <DossierStack
+                stack={{ ...DOSSIER_STACK, sheets: DOSSIER_STACK.sheets.slice(0, 1) }}
+                onPress={noop}
               />
             ),
           },
