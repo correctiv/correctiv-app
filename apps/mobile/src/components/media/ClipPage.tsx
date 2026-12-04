@@ -10,7 +10,7 @@ import { formatDateNumeric } from '@correctiv/app-core/lib/format';
 import type { Video } from '@correctiv/app-core/types/models';
 import { useFloatingBarInset } from '@/lib/navigation/floatingBar';
 import { useLocale } from '@/lib/store/core';
-import { colors, sizes, spacingPx } from '@/lib/theme';
+import { colors, linearGradient, sizes, spacingPx } from '@/lib/theme';
 
 /**
  * What a clip page says, in ENGLISH; the German ships in
@@ -66,9 +66,7 @@ export function clipEmbedUri(id: string, muted: boolean): string {
 }
 
 /** The shade under the text: clear at the top, black at the bottom. */
-const SHADE = {
-  experimental_backgroundImage: 'linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,1))',
-} as const;
+const SHADE = linearGradient('linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,1))');
 
 /**
  * One clip, as tall as the screen shows: the picture fills it, a shade under the text, the

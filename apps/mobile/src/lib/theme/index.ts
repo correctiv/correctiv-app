@@ -10,6 +10,7 @@ export * from '@correctiv/design-tokens/tokens.generated';
 export * from './useColors';
 export * from './appearance';
 export * from './fonts';
+export * from './gradient';
 export * from './sizes';
 export * from './typography';
 export { THEME_CSS } from '@correctiv/design-tokens/reader.generated';
