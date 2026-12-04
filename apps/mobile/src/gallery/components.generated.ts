@@ -24,6 +24,7 @@ export type ComponentId =
   | 'gate/LoginGate'
   | 'home/BackstageTeaser'
   | 'home/CalloutTeaser'
+  | 'home/DossierStack'
   | 'home/EarlyAccessCard'
   | 'home/ImpactFooter'
   | 'home/Masthead'

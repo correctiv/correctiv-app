@@ -66,6 +66,7 @@ export const MODULE_CATEGORIES: Readonly<Record<string, BlockCategory>> = {
   'spotlight-graphic': 'recherche',
   'topic-rail': 'recherche',
   'project-directory': 'recherche',
+  'dossier-stack': 'recherche',
 
   'faktencheck-rail': 'faktencheck',
   'faktenforum-card': 'faktencheck',

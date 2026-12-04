@@ -67,6 +67,12 @@ export const sizes = {
   clipText: 275,
   /** Height of the shade under a clip, from clear to black — the design's 380. */
   clipShade: 380,
+  /** The dossier teaser's height; its width is the screen's less the sheets' reach — the design's 460. */
+  dossierHeight: 460,
+  /** How far the stack reaches right of the teaser, where the last sheet ends — the design's 24. */
+  dossierReach: 24,
+  /** The space under a dossier's text band — the design's 19. */
+  dossierBandBottom: 19,
   /** Compact listening card in the audio rail — the design's 224 wide. */
   railListen: 224,
   /** Square podcast cover in the series rail — draft: `w-[116px]`. */

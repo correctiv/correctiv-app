@@ -67,6 +67,9 @@ export const home: Record<string, string> = {
   'home.module.youtubeRail': 'Neu auf YouTube',
   'home.module.youtubeRail.what':
     'Die neuesten langen Videos von CORRECTIV, die Interviews, als Kacheln.',
+  'home.module.dossierStack': 'Dossier-Stapel',
+  'home.module.dossierStack.what':
+    'Ein Teaser je Dossier, dahinter die Bilder der nächsten Beiträge als Stapel.',
   'home.module.clipFeed': 'Clip-Feed',
   'home.module.clipFeed.what':
     'Die Kurzvideos des CORRECTIV-Kanals, eine volle Bildschirmseite nach der anderen.',

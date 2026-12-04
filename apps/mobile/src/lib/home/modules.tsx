@@ -39,6 +39,7 @@ import { dailySeed, generatePuzzle, type Difficulty } from '@correctiv/app-core/
 import { dailyResult, formatDuration } from '@correctiv/app-core/sudoku/score';
 
 import { ArticleHero } from '@/components/feed/ArticleHero';
+import { DossierStack } from '@/components/home/DossierStack';
 import { ArticleRow } from '@/components/feed/ArticleRow';
 import { FaktencheckRail } from '@/components/feed/FaktencheckRail';
 import { BackstageTeaser } from '@/components/home/BackstageTeaser';
@@ -67,6 +68,7 @@ import { useEpisodeStatus } from '@/lib/audio/useAudio';
 import { CalloutCard } from '@/components/participate/CalloutCard';
 import { SudokuCard, type SudokuCardState } from '@/components/sudoku/SudokuCard';
 import {
+  Bleed,
   Button,
   Hairline,
   Overline,
@@ -101,6 +103,7 @@ import {
 } from '@/lib/home/settings';
 import { ClipFeed } from '@/lib/home/ClipFeed';
 import { useScreenLayout } from '@/lib/home/layout';
+import { useDossierStacks } from '@/lib/home/useDossiers';
 import { useNewsStage } from '@/lib/home/useNewsStage';
 import { useLivePin, useRuleItems } from '@/lib/home/useRule';
 import { iconOf } from '@/lib/iconOf';
@@ -1104,6 +1107,33 @@ const YoutubeRailModule: HomeModule = ({ section, screen }) => {
 };
 
 /**
+ * One teaser per dossier, almost edge to edge. A tap opens the dossier's own screen, which
+ * lists the pieces under its term. Nothing is drawn until the first answer, and the core
+ * always has one (its floor), so the tab is not left empty offline.
+ */
+const DossierStackModule: HomeModule = ({ section }) => {
+  const stacks = useDossierStacks();
+  if (!stacks || stacks.length === 0) return null;
+  return (
+    <Place section={section} className="mt-0">
+      <Bleed>
+        <View style={{ paddingHorizontal: 2, paddingTop: 4, gap: 24 }}>
+          {stacks.map((stack) => (
+            <DossierStack
+              key={stack.id}
+              stack={stack}
+              onPress={(opened) =>
+                router.push({ pathname: '/dossier/[id]', params: { id: opened.id } })
+              }
+            />
+          ))}
+        </View>
+      </Bleed>
+    </Place>
+  );
+};
+
+/**
  * The clips as a full-screen feed, one page after another under the rest of the screen.
  * The player, the sound and the page height are `ClipFeed`'s; this is the channel and what
  * a page's two buttons lead to: the video screen, and the system share sheet.
@@ -1595,6 +1625,7 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'funfacts-rail': FunfactsRailModule,
   'clip-rail': ClipRailModule,
   'clip-feed': ClipFeedModule,
+  'dossier-stack': DossierStackModule,
   'youtube-rail': YoutubeRailModule,
   'news-stage': NewsStageModule,
   'spotlight-graphic': SpotlightGraphicModule,

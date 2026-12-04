@@ -283,6 +283,19 @@
   "discover.searchPlaceholder": {
     "defaultMessage": "Investigations, fact checks, projects …"
   },
+  "dossier.noPosts": {
+    "defaultMessage": "The pieces of this dossier could not be loaded."
+  },
+  "dossier.notFound": {
+    "defaultMessage": "This dossier does not exist"
+  },
+  "dossier.screenTitle": {
+    "defaultMessage": "Dossier"
+  },
+  "dossier.unknownId": {
+    "defaultMessage": "Unknown identifier \"{id}\".",
+    "description": "Shown when the dossier screen is opened with an identifier no dossier has. {id} is that identifier, unchanged, in quotation marks."
+  },
   "empty.screenTitle": {
     "defaultMessage": "Coming soon",
     "description": "What the app says when its layout holds no screen yet. A heading on an otherwise empty page, so it has to stand alone."
@@ -479,6 +492,14 @@
   "home.clips": {
     "defaultMessage": "Clips",
     "description": "The heading over the rail of CORRECTIV's short portrait videos."
+  },
+  "home.dossier.label": {
+    "defaultMessage": "{title}, {kicker}. Last update {date}, {count, plural, one {# piece} other {# pieces}}",
+    "description": "A dossier teaser's spoken name. {title} is the dossier's title, {kicker} its topic, {date} the date of its newest piece and {count} how many pieces it holds in all."
+  },
+  "home.dossier.meta": {
+    "defaultMessage": "Last update {date} · {count, plural, one {# piece} other {# pieces}}",
+    "description": "The line under a dossier title. {date} is the date of its newest piece as digits, {count} how many pieces it holds in all."
   },
   "home.factCheckBadge": {
     "defaultMessage": "Fact check",

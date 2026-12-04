@@ -4,6 +4,6 @@
   "icon": "stack",
   "sections": [
     { "id": "title", "module": "screen-header" },
-    { "id": "dossiers", "module": "project-directory" }
+    { "id": "dossiers", "module": "dossier-stack" }
   ]
 }
