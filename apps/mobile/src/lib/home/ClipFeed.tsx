@@ -5,7 +5,12 @@ import { AppState, useWindowDimensions, View } from 'react-native';
 import type { Video } from '@correctiv/app-core/types/models';
 import { ClipPage } from '@/components/media/ClipPage';
 import { Bleed } from '@/components/ui';
-import { useOnScroll, useScrollTicks, useViewportHeight } from '@/lib/navigation/scrollTicks';
+import {
+  SNAP_ALIGN,
+  useOnScroll,
+  useScrollTicks,
+  useViewportHeight,
+} from '@/lib/navigation/scrollTicks';
 import { useReduceMotion } from '@/lib/useReduceMotion';
 
 /** Never shorter than this, so a window that reports no height still draws a clip. */
@@ -18,9 +23,11 @@ const MIN_PAGE = 320;
  * scroller inside the vertical scroller the sections live in fights it for every drag. So
  * this is a column of boxes, each the height of the scroller's viewport, and which one is
  * "in view" is read off the screen's scroll ticks: the page whose box is mostly inside the
- * viewport, when more than half of it is. The pages do not snap, since snapping is the
- * scroller's and would have to be told every section's offset; `snapToOffsets` on `Screen`
- * is where it would go.
+ * viewport, when more than half of it is.
+ *
+ * **The screen snaps to the pages**, and only to them: the feed names one offset per page
+ * (`ScrollTicks.snapTo`), and above the first and below the last the screen scrolls freely.
+ * In a browser the same is CSS, each page asking to be snapped to (`SNAP_ALIGN`).
  *
  * **Only that page mounts a player**; the others are the thumbnail. A page out of view, a
  * screen left for another, and the app in the background all play nothing. With Reduce
@@ -62,10 +69,25 @@ export function ClipFeed({
   }, []);
 
   const count = videos.length;
+  const [owner] = useState(() => Symbol('clip-feed'));
+  useEffect(() => () => ticks?.snapTo(owner, null), [ticks, owner]);
+
   const measure = useCallback(() => {
     const feed = root.current;
     const viewport = ticks?.viewport.current;
     if (!feed) return;
+    // Every tick and not only on layout: a section above that loads late moves the feed
+    // down without the feed's own layout changing. The offset is in the content, so it
+    // does not move while the screen scrolls, and the screen hears only when it changes.
+    const content = ticks?.content.current;
+    if (ticks && content) {
+      feed.measureLayout(content, (_x, top) =>
+        ticks.snapTo(
+          owner,
+          videos.map((_, index) => Math.round(top + index * pageHeight)),
+        ),
+      );
+    }
     if (!viewport) {
       setActive(count > 0 ? 0 : null);
       return;
@@ -80,7 +102,7 @@ export function ClipFeed({
         setActive(count > 0 && overlap >= pageHeight / 2 ? index : null);
       });
     });
-  }, [ticks, count, pageHeight]);
+  }, [ticks, owner, videos, count, pageHeight]);
 
   useOnScroll(measure);
   useEffect(measure, [measure]);
@@ -92,19 +114,20 @@ export function ClipFeed({
           const embeddable = video.source !== 'peertube';
           const startsByItself = !reduceMotion || started === video.id;
           return (
-            <ClipPage
-              key={video.id}
-              video={video}
-              height={pageHeight}
-              playing={embeddable && index === active && focused && foreground && startsByItself}
-              muted={muted}
-              first={index === 0}
-              showPlay={!embeddable || reduceMotion}
-              onPlay={() => (embeddable ? setStarted(video.id) : onFullscreen(video))}
-              onToggleMute={() => setMuted((value) => !value)}
-              onFullscreen={() => onFullscreen(video)}
-              onShare={() => onShare(video)}
-            />
+            <View key={video.id} style={SNAP_ALIGN}>
+              <ClipPage
+                video={video}
+                height={pageHeight}
+                playing={embeddable && index === active && focused && foreground && startsByItself}
+                muted={muted}
+                first={index === 0}
+                showPlay={!embeddable || reduceMotion}
+                onPlay={() => (embeddable ? setStarted(video.id) : onFullscreen(video))}
+                onToggleMute={() => setMuted((value) => !value)}
+                onFullscreen={() => onFullscreen(video)}
+                onShare={() => onShare(video)}
+              />
+            </View>
           );
         })}
       </View>
