@@ -1,6 +1,7 @@
+import { useEffect, useRef } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
 
-import type { VideoFrameProps } from './videoFrameTypes';
+import { muteCommand, type VideoFrameProps } from './videoFrameTypes';
 
 /**
  * The frame's name, in ENGLISH; the German ships in
@@ -25,10 +26,16 @@ const COPY = defineMessages({
  * `react-native-web` does not pass unknown elements through, so this file uses DOM
  * JSX on purpose. Metro resolves it on web only.
  */
-export function VideoFrame({ uri, className }: VideoFrameProps) {
+export function VideoFrame({ uri, className, muted, passive = false }: VideoFrameProps) {
   const intl = useIntl();
+  const ref = useRef<HTMLIFrameElement>(null);
+  useEffect(() => {
+    if (muted === undefined) return;
+    ref.current?.contentWindow?.postMessage(muteCommand(muted), '*');
+  }, [muted]);
   return (
     <iframe
+      ref={ref}
       src={uri}
       className={className}
       title={intl.formatMessage(COPY.frameTitle)}
@@ -39,7 +46,12 @@ export function VideoFrame({ uri, className }: VideoFrameProps) {
       // a sandbox the embed could also navigate the top-level page; that is the
       // capability being withheld here.
       sandbox="allow-scripts allow-same-origin allow-presentation allow-popups"
-      style={{ width: '100%', height: '100%', border: 0 }}
+      style={{
+        width: '100%',
+        height: '100%',
+        border: 0,
+        pointerEvents: passive ? 'none' : undefined,
+      }}
     />
   );
 }

@@ -1,8 +1,13 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 
 import { useFloatingBarInset } from '@/lib/navigation/floatingBar';
 import { useHeaderButtons, type HeaderButton } from '@/lib/navigation/headerButtons';
+import {
+  createScrollTicks,
+  ScrollTicksContext,
+  ViewportHeightContext,
+} from '@/lib/navigation/scrollTicks';
 import { spacingPx } from '@/lib/theme';
 
 import { ContentColumn } from './ContentColumn';
@@ -68,13 +73,20 @@ export function Screen({
   const page = tone === 'background' ? 'flex-1 bg-background' : 'flex-1 bg-canvas';
   const barInset = useFloatingBarInset();
   const buttons = useHeaderButtons();
+  const viewport = useRef<View>(null);
+  const ticks = useMemo(() => createScrollTicks(viewport), []);
+  const [viewportHeight, setViewportHeight] = useState(0);
   const nav = buttons.start !== null || buttons.end !== null ? <NavButtons {...buttons} /> : null;
   if (scroll) {
     const band = nav === null ? 0 : NAV_BAND;
     return (
       <SafeAreaView edges={['top']} className={page}>
         {/* Its own box, so that the floating row is placed under the safe area and not in it. */}
-        <View className="flex-1">
+        <View
+          ref={viewport}
+          className="flex-1"
+          onLayout={(event) => setViewportHeight(event.nativeEvent.layout.height)}
+        >
           <ScrollView
             className="flex-1"
             contentContainerClassName={[
@@ -88,10 +100,18 @@ export function Screen({
               ...(barInset > 0 ? { paddingBottom: spacingPx['2xl'] + barInset } : {}),
             }}
             showsVerticalScrollIndicator={false}
+            onScroll={ticks.emit}
+            onMomentumScrollEnd={ticks.emit}
+            onScrollEndDrag={ticks.emit}
+            scrollEventThrottle={50}
           >
             <ContentColumn>
               <Band.Provider value={band}>
-                <Tone.Provider value={tone}>{children}</Tone.Provider>
+                <ScrollTicksContext.Provider value={ticks}>
+                  <ViewportHeightContext.Provider value={viewportHeight}>
+                    <Tone.Provider value={tone}>{children}</Tone.Provider>
+                  </ViewportHeightContext.Provider>
+                </ScrollTicksContext.Provider>
               </Band.Provider>
             </ContentColumn>
           </ScrollView>

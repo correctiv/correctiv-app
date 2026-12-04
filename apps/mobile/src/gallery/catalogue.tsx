@@ -40,6 +40,7 @@ import { spotlightGraphic } from '@correctiv/app-core/data/spotlight';
 import { KeyboardAvoiding } from '@/components/keyboard/KeyboardAvoiding';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
 import { LiveBanner } from '@/components/media/LiveBanner';
+import { ClipPage } from '@/components/media/ClipPage';
 import { MediaCard } from '@/components/media/MediaCard';
 import { ListenCard } from '@/components/media/ListenCard';
 import { PodcastShow } from '@/components/media/PodcastShow';
@@ -975,6 +976,47 @@ const LISTED = [
           {
             label: 'tile',
             node: <MediaCard video={VIDEO} onPress={noop} tile />,
+          },
+        ],
+      },
+      {
+        name: 'ClipPage',
+        block: 'clip-feed',
+        specimens: [
+          {
+            label: 'first, sound off',
+            node: (
+              <View style={{ width: 280 }}>
+                <ClipPage
+                  video={VIDEO_SHORT}
+                  height={500}
+                  playing={false}
+                  muted
+                  first
+                  onToggleMute={noop}
+                  onFullscreen={noop}
+                  onShare={noop}
+                />
+              </View>
+            ),
+          },
+          {
+            label: 'sound on, play mark',
+            node: (
+              <View style={{ width: 280 }}>
+                <ClipPage
+                  video={VIDEO_SHORT}
+                  height={500}
+                  playing={false}
+                  muted={false}
+                  showPlay
+                  onPlay={noop}
+                  onToggleMute={noop}
+                  onFullscreen={noop}
+                  onShare={noop}
+                />
+              </View>
+            ),
           },
         ],
       },

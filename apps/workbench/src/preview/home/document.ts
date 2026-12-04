@@ -351,6 +351,13 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The newest long videos of CORRECTIV, the interviews, as tiles.',
     }),
   },
+  'clip-feed': {
+    label: wbMessage({ id: 'home.module.clipFeed', defaultMessage: 'Clip feed' }),
+    what: wbMessage({
+      id: 'home.module.clipFeed.what',
+      defaultMessage: 'The short videos of the CORRECTIV channel, one full screen after another.',
+    }),
+  },
   'bonus-audio-list': {
     label: wbMessage({ id: 'home.module.bonusAudioList', defaultMessage: 'Backstage audio' }),
     what: wbMessage({

@@ -29,6 +29,12 @@ jest.mock('@expo/vector-icons', () => {
   return { Ionicons };
 });
 
+/**
+ * The embed is a native view with no JavaScript side to run in a test; a screen that draws a
+ * playing clip would otherwise fail to load at all, on a module nobody asked about.
+ */
+jest.mock('react-native-webview', () => ({ WebView: () => null }));
+
 /** Leaving the app is never what a test wants, on any platform. */
 jest.mock('@/lib/openExternal', () => ({ openExternal: jest.fn() }));
 

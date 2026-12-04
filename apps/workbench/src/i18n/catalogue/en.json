@@ -1766,6 +1766,12 @@
   "home.module.calloutList.what": {
     "defaultMessage": "Every open callout, as cards."
   },
+  "home.module.clipFeed": {
+    "defaultMessage": "Clip feed"
+  },
+  "home.module.clipFeed.what": {
+    "defaultMessage": "The short videos of the CORRECTIV channel, one full screen after another."
+  },
   "home.module.clipRail": {
     "defaultMessage": "Clips"
   },

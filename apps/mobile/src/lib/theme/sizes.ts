@@ -61,6 +61,12 @@ export const sizes = {
   railClip: 220,
   /** Long-video tile in the YouTube rail — draft: 224 wide, the picture 224 × 126. */
   railVideoTile: 224,
+  /** Round action beside a clip in the feed — the design's 48 circle. */
+  clipAction: 48,
+  /** Widest the title and date over a clip run — the design's 275. */
+  clipText: 275,
+  /** Height of the shade under a clip, from clear to black — the design's 380. */
+  clipShade: 380,
   /** Compact listening card in the audio rail — the design's 224 wide. */
   railListen: 224,
   /** Square podcast cover in the series rail — draft: `w-[116px]`. */
