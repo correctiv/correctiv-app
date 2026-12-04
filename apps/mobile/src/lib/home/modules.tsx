@@ -17,6 +17,8 @@ import {
   textOf,
 } from '@correctiv/app-core/lib/home-settings';
 import { callouts } from '@correctiv/app-core/data/callouts';
+import { sampleEvents, type CalendarEvent } from '@correctiv/app-core/data/events-sample';
+import { participateStage, type ParticipateCard } from '@correctiv/app-core/data/participate-stage';
 import { atlasStats } from '@correctiv/app-core/data/abriss-atlas';
 import { claims } from '@correctiv/app-core/data/claims';
 import { projectGroups, type Project } from '@correctiv/app-core/data/projects';
@@ -40,6 +42,8 @@ import { dailyResult, formatDuration } from '@correctiv/app-core/sudoku/score';
 
 import { ArticleHero } from '@/components/feed/ArticleHero';
 import { DossierStack } from '@/components/home/DossierStack';
+import { EventCalendar } from '@/components/home/EventCalendar';
+import { ParticipateStage } from '@/components/home/ParticipateStage';
 import { ArticleRow } from '@/components/feed/ArticleRow';
 import { FaktencheckRail } from '@/components/feed/FaktencheckRail';
 import { BackstageTeaser } from '@/components/home/BackstageTeaser';
@@ -244,6 +248,11 @@ const PARTICIPATE_COPY = defineMessages({
     defaultMessage: 'Seen a suspicious claim? Send it straight to the fact-checking desk.',
   },
   tipAction: { id: 'participate.tipAction', defaultMessage: 'Open WhatsApp' },
+  eventsHeading: {
+    id: 'participate.eventsHeading',
+    defaultMessage: 'Events',
+    description: 'The section heading over the events calendar on the participation tab.',
+  },
   communityNote: {
     id: 'participate.communityNote',
     defaultMessage:
@@ -731,6 +740,55 @@ const CalloutListModule: HomeModule = ({ section }) => {
         {callouts.map((callout) => (
           <CalloutCard key={callout.slug} callout={callout} onPress={openCallout} />
         ))}
+      </View>
+    </Place>
+  );
+};
+
+function openStageCard(card: ParticipateCard): void {
+  switch (card.kind) {
+    case 'callout':
+      openCallout(card);
+      return;
+    case 'faktenforum':
+      router.push('/faktenforum');
+      return;
+    default:
+      openExternal(card.url);
+  }
+}
+
+/**
+ * The ways to take part side by side, swiped through. The Faktenforum's card goes with
+ * the Faktenforum's feature; the block itself is the callouts'.
+ */
+const ParticipateStageModule: HomeModule = ({ section }) => {
+  const reachable = useReachable();
+  const cards = participateStage.filter(
+    (card) => card.kind !== 'faktenforum' || reachable('faktenforum'),
+  );
+  return (
+    <Place section={section} className="mt-s">
+      <ParticipateStage cards={cards} onPress={openStageCard} />
+    </Place>
+  );
+};
+
+/**
+ * The events to come under their section heading. The dates are samples until the events
+ * site is a source; signing up always happens there, in the browser.
+ */
+const EventCalendarModule: HomeModule = ({ section }) => {
+  const intl = useIntl();
+  const events = useMemo(() => sampleEvents(new Date()), []);
+  return (
+    <Place section={section} className="mt-ml">
+      <SectionHeader title={intl.formatMessage(PARTICIPATE_COPY.eventsHeading)} />
+      <View className="mt-s">
+        <EventCalendar
+          events={events}
+          onRegister={(event: CalendarEvent) => openExternal(event.url)}
+        />
       </View>
     </Place>
   );
@@ -1631,6 +1689,8 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'spotlight-graphic': SpotlightGraphicModule,
   'bonus-audio-list': BonusAudioListModule,
   'callout-list': CalloutListModule,
+  'participate-stage': ParticipateStageModule,
+  'event-calendar': EventCalendarModule,
   'faktenforum-card': FaktenforumCardModule,
   'atlas-card': AtlasCardModule,
   'tip-card': TipCardModule,

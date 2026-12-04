@@ -16,28 +16,24 @@
       }
     },
     {
-      "id": "callouts",
-      "module": "callout-list"
+      "id": "stage",
+      "module": "participate-stage"
     },
     {
-      "id": "faktenforum",
-      "module": "faktenforum-card"
-    },
-    {
-      "id": "atlas",
-      "module": "atlas-card"
+      "id": "events",
+      "module": "event-calendar"
     },
     {
       "id": "tip",
       "module": "tip-card"
     },
     {
-      "id": "sudoku",
-      "module": "sudoku-card"
+      "id": "atlas",
+      "module": "atlas-card"
     },
     {
-      "id": "projects",
-      "module": "project-directory"
+      "id": "sudoku",
+      "module": "sudoku-card"
     },
     {
       "id": "community",

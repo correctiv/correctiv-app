@@ -4,8 +4,8 @@
   "icon": "megaphone",
   "sections": [
     { "id": "title", "module": "screen-header" },
-    { "id": "callouts", "module": "callout-list" },
-    { "id": "faktenforum", "module": "faktenforum-card" },
+    { "id": "stage", "module": "participate-stage" },
+    { "id": "events", "module": "event-calendar" },
     { "id": "tip", "module": "tip-card" }
   ]
 }

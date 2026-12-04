@@ -18,6 +18,20 @@ export const participate: Record<string, string> = {
   'participate.claimChecking': 'In Prüfung',
   'participate.claimChecked': 'Geprüft: {verdict}',
   'participate.claimNoVerdict': 'Abgeschlossen',
+  'participate.eventsHeading': 'Veranstaltungen',
+  'participate.stage.petition':
+    '{status, select, running {Petition · läuft} other {Petition · beendet}}',
+  'participate.stage.poll': 'Umfrage · Ergebnis',
+  'participate.stage.donate': 'Spenden',
+  'participate.stage.forumTitle': 'Prüfen Sie mit uns Fakten',
+  'participate.stage.donateTitle': 'Ihre Spende macht Recherchen möglich',
+  'participate.stage.cardLabel': '{label}: {title}',
+  'participate.stage.pollLabel': '{label}: {title} {share} antworteten mit {answer}.',
+  'participate.events.upcoming': 'Anstehend',
+  'participate.events.time': '{date} um {start, time, short}',
+  'participate.events.timeRange': '{date} um {start, time, short} – {end, time, short}',
+  'participate.events.register': 'Anmelden',
+  'participate.events.registerFor': 'Für {title} anmelden',
   'participate.communityNote':
     'Im Community-Bereich diskutieren Sie Recherchen mit anderen Mitgliedern, bald auch in der App.',
 };

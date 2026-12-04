@@ -366,6 +366,22 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
         'One teaser per dossier, with the pictures of its next articles stacked behind it.',
     }),
   },
+  'participate-stage': {
+    label: wbMessage({ id: 'home.module.participateStage', defaultMessage: 'Ways to take part' }),
+    what: wbMessage({
+      id: 'home.module.participateStage.what',
+      defaultMessage:
+        'A row of compact cards to swipe through: a CrowdNewsroom, a petition, a poll with its result, the Faktenforum and donating.',
+    }),
+  },
+  'event-calendar': {
+    label: wbMessage({ id: 'home.module.eventCalendar', defaultMessage: 'Events calendar' }),
+    what: wbMessage({
+      id: 'home.module.eventCalendar.what',
+      defaultMessage:
+        'The coming events by month, each with a button that signs up on the events site.',
+    }),
+  },
   'bonus-audio-list': {
     label: wbMessage({ id: 'home.module.bonusAudioList', defaultMessage: 'Backstage audio' }),
     what: wbMessage({

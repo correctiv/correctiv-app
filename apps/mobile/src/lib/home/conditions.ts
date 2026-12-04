@@ -96,6 +96,8 @@ export const MODULE_CONDITIONS: Readonly<Record<string, IntrinsicCondition | nul
   'bonus-audio-list': null,
   // Mitmachen's blocks are fixed entry points and the sample catalogue: always there.
   'callout-list': null,
+  'participate-stage': null,
+  'event-calendar': null,
   'faktenforum-card': null,
   'atlas-card': null,
   'tip-card': null,
