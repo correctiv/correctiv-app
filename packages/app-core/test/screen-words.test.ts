@@ -379,3 +379,28 @@ describe('the id of a screen the newsroom makes (ADR 0075 §7)', () => {
     expect(screenDocumentOf(body, 'constructor')).toBeUndefined();
   });
 });
+
+describe('the tone, which forces a scheme on one screen', () => {
+  it('reads `dark` and leaves the screen without one when the document names none', () => {
+    const dark = parseScreenDocument(document({ ...NAMED, tone: 'dark' }));
+    expect(dark.problems).toEqual([]);
+    expect(dark.words).toEqual({ title: { de: 'Mitmachen' }, tone: 'dark' });
+    expect(parseScreenDocument(document(NAMED)).words).toEqual({ title: { de: 'Mitmachen' } });
+  });
+
+  it.each([
+    ['it is not a scheme this build forces', 'light', 'tone-unknown'],
+    ['it is a number', 7, 'tone-invalid'],
+    ['it is an object', { tone: 'dark' }, 'tone-invalid'],
+  ])('costs only the tone when it %s', (_what, tone, code) => {
+    const parse = parseScreenDocument(document({ ...NAMED, tone }));
+    expect(codes(parse)).toEqual([code]);
+    expect(parse.words).toEqual({ title: { de: 'Mitmachen' } });
+  });
+
+  it('does not print a tone that carries a control character', () => {
+    expect(
+      parseScreenDocument(document({ ...NAMED, tone: 'dark\n' })).problems[0]?.context,
+    ).toEqual({ tone: null });
+  });
+});

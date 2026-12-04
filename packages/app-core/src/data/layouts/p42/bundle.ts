@@ -7,11 +7,13 @@
  */
 import aktuell from './screens/aktuell.json';
 import dossiers from './screens/dossiers.json';
+import entdecken from './screens/entdecken.json';
 import mediathek from './screens/mediathek.json';
 import mitmachen from './screens/mitmachen.json';
 import profil from './screens/profil.json';
+import video from './screens/video.json';
 import navigation from './navigation.json';
 
-export const P42_SCREENS = { aktuell, dossiers, mediathek, mitmachen, profil };
+export const P42_SCREENS = { aktuell, dossiers, entdecken, mediathek, mitmachen, profil, video };
 
 export const P42_NAVIGATION: unknown = navigation;

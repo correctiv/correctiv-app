@@ -59,6 +59,8 @@ export const sizes = {
   railCardMedia: 176,
   /** Portrait clip in the clip rail — draft: 220 wide, the picture 220 × 391. */
   railClip: 220,
+  /** Long-video tile in the YouTube rail — draft: 224 wide, the picture 224 × 126. */
+  railVideoTile: 224,
   /** Compact listening card in the audio rail — the design's 224 wide. */
   railListen: 224,
   /** Square podcast cover in the series rail — draft: `w-[116px]`. */

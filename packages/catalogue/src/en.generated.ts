@@ -164,6 +164,7 @@ export const en: Record<string, string> = {
   "home.impactHeadline": "Made possible by supporters like you",
   "home.latestResearch": "Latest investigations",
   "home.listenTitle": "New to listen to",
+  "home.newOnYoutube": "New on YouTube",
   "home.news": "News",
   "home.offlineArticles": "No connection. You are seeing saved articles.",
   "home.participate": "Take part",

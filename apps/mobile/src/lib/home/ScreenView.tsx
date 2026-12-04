@@ -1,3 +1,5 @@
+import { ScopedTheme } from 'uniwind';
+
 import NotFoundScreen from '@/app/+not-found';
 import { Screen } from '@/components/ui';
 import { flagSet, resolveText } from '@correctiv/app-core/lib/home-settings';
@@ -29,7 +31,7 @@ export function ScreenView({ id }: { id: string | undefined }) {
   if (layout === null || id === undefined || !tabReachable(id, reachable)) {
     return <NotFoundScreen />;
   }
-  return (
+  const page = (
     <Screen
       tone={
         layout.sections.some((s) => flagSet(s.settings, SECTION_FRAME)) ? 'background' : 'canvas'
@@ -38,4 +40,7 @@ export function ScreenView({ id }: { id: string | undefined }) {
       <ScreenBlocks screen={id} layout={layout} />
     </Screen>
   );
+  // A document's `tone` pins the scheme under its page, whatever the appearance setting
+  // says: the scope resolves classes and `useColors()` alike.
+  return layout.words?.tone === 'dark' ? <ScopedTheme theme="dark">{page}</ScopedTheme> : page;
 }

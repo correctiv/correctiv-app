@@ -9,7 +9,7 @@ import { useFrameInset } from '@/components/ui/SectionFrame';
  * (ADR 0085 §2), and `DRAWINGS` below is a `Record` over this union so that a name
  * without a drawing does not compile.
  */
-export type TeaserLayout = 'lead' | 'list' | 'list-image' | 'rail' | 'clip';
+export type TeaserLayout = 'lead' | 'list' | 'list-image' | 'rail' | 'clip' | 'tile';
 
 export interface TeaserProps {
   layout: TeaserLayout;
@@ -193,12 +193,34 @@ const clip: Drawing = ({ title, date, imageUrl, imageIcon, imageAspectRatio, ima
   </>
 );
 
+/**
+ * A long video on a card of its own: the picture on top, the title in bold under it, all
+ * of it on the `surface` with the corners rounded. Made for a rail on a dark screen, where
+ * the card is what separates a tile from the page, so it carries no meta line.
+ */
+const tile: Drawing = ({ title, imageUrl, imageIcon, imageAspectRatio, imageOverlay }) => (
+  <View className="overflow-hidden rounded-lg bg-surface">
+    <Thumbnail
+      uri={imageUrl}
+      aspectRatio={imageAspectRatio ?? 16 / 9}
+      icon={imageIcon}
+      overlay={imageOverlay}
+    />
+    <View className="p-xs">
+      <Typo variant="body-s" weight="bold" numberOfLines={2}>
+        {title}
+      </Typo>
+    </View>
+  </View>
+);
+
 const DRAWINGS: Record<TeaserLayout, Drawing> = {
   lead,
   list,
   'list-image': listImage,
   rail,
   clip,
+  tile,
 };
 
 /** The pressed state and the padding, which are the part of the link a layout owns. */
@@ -208,6 +230,7 @@ const PRESSABLE_CLASS: Record<TeaserLayout, string> = {
   'list-image': 'py-xs active:opacity-70',
   rail: 'active:opacity-80',
   clip: 'active:opacity-80',
+  tile: 'active:opacity-80',
 };
 
 /**

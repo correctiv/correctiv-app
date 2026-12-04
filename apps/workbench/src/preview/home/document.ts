@@ -344,6 +344,13 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The latest short videos of the CORRECTIV channel, upright.',
     }),
   },
+  'youtube-rail': {
+    label: wbMessage({ id: 'home.module.youtubeRail', defaultMessage: 'New on YouTube' }),
+    what: wbMessage({
+      id: 'home.module.youtubeRail.what',
+      defaultMessage: 'The newest long videos of CORRECTIV, the interviews, as tiles.',
+    }),
+  },
   'bonus-audio-list': {
     label: wbMessage({ id: 'home.module.bonusAudioList', defaultMessage: 'Backstage audio' }),
     what: wbMessage({
@@ -678,6 +685,7 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
   'gespraech-rail.frame': FRAME_WORDS,
   'funfacts-rail.frame': FRAME_WORDS,
   'clip-rail.frame': FRAME_WORDS,
+  'youtube-rail.frame': FRAME_WORDS,
   'spotlight-graphic.frame': FRAME_WORDS,
   'bonus-audio-list.frame': FRAME_WORDS,
 };
@@ -2549,6 +2557,7 @@ function wordsEntries(words: HomeLayout['words']): (readonly [string, unknown])[
   const entries: (readonly [string, unknown])[] = [['title', wordEntries(words.title)]];
   if (words.tabLabel !== undefined) entries.push(['tabLabel', wordEntries(words.tabLabel)]);
   if (words.icon !== undefined) entries.push(['icon', words.icon]);
+  if (words.tone !== undefined) entries.push(['tone', words.tone]);
   return entries;
 }
 

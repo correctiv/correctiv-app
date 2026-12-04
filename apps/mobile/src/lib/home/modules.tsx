@@ -195,6 +195,12 @@ const COPY = defineMessages({
     defaultMessage: 'Clips',
     description: "The heading over the rail of CORRECTIV's short portrait videos.",
   },
+  newOnYoutube: {
+    id: 'home.newOnYoutube',
+    defaultMessage: 'New on YouTube',
+    description:
+      "The heading over the rail of CORRECTIV's newest long videos. YouTube is the platform's name.",
+  },
   videosUnavailable: {
     id: 'mediathek.videosUnavailable',
     defaultMessage: 'Videos cannot be reached at the moment.',
@@ -1005,12 +1011,14 @@ function VideoRail({
   title,
   channel,
   clip = false,
+  tile = false,
   onTitle,
 }: {
   section: HomeSection;
   title: string;
   channel: YoutubeKey;
   clip?: boolean;
+  tile?: boolean;
   /** Where the heading leads, when it leads anywhere. */
   onTitle?: () => void;
 }) {
@@ -1037,9 +1045,9 @@ function VideoRail({
           {intl.formatMessage(COPY.videosUnavailable)}
         </Typo>
       ) : (
-        <Rail>
+        <Rail gap={tile ? 'xs' : undefined}>
           {videos.slice(0, 6).map((video) => (
-            <MediaCard key={video.id} video={video} onPress={openVideo} clip={clip} />
+            <MediaCard key={video.id} video={video} onPress={openVideo} clip={clip} tile={tile} />
           ))}
         </Rail>
       )}
@@ -1070,6 +1078,25 @@ const ClipRailModule: HomeModule = ({ section, screen }) => {
       title={intl.formatMessage(COPY.clips)}
       channel="clips"
       clip
+      onTitle={link === null ? undefined : () => router.push(link as never)}
+    />
+  );
+};
+
+/**
+ * The newest long videos, the interviews, as tiles. The heading leads to the media
+ * screen, as the Clips one does, and to nothing on it or where the layout has none.
+ */
+const YoutubeRailModule: HomeModule = ({ section, screen }) => {
+  const intl = useIntl();
+  const media = useScreenLink('media');
+  const link = screen === SCREEN_ROLES.media ? null : media;
+  return (
+    <VideoRail
+      section={section}
+      title={intl.formatMessage(COPY.newOnYoutube)}
+      channel="gespraech"
+      tile
       onTitle={link === null ? undefined : () => router.push(link as never)}
     />
   );
@@ -1534,6 +1561,7 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'gespraech-rail': GespraechRailModule,
   'funfacts-rail': FunfactsRailModule,
   'clip-rail': ClipRailModule,
+  'youtube-rail': YoutubeRailModule,
   'news-stage': NewsStageModule,
   'spotlight-graphic': SpotlightGraphicModule,
   'bonus-audio-list': BonusAudioListModule,
