@@ -154,6 +154,11 @@ export const dark = {
 
   /** A lighter coral: the brand red is too dense to read on a dark surface. */
   accent: '#ff6173',
+  /**
+   * The highlighter under what is new. A dark tint of the accent rather than a light one,
+   * so the light text on it keeps its contrast.
+   */
+  'accent-container': '#5c1f27',
   /** Unchanged. Club yellow carries meaning, and it reads on dark as it is. */
   'accent-alternative': '#fde162',
 

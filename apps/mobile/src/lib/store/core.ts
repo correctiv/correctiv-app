@@ -55,6 +55,12 @@ import {
   type RadioStatusState,
 } from '@correctiv/app-core/stores/radio';
 import {
+  countNew,
+  isNew as selectIsNew,
+  isRead as selectIsRead,
+  markRead,
+} from '@correctiv/app-core/stores/reading';
+import {
   isSaved as selectIsSaved,
   savedArticlesActions,
 } from '@correctiv/app-core/stores/savedArticles';
@@ -257,6 +263,15 @@ export const useVideoIsActive = () => useAppSelector((s) => s.video.current !== 
 export const useSavedArticles = () => useAppSelector((s) => s.savedArticles.items);
 export const useIsSaved = (url: string) =>
   useAppSelector((s) => selectIsSaved(s.savedArticles, url));
+
+/** Whether the article at `url` has been opened in the reader. */
+export const useIsRead = (url: string) => useAppSelector((s) => selectIsRead(s.reading, url));
+/** Whether something published at `publishedAt` is new on this visit. */
+export const useIsNew = (publishedAt: string | null | undefined) =>
+  useAppSelector((s) => selectIsNew(s.reading, publishedAt));
+/** How many of `items` are new and unread. A number, so the selector stays cheap to compare. */
+export const useNewCount = (items: readonly { url: string; publishedAt?: string | null }[]) =>
+  useAppSelector((s) => countNew(s.reading, items));
 
 /**
  * These three selectors build a NEW array on every call (`filter`/`map`).
@@ -470,6 +485,7 @@ function bindCoreActions(dispatch: AppDispatch) {
       refreshEntitlement: bind(refreshEntitlement),
     },
     savedArticles: bindActionCreators(savedArticlesActions, dispatch),
+    reading: bindActionCreators({ markRead }, dispatch),
     interests: bindActionCreators(interestsActions, dispatch),
     participation: bindActionCreators(participationActions, dispatch),
 

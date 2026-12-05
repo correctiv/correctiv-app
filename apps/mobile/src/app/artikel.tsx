@@ -149,7 +149,11 @@ export default function ArtikelScreen() {
       setError(false);
       try {
         const a = await loadArticle(url, { kicker: badge });
-        if (active) setArticle(a);
+        if (!active) return;
+        setArticle(a);
+        // Read once it is on the screen, not when it was tapped: an article that failed
+        // to load has not been read, and its teaser should not fade for it.
+        actions.reading.markRead(url);
       } catch {
         if (active) setError(true);
       }
@@ -158,7 +162,7 @@ export default function ArtikelScreen() {
     return () => {
       active = false;
     };
-  }, [url, badge, attempt]);
+  }, [url, badge, attempt, actions]);
 
   return (
     <View className="flex-1 bg-canvas">

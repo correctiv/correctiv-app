@@ -12,6 +12,10 @@
  * The reader CSS for the article WebView is the exception, because it is theme.css as
  * written, and nothing in an article draws these.
  *
+ * One colour has the same reason. The design marks what is new to the reader with a
+ * highlighter in `accent-container`, a pale tint of the accent, and the website marks
+ * nothing as new. It is a role, so it has a dark value in palette.js like every other.
+ *
  * The day upstream defines one of these names, the generator throws. That is the
  * good outcome: delete the entry here and re-vendor. Upstream pending.
  */
@@ -19,4 +23,5 @@ export const ahead = {
   '--var-radius-lg': '0.75rem', // 12px
   '--var-radius-xl': '1.25rem', // 20px
   '--var-radius-2xl': '1.75rem', // 28px
+  '--var-color-accent-container': '#ffe4e7',
 };

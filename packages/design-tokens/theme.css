@@ -103,6 +103,7 @@
   --color-grey-500: #b3b3b3;
   --color-grey-600: #707070;
   --color-grey-700: #333333;
+  --color-accent-container: #ffe4e7;
   --color-always-light: #ffffff;
   --color-always-dark: #333333;
 }
@@ -143,6 +144,7 @@
       --color-grey-500: #b3b3b3;
       --color-grey-600: #707070;
       --color-grey-700: #333333;
+      --color-accent-container: #ffe4e7;
       --color-always-light: #ffffff;
       --color-always-dark: #333333;
     }
@@ -185,6 +187,7 @@
       --color-grey-500: #7c7c7c;
       --color-grey-600: #a8a8a8;
       --color-grey-700: #f2f2f2;
+      --color-accent-container: #5c1f27;
       --color-always-light: #ffffff;
       --color-always-dark: #333333;
     }

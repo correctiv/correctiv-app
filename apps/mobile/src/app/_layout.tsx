@@ -27,6 +27,12 @@ import {
   participationActions,
   type ParticipationState,
 } from '@correctiv/app-core/stores/participation';
+import {
+  PERSISTED_KEYS as READING_KEYS,
+  readingActions,
+  visitStarted,
+  type ReadingState,
+} from '@correctiv/app-core/stores/reading';
 import { close as closeVideo } from '@correctiv/app-core/stores/video';
 import {
   PERSISTED_KEYS as SUDOKU_KEYS,
@@ -91,13 +97,14 @@ SplashScreen.preventAutoHideAsync();
  * mechanism, an in-memory mirror in the platform adapter with its own hydration
  * step, and having two made it possible to satisfy one and not the other.
  */
-function registerPersistence(): Promise<void> {
-  return persist(coreStore, [
+async function registerPersistence(): Promise<void> {
+  await persist(coreStore, [
     persisted<SettingsState>('settings', PERSISTED_KEYS, settingsActions.hydrate),
     // The door reads this before anything else renders, for the same reason as
     // `onboardingDone`: hydrated late, a returning member would see the form.
     persisted<SessionState>('session', SESSION_KEYS, sessionActions.hydrate),
     persisted<SavedArticlesState>('savedArticles', ['items'], savedArticlesActions.hydrate),
+    persisted<ReadingState>('reading', READING_KEYS, readingActions.hydrate),
     persisted<InterestsState>('interests', ['selected'], interestsActions.hydrate),
     persisted<ParticipationState>('participation', ['submissions'], participationActions.hydrate),
     // The home document the app last fetched (ADR 0036 §4), here rather than in the blob
@@ -107,6 +114,9 @@ function registerPersistence(): Promise<void> {
     // The game on the board and the results, so a puzzle survives the app being closed.
     persisted<SudokuState>('sudoku', SUDOKU_KEYS, sudokuActions.hydrate),
   ]);
+  // After hydration and not before: the visit's baseline is the start of the LAST visit,
+  // and until the slice is hydrated that is the initial `null`, which makes nothing new.
+  coreStore.dispatch(visitStarted(new Date().toISOString()));
 }
 
 /**
