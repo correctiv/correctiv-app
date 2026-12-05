@@ -10,6 +10,7 @@ import {
   isRead,
   markRead,
   readingActions,
+  selectNewArticleCount,
   visitStarted,
   type ReadingState,
 } from '../src/stores/reading';
@@ -102,6 +103,28 @@ describe('what is new', () => {
     expect(countNew(reading(), items)).toBe(2);
     store.dispatch(markRead('https://correctiv.org/b/'));
     expect(countNew(reading(), items)).toBe(1);
+  });
+});
+
+describe('the count at the top of Home', () => {
+  it('counts every loaded feed, each article once', () => {
+    store.dispatch(visitStarted('2026-11-23T18:00:00.000Z'));
+    store.dispatch(visitStarted('2026-11-24T06:00:00.000Z'));
+    const state = store.getState();
+    const item = (url: string, publishedAt: string) =>
+      ({ ...state.feeds.byKey.recherchen, items: [{ url, publishedAt }] }) as never;
+    const withFeeds = {
+      ...state,
+      feeds: {
+        byKey: {
+          ...state.feeds.byKey,
+          recherchen: item('https://correctiv.org/a/', '2026-11-24T05:00:00.000Z'),
+          faktencheck: item('https://correctiv.org/a/', '2026-11-24T05:00:00.000Z'),
+        },
+      },
+    };
+    expect(selectNewArticleCount(state)).toBe(0);
+    expect(selectNewArticleCount(withFeeds)).toBe(1);
   });
 });
 

@@ -1,4 +1,5 @@
 import { Image } from 'expo-image';
+import { defineMessages, useIntl } from 'react-intl';
 import { View } from 'react-native';
 
 import { berlinCalendarDate, type Instant } from '@correctiv/app-core/lib/berlin-time';
@@ -8,7 +9,40 @@ import signet from '@/assets/images/signet.svg';
 import { Typo, useNavBand } from '@/components/ui';
 import { GLASS_BUTTON_SIZE } from '@/components/ui/GlassButton';
 import { spacingPx, useColors } from '@/lib/theme';
-import { useLocale } from '@/lib/store/core';
+import { useLocale, useNewArticleCount } from '@/lib/store/core';
+
+const COPY = defineMessages({
+  news: {
+    id: 'home.header.news',
+    defaultMessage: '{count, plural, one {# new article} other {# new articles}}',
+    description:
+      'Under the date at the top of Home: how many articles appeared since the reader last opened the app and are still unread. {count} is at least 1.',
+  },
+});
+
+/**
+ * How many articles are new since the last visit, over a highlighter stroke.
+ *
+ * The stroke is the design's: 9 of the line's 23 px, starting 9 px down, in
+ * `accent-container` and 4 px wider than the words on both sides. Spelled as shares of the
+ * line so it grows with the reader's text size. Its 3 px corners are not on the radius scale, and
+ * `sm` is the nearest step. Without anything new the line is not drawn at all, as the
+ * design asks, rather than saying "0".
+ */
+function NewsLine() {
+  const intl = useIntl();
+  const count = useNewArticleCount();
+  if (count === 0) return null;
+  return (
+    <View className="self-start">
+      <View
+        className="absolute rounded-sm bg-accent-container"
+        style={{ left: -spacingPx['3xs'], right: -spacingPx['3xs'], top: '39%', bottom: '22%' }}
+      />
+      <Typo variant="body-m">{intl.formatMessage(COPY.news, { count })}</Typo>
+    </View>
+  );
+}
 
 /** The signet's size in the design; the file's own proportions (55.4 by 58.6). */
 const SIGNET = { width: 29, height: 31 } as const;
@@ -59,10 +93,13 @@ const SIGNET_BODY = Math.round((SIGNET.height * 37.9) / 58.6);
 export function Masthead({
   instant,
   date = true,
+  news = false,
 }: {
   readonly instant: Instant;
   /** Whether the day is printed under the mark. The `date` setting of `screen-header`. */
   readonly date?: boolean;
+  /** Whether the count of new articles follows the day. The `news` setting. */
+  readonly news?: boolean;
 }) {
   const locale = useLocale();
   const colors = useColors();
@@ -93,6 +130,11 @@ export function Masthead({
         <Typo variant="headline-l">
           {formatDateWeekdayShort(berlinCalendarDate(instant), locale)}
         </Typo>
+      )}
+      {date && news && (
+        <View className="mt-4xs">
+          <NewsLine />
+        </View>
       )}
     </View>
   );

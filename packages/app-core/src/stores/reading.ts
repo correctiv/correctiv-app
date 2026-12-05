@@ -1,4 +1,6 @@
-import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
+import { createSelector, createSlice, type PayloadAction } from '@reduxjs/toolkit';
+
+import type { FeedsState } from './feeds';
 
 /**
  * What the reader has read, and what is new to them since they last came.
@@ -64,6 +66,26 @@ export function countNew(
   }
   return counted.size;
 }
+
+/**
+ * How many articles in any loaded feed are new and unread: the number under the date at
+ * the top of Home. Every feed counts, so an article that appears in two of them is still
+ * one article, and no feed is fetched for the count.
+ *
+ * Memoised on the two inputs, because the header subscribes to it and the store
+ * dispatches far more often than a feed lands or an article is opened.
+ */
+export const selectNewArticleCount = createSelector(
+  [
+    (s: { reading: ReadingState; feeds: FeedsState }) => s.reading,
+    (s: { reading: ReadingState; feeds: FeedsState }) => s.feeds.byKey,
+  ],
+  (reading, byKey) =>
+    countNew(
+      reading,
+      Object.values(byKey).flatMap((feed) => feed.items),
+    ),
+);
 
 const slice = createSlice({
   name: 'reading',

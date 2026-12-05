@@ -526,6 +526,10 @@
     "defaultMessage": "Share",
     "description": "The button that hands the graphic of the day to the system share sheet, and its accessible name. `video.clipShare` is the same English on a clip."
   },
+  "home.header.news": {
+    "defaultMessage": "{count, plural, one {# new article} other {# new articles}}",
+    "description": "Under the date at the top of Home: how many articles appeared since the reader last opened the app and are still unread. {count} is at least 1."
+  },
   "home.impactBody": {
     "defaultMessage": "CORRECTIV is non-profit. Your contribution funds the investigations you find here."
   },

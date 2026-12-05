@@ -292,6 +292,25 @@ export const FIXTURES: Fixture[] = [
     },
   },
   {
+    id: 'returning',
+    label: wbMessage({ id: 'fixtures.returning', defaultMessage: 'Back after two days' }),
+    hint: wbMessage({
+      id: 'fixtures.returning.hint',
+      defaultMessage:
+        'The last visit began two days ago, so what appeared since is new and Home counts it.',
+    }),
+    write: (s) => {
+      kv(s, 'session', SIGNED_IN);
+      kv(s, 'settings', ONBOARDED);
+      // Relative to the moment the fixture is applied: the feeds are live, and a fixed
+      // date would make everything or nothing new depending on the day it is opened.
+      kv(s, 'reading', {
+        read: [],
+        visitedAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+      });
+    },
+  },
+  {
     id: 'interests',
     label: wbMessage({ id: 'fixtures.interests', defaultMessage: 'Interests picked' }),
     hint: wbMessage({

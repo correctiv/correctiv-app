@@ -45,6 +45,9 @@ export const fixtures: Record<string, string> = {
   'fixtures.saved': 'Gespeicherte Artikel',
   'fixtures.saved.hint': 'Ohne diesen Zustand ist der Tab „Gespeichert“ leer.',
 
+  'fixtures.returning': 'Nach zwei Tagen zurück',
+  'fixtures.returning.hint':
+    'Der letzte Besuch begann vor zwei Tagen, also ist neu, was seitdem erschien, und Start zählt es.',
   'fixtures.interests': 'Interessen gewählt',
   'fixtures.interests.hint':
     'Eine persönliche Startseite: mehr Feeds, Blöcke in anderer Reihenfolge.',

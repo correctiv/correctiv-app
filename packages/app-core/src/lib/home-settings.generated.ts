@@ -16,7 +16,7 @@ import type { SettingSpec } from './home-settings';
  * first.
  */
 export const MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[]>> = {
-  'screen-header': [{ key: 'mark', kind: 'flag', fallback: false }, { key: 'intro', kind: 'text', fallback: null }, { key: 'date', kind: 'flag', fallback: false }, { key: 'search', kind: 'flag', fallback: false }],
+  'screen-header': [{ key: 'mark', kind: 'flag', fallback: false }, { key: 'intro', kind: 'text', fallback: null }, { key: 'date', kind: 'flag', fallback: false }, { key: 'news', kind: 'flag', fallback: false }, { key: 'search', kind: 'flag', fallback: false }],
   'screen-link': [{ key: 'screen', kind: 'screen', fallback: null }],
   'article-hero': [{ key: 'pin', kind: 'article', fallback: null }, { key: 'category', kind: 'category', fallback: null }],
   'latest-research': [{ key: 'pin', kind: 'article', fallback: null }, { key: 'count', kind: 'count', min: 1, max: 8, fallback: 5 }, { key: 'category', kind: 'category', fallback: null }, { key: 'tag', kind: 'tag', fallback: null }, { key: 'images', kind: 'flag', fallback: false }, { key: 'leads', kind: 'count', min: 0, max: 3, fallback: 0 }, { key: 'frame', kind: 'flag', fallback: false }],

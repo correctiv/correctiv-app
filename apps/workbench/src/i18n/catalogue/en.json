@@ -1248,6 +1248,12 @@
     "defaultMessage": "The ordinary case: the app starts on Home.",
     "description": "The line under the “Onboarded” fixture. “Home” is the app’s first tab, which the app itself calls “Start”."
   },
+  "fixtures.returning": {
+    "defaultMessage": "Back after two days"
+  },
+  "fixtures.returning.hint": {
+    "defaultMessage": "The last visit began two days ago, so what appeared since is new and Home counts it."
+  },
   "fixtures.saved": {
     "defaultMessage": "Saved articles"
   },
@@ -2300,6 +2306,12 @@
   },
   "home.setting.screenHeader.mark.what": {
     "defaultMessage": "The CORRECTIV wordmark with a rule under it, as the home screen has."
+  },
+  "home.setting.screenHeader.news": {
+    "defaultMessage": "Count what is new"
+  },
+  "home.setting.screenHeader.news.what": {
+    "defaultMessage": "Under the date, how many articles appeared since the last visit and are unread. Left out when there are none."
   },
   "home.setting.screenHeader.search": {
     "defaultMessage": "Offer the search"
