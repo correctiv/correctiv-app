@@ -122,6 +122,9 @@ export const home: Record<string, string> = {
   'home.setting.screenHeader.date': 'Das heutige Datum zeigen',
   'home.setting.screenHeader.date.what':
     'Neben der Wortmarke, damit der Bildschirm sich wie die Ausgabe von heute liest.',
+  'home.setting.screenHeader.news': 'Neues zählen',
+  'home.setting.screenHeader.news.what':
+    'Unter dem Datum, wie viele Beiträge seit dem letzten Besuch erschienen und ungelesen sind. Entfällt, wenn es keine gibt.',
   'home.setting.screenHeader.search': 'Die Suche anbieten',
   'home.setting.screenHeader.search.what':
     'Das Feld unter der Kopfzeile, das den Suchbildschirm öffnet.',

@@ -89,6 +89,7 @@ import {
   FACT_CHECK_CATEGORY,
   FACT_CHECK_COUNT,
   HEADER_DATE,
+  HEADER_NEWS,
   HEADER_INTRO,
   HEADER_MARK,
   HEADER_SEARCH,
@@ -419,7 +420,11 @@ const ScreenHeaderModule: HomeModule = ({ section, words, instant }) => {
   if (flagSet(section.settings, HEADER_MARK)) {
     return (
       <Place section={section}>
-        <Masthead instant={instant} date={flagSet(section.settings, HEADER_DATE)} />
+        <Masthead
+          instant={instant}
+          date={flagSet(section.settings, HEADER_DATE)}
+          news={flagSet(section.settings, HEADER_NEWS)}
+        />
         {field}
       </Place>
     );

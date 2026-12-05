@@ -166,6 +166,7 @@ export const en: Record<string, string> = {
   "home.graphic.fullscreen": "Full screen",
   "home.graphic.heading": "Graphic of the day",
   "home.graphic.share": "Share",
+  "home.header.news": "{count, plural, one {# new article} other {# new articles}}",
   "home.impactBody": "CORRECTIV is non-profit. Your contribution funds the investigations you find here.",
   "home.impactHeadline": "Made possible by supporters like you",
   "home.latestResearch": "Latest investigations",

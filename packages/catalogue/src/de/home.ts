@@ -1,6 +1,7 @@
 /** German for the `home.*` ids: the home tab, the Spotlight card and the Spotlight archive. */
 export const home: Record<string, string> = {
   'home.offlineArticles': 'Ohne Verbindung. Sie sehen gespeicherte Artikel.',
+  'home.header.news': '{count, plural, one {# neuer Beitrag} other {# neue Beiträge}}',
   'home.latestResearch': 'Neueste Recherchen',
   'home.news': 'Nachrichten',
   'home.factChecks': 'Faktenchecks',

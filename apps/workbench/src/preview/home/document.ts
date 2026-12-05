@@ -542,6 +542,17 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'Beside the wordmark, so the screen reads as today’s edition.',
     }),
   },
+  'screen-header.news': {
+    label: wbMessage({
+      id: 'home.setting.screenHeader.news',
+      defaultMessage: 'Count what is new',
+    }),
+    what: wbMessage({
+      id: 'home.setting.screenHeader.news.what',
+      defaultMessage:
+        'Under the date, how many articles appeared since the last visit and are unread. Left out when there are none.',
+    }),
+  },
   'screen-header.search': {
     label: wbMessage({
       id: 'home.setting.screenHeader.search',

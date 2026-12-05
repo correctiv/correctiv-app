@@ -181,6 +181,12 @@ export const FACT_CHECK_COUNT: CountSetting = {
  */
 export const HEADER_MARK: FlagSetting = { key: 'mark', kind: 'flag', fallback: false };
 export const HEADER_DATE: FlagSetting = { key: 'date', kind: 'flag', fallback: false };
+/**
+ * The line under the date that says how many articles are new since the last visit. Only
+ * with the mark and the date, and only when there is something new: with nothing new the
+ * line is left out rather than saying "0".
+ */
+export const HEADER_NEWS: FlagSetting = { key: 'news', kind: 'flag', fallback: false };
 export const HEADER_SEARCH: FlagSetting = { key: 'search', kind: 'flag', fallback: false };
 
 /**
@@ -226,7 +232,7 @@ export const LISTEN_TITLE: TextSetting = { key: 'title', kind: 'text', fallback:
  * cannot draw.
  */
 export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[]>> = {
-  'screen-header': [HEADER_MARK, HEADER_INTRO, HEADER_DATE, HEADER_SEARCH],
+  'screen-header': [HEADER_MARK, HEADER_INTRO, HEADER_DATE, HEADER_NEWS, HEADER_SEARCH],
   'screen-link': [LINK_SCREEN],
   'article-hero': [HERO_PIN, HERO_CATEGORY],
   'latest-research': [

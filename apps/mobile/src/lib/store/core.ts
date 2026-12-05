@@ -55,10 +55,10 @@ import {
   type RadioStatusState,
 } from '@correctiv/app-core/stores/radio';
 import {
-  countNew,
   isNew as selectIsNew,
   isRead as selectIsRead,
   markRead,
+  selectNewArticleCount,
 } from '@correctiv/app-core/stores/reading';
 import {
   isSaved as selectIsSaved,
@@ -269,9 +269,8 @@ export const useIsRead = (url: string) => useAppSelector((s) => selectIsRead(s.r
 /** Whether something published at `publishedAt` is new on this visit. */
 export const useIsNew = (publishedAt: string | null | undefined) =>
   useAppSelector((s) => selectIsNew(s.reading, publishedAt));
-/** How many of `items` are new and unread. A number, so the selector stays cheap to compare. */
-export const useNewCount = (items: readonly { url: string; publishedAt?: string | null }[]) =>
-  useAppSelector((s) => countNew(s.reading, items));
+/** How many articles in the loaded feeds are new and unread, for the top of Home. */
+export const useNewArticleCount = () => useAppSelector(selectNewArticleCount);
 
 /**
  * These three selectors build a NEW array on every call (`filter`/`map`).

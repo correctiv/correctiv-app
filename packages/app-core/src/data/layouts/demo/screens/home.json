@@ -3,7 +3,11 @@
   "title": { "de": "Aktuell" },
   "icon": "home",
   "sections": [
-    { "id": "header", "module": "screen-header", "settings": { "mark": true, "date": true } },
+    {
+      "id": "header",
+      "module": "screen-header",
+      "settings": { "mark": true, "date": true, "news": true }
+    },
     { "id": "feed-status", "module": "feed-status" },
     { "id": "news", "module": "news-stage", "settings": { "frame": true } },
     {
