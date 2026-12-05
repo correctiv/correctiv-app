@@ -49,6 +49,9 @@ export const MODULE_FEATURES: Readonly<Record<string, { readonly feature: string
   'youtube-rail': { feature: 'video' },
   'bonus-audio-list': { feature: 'bonus-audio' },
   'callout-list': { feature: 'callouts' },
+  'participate-stage': { feature: 'callouts' },
+  // Its samples ask for nothing, and signing up happens on the events site.
+  'event-calendar': { feature: 'reader' },
   'faktenforum-card': { feature: 'faktenforum' },
   'atlas-card': { feature: 'abriss-atlas' },
   // The WhatsApp tip line was never gated; the always-on core feature keeps it so.

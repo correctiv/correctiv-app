@@ -41,6 +41,8 @@ export const MODULE_CATEGORIES: Readonly<Record<string, BlockCategory>> = {
   'bonus-audio-list': 'medien',
   'callout-teaser': 'mitmachen',
   'callout-list': 'mitmachen',
+  'participate-stage': 'mitmachen',
+  'event-calendar': 'mitmachen',
   'atlas-card': 'mitmachen',
   'community-note': 'mitmachen',
   'sudoku-card': 'mitmachen',
