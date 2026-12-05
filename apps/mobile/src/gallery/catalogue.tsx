@@ -774,6 +774,33 @@ const LISTED = [
             ),
           },
           {
+            label: 'list-image, read',
+            node: (
+              <Teaser
+                layout="list-image"
+                title={ARTICLE.title}
+                kicker="Russland/Ukraine"
+                imageUrl={ARTICLE.imageUrl}
+                date={formatDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
+                read
+                onPress={noop}
+              />
+            ),
+          },
+          {
+            label: 'list, new (lights up once on mount)',
+            node: (
+              <Teaser
+                layout="list"
+                title={ARTICLE.title}
+                author="Vorname Nachname"
+                date={formatDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
+                fresh
+                onPress={noop}
+              />
+            ),
+          },
+          {
             label: 'list-image, no topic, no image',
             node: <Teaser layout="list-image" title={ARTICLE_BARE.title} onPress={noop} />,
           },

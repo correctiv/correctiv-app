@@ -22,6 +22,7 @@ import { mediaReducer } from './media';
 import { participationReducer } from './participation';
 import { podcastsReducer } from './podcasts';
 import { radioReducer } from './radio';
+import { readingReducer } from './reading';
 import { savedArticlesReducer } from './savedArticles';
 import { sessionReducer } from './session';
 import { settingsInitialState, settingsReducer, type Locale } from './settings';
@@ -44,6 +45,7 @@ const combined = combineReducers({
   settings: settingsReducer,
   session: sessionReducer,
   savedArticles: savedArticlesReducer,
+  reading: readingReducer,
   interests: interestsReducer,
   participation: participationReducer,
   feeds: feedsReducer,

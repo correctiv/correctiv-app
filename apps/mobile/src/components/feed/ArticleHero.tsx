@@ -6,6 +6,7 @@ import { formatDateShort } from '@correctiv/app-core/lib/format';
 import type { FeedItem } from '@correctiv/app-core/types/models';
 
 import { useArticleMeta } from '@/lib/articles/useArticleMeta';
+import { useTeaserReading } from '@/lib/reading';
 import { useLocale } from '@/lib/store/core';
 
 /**
@@ -56,10 +57,13 @@ export function ArticleHero({
     item.imageUrl ?? undefined,
     item.readingMinutes,
   );
+  const { read, fresh } = useTeaserReading(item);
 
   return (
     <Teaser
       layout="lead"
+      read={read}
+      fresh={fresh}
       title={item.title}
       kicker={
         (compact ? item.categories[0] : undefined) ??

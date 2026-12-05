@@ -502,6 +502,8 @@ const SEMANTIC: ColorToken[] = [
   'on-canvas-accent',
   'stroke',
   'stroke-strong',
+  // Ahead of upstream (design-tokens/ahead.js): the highlighter under what is new.
+  'accent-container',
 ];
 
 /** Perceived brightness, 0…1, roughly per ITU-R BT.601. */

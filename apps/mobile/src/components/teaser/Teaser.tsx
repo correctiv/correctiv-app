@@ -1,5 +1,5 @@
-import type { ReactElement, ReactNode } from 'react';
-import { Pressable, View } from 'react-native';
+import { useEffect, useRef, type ReactElement, type ReactNode } from 'react';
+import { Animated, Pressable, StyleSheet, View } from 'react-native';
 
 import { Bleed, Thumbnail, Typo, type ThumbnailProps } from '@/components/ui';
 import { useFrameInset } from '@/components/ui/SectionFrame';
@@ -36,6 +36,13 @@ export interface TeaserProps {
   width?: number;
   /** The link's spoken name. The title when absent, which is right for most teasers. */
   accessibilityLabel?: string;
+  /** Opened before: the whole teaser is drawn at half strength. */
+  read?: boolean;
+  /**
+   * New on this visit, and not shown before: the teaser lights up once as it appears and
+   * then looks like any other. Read when the teaser mounts, so the caller decides once.
+   */
+  fresh?: boolean;
   onPress: () => void;
 }
 
@@ -223,6 +230,37 @@ const DRAWINGS: Record<TeaserLayout, Drawing> = {
   tile,
 };
 
+/** How long a new teaser's light takes to fade, as the design times it. */
+const FRESH_FADE_MS = 2000;
+
+/** What a read teaser keeps of its strength. */
+const READ_OPACITY = 0.5;
+
+/**
+ * The light a new teaser comes up in: the highlighter colour over the whole teaser,
+ * fading to nothing. Behind the drawing rather than over it, so the words stay at full
+ * contrast while it lasts, and drawn once: a later render does not start it again.
+ */
+function Light() {
+  const opacity = useRef(new Animated.Value(1)).current;
+  useEffect(() => {
+    const fade = Animated.timing(opacity, {
+      toValue: 0,
+      duration: FRESH_FADE_MS,
+      useNativeDriver: true,
+    });
+    fade.start();
+    return () => fade.stop();
+  }, [opacity]);
+  return (
+    <Animated.View
+      pointerEvents="none"
+      className="bg-accent-container"
+      style={[StyleSheet.absoluteFill, { opacity }]}
+    />
+  );
+}
+
 /** The pressed state and the padding, which are the part of the link a layout owns. */
 const PRESSABLE_CLASS: Record<TeaserLayout, string> = {
   lead: 'active:opacity-90',
@@ -241,7 +279,10 @@ const PRESSABLE_CLASS: Record<TeaserLayout, string> = {
  * these props, which is where the model's knowledge stays.
  */
 export function Teaser(props: TeaserProps) {
-  const { layout, title, accessibilityLabel, width, onPress } = props;
+  const { layout, title, accessibilityLabel, width, read = false, fresh = false, onPress } = props;
+  // Held from the first render: `fresh` turns false once the teaser has been shown, and
+  // the light that is already fading must not be cut off by that.
+  const lit = useRef(fresh).current;
   return (
     <Pressable
       onPress={onPress}
@@ -260,7 +301,8 @@ export function Teaser(props: TeaserProps) {
       className={PRESSABLE_CLASS[layout]}
       style={width === undefined ? undefined : { width }}
     >
-      {DRAWINGS[layout](props)}
+      {lit && <Light />}
+      <View style={read ? { opacity: READ_OPACITY } : undefined}>{DRAWINGS[layout](props)}</View>
     </Pressable>
   );
 }

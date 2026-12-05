@@ -1,6 +1,7 @@
 import { Teaser } from '@/components/teaser/Teaser';
 import { formatDate } from '@correctiv/app-core/lib/format';
 import type { FeedItem } from '@correctiv/app-core/types/models';
+import { useTeaserReading } from '@/lib/reading';
 import { useLocale } from '@/lib/store/core';
 
 /**
@@ -22,10 +23,13 @@ export function ArticleRow({
 }) {
   const locale = useLocale();
   const date = item.publishedAt ? formatDate(item.publishedAt, locale) : null;
+  const { read, fresh } = useTeaserReading(item);
   if (image) {
     return (
       <Teaser
         layout="list-image"
+        read={read}
+        fresh={fresh}
         title={item.title}
         kicker={item.categories[0]}
         date={date}
@@ -37,6 +41,8 @@ export function ArticleRow({
   return (
     <Teaser
       layout="list"
+      read={read}
+      fresh={fresh}
       title={item.title}
       author={item.author}
       date={date}
