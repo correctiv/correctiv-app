@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
-import { CONTENT_FEEDS, FEEDS, MEDIA_SOURCE, PEERTUBE_CHANNELS } from '../src/data/feeds.config';
+import {
+  CONTENT_FEEDS,
+  FEEDS,
+  MEDIA_SOURCE,
+  PEERTUBE_CHANNELS,
+  YOUTUBE_FEEDS,
+  youtubePage,
+} from '../src/data/feeds.config';
 import type { FeedKey } from '../src/types/models';
 
 /**
@@ -73,5 +80,27 @@ describe('media channels', () => {
       .filter(([key]) => !PEERTUBE_CHANNELS[key as keyof typeof PEERTUBE_CHANNELS])
       .map(([key]) => key);
     expect(missing).toEqual([]);
+  });
+});
+
+describe('youtubePage', () => {
+  it('opens the playlist a playlist feed reads', () => {
+    expect(youtubePage('gespraech')).toBe(
+      'https://www.youtube.com/playlist?list=PL2IVZYzgpfPrwo2K0jXXNyH_hO9oOucXT',
+    );
+  });
+
+  it('opens the channel a channel feed reads', () => {
+    expect(youtubePage('hauptkanal')).toBe(
+      'https://www.youtube.com/channel/UCZ-tUoJJV-18Xtcij_tOgGQ',
+    );
+  });
+
+  it('has a page for every feed', () => {
+    for (const key of Object.keys(YOUTUBE_FEEDS) as (keyof typeof YOUTUBE_FEEDS)[]) {
+      expect(youtubePage(key)).toMatch(
+        /^https:\/\/www\.youtube\.com\/(playlist\?list=|channel\/)[\w-]+$/,
+      );
+    }
   });
 });

@@ -10,7 +10,8 @@ export const home: Record<string, string> = {
     'Letztes Update {date} · {count, plural, one {# Beitrag} other {# Beiträge}}',
   'home.dossier.label':
     '{title}, {kicker}. Letztes Update {date}, {count, plural, one {# Beitrag} other {# Beiträge}}',
-  'home.newOnYoutube': 'Neu auf YouTube',
+  'home.newOnYoutube': 'Neu auf',
+  'home.openOnYoutube': 'Öffnet die Playlist auf YouTube',
   'home.listenTitle': 'Neu zum Hören',
   'home.graphic.heading': 'Grafik des Tages',
   'home.graphic.from': 'aus',
