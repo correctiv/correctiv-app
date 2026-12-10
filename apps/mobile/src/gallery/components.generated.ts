@@ -73,6 +73,7 @@ export type ComponentId =
   | 'ui/ContentColumn'
   | 'ui/GlassButton'
   | 'ui/Hairline'
+  | 'ui/InfoCard'
   | 'ui/NavRail'
   | 'ui/Overline'
   | 'ui/Rail'

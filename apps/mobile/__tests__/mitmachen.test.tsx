@@ -80,8 +80,8 @@ describe('Mitmachen hub', () => {
     const text = renderedText(render(<MitmachenScreen />));
     const missing = callouts.map((c) => c.title).filter((title) => !text.includes(title));
     expect(missing).toEqual([]);
-    // Group labels render through Overline, which upper-cases by design.
-    const sections = ['AKTIVE AUFRUFE', 'FAKTENFORUM', 'ABRISS-ATLAS', 'TIPP GEBEN'];
+    // The callouts keep their Overline (upper-cased); the cards carry section headings.
+    const sections = ['AKTIVE AUFRUFE', 'Faktenforum', 'Abriss-Atlas', 'Tipp geben'];
     expect(sections.filter((s) => !text.includes(s))).toEqual([]);
   });
 

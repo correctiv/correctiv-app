@@ -92,6 +92,7 @@ import {
   ScaledTextInput,
   SplitRow,
   Screen,
+  InfoCard,
   SectionCard,
   SectionFrame,
   SectionHeader,
@@ -421,6 +422,23 @@ const LISTED = [
                 actionLabel="Öffnet die Playlist auf YouTube"
                 onAction={noop}
               />
+            ),
+          },
+        ],
+      },
+      {
+        name: 'InfoCard',
+        note: "A section heading over one larger content card: the Mitmachen tab's Faktenforum, tip, atlas and Sudoku blocks.",
+        specimens: [
+          {
+            label: 'default',
+            node: (
+              <InfoCard label="Tipp geben">
+                <Typo variant="headline-xs">Faktencheck-Tipp per WhatsApp</Typo>
+                <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
+                  Verdächtige Behauptung gesehen? Schicken Sie sie direkt an die Redaktion.
+                </Typo>
+              </InfoCard>
             ),
           },
         ],

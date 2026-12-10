@@ -83,6 +83,7 @@ import {
   Hairline,
   Overline,
   Rail,
+  InfoCard,
   SectionCard,
   SectionFrame,
   SectionHeader,
@@ -837,18 +838,17 @@ const FaktenforumCardModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   return (
     <Place section={section} className="mt-m">
-      <SectionCard label={FAKTENFORUM} tone="surface">
+      <InfoCard label={FAKTENFORUM}>
         <Typo variant="headline-xs">{intl.formatMessage(PARTICIPATE_COPY.forumHeading)}</Typo>
         <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
           {intl.formatMessage(PARTICIPATE_COPY.forumLead, { count: claims.length })}
         </Typo>
         <Button
           title={intl.formatMessage(PARTICIPATE_COPY.forumAction)}
-          variant="outline"
           onPress={() => router.push('/faktenforum')}
           className="mt-s"
         />
-      </SectionCard>
+      </InfoCard>
     </Place>
   );
 };
@@ -857,7 +857,7 @@ const AtlasCardModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   return (
     <Place section={section} className="mt-m">
-      <SectionCard label={ABRISS_ATLAS}>
+      <InfoCard label={ABRISS_ATLAS}>
         <Typo variant="headline-xs">{intl.formatMessage(PARTICIPATE_COPY.atlasHeading)}</Typo>
         <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
           {intl.formatMessage(PARTICIPATE_COPY.atlasLead, {
@@ -867,11 +867,10 @@ const AtlasCardModule: HomeModule = ({ section }) => {
         </Typo>
         <Button
           title={intl.formatMessage(PARTICIPATE_COPY.atlasAction)}
-          variant="outline"
           onPress={() => router.push('/atlas')}
           className="mt-s"
         />
-      </SectionCard>
+      </InfoCard>
     </Place>
   );
 };
@@ -880,18 +879,17 @@ const TipCardModule: HomeModule = ({ section, screen }) => {
   const intl = useIntl();
   return (
     <Place section={section} className={screen === 'home' ? 'mt-l' : 'mt-m'}>
-      <SectionCard label={intl.formatMessage(PARTICIPATE_COPY.tipLabel)} tone="surface">
+      <InfoCard label={intl.formatMessage(PARTICIPATE_COPY.tipLabel)}>
         <Typo variant="headline-xs">{intl.formatMessage(PARTICIPATE_COPY.tipHeading)}</Typo>
         <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
           {intl.formatMessage(PARTICIPATE_COPY.tipLead)}
         </Typo>
         <Button
           title={intl.formatMessage(PARTICIPATE_COPY.tipAction)}
-          variant="outline"
           onPress={() => openExternal(WHATSAPP_TIP)}
           className="mt-s"
         />
-      </SectionCard>
+      </InfoCard>
     </Place>
   );
 };
@@ -940,7 +938,7 @@ const CommunityNoteModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   return (
     <Place section={section} className="mt-l">
-      <Typo variant="body-s" color="grey-500">
+      <Typo variant="body-s" color="on-canvas-muted">
         {intl.formatMessage(PARTICIPATE_COPY.communityNote)}
       </Typo>
     </Place>

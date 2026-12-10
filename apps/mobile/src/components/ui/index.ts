@@ -8,6 +8,8 @@ export { Badge } from './Badge';
 export { Bleed } from './Bleed';
 export { ContentColumn } from './ContentColumn';
 export type { BadgeProps } from './Badge';
+export { InfoCard } from './InfoCard';
+export type { InfoCardProps } from './InfoCard';
 export { Hairline } from './Hairline';
 export { Chip } from './Chip';
 export type { ChipProps } from './Chip';
