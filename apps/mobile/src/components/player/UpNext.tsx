@@ -88,7 +88,13 @@ export function UpNext({ hintWhenEmpty }: { hintWhenEmpty: boolean }) {
               <View key={id}>
                 {!first && <Hairline />}
                 <View className="flex-row items-center" style={{ minHeight: sizes.tapTarget }}>
-                  <Typo variant="body-s" weight="semibold" numberOfLines={1} className="flex-1">
+                  <Typo
+                    variant="body-s"
+                    weight="semibold"
+                    leading="snug"
+                    numberOfLines={1}
+                    className="flex-1"
+                  >
                     {title}
                   </Typo>
                   <QueueButton

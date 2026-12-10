@@ -5,6 +5,7 @@ import {
   typoFamily,
   typoWeight,
   fontFamilyFor,
+  leading as leadingScale,
   useColors,
   type FontFamily,
   type FontWeightName,
@@ -41,6 +42,14 @@ export type TypoProps = TextProps & {
    * a serif variant would break this file's 1:1 mirroring of typography.css.
    */
   family?: FontFamily;
+  /**
+   * Overrides the line height only, as a step of the `leading` scale; size and
+   * family stay. Card and teaser titles at 14 px set `snug` (1.3) so a two-line
+   * title reads as one block, while running `body-s` text keeps its reading
+   * leading. It is an explicit prop because bold `body-s` is also a kicker and a
+   * label, which must not change.
+   */
+  leading?: keyof typeof leadingScale;
   /** Utility classes for layout and spacing, not for typography. */
   className?: string;
 };
@@ -101,6 +110,7 @@ export function Typo({
   color = 'on-canvas',
   weight,
   family,
+  leading,
   style,
   className,
   ...rest
@@ -113,6 +123,9 @@ export function Typo({
           fontFamily: fontFamilyFor(family ?? typoFamily[variant], weight ?? typoWeight[variant]),
         }
       : null;
+  const leadingOverride = leading
+    ? { lineHeight: Math.round(typography[variant].fontSize! * leadingScale[leading]) }
+    : null;
   return (
     <ScaledText
       className={className}
@@ -145,7 +158,7 @@ export function Typo({
        * not be divided.
        */
       android_hyphenationFrequency={HYPHENATION[variant]}
-      style={[typography[variant], override, { color: colors[color] }, style]}
+      style={[typography[variant], override, leadingOverride, { color: colors[color] }, style]}
       {...rest}
     />
   );

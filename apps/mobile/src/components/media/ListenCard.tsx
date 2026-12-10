@@ -128,7 +128,7 @@ export function ListenCard({
         </View>
       </View>
       <View style={{ height: TEXT_HEIGHT, paddingTop: 8, paddingHorizontal: 10 }}>
-        <Typo variant="body-s" weight="bold" numberOfLines={2}>
+        <Typo variant="body-s" weight="bold" leading="snug" numberOfLines={2}>
           {title}
         </Typo>
       </View>
