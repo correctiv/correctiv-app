@@ -349,7 +349,7 @@ article{max-width:38.75rem;margin:0 auto;padding-bottom:var(--var-spacing-3xl)}
 .hero video{pointer-events:none}
 .hero video::-webkit-media-controls{display:none!important}
 @media (prefers-reduced-motion: reduce){.hero--video video{display:none}.hero--video img{display:block}}
-.reader-header{padding:0 var(--var-spacing-m)}
+.reader-header{padding:0 var(--var-spacing-sm)}
 .badge{display:inline-block;font-family:'SourceSans3',sans-serif;font-weight:700;font-size:0.6875rem;
   letter-spacing:.4px;text-transform:uppercase;color:var(--var-color-white);
   background:var(--var-color-accent);
@@ -376,8 +376,8 @@ h1{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:var(--var-
 .excerpt{font-family:'Merriweather',Georgia,serif;font-style:italic;
   color:var(--var-color-on-canvas-muted);
   font-size:var(--var-font-size-body-l);line-height:var(--var-leading-relaxed);
-  padding:0 var(--var-spacing-m) var(--var-spacing-m)}
-.reader-body{padding:0 var(--var-spacing-m);font-size:var(--var-font-size-body-article);
+  padding:0 var(--var-spacing-sm) var(--var-spacing-m)}
+.reader-body{padding:0 var(--var-spacing-sm);font-size:var(--var-font-size-body-article);
   line-height:var(--var-leading-looser);letter-spacing:var(--var-letter-spacing-wider)}
 .reader-body p{margin-bottom:var(--var-spacing-m)}
 .reader-body h2{font-family:'SourceSans3',sans-serif;font-weight:700;
@@ -433,7 +433,7 @@ h1{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:var(--var-
   border-radius:var(--var-radius-md);font-family:'SourceSans3',sans-serif;
   font-size:var(--var-font-size-body-m);line-height:var(--var-leading-loose);letter-spacing:0}
 .reader-body .infobox>:last-child{margin-bottom:0}
-.reader-footer{margin:var(--var-spacing-xl) var(--var-spacing-m) 0;
+.reader-footer{margin:var(--var-spacing-xl) var(--var-spacing-sm) 0;
   background:var(--var-color-surface);border-radius:var(--var-radius-md);
   padding:var(--var-spacing-l);text-align:center}
 .support-line{font-family:'Merriweather',Georgia,serif;color:var(--var-color-on-canvas);
