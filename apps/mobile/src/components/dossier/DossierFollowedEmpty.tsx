@@ -21,7 +21,7 @@ const COPY = defineMessages({
 export function DossierFollowedEmpty() {
   const intl = useIntl();
   return (
-    <View className="items-center px-m py-l" style={{ gap: 4 }}>
+    <View className="items-center px-sm py-l" style={{ gap: 4 }}>
       <Typo variant="headline-s" className="text-center">
         {intl.formatMessage(COPY.emptyTitle)}
       </Typo>
