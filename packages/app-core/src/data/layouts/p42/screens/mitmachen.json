@@ -7,13 +7,7 @@
   "sections": [
     {
       "id": "title",
-      "module": "screen-header",
-      "settings": {
-        "intro": {
-          "de": "Recherchen entstehen mit Ihnen. Ihre Hinweise, Beobachtungen und Prüfungen machen sie erst möglich.",
-          "en": "Investigations are made with you. Your tips, your observations and your checks are what make them possible."
-        }
-      }
+      "module": "screen-header"
     },
     {
       "id": "stage",
