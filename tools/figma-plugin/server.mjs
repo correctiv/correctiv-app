@@ -18,10 +18,33 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { diff } from './diff.mjs';
+import {
+  OutputRefused,
+  assertOutsideRepository,
+  handleRead,
+  resolveOutputDir,
+} from './read-store.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const SPEC = join(HERE, 'spec.json');
 const PORT = Number(process.env.FIGMA_SPEC_PORT ?? 8787);
+
+// Where `POST /read` writes. Outside the repository on purpose; `read-store.mjs` says why.
+//   node tools/figma-plugin/server.mjs --out /some/dir     (or FIGMA_READ_DIR)
+function flagValue(name) {
+  const args = process.argv.slice(2);
+  const at = args.findIndex((a) => a === name || a.startsWith(name + '='));
+  if (at === -1) return undefined;
+  return args[at].includes('=') ? args[at].slice(name.length + 1) : args[at + 1];
+}
+const READ_DIR = resolveOutputDir({ flag: flagValue('--out') });
+try {
+  await assertOutsideRepository(READ_DIR);
+} catch (error) {
+  if (!(error instanceof OutputRefused)) throw error;
+  console.error(`${error.message}: ${READ_DIR}`);
+  process.exit(1);
+}
 
 /**
  * The plugin's files, kept current where Figma reads them.
@@ -127,6 +150,13 @@ const server = createServer(async (req, res) => {
       return;
     }
 
+    if (req.url === '/read') {
+      await handleRead(req, (status, body) => send(res, status, JSON.stringify(body)), {
+        dir: READ_DIR,
+      });
+      return;
+    }
+
     if (req.url === '/report' && req.method === 'POST') {
       const chunks = [];
       for await (const chunk of req) chunks.push(chunk);
@@ -169,6 +199,7 @@ await installPlugin();
 
 server.listen(PORT, '127.0.0.1', () => {
   console.log(`spec server on http://127.0.0.1:${PORT} serving ${SPEC}`);
+  console.log(`designs read from Figma are written to ${READ_DIR}`);
 });
 
 const server6 = createServer(server.listeners('request')[0]);
