@@ -867,13 +867,14 @@ const LISTED = [
       {
         name: 'NewsStage',
         block: 'news-stage',
-        note: 'One news post at a time. Auto-play is off here so the picture stays still; the dots and the swipe are the real ones.',
+        note: 'One news post at a time, or as a list with `layout` list. Auto-play is off here so the picture stays still; the dots and the swipe are the real ones.',
         specimens: [
           { label: 'three posts', node: <NewsStage items={NEWS} onOpen={noop} autoPlay={false} /> },
           {
             label: 'one post',
             node: <NewsStage items={NEWS.slice(0, 1)} onOpen={noop} autoPlay={false} />,
           },
+          { label: 'layout list', node: <NewsStage items={NEWS} onOpen={noop} layout="list" /> },
         ],
       },
       {

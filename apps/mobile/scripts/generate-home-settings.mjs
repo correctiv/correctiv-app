@@ -287,6 +287,25 @@ function renderSpec(spec) {
     }
     return `{ key: ${name(key, 'a setting key')}, kind: 'flag', fallback: ${fallback} }`;
   }
+  if (spec.kind === 'choice') {
+    const options = /** @type {unknown} */ (spec.options);
+    if (
+      !Array.isArray(options) ||
+      options.length < 2 ||
+      !options.every((one) => typeof one === 'string') ||
+      !options.includes(spec.fallback)
+    ) {
+      throw new Error(
+        `${SCRIPT}: ${DECLARATIONS_LABEL} gives '${spec.key}' options that are not two or more ` +
+          `words with the fallback among them`,
+      );
+    }
+    const written = options.map((one) => name(one, 'a choice option')).join(', ');
+    return (
+      `{ key: ${name(spec.key, 'a setting key')}, kind: 'choice', ` +
+      `options: [${written}], fallback: ${name(spec.fallback, 'a choice option')} }`
+    );
+  }
   if (spec.kind === 'text') {
     /*
      * The two optional fields are written only when the declaration set them, so the

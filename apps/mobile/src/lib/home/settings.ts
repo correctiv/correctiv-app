@@ -1,6 +1,7 @@
 import type {
   ArticleSetting,
   CategorySetting,
+  ChoiceSetting,
   CountSetting,
   FlagSetting,
   ScreenSetting,
@@ -212,6 +213,18 @@ export const LINK_SCREEN: ScreenSetting = { key: 'screen', kind: 'screen', fallb
 export const SECTION_FRAME: FlagSetting = { key: 'frame', kind: 'flag', fallback: false };
 
 /**
+ * How the news are drawn: one at a time on a stage that moves on by itself, or as a plain
+ * list of the newest three with their time. The stage is what the block always was, so it
+ * is the fallback and a document that never writes this changes nothing.
+ */
+export const NEWS_LAYOUT: ChoiceSetting = {
+  key: 'layout',
+  kind: 'choice',
+  options: ['stage', 'list'],
+  fallback: 'stage',
+};
+
+/**
  * The heading over the listening rail. The rail shows the newest podcast episodes, which
  * is all the app has to listen to, so its own words claim nothing more; a newsroom that
  * fills it with something narrower names it here.
@@ -254,7 +267,7 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'funfacts-rail': [SECTION_FRAME],
   'clip-rail': [SECTION_FRAME],
   'youtube-rail': [SECTION_FRAME],
-  'news-stage': [NEWS_TAG, SECTION_FRAME],
+  'news-stage': [NEWS_TAG, NEWS_LAYOUT, SECTION_FRAME],
   'spotlight-graphic': [SECTION_FRAME],
   'bonus-audio-list': [SECTION_FRAME],
 };

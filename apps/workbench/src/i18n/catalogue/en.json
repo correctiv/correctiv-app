@@ -2255,6 +2255,18 @@
   "home.setting.listenRail.title.what": {
     "defaultMessage": "The words over the rail. Empty leaves the standard heading."
   },
+  "home.setting.newsStage.layout": {
+    "defaultMessage": "How the news are shown"
+  },
+  "home.setting.newsStage.layout.list": {
+    "defaultMessage": "List of three"
+  },
+  "home.setting.newsStage.layout.stage": {
+    "defaultMessage": "Stage, moving on by itself"
+  },
+  "home.setting.newsStage.layout.what": {
+    "defaultMessage": "As a stage, one post at a time that moves on by itself, or as a list of the newest three with their time."
+  },
   "home.setting.newsStage.tag": {
     "defaultMessage": "Which tag the news carry"
   },

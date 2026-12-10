@@ -143,6 +143,11 @@ export const home: Record<string, string> = {
   'home.setting.latestResearch.tag': 'Welches Schlagwort die Recherchen tragen',
   'home.setting.latestResearch.tag.what':
     'Begrenzt die Liste unter dem Aufmacher auf ein Schlagwort.',
+  'home.setting.newsStage.layout': 'Wie die Nachrichten gezeigt werden',
+  'home.setting.newsStage.layout.what':
+    'Als Bühne, ein Beitrag nach dem anderen, die von selbst weiterrückt, oder als Liste der neuesten drei mit ihrer Uhrzeit.',
+  'home.setting.newsStage.layout.stage': 'Bühne, rückt von selbst weiter',
+  'home.setting.newsStage.layout.list': 'Liste mit drei Beiträgen',
   'home.setting.newsStage.tag': 'Welches Schlagwort die Nachrichten tragen',
   'home.setting.newsStage.tag.what':
     'Das Schlagwort, aus dem die Bühne ihre Beiträge liest; die Redaktion legt ihre Kurznachrichten unter „Nachrichten“ ab.',
