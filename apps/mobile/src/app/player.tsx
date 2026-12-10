@@ -79,12 +79,16 @@ export default function PlayerScreen() {
       </View>
 
       {!track ? (
-        <View className="flex-1 items-center justify-center px-sm">
-          <Typo variant="body-m" color="on-canvas-muted">
-            {intl.formatMessage(COPY.nothingPlaying)}
-          </Typo>
-          <UpNext hintWhenEmpty={false} />
-        </View>
+        <>
+          <View className="flex-1 items-center justify-center px-sm">
+            <Typo variant="body-m" color="on-canvas-muted">
+              {intl.formatMessage(COPY.nothingPlaying)}
+            </Typo>
+          </View>
+          <View className="px-sm pb-m">
+            <UpNext hintWhenEmpty={false} />
+          </View>
+        </>
       ) : (
         <>
           <View className="flex-1 justify-center px-sm">
