@@ -28,6 +28,11 @@ import {
   type ParticipationState,
 } from '@correctiv/app-core/stores/participation';
 import {
+  PERSISTED_KEYS as FOLLOWING_KEYS,
+  followingActions,
+  type FollowingState,
+} from '@correctiv/app-core/stores/following';
+import {
   PERSISTED_KEYS as READING_KEYS,
   readingActions,
   visitStarted,
@@ -105,6 +110,7 @@ async function registerPersistence(): Promise<void> {
     persisted<SessionState>('session', SESSION_KEYS, sessionActions.hydrate),
     persisted<SavedArticlesState>('savedArticles', ['items'], savedArticlesActions.hydrate),
     persisted<ReadingState>('reading', READING_KEYS, readingActions.hydrate),
+    persisted<FollowingState>('following', FOLLOWING_KEYS, followingActions.hydrate),
     persisted<InterestsState>('interests', ['selected'], interestsActions.hydrate),
     persisted<ParticipationState>('participation', ['submissions'], participationActions.hydrate),
     // The home document the app last fetched (ADR 0036 §4), here rather than in the blob

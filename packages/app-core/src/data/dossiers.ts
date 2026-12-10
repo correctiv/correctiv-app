@@ -16,6 +16,12 @@ export interface DossierDefinition {
   title: string;
   /** The topic, printed over the title. */
   kicker: string;
+  /**
+   * A few sentences on what the dossier is about, printed under "Kurzfassung". Optional: the
+   * page drops the block when it is missing. The texts below are DEMO content, standing in
+   * for the field the WordPress plugin will supply.
+   */
+  summary?: string;
   /** The term whose posts make up the dossier. */
   term: { taxonomy: 'tags' | 'categories'; id: number };
 }
@@ -25,30 +31,38 @@ export const dossiers: readonly DossierDefinition[] = [
     id: 'afd-verbot',
     title: 'Debatte um AfD-Verbot',
     kicker: 'Neue Rechte',
+    summary: 'Hier sammeln wir unsere Recherchen und Hintergründe zur Debatte um ein AfD-Verbot.',
     term: { taxonomy: 'tags', id: 1871 }, // 20 posts
   },
   {
     id: 'kampf-um-wasser',
     title: 'Kampf um Wasser',
     kicker: 'Klima',
+    summary: 'Hier sammeln wir unsere Recherchen und Hintergründe zum Thema Wasser.',
     term: { taxonomy: 'categories', id: 796 }, // 27 posts
   },
   {
     id: 'rezept-und-rausch',
     title: 'Zwischen Rezept und Rausch',
     kicker: 'Gesundheit',
+    summary:
+      'Hier sammeln wir unsere Recherchen und Hintergründe zu Medikamenten und ihrem Missbrauch.',
     term: { taxonomy: 'tags', id: 3522 }, // 6 posts
   },
   {
     id: 'akten-des-missbrauchs',
     title: 'Akten des Missbrauchs',
     kicker: 'Kirche', // a guess
+    summary:
+      'Hier sammeln wir unsere Recherchen und Hintergründe zum Umgang der Kirchen mit Missbrauch.',
     term: { taxonomy: 'tags', id: 2917 }, // 15 posts
   },
   {
     id: 'spahn-netzwerk',
     title: 'Das Spahn-Netzwerk',
     kicker: 'Politik', // a guess
+    summary:
+      'Hier sammeln wir unsere Recherchen und Hintergründe zur Maskenbeschaffung in der Pandemie.',
     term: { taxonomy: 'tags', id: 2244 }, // 9 posts
   },
 ];

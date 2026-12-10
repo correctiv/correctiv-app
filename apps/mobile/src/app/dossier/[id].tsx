@@ -1,13 +1,28 @@
 import { useLocalSearchParams } from 'expo-router';
+import { useMemo, useState } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
-import { ActivityIndicator, FlatList, View, type ListRenderItemInfo } from 'react-native';
+import { ActivityIndicator, ScrollView, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ArticleRow } from '@/components/feed/ArticleRow';
-import { Hairline, ScreenHeader, Typo } from '@/components/ui';
 import { dossiers, resolveDossier } from '@correctiv/app-core/data/dossiers';
-import type { FeedItem } from '@correctiv/app-core/types/models';
+import {
+  dossierShareUrl,
+  kindsOf,
+  postsOfKind,
+  splitFeatured,
+} from '@correctiv/app-core/lib/dossiers';
+import { ArticleRow } from '@/components/feed/ArticleRow';
+import { DossierBento } from '@/components/dossier/DossierBento';
+import { DossierHero } from '@/components/dossier/DossierHero';
+import { DossierKindBar, type DossierSegment } from '@/components/dossier/DossierKindBar';
+import { GlassButton } from '@/components/ui/GlassButton';
+import { HEADER_COPY } from '@/components/ui/ScreenHeaderBar';
+import { Hairline, ScreenHeader, Typo } from '@/components/ui';
 import { useDossierPosts } from '@/lib/home/useDossiers';
+import { goBack } from '@/lib/navigation/goBack';
 import { openArticle } from '@/lib/openArticle';
+import { shareArticle } from '@/lib/shareArticle';
+import { useCoreActions, useIsFollowing } from '@/lib/store/core';
 import { sizes, useColors } from '@/lib/theme';
 
 /**
@@ -28,6 +43,21 @@ const COPY = defineMessages({
     id: 'dossier.noPosts',
     defaultMessage: 'The pieces of this dossier could not be loaded.',
   },
+  latest: {
+    id: 'dossier.latest',
+    defaultMessage: 'New in the dossier',
+    description: 'The heading over the newest three pieces of a dossier.',
+  },
+  more: {
+    id: 'dossier.more',
+    defaultMessage: 'More pieces',
+    description: 'The heading over the older pieces of a dossier, listed under the newest ones.',
+  },
+  filtered: {
+    id: 'dossier.filtered',
+    defaultMessage: 'All pieces of this type',
+    description: 'The heading over the list shown when one type of piece is chosen in a dossier.',
+  },
 });
 
 /** Every dossier the core defines, for the static web export (as `projekt/[id]` does). */
@@ -35,28 +65,30 @@ export function generateStaticParams(): { id: string }[] {
   return dossiers.map((dossier) => ({ id: dossier.id }));
 }
 
-const keyExtractor = (item: FeedItem) => item.id;
-
-function renderItem({ item }: ListRenderItemInfo<FeedItem>) {
-  return <ArticleRow item={item} onPress={openArticle} />;
-}
-
 /**
- * One dossier: its title and topic, and the newest pieces under its WordPress term.
- * The design's full dossier page (summary, media tabs) is not built; this is the list.
+ * One dossier: a hero with the summary, the newest pieces as a bento and the rest as a list,
+ * with a glass bar over it that narrows the page to one type of piece.
  */
 export default function DossierScreen() {
   const intl = useIntl();
   const colors = useColors();
+  const insets = useSafeAreaInsets();
   const { id } = useLocalSearchParams<{ id: string }>();
   const dossier = resolveDossier(id ?? '');
   const posts = useDossierPosts(dossier?.id ?? '');
+  const followed = useIsFollowing(dossier?.id ?? '');
+  const actions = useCoreActions();
+  const [segment, setSegment] = useState<DossierSegment>('overview');
 
-  return (
-    <View className="flex-1 bg-canvas">
-      <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} />
+  const items = useMemo(() => posts ?? [], [posts]);
+  const kinds = useMemo(() => kindsOf(items), [items]);
+  const shown = segment === 'overview' ? items : postsOfKind(items, segment);
+  const { featured, rest } = splitFeatured(items);
 
-      {!dossier ? (
+  if (!dossier) {
+    return (
+      <View className="flex-1 bg-canvas">
+        <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} />
         <View className="flex-1 items-center justify-center px-sm">
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.notFound)}
@@ -65,38 +97,86 @@ export default function DossierScreen() {
             {intl.formatMessage(COPY.unknownId, { id: id ?? '' })}
           </Typo>
         </View>
-      ) : (
-        <FlatList
-          className="flex-1"
-          data={posts ?? []}
-          keyExtractor={keyExtractor}
-          renderItem={renderItem}
-          contentContainerClassName="w-full self-center px-sm pt-m pb-2xl"
-          contentContainerStyle={{ maxWidth: sizes.contentColumn }}
-          showsVerticalScrollIndicator={false}
-          ListHeaderComponent={
-            <View className="mb-m">
-              <Typo variant="kicker-compact" color="accent">
-                {dossier.kicker}
-              </Typo>
-              <Typo variant="headline-l" className="mt-3xs">
-                {dossier.title}
-              </Typo>
-              {posts === undefined ? (
-                <View className="py-l">
-                  <ActivityIndicator color={colors.accent} />
-                </View>
-              ) : null}
-              {posts === null ? (
-                <Typo variant="body-s" color="on-canvas-muted" className="mt-s">
-                  {intl.formatMessage(COPY.noPosts)}
-                </Typo>
-              ) : null}
-            </View>
-          }
-          ItemSeparatorComponent={Hairline}
+      </View>
+    );
+  }
+
+  const newest = items[0];
+  const heading = (text: string) => (
+    <Typo variant="headline-m" weight="bold" className="mb-s">
+      {text}
+    </Typo>
+  );
+
+  return (
+    <View className="flex-1 bg-canvas">
+      <ScrollView
+        className="flex-1"
+        showsVerticalScrollIndicator={false}
+        contentContainerClassName="w-full self-center pb-2xl"
+        contentContainerStyle={{ maxWidth: sizes.contentColumn }}
+      >
+        <DossierHero
+          kicker={dossier.kicker}
+          title={dossier.title}
+          cover={newest?.imageUrl ?? null}
+          updatedAt={newest?.publishedAt ?? null}
+          count={items.length}
+          summary={dossier.summary}
+          followed={followed}
+          onFollow={() => actions.following.toggle(dossier.id)}
+          onShare={() => shareArticle(dossierShareUrl(dossier.id), dossier.title)}
         />
-      )}
+
+        {posts === undefined ? (
+          <View className="py-l">
+            <ActivityIndicator color={colors.accent} />
+          </View>
+        ) : null}
+        {posts === null ? (
+          <Typo variant="body-s" color="on-canvas-muted" className="px-sm pt-m">
+            {intl.formatMessage(COPY.noPosts)}
+          </Typo>
+        ) : null}
+
+        {segment === 'overview' && featured.length > 0 ? (
+          <View className="px-sm pt-m">
+            {heading(intl.formatMessage(COPY.latest))}
+            <DossierBento items={featured} onPress={openArticle} />
+          </View>
+        ) : null}
+
+        {(segment === 'overview' ? rest : shown).length > 0 ? (
+          <View className="px-sm pt-m">
+            {heading(intl.formatMessage(segment === 'overview' ? COPY.more : COPY.filtered))}
+            {(segment === 'overview' ? rest : shown).map((item, i) => (
+              <View key={item.id}>
+                {i > 0 ? <Hairline /> : null}
+                <ArticleRow item={item} onPress={openArticle} />
+              </View>
+            ))}
+          </View>
+        ) : null}
+      </ScrollView>
+
+      <View
+        pointerEvents="box-none"
+        className="absolute inset-x-0 top-0 items-center"
+        style={{ paddingTop: insets.top + 8 }}
+      >
+        <View
+          pointerEvents="box-none"
+          className="w-full flex-row items-center px-sm"
+          style={{ maxWidth: sizes.contentColumn, gap: 8 }}
+        >
+          <GlassButton
+            icon="chevron-back"
+            label={intl.formatMessage(HEADER_COPY.back)}
+            onPress={goBack}
+          />
+          <DossierKindBar kinds={kinds} value={segment} onChange={setSegment} />
+        </View>
+      </View>
     </View>
   );
 }

@@ -23,17 +23,51 @@ const POSTS_NS = 'dossier-posts';
 const TTL_MS = 15 * 60 * 1000;
 
 /**
+ * What one post says it is: a fact check when it is filed under the `faktencheck` category
+ * or lives under that path on correctiv.org, research otherwise.
+ */
+export function kindOfPost(item: Pick<FeedItem, 'feed' | 'url'>): DossierKind {
+  return item.feed === 'faktencheck' || item.url.includes('/faktencheck/')
+    ? 'factcheck'
+    : 'research';
+}
+
+/**
  * What the posts say they are, and nothing the data does not say.
  *
- * Every dossier is research. A fact check is a post filed under the category the app's
- * feeds call `faktencheck`; podcast, reel and infographic have no marker on a post (every
- * post reads `format: standard`), so no dossier claims them.
+ * Every dossier is research. A fact check is a post `kindOfPost` calls one; podcast, reel
+ * and infographic have no marker on a post (every post reads `format: standard`), so no
+ * dossier claims them.
  */
 export function kindsOf(items: readonly FeedItem[]): DossierKind[] {
   if (items.length === 0) return [];
-  return items.some((item) => item.feed === 'faktencheck')
+  return items.some((item) => kindOfPost(item) === 'factcheck')
     ? ['research', 'factcheck']
     : ['research'];
+}
+
+/** The posts of one kind, in their order. */
+export function postsOfKind(items: readonly FeedItem[], kind: DossierKind): FeedItem[] {
+  return items.filter((item) => kindOfPost(item) === kind);
+}
+
+/** How many posts the bento on a dossier page shows before the list takes over. */
+export const FEATURED_POSTS = 3;
+
+/** The newest posts for the bento and the rest for the list, in the order given. */
+export function splitFeatured(items: readonly FeedItem[]): {
+  featured: FeedItem[];
+  rest: FeedItem[];
+} {
+  return { featured: items.slice(0, FEATURED_POSTS), rest: items.slice(FEATURED_POSTS) };
+}
+
+/**
+ * The address a dossier is shared under. correctiv.org has no page per dossier yet, so this
+ * is the app's own link, which opens the dossier where the app is installed.
+ */
+export function dossierShareUrl(id: string): string {
+  return `correctiv://dossier/${id}`;
 }
 
 /**

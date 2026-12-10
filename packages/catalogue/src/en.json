@@ -8,7 +8,8 @@
     "description": "The accessible name of the frame the article document is rendered in, read aloud and never seen. Same word as article.documentTitle, which is the browser TAB."
   },
   "article.kickerFallback": {
-    "defaultMessage": "Investigation"
+    "defaultMessage": "Investigation",
+    "description": "The label over an article teaser whose feed names no section: a piece of research."
   },
   "article.loadFailed": {
     "defaultMessage": "The article could not be loaded"
@@ -283,6 +284,38 @@
   "discover.searchPlaceholder": {
     "defaultMessage": "Investigations, fact checks, projects …"
   },
+  "dossier.about": {
+    "defaultMessage": "What it is about",
+    "description": "The small line over the summary of a dossier."
+  },
+  "dossier.filtered": {
+    "defaultMessage": "All pieces of this type",
+    "description": "The heading over the list shown when one type of piece is chosen in a dossier."
+  },
+  "dossier.follow": {
+    "defaultMessage": "Follow",
+    "description": "The button that starts following a dossier."
+  },
+  "dossier.following": {
+    "defaultMessage": "Following",
+    "description": "The button of a dossier that is followed; pressing it stops following."
+  },
+  "dossier.kind.factcheck": {
+    "defaultMessage": "Fact check",
+    "description": "The type of one piece in a dossier, on a card: a fact check."
+  },
+  "dossier.kind.research": {
+    "defaultMessage": "Investigation",
+    "description": "The type of one piece in a dossier, on a card: a piece of research."
+  },
+  "dossier.latest": {
+    "defaultMessage": "New in the dossier",
+    "description": "The heading over the newest three pieces of a dossier."
+  },
+  "dossier.more": {
+    "defaultMessage": "More pieces",
+    "description": "The heading over the older pieces of a dossier, listed under the newest ones."
+  },
   "dossier.noPosts": {
     "defaultMessage": "The pieces of this dossier could not be loaded."
   },
@@ -291,6 +324,26 @@
   },
   "dossier.screenTitle": {
     "defaultMessage": "Dossier"
+  },
+  "dossier.segment.factcheck": {
+    "defaultMessage": "Fact checks",
+    "description": "The segment that shows only the fact checks of a dossier."
+  },
+  "dossier.segment.overview": {
+    "defaultMessage": "Overview",
+    "description": "The segment that shows a dossier page as a whole, not filtered by type."
+  },
+  "dossier.segment.research": {
+    "defaultMessage": "Investigations",
+    "description": "The segment that shows only the research pieces of a dossier."
+  },
+  "dossier.share": {
+    "defaultMessage": "Share",
+    "description": "The button that hands a dossier to the share sheet."
+  },
+  "dossier.summary": {
+    "defaultMessage": "Summary",
+    "description": "The heading of the short text that says what a dossier is about."
   },
   "dossier.unknownId": {
     "defaultMessage": "Unknown identifier \"{id}\".",
@@ -506,7 +559,8 @@
     "description": "The badge on a card in the home screen's fact-check rail. core.reader.factcheckBadge is the same word inside the article document, where it is uppercased."
   },
   "home.factChecks": {
-    "defaultMessage": "Fact checks"
+    "defaultMessage": "Fact checks",
+    "description": "The heading of the home section that lists the newest fact checks."
   },
   "home.graphic.close": {
     "defaultMessage": "Close the graphic"

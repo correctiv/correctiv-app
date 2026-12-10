@@ -38,6 +38,9 @@ import { MediathekReihe } from '@/components/home/MediathekReihe';
 import { NewsStage } from '@/components/home/NewsStage';
 import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
 import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
+import { DossierBento } from '@/components/dossier/DossierBento';
+import { DossierHero } from '@/components/dossier/DossierHero';
+import { DossierKindBar } from '@/components/dossier/DossierKindBar';
 import { DossierStack } from '@/components/home/DossierStack';
 import { EventCalendar } from '@/components/home/EventCalendar';
 import { ParticipateStage } from '@/components/home/ParticipateStage';
@@ -1340,6 +1343,72 @@ const LISTED = [
             height: 220,
             ownSurface: true,
             node: <ReaderView html={READER_HTML} onNavigate={block} onScroll={noop} />,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    folder: 'dossier',
+    entries: [
+      {
+        name: 'DossierHero',
+        note: 'The top of a dossier page: picture, title, the two pills and the summary on black.',
+        specimens: [
+          {
+            label: 'followed, with summary',
+            ownSurface: true,
+            node: (
+              <DossierHero
+                kicker={DOSSIER_STACK.kicker}
+                title={DOSSIER_STACK.title}
+                cover={DOSSIER_STACK.cover}
+                updatedAt={DOSSIER_STACK.updatedAt}
+                count={DOSSIER_STACK.count}
+                summary="Hier findest du Hintergründe, Argumente und den Stand der Debatte."
+                followed
+                onFollow={noop}
+                onShare={noop}
+              />
+            ),
+          },
+          {
+            label: 'not followed, no summary',
+            ownSurface: true,
+            node: (
+              <DossierHero
+                kicker={DOSSIER_STACK.kicker}
+                title={DOSSIER_STACK.title}
+                cover={null}
+                updatedAt={DOSSIER_STACK.updatedAt}
+                count={DOSSIER_STACK.count}
+                followed={false}
+                onFollow={noop}
+                onShare={noop}
+              />
+            ),
+          },
+        ],
+      },
+      {
+        name: 'DossierBento',
+        note: 'The three newest pieces: one wide card, two beside each other. A piece without a picture is a plain card.',
+        specimens: [
+          {
+            label: 'three pieces',
+            node: <DossierBento items={[ARTICLE, ARTICLE_BARE, FACTCHECKS[0]!]} onPress={noop} />,
+          },
+        ],
+      },
+      {
+        name: 'DossierKindBar',
+        note: 'The glass segments beside the back button.',
+        specimens: [
+          {
+            label: 'research and fact checks',
+            node: (
+              <DossierKindBar kinds={['research', 'factcheck']} value="overview" onChange={noop} />
+            ),
           },
         ],
       },
