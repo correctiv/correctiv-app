@@ -89,8 +89,13 @@ export const sizes = {
   playButton: 48,
   /** Round play mark over a video thumbnail — draft: `h-[52px]`. */
   playOverlay: 52,
-  /** The player's transport button — draft: `h-[68px]`. */
-  playButtonLarge: 68,
+  /** The player's play and pause button. */
+  playButtonLarge: 72,
+  /** The player's 15-second skip buttons, either side of play. */
+  skipButton: 56,
+  /** The player's cover while playing, and shrunk while paused. */
+  playerCover: 295,
+  playerCoverPaused: 247,
   /**
    * Tappable icon button: back, bookmark, mini-player transport.
    *

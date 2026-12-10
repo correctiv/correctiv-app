@@ -10,6 +10,7 @@ import {
   minutesOf,
   formatNumber,
   formatTimeHm,
+  formatTimeRemaining,
 } from '../src/lib/format';
 
 /**
@@ -169,6 +170,22 @@ describe('formatTimeHm', () => {
 
   it('truncates fractional seconds', () => {
     expect(formatTimeHm(59.9)).toBe('0:59');
+  });
+});
+
+describe('formatTimeRemaining', () => {
+  it('writes the rest with a minus sign', () => {
+    expect(formatTimeRemaining(192, 622)).toBe('\u22127:10');
+    expect(formatTimeRemaining(0, 65)).toBe('\u22121:05');
+  });
+
+  it('rounds up so elapsed and remaining add up to the length', () => {
+    expect(formatTimeRemaining(192.4, 600)).toBe('\u22126:48');
+  });
+
+  it('never goes below zero, and survives an unknown length', () => {
+    expect(formatTimeRemaining(700, 600)).toBe('\u22120:00');
+    expect(formatTimeRemaining(10, 0)).toBe('\u22120:00');
   });
 });
 

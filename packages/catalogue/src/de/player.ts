@@ -7,6 +7,8 @@ export const player: Record<string, string> = {
   'player.nothingPlaying': 'Es läuft gerade nichts.',
   'player.liveSubtitle': '● LIVE · 24/7 aus Bottrop',
   'player.liveNote': 'Livestream. Salon5 sendet rund um die Uhr.',
+  'player.skipBack': '15 Sekunden zurück',
+  'player.skipForward': '15 Sekunden vor',
   'player.changeSpeed': 'Geschwindigkeit wechseln',
   'player.upNext': 'Als Nächstes',
   'player.upNextEmpty':

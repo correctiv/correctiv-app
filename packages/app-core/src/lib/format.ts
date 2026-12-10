@@ -200,6 +200,15 @@ export function formatTimeHm(sec: number): string {
 }
 
 /**
+ * What is left of a track, as the player writes it under the bar: a true minus sign
+ * and m:ss. Rounded up, so that with the elapsed time (rounded down) the two always
+ * add up to the length.
+ */
+export function formatTimeRemaining(positionSec: number, durationSec: number): string {
+  return `\u2212${formatTimeHm(Math.ceil(Math.max(0, durationSec - positionSec)))}`;
+}
+
+/**
  * Seconds as the whole number of minutes a duration is called, never zero.
  *
  * The rounding and not the word, so a screen can hand the number to a descriptor

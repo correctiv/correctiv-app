@@ -14,6 +14,7 @@ import {
   resetAudioController,
   seekTo,
   setSpeed,
+  skipBy,
   stop,
 } from '../src/stores/audio';
 import { createAppStore, type AppStore } from '../src/stores/store';
@@ -299,6 +300,35 @@ describe('stopping and coordinating', () => {
 
     expect(backend.calls).toContain('rate:1.5');
     expect(store.getState().audio.speed).toBe(1.5);
+  });
+
+  it('skips forward and back relative to the position, within the track', async () => {
+    await store.dispatch(playEpisode(EPISODE));
+    backend.tick({ playing: true, positionSec: 40, durationSec: 100 });
+
+    await store.dispatch(skipBy(15));
+    expect(backend.calls).toContain('seek:55');
+    expect(store.getState().audio.positionSec).toBe(55);
+
+    await store.dispatch(skipBy(-15));
+    expect(backend.calls).toContain('seek:40');
+  });
+
+  it('clamps a skip at the start and at the end', async () => {
+    await store.dispatch(playEpisode(EPISODE));
+    backend.tick({ playing: true, positionSec: 5, durationSec: 100 });
+    await store.dispatch(skipBy(-15));
+    expect(backend.calls).toContain('seek:0');
+
+    backend.tick({ playing: true, positionSec: 95, durationSec: 100 });
+    await store.dispatch(skipBy(15));
+    expect(backend.calls).toContain('seek:100');
+  });
+
+  it('does not skip a live stream', async () => {
+    await store.dispatch(playRadio(RADIO));
+    await store.dispatch(skipBy(15));
+    expect(backend.calls.some((c) => c.startsWith('seek:'))).toBe(false);
   });
 
   it('does not seek a live stream', async () => {

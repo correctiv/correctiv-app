@@ -24,10 +24,13 @@ export function ProgressBar({
   positionSec,
   durationSec,
   onSeek,
+  onArt = false,
 }: {
   positionSec: number;
   durationSec: number;
   onSeek: (seconds: number) => void;
+  /** Drawn in white over the player's artwork, whichever appearance is set. */
+  onArt?: boolean;
 }) {
   const intl = useIntl();
   const [width, setWidth] = useState(0);
@@ -56,9 +59,12 @@ export function ProgressBar({
           so that is a layout pass per tick for a purely visual change. `scaleX` is a
           transform, which the compositor applies without measuring anything. The
           origin has to be named, or the bar would grow from its centre outwards. */}
-      <View className="overflow-hidden rounded-sm bg-stroke" style={{ height: 4 }}>
+      <View
+        className={`overflow-hidden rounded-sm ${onArt ? '' : 'bg-stroke'}`}
+        style={{ height: 4, ...(onArt ? { backgroundColor: 'rgba(255,255,255,0.14)' } : null) }}
+      >
         <View
-          className="h-full w-full bg-accent"
+          className={`h-full w-full ${onArt ? 'bg-white' : 'bg-accent'}`}
           style={{ transform: [{ scaleX: ratio }], transformOrigin: 'left' }}
         />
       </View>

@@ -21,6 +21,7 @@ import {
   playRadio,
   seekTo,
   setSpeed,
+  skipBy,
   stop,
   togglePlay,
 } from '@correctiv/app-core/stores/audio';
@@ -521,6 +522,7 @@ function bindCoreActions(dispatch: AppDispatch) {
       playEpisode: bind(playEpisode),
       togglePlay: bind(togglePlay),
       seekTo: bind(seekTo),
+      skipBy: bind(skipBy),
       setSpeed: bind(setSpeed),
       stop: bind(stop),
     },

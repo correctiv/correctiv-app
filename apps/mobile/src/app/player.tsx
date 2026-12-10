@@ -1,19 +1,28 @@
 import { Ionicons } from '@expo/vector-icons';
+import { Image } from 'expo-image';
+import { useState } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
-import { ActivityIndicator, Pressable, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 
+import { PlayerCover } from '@/components/player/PlayerCover';
 import { ProgressBar } from '@/components/player/ProgressBar';
+import { SkipButton } from '@/components/player/SkipButton';
 import { UpNext } from '@/components/player/UpNext';
 import { SafeAreaView, SplitRow, Typo } from '@/components/ui';
 import { AUDIO_ERROR_LABELS } from '@correctiv/app-core/stores/audio';
-import { formatTimeHm } from '@correctiv/app-core/lib/format';
-import { seekTo, setSpeed, togglePlay } from '@/lib/audio/player';
+import { formatTimeHm, formatTimeRemaining } from '@correctiv/app-core/lib/format';
+import { seekTo, setSpeed, skipBy, togglePlay } from '@/lib/audio/player';
 import { useAudio } from '@/lib/audio/useAudio';
 import { goBack } from '@/lib/navigation/goBack';
 import { useDocumentTitle } from '@/lib/navigation/documentTitle';
 import { sizes, useColors } from '@/lib/theme';
 
 const SPEEDS = [1, 1.2, 1.5];
+
+const SKIP_SECONDS = 15;
+
+/** White at the strength the player's round buttons use over artwork. */
+const WHITE_FILL = 'rgba(255,255,255,0.14)';
 
 /**
  * Everything the full player says, in ENGLISH; the German ships in
@@ -36,6 +45,16 @@ const COPY = defineMessages({
     id: 'player.liveNote',
     defaultMessage: 'Live stream. Salon5 is on air around the clock.',
   },
+  skipBack: {
+    id: 'player.skipBack',
+    defaultMessage: 'Back 15 seconds',
+    description: 'The accessible name of the player button that jumps 15 seconds back.',
+  },
+  skipForward: {
+    id: 'player.skipForward',
+    defaultMessage: 'Forward 15 seconds',
+    description: 'The accessible name of the player button that jumps 15 seconds forward.',
+  },
   changeSpeed: { id: 'player.changeSpeed', defaultMessage: 'Change the speed' },
   pause: {
     id: 'player.pause',
@@ -54,6 +73,10 @@ const COPY = defineMessages({
 /**
  * The full player, as a modal. It shows the same singleton as the mini bar — there
  * is no second state and no second instance; the modal is only a larger view of it.
+ *
+ * With artwork the screen is the cover blurred behind a dark scrim, and everything on it
+ * is white in both appearances: the picture decides the colours, not the setting. Without
+ * artwork it is the plain canvas and the scheme's own tokens.
  */
 export default function PlayerScreen() {
   const intl = useIntl();
@@ -63,10 +86,42 @@ export default function PlayerScreen() {
   const colors = useColors();
   const { track, status, positionSec, durationSec, speed, error } = useAudio();
   const live = track?.kind === 'radio';
+  const playing = status === 'playing';
+  const artwork = track?.artworkUrl;
+  const [artFailed, setArtFailed] = useState<string | null>(null);
+  const onArt = artwork != null && artFailed !== artwork;
+
+  const ink = onArt ? colors.white : colors['on-canvas'];
+  const chip = onArt ? WHITE_FILL : colors.surface;
 
   return (
     <SafeAreaView edges={['top', 'bottom']} className="flex-1 bg-canvas">
-      <View className="flex-row px-s py-2xs">
+      {onArt && (
+        <View
+          className="bg-always-dark"
+          style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, overflow: 'hidden' }}
+          pointerEvents="none"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+        >
+          <Image
+            source={{ uri: artwork }}
+            style={{ position: 'absolute', top: -60, right: -60, bottom: -60, left: -60 }}
+            contentFit="cover"
+            blurRadius={90}
+            alt=""
+            accessible={false}
+            onError={() => setArtFailed(artwork)}
+          />
+          {/* Dark enough that white text keeps AA contrast on a bright cover. */}
+          <View
+            style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}
+            className="bg-black/55"
+          />
+        </View>
+      )}
+
+      <View className="flex-row px-sm py-2xs">
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={intl.formatMessage(COPY.close)}
@@ -74,7 +129,12 @@ export default function PlayerScreen() {
           className="items-center justify-center active:opacity-70"
           style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
         >
-          <Ionicons name="close" size={24} color={colors['on-canvas']} />
+          <View
+            className="items-center justify-center rounded-full"
+            style={{ width: 36, height: 36, backgroundColor: chip }}
+          >
+            <Ionicons name="chevron-down" size={22} color={ink} />
+          </View>
         </Pressable>
       </View>
 
@@ -90,98 +150,126 @@ export default function PlayerScreen() {
           </View>
         </>
       ) : (
-        <>
-          <View className="flex-1 justify-center px-sm">
-            <View
-              className="items-center justify-center self-center rounded-md bg-surface"
-              style={{ width: 180, height: 180 }}
+        <ScrollView contentContainerClassName="px-m pb-m" showsVerticalScrollIndicator={false}>
+          <PlayerCover uri={onArt ? artwork : undefined} playing={playing || live} live={live} />
+          <Typo variant="headline-m" color={onArt ? 'white' : 'on-canvas'} className="mt-m">
+            {track.title}
+          </Typo>
+          <Typo
+            variant="body-s"
+            color={live ? 'accent' : onArt ? 'white' : 'on-canvas-muted'}
+            className="mt-3xs"
+            style={onArt && !live ? { opacity: 0.72 } : undefined}
+          >
+            {live ? intl.formatMessage(COPY.liveSubtitle) : (track.subtitle ?? '')}
+          </Typo>
+          {status === 'error' && error && (
+            <Typo variant="body-s" color="accent" className="mt-s">
+              {intl.formatMessage(AUDIO_ERROR_LABELS[error])}
+            </Typo>
+          )}
+
+          {live ? (
+            <Typo
+              variant="body-s"
+              color={onArt ? 'white' : 'on-canvas-muted'}
+              className="mt-m"
+              style={onArt ? { opacity: 0.72 } : undefined}
             >
-              <Ionicons
-                name={live ? 'radio' : 'headset'}
-                size={56}
-                color={live ? colors.accent : colors['grey-500']}
+              {intl.formatMessage(COPY.liveNote)}
+            </Typo>
+          ) : (
+            <View className="mt-m">
+              <ProgressBar
+                positionSec={positionSec}
+                durationSec={durationSec}
+                onSeek={(seconds) => void seekTo(seconds)}
+                onArt={onArt}
               />
+              <SplitRow>
+                <Typo
+                  variant="caption"
+                  weight="semibold"
+                  color={onArt ? 'white' : 'on-canvas-muted'}
+                  style={onArt ? { opacity: 0.72 } : undefined}
+                >
+                  {formatTimeHm(positionSec)}
+                </Typo>
+                <Typo
+                  variant="caption"
+                  weight="semibold"
+                  color={onArt ? 'white' : 'on-canvas-muted'}
+                  style={onArt ? { opacity: 0.72 } : undefined}
+                >
+                  {formatTimeRemaining(positionSec, durationSec)}
+                </Typo>
+              </SplitRow>
             </View>
-            <Typo variant="headline-l" className="mt-m">
-              {track.title}
-            </Typo>
-            <Typo variant="body-s" color={live ? 'accent' : 'on-canvas-muted'} className="mt-2xs">
-              {live ? intl.formatMessage(COPY.liveSubtitle) : (track.subtitle ?? '')}
-            </Typo>
-            {status === 'error' && error && (
-              <Typo variant="body-s" color="accent" className="mt-s">
-                {intl.formatMessage(AUDIO_ERROR_LABELS[error])}
-              </Typo>
+          )}
+
+          <View className="mt-s flex-row items-center justify-center" style={{ gap: 32 }}>
+            {!live && (
+              <SkipButton
+                direction="back"
+                seconds={SKIP_SECONDS}
+                label={intl.formatMessage(COPY.skipBack)}
+                onPress={() => void skipBy(-SKIP_SECONDS)}
+                color={ink}
+              />
+            )}
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={intl.formatMessage(playing ? COPY.pause : COPY.play)}
+              onPress={togglePlay}
+              className={`items-center justify-center rounded-full active:opacity-80 ${onArt ? 'bg-white' : 'bg-accent'}`}
+              style={{ width: sizes.playButtonLarge, height: sizes.playButtonLarge }}
+            >
+              {status === 'loading' ? (
+                <ActivityIndicator color={onArt ? colors['always-dark'] : colors['always-light']} />
+              ) : (
+                <Ionicons
+                  name={playing ? 'pause' : 'play'}
+                  size={36}
+                  color={onArt ? colors['always-dark'] : colors['always-light']}
+                />
+              )}
+            </Pressable>
+            {!live && (
+              <SkipButton
+                direction="forward"
+                seconds={SKIP_SECONDS}
+                label={intl.formatMessage(COPY.skipForward)}
+                onPress={() => void skipBy(SKIP_SECONDS)}
+                color={ink}
+              />
             )}
           </View>
 
-          <View className="px-sm pb-m">
-            {live ? (
-              <Typo variant="body-s" color="on-canvas-muted" className="mb-s">
-                {intl.formatMessage(COPY.liveNote)}
-              </Typo>
-            ) : (
-              <>
-                <ProgressBar
-                  positionSec={positionSec}
-                  durationSec={durationSec}
-                  onSeek={(seconds) => void seekTo(seconds)}
-                />
-                <SplitRow>
-                  <Typo variant="body-s" color="grey-500">
-                    {formatTimeHm(positionSec)}
-                  </Typo>
-                  <Typo variant="body-s" color="grey-500">
-                    {formatTimeHm(durationSec)}
-                  </Typo>
-                </SplitRow>
-              </>
-            )}
-
-            <View className="mt-s flex-row items-center justify-center">
-              {!live && (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={intl.formatMessage(COPY.changeSpeed)}
-                  onPress={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])}
-                  className="absolute left-0 items-center justify-center active:opacity-70"
-                  /*
-                   * "1×" is two characters and was a 23 dp target with a slop
-                   * rectangle around it (#102). It is absolutely positioned at the
-                   * left edge of the transport row and the play button is centred
-                   * in the same row, so the box can take the room it needs without
-                   * moving anything and without reaching its neighbour.
-                   */
-                  style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
-                >
-                  <Typo variant="body-m" weight="semibold" color="on-canvas-muted">
-                    {speed}×
-                  </Typo>
-                </Pressable>
-              )}
+          {!live && (
+            <View className="mt-s flex-row">
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={intl.formatMessage(
-                  status === 'playing' ? COPY.pause : COPY.play,
-                )}
-                onPress={togglePlay}
-                className="items-center justify-center rounded-full bg-accent active:opacity-80"
-                style={{ width: sizes.playButtonLarge, height: sizes.playButtonLarge }}
+                accessibilityLabel={intl.formatMessage(COPY.changeSpeed)}
+                onPress={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])}
+                className="items-center justify-center rounded-full active:opacity-70"
+                style={{
+                  minWidth: sizes.tapTarget,
+                  minHeight: sizes.tapTarget,
+                  backgroundColor: chip,
+                }}
               >
-                {status === 'loading' ? (
-                  <ActivityIndicator color={colors['always-light']} />
-                ) : (
-                  <Ionicons
-                    name={status === 'playing' ? 'pause' : 'play'}
-                    size={28}
-                    color={colors['always-light']}
-                  />
-                )}
+                <Typo variant="body-m" weight="bold" style={{ color: ink }}>
+                  {speed}×
+                </Typo>
               </Pressable>
             </View>
+          )}
+
+          {/* The queue keeps its own surface: its text follows the scheme, so it cannot sit on the picture. */}
+          <View className="mt-m rounded-lg bg-canvas px-s pb-s">
             <UpNext hintWhenEmpty />
           </View>
-        </>
+        </ScrollView>
       )}
     </SafeAreaView>
   );
