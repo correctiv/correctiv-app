@@ -62,6 +62,16 @@ export function splitFeatured(items: readonly FeedItem[]): {
   return { featured: items.slice(0, FEATURED_POSTS), rest: items.slice(FEATURED_POSTS) };
 }
 
+/** The stacks of the dossiers that are followed, the one followed last first. */
+export function followedStacks(
+  stacks: readonly DossierStack[],
+  followed: readonly string[],
+): DossierStack[] {
+  return followed
+    .map((id) => stacks.find((stack) => stack.id === id))
+    .filter((stack): stack is DossierStack => stack !== undefined);
+}
+
 /**
  * The address a dossier is shared under. correctiv.org has no page per dossier yet, so this
  * is the app's own link, which opens the dossier where the app is installed.

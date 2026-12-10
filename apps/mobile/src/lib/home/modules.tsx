@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { createContext, useContext, useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
 import { defineMessages, useIntl, type IntlShape, type MessageDescriptor } from 'react-intl';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
@@ -42,6 +42,10 @@ import { dailySeed, generatePuzzle, type Difficulty } from '@correctiv/app-core/
 import { dailyResult, formatDuration } from '@correctiv/app-core/sudoku/score';
 
 import { ArticleHero } from '@/components/feed/ArticleHero';
+import { followedStacks } from '@correctiv/app-core/lib/dossiers';
+import { DossierScopeBar, type DossierScope } from '@/components/dossier/DossierScopeBar';
+import { DossierFollowedEmpty } from '@/components/dossier/DossierFollowedEmpty';
+import { DossierStatus } from '@/components/dossier/DossierStatus';
 import { DossierStack } from '@/components/home/DossierStack';
 import { EventCalendar } from '@/components/home/EventCalendar';
 import { ParticipateStage } from '@/components/home/ParticipateStage';
@@ -83,6 +87,7 @@ import {
   SectionHeader,
   SplitRow,
   Typo,
+  useNavCenter,
   type SectionHeaderProps,
 } from '@/components/ui';
 import {
@@ -126,6 +131,7 @@ import { useScreenLink, useScreenLinker } from '@/lib/navigation/screenLink';
 import { SCREEN_ROLES, type ScreenLinker } from '@/lib/navigation/screenRoles';
 import {
   useCoreActions,
+  useFollowedDossiers,
   useLocale,
   usePodcastLibrary,
   useReachable,
@@ -1212,19 +1218,27 @@ const YOUTUBE_BRAND = { icon: 'logo-youtube', name: 'YouTube' } as const;
  */
 const DossierStackModule: HomeModule = ({ section }) => {
   const stacks = useDossierStacks();
+  const followed = useFollowedDossiers();
+  const [scope, setScope] = useState<DossierScope>('all');
+  const bar = useMemo(() => <DossierScopeBar value={scope} onChange={setScope} />, [scope]);
+  useNavCenter(bar);
   if (!stacks || stacks.length === 0) return null;
+  const shown = scope === 'followed' ? followedStacks(stacks, followed) : stacks;
   return (
     <Place section={section} className="mt-0">
       <Bleed>
-        <View style={{ paddingHorizontal: 2, paddingTop: 4, gap: 24 }}>
-          {stacks.map((stack) => (
-            <DossierStack
-              key={stack.id}
-              stack={stack}
-              onPress={(opened) =>
-                router.push({ pathname: '/dossier/[id]', params: { id: opened.id } })
-              }
-            />
+        <View style={{ paddingHorizontal: 2, paddingTop: 4, gap: scope === 'followed' ? 8 : 24 }}>
+          {shown.length === 0 ? <DossierFollowedEmpty /> : null}
+          {shown.map((stack) => (
+            <View key={stack.id}>
+              <DossierStack
+                stack={stack}
+                onPress={(opened) =>
+                  router.push({ pathname: '/dossier/[id]', params: { id: opened.id } })
+                }
+              />
+              {scope === 'followed' ? <DossierStatus updatedAt={stack.updatedAt} /> : null}
+            </View>
           ))}
         </View>
       </Bleed>

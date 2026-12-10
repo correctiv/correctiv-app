@@ -12,6 +12,7 @@ import {
   FEATURED_POSTS,
   MAX_SHEETS,
   dossierShareUrl,
+  followedStacks,
   kindOfPost,
   kindsOf,
   postsOfKind,
@@ -238,5 +239,19 @@ describe('the dossier page helpers', () => {
 
   it('gives every defined dossier a summary in this demo', () => {
     for (const d of dossiers) expect(d.summary?.length).toBeGreaterThan(20);
+  });
+});
+
+describe('followedStacks', () => {
+  const stack = (id: string) => ({ id }) as import('../src/types/models').DossierStack;
+  const all = [stack('a'), stack('b'), stack('c')];
+
+  it('keeps only followed dossiers, in the order they were followed', () => {
+    expect(followedStacks(all, ['c', 'a']).map((s) => s.id)).toEqual(['c', 'a']);
+  });
+
+  it('skips ids no stack has and gives nothing when nothing is followed', () => {
+    expect(followedStacks(all, ['x', 'b']).map((s) => s.id)).toEqual(['b']);
+    expect(followedStacks(all, [])).toEqual([]);
   });
 });

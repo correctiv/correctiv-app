@@ -41,6 +41,9 @@ import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
 import { DossierBento } from '@/components/dossier/DossierBento';
 import { DossierHero } from '@/components/dossier/DossierHero';
 import { DossierKindBar } from '@/components/dossier/DossierKindBar';
+import { DossierScopeBar } from '@/components/dossier/DossierScopeBar';
+import { DossierFollowedEmpty } from '@/components/dossier/DossierFollowedEmpty';
+import { DossierStatus } from '@/components/dossier/DossierStatus';
 import { DossierStack } from '@/components/home/DossierStack';
 import { EventCalendar } from '@/components/home/EventCalendar';
 import { ParticipateStage } from '@/components/home/ParticipateStage';
@@ -1399,6 +1402,23 @@ const LISTED = [
             node: <DossierBento items={[ARTICLE, ARTICLE_BARE, FACTCHECKS[0]!]} onPress={noop} />,
           },
         ],
+      },
+      {
+        name: 'DossierScopeBar',
+        note: 'The glass control that switches the dossiers screen between all and followed.',
+        specimens: [{ label: 'all', node: <DossierScopeBar value="all" onChange={noop} /> }],
+      },
+      {
+        name: 'DossierStatus',
+        note: 'Under a followed dossier: what is new, and that it is followed.',
+        specimens: [
+          { label: 'new pieces', node: <DossierStatus updatedAt={DOSSIER_STACK.updatedAt} /> },
+        ],
+      },
+      {
+        name: 'DossierFollowedEmpty',
+        note: 'What the followed list says when nothing is followed.',
+        specimens: [{ label: 'empty list', node: <DossierFollowedEmpty /> }],
       },
       {
         name: 'DossierKindBar',
