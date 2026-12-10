@@ -65,8 +65,8 @@ export function clipEmbedUri(id: string, muted: boolean): string {
   return `https://www.youtube-nocookie.com/embed/${id}?${params.toString()}`;
 }
 
-/** The shade under the text: clear at the top, black at the bottom. */
-const SHADE = linearGradient('linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,1))');
+/** The shade under the text: clear at the top, three quarters black at the bottom. */
+const SHADE = linearGradient('linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.75))');
 
 /**
  * One clip, as tall as the screen shows: the picture fills it, a shade under the text, the
@@ -143,14 +143,14 @@ export function ClipPage({
 
       <View
         pointerEvents="box-none"
-        className="absolute inset-x-0 flex-row items-end gap-s px-m"
+        className="absolute inset-x-0 flex-row items-end gap-s px-sm"
         style={{ bottom: barInset + (first ? spacingPx.xl : spacingPx.m) }}
       >
         <View className="flex-1 gap-2xs" style={{ maxWidth: sizes.clipText }}>
-          <Typo variant="headline-s" color="always-light" numberOfLines={4}>
+          <Typo variant="headline-m" color="always-light" numberOfLines={4}>
             {video.title}
           </Typo>
-          <Typo variant="body-s" color="always-light">
+          <Typo variant="body-m" color="always-light" style={{ letterSpacing: 0.2 }}>
             {formatDateNumeric(video.publishedAt, locale)}
           </Typo>
         </View>
@@ -174,10 +174,10 @@ export function ClipPage({
         <View
           pointerEvents="none"
           className="absolute inset-x-0 flex-row justify-center"
-          style={{ bottom: barInset + spacingPx.xs }}
+          style={{ top: spacingPx.s }}
           importantForAccessibility="no-hide-descendants"
         >
-          <View className="flex-row items-center gap-3xs rounded-full bg-always-dark py-3xs pl-xs pr-2xs">
+          <View className="flex-row items-center gap-3xs rounded-full bg-always-dark/50 py-3xs pl-xs pr-2xs">
             <Typo variant="caption" weight="semibold" color="always-light">
               {intl.formatMessage(COPY.hint)}
             </Typo>
@@ -214,7 +214,7 @@ function Action({
       style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
     >
       <View
-        className="items-center justify-center rounded-full bg-always-dark"
+        className="items-center justify-center rounded-full bg-always-dark/50"
         style={{ width: sizes.clipAction, height: sizes.clipAction }}
       >
         <Ionicons name={icon} size={24} color={colors['always-light']} />
