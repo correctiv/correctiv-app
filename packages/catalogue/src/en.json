@@ -296,6 +296,14 @@
     "defaultMessage": "Follow",
     "description": "The button that starts following a dossier."
   },
+  "dossier.followed.emptyHint": {
+    "defaultMessage": "Open a dossier and tap \"Follow\". It will appear here.",
+    "description": "The hint under the heading of an empty followed list. \"Follow\" is the name of the button on a dossier page."
+  },
+  "dossier.followed.emptyTitle": {
+    "defaultMessage": "You are not following any dossier yet",
+    "description": "The heading shown on the followed list when it is empty."
+  },
   "dossier.following": {
     "defaultMessage": "Following",
     "description": "The button of a dossier that is followed; pressing it stops following."
@@ -322,6 +330,14 @@
   "dossier.notFound": {
     "defaultMessage": "This dossier does not exist"
   },
+  "dossier.scope.all": {
+    "defaultMessage": "All",
+    "description": "The segment that lists every dossier on the dossiers screen."
+  },
+  "dossier.scope.followed": {
+    "defaultMessage": "Following",
+    "description": "The segment that lists only the dossiers the reader follows."
+  },
   "dossier.screenTitle": {
     "defaultMessage": "Dossier"
   },
@@ -340,6 +356,18 @@
   "dossier.share": {
     "defaultMessage": "Share",
     "description": "The button that hands a dossier to the share sheet."
+  },
+  "dossier.status.following": {
+    "defaultMessage": "Following",
+    "description": "Under a followed dossier with nothing new since the last visit."
+  },
+  "dossier.status.followingNew": {
+    "defaultMessage": "Following · new pieces",
+    "description": "Under a followed dossier that has pieces since the last visit."
+  },
+  "dossier.status.new": {
+    "defaultMessage": "New · {date}",
+    "description": "Under a followed dossier with pieces since the last visit. {date} is the date of its newest piece as digits."
   },
   "dossier.summary": {
     "defaultMessage": "Summary",
@@ -1319,7 +1347,8 @@
     "description": "The line above the board. {kind} is daily or free, {difficulty} the difficulty as sudoku.level.* words it, {time} the clock as minutes:seconds, {mistakes} how many wrong digits were entered."
   },
   "sudoku.table.all": {
-    "defaultMessage": "All"
+    "defaultMessage": "All",
+    "description": "The choice in the high scores table that lists every difficulty together."
   },
   "sudoku.table.anonymous": {
     "defaultMessage": "Anonymous member",

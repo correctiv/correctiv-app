@@ -17,4 +17,11 @@ export const dossier: Record<string, string> = {
   'dossier.segment.overview': 'Überblick',
   'dossier.segment.research': 'Recherchen',
   'dossier.segment.factcheck': 'Faktenchecks',
+  'dossier.scope.all': 'Alle',
+  'dossier.scope.followed': 'Gefolgt',
+  'dossier.status.new': 'Neu · {date}',
+  'dossier.status.following': 'Du folgst',
+  'dossier.status.followingNew': 'Du folgst · neue Beiträge',
+  'dossier.followed.emptyTitle': 'Du folgst noch keinem Dossier',
+  'dossier.followed.emptyHint': 'Öffne ein Dossier und tippe auf „Folgen“. Es erscheint dann hier.',
 };

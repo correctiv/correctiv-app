@@ -16,7 +16,7 @@ export type { OverlineProps } from './Overline';
 export { Rail } from './Rail';
 export type { RailProps } from './Rail';
 export { SafeAreaView } from './SafeAreaView';
-export { Screen, useNavBand, usePageTone } from './Screen';
+export { Screen, useNavBand, useNavCenter, usePageTone } from './Screen';
 export type { ScreenProps } from './Screen';
 export { ScreenHeader } from './ScreenHeader';
 export type { ScreenHeaderProps } from './screenHeaderTypes';

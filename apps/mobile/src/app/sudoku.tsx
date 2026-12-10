@@ -95,7 +95,11 @@ const COPY = defineMessages({
       'Under the points once a puzzle is solved. {time} is minutes:seconds, {mistakes} and {hints} are counts, {rank} the place among all results at the same difficulty on this device.',
   },
   tableSection: { id: 'sudoku.table.section', defaultMessage: 'High scores' },
-  tableAll: { id: 'sudoku.table.all', defaultMessage: 'All' },
+  tableAll: {
+    id: 'sudoku.table.all',
+    defaultMessage: 'All',
+    description: 'The choice in the high scores table that lists every difficulty together.',
+  },
   tableEmpty: {
     id: 'sudoku.table.empty',
     defaultMessage: 'No puzzle solved yet. The first result will be listed here.',

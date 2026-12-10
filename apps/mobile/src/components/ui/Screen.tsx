@@ -1,6 +1,7 @@
 import {
   createContext,
   useContext,
+  useEffect,
   useMemo,
   useRef,
   useState,
@@ -58,6 +59,20 @@ const NAV_BAND = spacingPx.xs + GLASS_BUTTON_SIZE + spacingPx.s;
 
 const Band = createContext(0);
 
+const NavCenter = createContext<(node: ReactNode) => void>(() => {});
+
+/**
+ * Puts `node` between the two round buttons above the page while the caller is mounted, as
+ * the segmented control of a screen does. Nothing is drawn where the screen has no buttons.
+ */
+export function useNavCenter(node: ReactNode): void {
+  const set = useContext(NavCenter);
+  useEffect(() => {
+    set(node);
+    return () => set(null);
+  }, [set, node]);
+}
+
 /**
  * The shade the page scrolls under at the top, so the round buttons stay legible over a
  * photograph. It stays put while the page moves. The design draws it 68 px tall, a little
@@ -98,7 +113,11 @@ export function Screen({
   const [snapPoints, setSnapPoints] = useState<readonly number[]>([]);
   const ticks = useMemo(() => createScrollTicks(viewport, content, setSnapPoints), []);
   const [viewportHeight, setViewportHeight] = useState(0);
-  const nav = buttons.start !== null || buttons.end !== null ? <NavButtons {...buttons} /> : null;
+  const [center, setCenter] = useState<ReactNode>(null);
+  const nav =
+    buttons.start !== null || buttons.end !== null ? (
+      <NavButtons {...buttons} center={center} />
+    ) : null;
   if (scroll) {
     const band = nav === null ? 0 : NAV_BAND;
     return (
@@ -133,7 +152,9 @@ export function Screen({
               <Band.Provider value={band}>
                 <ScrollTicksContext.Provider value={ticks}>
                   <ViewportHeightContext.Provider value={viewportHeight}>
-                    <Tone.Provider value={tone}>{children}</Tone.Provider>
+                    <NavCenter.Provider value={setCenter}>
+                      <Tone.Provider value={tone}>{children}</Tone.Provider>
+                    </NavCenter.Provider>
                   </ViewportHeightContext.Provider>
                 </ScrollTicksContext.Provider>
               </Band.Provider>
@@ -200,14 +221,18 @@ function nativeSnapping(
 function NavButtons({
   start,
   end,
+  center,
 }: {
   readonly start: HeaderButton | null;
   readonly end: HeaderButton | null;
+  readonly center?: ReactNode;
 }) {
   return (
     <ContentColumn pointerEvents="box-none" className="flex-row px-sm pt-xs">
       <NavSide button={start} />
-      <View pointerEvents="none" className="flex-1" />
+      <View pointerEvents="box-none" className="flex-1 items-center">
+        {center}
+      </View>
       <NavSide button={end} />
     </ContentColumn>
   );
