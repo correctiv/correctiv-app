@@ -43,6 +43,8 @@ const APP_DEV_SERVER = process.env.APP_DEV_SERVER || 'http://localhost:8081';
  */
 export default defineConfig(({ command }) => ({
   base: process.env.WORKBENCH_BASE?.trim() || '/',
+  // jsdom's selector engine recurses on the two top-layer questions floating-ui asks; see the file.
+  test: { setupFiles: ['./test/jsdom-top-layer.ts'] },
   /*
    * `resolve` at this level rather than from a plugin, and that is not a style
    * choice: a plugin's `config()` result is merged AFTER the user's and array
