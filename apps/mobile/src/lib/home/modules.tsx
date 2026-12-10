@@ -292,7 +292,7 @@ const FAKTENFORUM = 'Faktenforum';
 const ABRISS_ATLAS = 'Abriss-Atlas';
 
 /** A mark, not a sentence: the shelf keeps its name in every language. */
-const MEDIATHEK = 'Mediathek';
+const MEDIATHEK = 'Audio';
 
 /**
  * More marks, for the Mediathek screen: the two video channels and the club shelf a bonus
