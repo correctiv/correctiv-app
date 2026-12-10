@@ -8,6 +8,7 @@ import type { Instant } from '@correctiv/app-core/lib/berlin-time';
 import type { HomeSection } from '@correctiv/app-core/lib/home-layout';
 import { leadItem, ruleOf } from '@correctiv/app-core/lib/home-rules';
 import {
+  choiceOf,
   flagSet,
   itemCount,
   pinnedItem,
@@ -100,6 +101,7 @@ import {
   HERO_PIN,
   LINK_SCREEN,
   LISTEN_TITLE,
+  NEWS_LAYOUT,
   NEWS_TAG,
   RESEARCH_CATEGORY,
   RESEARCH_COUNT,
@@ -602,7 +604,11 @@ const NewsStageModule: HomeModule = ({ section }) => {
   return (
     <Place section={section} className="mt-l" frameable>
       <SectionHeader title={intl.formatMessage(COPY.news)} />
-      <NewsStage items={items} onOpen={openArticle} />
+      <NewsStage
+        items={items}
+        onOpen={openArticle}
+        layout={choiceOf(section.settings, NEWS_LAYOUT) === 'list' ? 'list' : 'stage'}
+      />
     </Place>
   );
 };

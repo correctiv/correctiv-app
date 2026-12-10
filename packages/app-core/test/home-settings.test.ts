@@ -1,11 +1,13 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  choiceOf,
   faultOf,
   isTextLanguage,
   resolveText,
   settingsFor,
   textBoundOf,
+  type ChoiceSetting,
   type LocalisedText,
   type TextSetting,
 } from '../src/lib/home-settings';
@@ -156,5 +158,33 @@ describe('a screen the newsroom made, the kind a link block holds (ADR 0075 §7)
   it('admits a well-formed id whatever document carries it: existing is the host’s question', () => {
     expect(faultOf(link!, 'never-published')).toBeNull();
     expect(faultOf(link!, 'home')).toBeNull();
+  });
+});
+
+describe('how the news are drawn, the kind that names one way out of a few', () => {
+  const layout = settingsFor('news-stage').find((spec) => spec.key === 'layout');
+
+  it('is declared by the news block with the stage as its fallback', () => {
+    expect(layout).toEqual({
+      key: 'layout',
+      kind: 'choice',
+      options: ['stage', 'list'],
+      fallback: 'stage',
+    });
+  });
+
+  it('admits only the options it names', () => {
+    expect(faultOf(layout!, 'stage')).toBeNull();
+    expect(faultOf(layout!, 'list')).toBeNull();
+    expect(faultOf(layout!, 'grid')).toBe('invalid');
+    expect(faultOf(layout!, null)).toBe('invalid');
+    expect(faultOf(layout!, true)).toBe('invalid');
+  });
+
+  it('reads the held option, or the fallback when none is held or it is unknown', () => {
+    expect(choiceOf({ layout: 'list' }, layout as ChoiceSetting)).toBe('list');
+    expect(choiceOf({}, layout as ChoiceSetting)).toBe('stage');
+    expect(choiceOf(undefined, layout as ChoiceSetting)).toBe('stage');
+    expect(choiceOf({ layout: 'grid' }, layout as ChoiceSetting)).toBe('stage');
   });
 });

@@ -415,6 +415,7 @@ function holds(spec: SettingSpec, value: unknown): boolean {
     case 'tag':
       return value === null || (typeof value === 'number' && Number.isInteger(value) && value > 0);
     case 'flag':
+    case 'choice':
     case 'screen':
     case 'text':
       // The two lines this file carries that fbb2756 did not, and they change nothing.

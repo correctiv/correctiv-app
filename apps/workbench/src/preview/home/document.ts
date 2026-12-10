@@ -614,6 +614,17 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'Limits the list under the lead article to one tag.',
     }),
   },
+  'news-stage.layout': {
+    label: wbMessage({
+      id: 'home.setting.newsStage.layout',
+      defaultMessage: 'How the news are shown',
+    }),
+    what: wbMessage({
+      id: 'home.setting.newsStage.layout.what',
+      defaultMessage:
+        'As a stage, one post at a time that moves on by itself, or as a list of the newest three with their time.',
+    }),
+  },
   'news-stage.tag': {
     label: wbMessage({
       id: 'home.setting.newsStage.tag',
@@ -739,6 +750,18 @@ const UNKNOWN_SETTING_WHAT = wbMessage({
   description:
     'Under a setting the core declares that SETTING_LABELS has no entry for, where the label above it is the setting’s raw key. home.module.unknown.what is the same kind of stand-in one level up, for a whole module, and says more because a module’s id says less about it than a setting’s key does.',
 });
+
+/** The words for each option of a `choice` setting, keyed `module.key.option`. */
+export const CHOICE_LABELS: Readonly<Record<string, WorkbenchMessage>> = {
+  'news-stage.layout.stage': wbMessage({
+    id: 'home.setting.newsStage.layout.stage',
+    defaultMessage: 'Stage, moving on by itself',
+  }),
+  'news-stage.layout.list': wbMessage({
+    id: 'home.setting.newsStage.layout.list',
+    defaultMessage: 'List of three',
+  }),
+};
 
 export function settingLabel(module: string, spec: SettingSpec): ModuleWords {
   return SETTING_LABELS[`${module}.${spec.key}`] ?? { label: spec.key, what: UNKNOWN_SETTING_WHAT };

@@ -178,9 +178,15 @@ describe('the settings a module declares beside itself', () => {
     // The union in the core would reject the artefact anyway, but the message would name
     // a generated file rather than the declaration that caused it. This is the generator
     // failing where the fix is.
-    expect(() => render({ quiz: [{ key: 'answers', kind: 'choice' }] as never })).toThrow(
-      /kind 'choice'/,
+    expect(() => render({ quiz: [{ key: 'answers', kind: 'slider' }] as never })).toThrow(
+      /kind 'slider'/,
     );
+  });
+
+  it('refuses a choice whose fallback is not one of its options', () => {
+    expect(() =>
+      render({ quiz: [{ key: 'way', kind: 'choice', options: ['a', 'b'], fallback: 'c' }] }),
+    ).toThrow(/fallback among them/);
   });
 
   it('refuses a name it cannot write into a source file as it stands', () => {

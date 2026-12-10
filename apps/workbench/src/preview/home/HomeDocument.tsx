@@ -41,6 +41,7 @@ import { postIdOf } from '@correctiv/app-core/lib/home-rules';
 import { customScreenIdFault } from '@correctiv/app-core/lib/screen-id';
 import type {
   CategorySetting,
+  ChoiceSetting,
   FlagSetting,
   TagSetting,
 } from '@correctiv/app-core/lib/home-settings';
@@ -85,6 +86,7 @@ import {
   momentAt,
   pointAt,
   removed,
+  CHOICE_LABELS,
   settingLabel,
   settingsFor,
   sameSettingValue,
@@ -2210,6 +2212,15 @@ function Setting({
           label={say(intl, label)}
           onSet={onSet}
         />
+      ) : spec.kind === 'choice' ? (
+        <Choice
+          module={module}
+          spec={spec}
+          value={value}
+          disabled={disabled}
+          label={say(intl, label)}
+          onSet={onSet}
+        />
       ) : spec.kind === 'screen' ? (
         <ScreenId value={value} disabled={disabled} label={say(intl, label)} onSet={onSet} />
       ) : spec.kind === 'text' ? (
@@ -2301,6 +2312,42 @@ function Flag({
       />
       {label}
     </label>
+  );
+}
+
+/**
+ * One of the few named ways a block can be drawn, as a list of them. Choosing the way the
+ * block draws by itself takes the key out of the document rather than writing it twice.
+ */
+function Choice({
+  module,
+  spec,
+  value,
+  disabled,
+  label,
+  onSet,
+}: {
+  module: string;
+  spec: ChoiceSetting;
+  value: unknown;
+  disabled: boolean;
+  label: string;
+  onSet: (value: string | undefined) => void;
+}) {
+  const intl = useWorkbenchIntl();
+  const held = typeof value === 'string' && spec.options.includes(value) ? value : spec.fallback;
+  return (
+    <Select
+      disabled={disabled}
+      aria-label={label}
+      value={held}
+      onValueChange={(next) => onSet(next === spec.fallback ? undefined : next)}
+      className="w-full"
+      options={spec.options.map((option) => {
+        const words = CHOICE_LABELS[`${module}.${spec.key}.${option}`];
+        return { value: option, label: words ? say(intl, words) : option };
+      })}
+    />
   );
 }
 

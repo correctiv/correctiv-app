@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 
-import { Typo } from '@/components/ui';
+import { Hairline, Typo } from '@/components/ui';
 import { useFrameInset } from '@/components/ui/SectionFrame';
 import { sizes } from '@/lib/theme';
 import { useReduceMotion } from '@/lib/useReduceMotion';
@@ -22,6 +22,7 @@ import {
   nextStageIndex,
   settledStageIndex,
   stageRuns,
+  timeOfDay,
 } from '@correctiv/app-core/lib/news-stage';
 import type { FeedItem } from '@correctiv/app-core/types/models';
 
@@ -46,10 +47,72 @@ export function NewsStage({
   items,
   onOpen,
   autoPlay = true,
+  layout = 'stage',
 }: {
   items: readonly FeedItem[];
   onOpen: (item: FeedItem) => void;
   autoPlay?: boolean;
+  /** `list` is the newest three as plain rows: no clock, no dots, no swipe. */
+  layout?: 'stage' | 'list';
+}) {
+  if (layout === 'list') return <NewsList items={items} onOpen={onOpen} />;
+  return <NewsPages items={items} onOpen={onOpen} autoPlay={autoPlay} />;
+}
+
+/** How many items the list draws. */
+const LIST_ITEMS = 3;
+
+/**
+ * The news as a list: each row has its time of day and its title, with a hairline between
+ * rows. A row whose item carries no readable time shows no time.
+ */
+function NewsList({
+  items,
+  onOpen,
+}: {
+  items: readonly FeedItem[];
+  onOpen: (item: FeedItem) => void;
+}) {
+  const rows = items.slice(0, LIST_ITEMS);
+  return (
+    <View className="pt-s" testID="news-list">
+      {rows.map((item, i) => {
+        const time = timeOfDay(item.publishedAt);
+        return (
+          <View key={item.id}>
+            {i > 0 && <Hairline />}
+            <Pressable
+              onPress={() => onOpen(item)}
+              accessibilityRole="link"
+              accessibilityLabel={time ? `${time}, ${item.title}` : item.title}
+              style={({ pressed }) => ({ opacity: pressed ? 0.7 : 1 })}
+            >
+              <View className="py-s" style={{ gap: 2 }}>
+                {time !== '' && (
+                  <Typo variant="caption" color="on-canvas-muted">
+                    {time}
+                  </Typo>
+                )}
+                <Typo variant="body-m" weight="bold" numberOfLines={3}>
+                  {item.title}
+                </Typo>
+              </View>
+            </Pressable>
+          </View>
+        );
+      })}
+    </View>
+  );
+}
+
+function NewsPages({
+  items,
+  onOpen,
+  autoPlay,
+}: {
+  items: readonly FeedItem[];
+  onOpen: (item: FeedItem) => void;
+  autoPlay: boolean;
 }) {
   const locale = useLocale();
   const reduceMotion = useReduceMotion();

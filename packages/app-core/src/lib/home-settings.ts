@@ -149,6 +149,19 @@ export interface FlagSetting {
 }
 
 /**
+ * One of a few named ways a block can be drawn, such as the news as a stage or as a list.
+ *
+ * `options` is the closed set the document may name and `fallback` one of them: the way
+ * the block is drawn when nobody chose, so a layout that never writes it changes nothing.
+ */
+export interface ChoiceSetting {
+  readonly key: string;
+  readonly kind: 'choice';
+  readonly options: readonly string[];
+  readonly fallback: string;
+}
+
+/**
  * A screen the newsroom made, by its id (ADR 0075 §7): what a link block points at.
  *
  * Only the id is held, and whether a screen of that id exists is the host's question at
@@ -317,6 +330,7 @@ export type SettingSpec =
   | CategorySetting
   | TagSetting
   | FlagSetting
+  | ChoiceSetting
   | ScreenSetting
   | TextSetting;
 
@@ -365,6 +379,8 @@ export function faultOf(spec: SettingSpec, value: unknown): SettingFault | null 
       // No `null` here, unlike every kind above: those three use it to say "no term" and
       // "no pin", and a switch has that answer already.
       return typeof value === 'boolean' ? null : 'invalid';
+    case 'choice':
+      return typeof value === 'string' && spec.options.includes(value) ? null : 'invalid';
     case 'screen':
       return value === null || isCustomScreenId(value) ? null : 'invalid';
     case 'text':
@@ -459,6 +475,12 @@ export function itemCount(settings: Held, spec: CountSetting): number {
 export function flagSet(settings: Held, spec: FlagSetting): boolean {
   const held = settings?.[spec.key];
   return typeof held === 'boolean' ? held : spec.fallback;
+}
+
+/** Which of its named ways a block is drawn in: the held one if it is still offered. */
+export function choiceOf(settings: Held, spec: ChoiceSetting): string {
+  const held = settings?.[spec.key];
+  return typeof held === 'string' && spec.options.includes(held) ? held : spec.fallback;
 }
 
 /** The words a place says, as the document holds them, or the block's own. */

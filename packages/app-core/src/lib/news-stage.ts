@@ -26,6 +26,19 @@ const CACHE_NS = 'news';
 const TTL_MS = 15 * 60 * 1000;
 
 /**
+ * The Berlin time of day a post came out, `HH:MM`, or an empty string when the date cannot
+ * be read, so a row without a usable timestamp shows no time rather than a made-up one.
+ */
+export function timeOfDay(publishedAt: string): string {
+  const at = Date.parse(publishedAt);
+  if (Number.isNaN(at)) return '';
+  const { minute } = berlinWallClock(at);
+  const hh = String(Math.floor(minute / 60)).padStart(2, '0');
+  const mm = String(minute % 60).padStart(2, '0');
+  return `${hh}:${mm}`;
+}
+
+/**
  * The time of day when the post came out today in Berlin, the short date otherwise.
  *
  * "Today" is Berlin's day, which is the newsroom's and not the device's: a reader east of
@@ -34,12 +47,7 @@ const TTL_MS = 15 * 60 * 1000;
 export function datelineOf(publishedAt: string, now: Instant, locale: Locale): string {
   const at = Date.parse(publishedAt);
   if (Number.isNaN(at)) return '';
-  const published = berlinWallClock(at);
-  if (published.date === berlinWallClock(now).date) {
-    const hh = String(Math.floor(published.minute / 60)).padStart(2, '0');
-    const mm = String(published.minute % 60).padStart(2, '0');
-    return `${hh}:${mm}`;
-  }
+  if (berlinWallClock(at).date === berlinWallClock(now).date) return timeOfDay(publishedAt);
   return formatDateShort(berlinCalendarDate(at), locale);
 }
 

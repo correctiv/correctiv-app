@@ -30,7 +30,7 @@ export const MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[]>> =
   'funfacts-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
   'clip-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
   'youtube-rail': [{ key: 'frame', kind: 'flag', fallback: false }],
-  'news-stage': [{ key: 'tag', kind: 'tag', fallback: 2316 }, { key: 'frame', kind: 'flag', fallback: false }],
+  'news-stage': [{ key: 'tag', kind: 'tag', fallback: 2316 }, { key: 'layout', kind: 'choice', options: ['stage', 'list'], fallback: 'stage' }, { key: 'frame', kind: 'flag', fallback: false }],
   'spotlight-graphic': [{ key: 'frame', kind: 'flag', fallback: false }],
   'bonus-audio-list': [{ key: 'frame', kind: 'flag', fallback: false }],
 };
