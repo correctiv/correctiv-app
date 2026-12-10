@@ -31,16 +31,14 @@ export const dossiers: readonly DossierDefinition[] = [
     id: 'afd-verbot',
     title: 'Debatte um AfD-Verbot',
     kicker: 'Neue Rechte',
-    summary:
-      'Soll die AfD verboten werden? Seit der CORRECTIV-Recherche zum Potsdamer Treffen 2023 wird darüber gestritten. Ein Verbot können Bundestag, Bundesrat oder Bundesregierung beantragen. Hier findest du Hintergründe, Argumente und den Stand der Debatte.',
+    summary: 'Hier sammeln wir unsere Recherchen und Hintergründe zur Debatte um ein AfD-Verbot.',
     term: { taxonomy: 'tags', id: 1871 }, // 20 posts
   },
   {
     id: 'kampf-um-wasser',
     title: 'Kampf um Wasser',
     kicker: 'Klima',
-    summary:
-      'Dürren, sinkende Grundwasserstände und konkurrierende Nutzung: Wer bekommt in Deutschland künftig wie viel Wasser? Hier findest du Recherchen zu Entnahmerechten, Industrie und Landwirtschaft.',
+    summary: 'Hier sammeln wir unsere Recherchen und Hintergründe zum Thema Wasser.',
     term: { taxonomy: 'categories', id: 796 }, // 27 posts
   },
   {
@@ -48,7 +46,7 @@ export const dossiers: readonly DossierDefinition[] = [
     title: 'Zwischen Rezept und Rausch',
     kicker: 'Gesundheit',
     summary:
-      'Medikamente helfen, können aber auch abhängig machen. Die Recherchen zeigen, wie verschreibungspflichtige Mittel missbraucht werden und wo Kontrollen fehlen.',
+      'Hier sammeln wir unsere Recherchen und Hintergründe zu Medikamenten und ihrem Missbrauch.',
     term: { taxonomy: 'tags', id: 3522 }, // 6 posts
   },
   {
@@ -56,7 +54,7 @@ export const dossiers: readonly DossierDefinition[] = [
     title: 'Akten des Missbrauchs',
     kicker: 'Kirche', // a guess
     summary:
-      'Wie gehen Kirchen mit Fällen von Missbrauch um? Die Recherchen werten Akten aus und ordnen ein, was bekannt ist und was noch aufgearbeitet werden muss.',
+      'Hier sammeln wir unsere Recherchen und Hintergründe zum Umgang der Kirchen mit Missbrauch.',
     term: { taxonomy: 'tags', id: 2917 }, // 15 posts
   },
   {
@@ -64,7 +62,7 @@ export const dossiers: readonly DossierDefinition[] = [
     title: 'Das Spahn-Netzwerk',
     kicker: 'Politik', // a guess
     summary:
-      'Wer verdiente an der Beschaffung von Masken in der Pandemie, und welche Verbindungen gab es zur Politik? Hier findest du die Recherchen zum Netzwerk rund um Jens Spahn.',
+      'Hier sammeln wir unsere Recherchen und Hintergründe zur Maskenbeschaffung in der Pandemie.',
     term: { taxonomy: 'tags', id: 2244 }, // 9 posts
   },
 ];
