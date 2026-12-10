@@ -1,7 +1,6 @@
 import { defineMessages, useIntl, type IntlShape } from 'react-intl';
 import { Pressable, View } from 'react-native';
 
-import { fontSizePx, leading } from '@correctiv/design-tokens/tokens.generated';
 import type { ParticipateCard } from '@correctiv/app-core/data/participate-stage';
 
 import { Rail, Thumbnail, Typo } from '@/components/ui';
@@ -56,8 +55,6 @@ const FAKTENFORUM = 'Faktenforum';
 /** The design's 224 × 126 picture over a 58 band, as on the listening card. */
 const PICTURE_RATIO = 224 / 126;
 const TEXT_HEIGHT = 58;
-/** The card title sits at the snug 1.3 line height, as the teaser titles do. */
-const TITLE_LINE = Math.round(fontSizePx['body-s'] * leading.snug);
 /** The poll's field, a dark grey that is not the scheme's: the same in both. */
 const POLL_FIELD = '#1a1a1a';
 const POLL_TRACK = 'rgba(255, 255, 255, 0.25)';
@@ -196,7 +193,7 @@ function StageCard({
           <StageLabel label={label} />
         </View>
         <View style={{ height: TEXT_HEIGHT, paddingTop: 8, paddingHorizontal: 10 }}>
-          <Typo variant="body-s" weight="bold" numberOfLines={2} style={{ lineHeight: TITLE_LINE }}>
+          <Typo variant="body-s" weight="bold" leading="snug" numberOfLines={2}>
             {title}
           </Typo>
         </View>

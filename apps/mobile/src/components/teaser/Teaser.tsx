@@ -214,7 +214,7 @@ const tile: Drawing = ({ title, imageUrl, imageIcon, imageAspectRatio, imageOver
       overlay={imageOverlay}
     />
     <View className="px-[10px] pb-[10px] pt-xs">
-      <Typo variant="body-s" weight="bold" numberOfLines={2} style={{ lineHeight: 18.2 }}>
+      <Typo variant="body-s" weight="bold" leading="snug" numberOfLines={2}>
         {title}
       </Typo>
     </View>
