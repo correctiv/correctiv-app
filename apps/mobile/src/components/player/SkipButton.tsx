@@ -1,7 +1,8 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Pressable, Text } from 'react-native';
+import { Pressable } from 'react-native';
 
-import { sizes, useColors } from '@/lib/theme';
+import { Typo } from '@/components/ui';
+import { sizes } from '@/lib/theme';
 
 /**
  * A jump of `seconds` back or forward, drawn as a circular arrow with the number in it.
@@ -20,14 +21,13 @@ export function SkipButton({
   onPress: () => void;
   color: string;
 }) {
-  const colors = useColors();
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
       className="items-center justify-center active:opacity-70"
-      style={{ width: sizes.skipButton, height: sizes.skipButton }}
+      style={{ minWidth: sizes.skipButton, minHeight: sizes.skipButton }}
     >
       <Ionicons
         name="reload-outline"
@@ -35,17 +35,14 @@ export function SkipButton({
         color={color}
         style={{ transform: [{ scaleX: direction === 'back' ? -1 : 1 }] }}
       />
-      <Text
+      <Typo
+        variant="caption"
+        weight="bold"
         importantForAccessibility="no"
-        style={{
-          position: 'absolute',
-          color: color ?? colors['on-canvas'],
-          fontSize: 13,
-          fontWeight: '700',
-        }}
+        style={{ position: 'absolute', color }}
       >
         {seconds}
-      </Text>
+      </Typo>
     </Pressable>
   );
 }

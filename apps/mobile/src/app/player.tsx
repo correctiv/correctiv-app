@@ -8,7 +8,7 @@ import { PlayerCover } from '@/components/player/PlayerCover';
 import { ProgressBar } from '@/components/player/ProgressBar';
 import { SkipButton } from '@/components/player/SkipButton';
 import { UpNext } from '@/components/player/UpNext';
-import { SafeAreaView, SplitRow, Typo } from '@/components/ui';
+import { ContentColumn, SafeAreaView, SplitRow, Typo } from '@/components/ui';
 import { AUDIO_ERROR_LABELS } from '@correctiv/app-core/stores/audio';
 import { formatTimeHm, formatTimeRemaining } from '@correctiv/app-core/lib/format';
 import { seekTo, setSpeed, skipBy, togglePlay } from '@/lib/audio/player';
@@ -91,7 +91,7 @@ export default function PlayerScreen() {
   const [artFailed, setArtFailed] = useState<string | null>(null);
   const onArt = artwork != null && artFailed !== artwork;
 
-  const ink = onArt ? colors.white : colors['on-canvas'];
+  const ink = onArt ? colors['always-light'] : colors['on-canvas'];
   const chip = onArt ? WHITE_FILL : colors.surface;
 
   return (
@@ -115,8 +115,14 @@ export default function PlayerScreen() {
           />
           {/* Dark enough that white text keeps AA contrast on a bright cover. */}
           <View
-            style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 }}
-            className="bg-black/55"
+            style={{
+              position: 'absolute',
+              top: 0,
+              right: 0,
+              bottom: 0,
+              left: 0,
+              backgroundColor: 'rgba(0,0,0,0.55)',
+            }}
           />
         </View>
       )}
@@ -150,125 +156,133 @@ export default function PlayerScreen() {
           </View>
         </>
       ) : (
-        <ScrollView contentContainerClassName="px-m pb-m" showsVerticalScrollIndicator={false}>
-          <PlayerCover uri={onArt ? artwork : undefined} playing={playing || live} live={live} />
-          <Typo variant="headline-m" color={onArt ? 'white' : 'on-canvas'} className="mt-m">
-            {track.title}
-          </Typo>
-          <Typo
-            variant="body-s"
-            color={live ? 'accent' : onArt ? 'white' : 'on-canvas-muted'}
-            className="mt-3xs"
-            style={onArt && !live ? { opacity: 0.72 } : undefined}
-          >
-            {live ? intl.formatMessage(COPY.liveSubtitle) : (track.subtitle ?? '')}
-          </Typo>
-          {status === 'error' && error && (
-            <Typo variant="body-s" color="accent" className="mt-s">
-              {intl.formatMessage(AUDIO_ERROR_LABELS[error])}
+        <ScrollView contentContainerClassName="px-sm pb-m" showsVerticalScrollIndicator={false}>
+          <ContentColumn className="px-xs">
+            <PlayerCover uri={onArt ? artwork : undefined} playing={playing || live} live={live} />
+            <Typo
+              variant="headline-m"
+              color={onArt ? 'always-light' : 'on-canvas'}
+              className="mt-m"
+            >
+              {track.title}
             </Typo>
-          )}
-
-          {live ? (
             <Typo
               variant="body-s"
-              color={onArt ? 'white' : 'on-canvas-muted'}
-              className="mt-m"
-              style={onArt ? { opacity: 0.72 } : undefined}
+              color={live ? 'accent' : onArt ? 'always-light' : 'on-canvas-muted'}
+              className="mt-3xs"
+              style={onArt && !live ? { opacity: 0.72 } : undefined}
             >
-              {intl.formatMessage(COPY.liveNote)}
+              {live ? intl.formatMessage(COPY.liveSubtitle) : (track.subtitle ?? '')}
             </Typo>
-          ) : (
-            <View className="mt-m">
-              <ProgressBar
-                positionSec={positionSec}
-                durationSec={durationSec}
-                onSeek={(seconds) => void seekTo(seconds)}
-                onArt={onArt}
-              />
-              <SplitRow>
-                <Typo
-                  variant="caption"
-                  weight="semibold"
-                  color={onArt ? 'white' : 'on-canvas-muted'}
-                  style={onArt ? { opacity: 0.72 } : undefined}
-                >
-                  {formatTimeHm(positionSec)}
-                </Typo>
-                <Typo
-                  variant="caption"
-                  weight="semibold"
-                  color={onArt ? 'white' : 'on-canvas-muted'}
-                  style={onArt ? { opacity: 0.72 } : undefined}
-                >
-                  {formatTimeRemaining(positionSec, durationSec)}
-                </Typo>
-              </SplitRow>
-            </View>
-          )}
-
-          <View className="mt-s flex-row items-center justify-center" style={{ gap: 32 }}>
-            {!live && (
-              <SkipButton
-                direction="back"
-                seconds={SKIP_SECONDS}
-                label={intl.formatMessage(COPY.skipBack)}
-                onPress={() => void skipBy(-SKIP_SECONDS)}
-                color={ink}
-              />
+            {status === 'error' && error && (
+              <Typo variant="body-s" color="accent" className="mt-s">
+                {intl.formatMessage(AUDIO_ERROR_LABELS[error])}
+              </Typo>
             )}
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={intl.formatMessage(playing ? COPY.pause : COPY.play)}
-              onPress={togglePlay}
-              className={`items-center justify-center rounded-full active:opacity-80 ${onArt ? 'bg-white' : 'bg-accent'}`}
-              style={{ width: sizes.playButtonLarge, height: sizes.playButtonLarge }}
-            >
-              {status === 'loading' ? (
-                <ActivityIndicator color={onArt ? colors['always-dark'] : colors['always-light']} />
-              ) : (
-                <Ionicons
-                  name={playing ? 'pause' : 'play'}
-                  size={36}
-                  color={onArt ? colors['always-dark'] : colors['always-light']}
+
+            {live ? (
+              <Typo
+                variant="body-s"
+                color={onArt ? 'always-light' : 'on-canvas-muted'}
+                className="mt-m"
+                style={onArt ? { opacity: 0.72 } : undefined}
+              >
+                {intl.formatMessage(COPY.liveNote)}
+              </Typo>
+            ) : (
+              <View className="mt-m">
+                <ProgressBar
+                  positionSec={positionSec}
+                  durationSec={durationSec}
+                  onSeek={(seconds) => void seekTo(seconds)}
+                  onArt={onArt}
+                />
+                <SplitRow>
+                  <Typo
+                    variant="caption"
+                    weight="semibold"
+                    color={onArt ? 'always-light' : 'on-canvas-muted'}
+                    style={onArt ? { opacity: 0.72 } : undefined}
+                  >
+                    {formatTimeHm(positionSec)}
+                  </Typo>
+                  <Typo
+                    variant="caption"
+                    weight="semibold"
+                    color={onArt ? 'always-light' : 'on-canvas-muted'}
+                    style={onArt ? { opacity: 0.72 } : undefined}
+                  >
+                    {formatTimeRemaining(positionSec, durationSec)}
+                  </Typo>
+                </SplitRow>
+              </View>
+            )}
+
+            <View className="mt-s flex-row items-center justify-center" style={{ gap: 32 }}>
+              {!live && (
+                <SkipButton
+                  direction="back"
+                  seconds={SKIP_SECONDS}
+                  label={intl.formatMessage(COPY.skipBack)}
+                  onPress={() => void skipBy(-SKIP_SECONDS)}
+                  color={ink}
                 />
               )}
-            </Pressable>
-            {!live && (
-              <SkipButton
-                direction="forward"
-                seconds={SKIP_SECONDS}
-                label={intl.formatMessage(COPY.skipForward)}
-                onPress={() => void skipBy(SKIP_SECONDS)}
-                color={ink}
-              />
-            )}
-          </View>
-
-          {!live && (
-            <View className="mt-s flex-row">
               <Pressable
                 accessibilityRole="button"
-                accessibilityLabel={intl.formatMessage(COPY.changeSpeed)}
-                onPress={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])}
-                className="items-center justify-center rounded-full active:opacity-70"
-                style={{
-                  minWidth: sizes.tapTarget,
-                  minHeight: sizes.tapTarget,
-                  backgroundColor: chip,
-                }}
+                accessibilityLabel={intl.formatMessage(playing ? COPY.pause : COPY.play)}
+                onPress={togglePlay}
+                className={`items-center justify-center rounded-full active:opacity-80 ${onArt ? 'bg-always-light' : 'bg-accent'}`}
+                style={{ minWidth: sizes.playButtonLarge, minHeight: sizes.playButtonLarge }}
               >
-                <Typo variant="body-m" weight="bold" style={{ color: ink }}>
-                  {speed}×
-                </Typo>
+                {status === 'loading' ? (
+                  <ActivityIndicator
+                    color={onArt ? colors['always-dark'] : colors['always-light']}
+                  />
+                ) : (
+                  <Ionicons
+                    name={playing ? 'pause' : 'play'}
+                    size={36}
+                    color={onArt ? colors['always-dark'] : colors['always-light']}
+                  />
+                )}
               </Pressable>
+              {!live && (
+                <SkipButton
+                  direction="forward"
+                  seconds={SKIP_SECONDS}
+                  label={intl.formatMessage(COPY.skipForward)}
+                  onPress={() => void skipBy(SKIP_SECONDS)}
+                  color={ink}
+                />
+              )}
             </View>
-          )}
 
-          {/* The queue keeps its own surface: its text follows the scheme, so it cannot sit on the picture. */}
-          <View className="mt-m rounded-lg bg-canvas px-s pb-s">
-            <UpNext hintWhenEmpty />
-          </View>
+            {!live && (
+              <View className="mt-s flex-row">
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={intl.formatMessage(COPY.changeSpeed)}
+                  onPress={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])}
+                  className="items-center justify-center rounded-full active:opacity-70"
+                  style={{
+                    minWidth: sizes.tapTarget,
+                    minHeight: sizes.tapTarget,
+                    backgroundColor: chip,
+                  }}
+                >
+                  <Typo variant="body-m" weight="bold" style={{ color: ink }}>
+                    {speed}×
+                  </Typo>
+                </Pressable>
+              </View>
+            )}
+
+            {/* The queue keeps its own surface: its text follows the scheme, so it cannot sit on the picture. */}
+            <View className="mt-m rounded-lg bg-canvas px-s pb-s">
+              <UpNext hintWhenEmpty />
+            </View>
+          </ContentColumn>
         </ScrollView>
       )}
     </SafeAreaView>

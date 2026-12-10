@@ -61,7 +61,9 @@ import { CalloutCard } from '@/components/participate/CalloutCard';
 import { ClaimStatusTag } from '@/components/participate/ClaimStatusTag';
 import { FormField } from '@/components/participate/FormField';
 import { MiniPlayer } from '@/components/player/MiniPlayer';
+import { PlayerCover } from '@/components/player/PlayerCover';
 import { ProgressBar } from '@/components/player/ProgressBar';
+import { SkipButton } from '@/components/player/SkipButton';
 import { UpNext } from '@/components/player/UpNext';
 import { ClubCard } from '@/components/profile/ClubCard';
 import { NavCard } from '@/components/profile/NavCard';
@@ -1274,6 +1276,42 @@ const LISTED = [
           {
             label: 'durationSec={0}, before anything is known',
             node: <ProgressBar positionSec={0} durationSec={0} onSeek={noop} />,
+          },
+        ],
+      },
+      {
+        name: 'PlayerCover',
+        specimens: [
+          { label: 'playing, no artwork', node: <PlayerCover playing live={false} /> },
+          { label: 'paused, no artwork', node: <PlayerCover playing={false} live={false} /> },
+        ],
+      },
+      {
+        name: 'SkipButton',
+        specimens: [
+          {
+            label: 'back',
+            node: (
+              <SkipButton
+                direction="back"
+                seconds={15}
+                label="Back 15 seconds"
+                onPress={noop}
+                color="#333333"
+              />
+            ),
+          },
+          {
+            label: 'forward',
+            node: (
+              <SkipButton
+                direction="forward"
+                seconds={15}
+                label="Forward 15 seconds"
+                onPress={noop}
+                color="#333333"
+              />
+            ),
           },
         ],
       },

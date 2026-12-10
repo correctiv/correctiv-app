@@ -318,10 +318,7 @@ const fixedEdges = app.controls.filter(
 );
 
 /** Fixed edges that are left, and why. */
-const DRAWN_THAT_WAY: Record<string, string> = {
-  'app/player.tsx:162':
-    'The large transport button, drawn at 68 dp to be seen rather than hit. Past 48 already and holds a glyph, so a fixed edge costs a reader nothing a minHeight would fix.',
-};
+const DRAWN_THAT_WAY: Record<string, string> = {};
 
 describe('a control is big enough for a thumb', () => {
   it('reads the app it is checking (guards against a silently empty walk)', () => {
@@ -410,7 +407,7 @@ describe('a control is big enough for a thumb', () => {
  * add one is writing down which neighbour it does not reach.
  */
 const SLOP_WITH_A_REASON: Record<string, string> = {
-  'components/player/ProgressBar.tsx:39':
+  'components/player/ProgressBar.tsx:42':
     'the scrub bar: 4 dp of drawn track inside a 28 dp box, and it is the full width of the player with no control beside it. Growing the box would grow the bar, which is the thing being pointed at.',
 };
 

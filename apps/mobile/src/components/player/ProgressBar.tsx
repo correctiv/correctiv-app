@@ -64,7 +64,7 @@ export function ProgressBar({
         style={{ height: 4, ...(onArt ? { backgroundColor: 'rgba(255,255,255,0.14)' } : null) }}
       >
         <View
-          className={`h-full w-full ${onArt ? 'bg-white' : 'bg-accent'}`}
+          className={`h-full w-full ${onArt ? 'bg-always-light' : 'bg-accent'}`}
           style={{ transform: [{ scaleX: ratio }], transformOrigin: 'left' }}
         />
       </View>

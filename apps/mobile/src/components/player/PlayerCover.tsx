@@ -76,7 +76,7 @@ export function PlayerCover({
             <Ionicons
               name={live ? 'radio' : 'headset'}
               size={72}
-              color={live ? colors.accent : colors['grey-500']}
+              color={live ? colors.accent : colors['on-canvas-muted']}
             />
           </View>
         )}
