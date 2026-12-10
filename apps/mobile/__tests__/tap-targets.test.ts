@@ -319,7 +319,7 @@ const fixedEdges = app.controls.filter(
 
 /** Fixed edges that are left, and why. */
 const DRAWN_THAT_WAY: Record<string, string> = {
-  'app/player.tsx:156':
+  'app/player.tsx:158':
     'The large transport button, drawn at 68 dp to be seen rather than hit. Past 48 already and holds a glyph, so a fixed edge costs a reader nothing a minHeight would fix.',
 };
 

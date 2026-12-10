@@ -11,6 +11,7 @@ import { coreMessage, type CoreMessage } from '../i18n/messages';
 import { stopOtherMedia } from '../media/exclusive-playback';
 import { platform, type AudioBackend, type PlaybackStatus } from '../ports';
 import type { AudioTrack } from '../types/models';
+import { nextQueued, shifted } from './queue';
 import type { AppDispatch, AppThunk, RootState } from './store';
 
 /**
@@ -336,6 +337,20 @@ startListening({
         durationSec: status.live ? 0 : status.durationSec,
       }),
     );
+  },
+});
+
+/**
+ * A finished track hands over to the next one in the queue, which leaves the queue as it starts.
+ * With nothing queued, a finished track stays as it was: paused at the start.
+ */
+startListening({
+  actionCreator: finished,
+  effect: (_action, { dispatch, getState }) => {
+    const next = nextQueued(getState().queue);
+    if (!next) return;
+    dispatch(shifted());
+    void dispatch(start(next));
   },
 });
 

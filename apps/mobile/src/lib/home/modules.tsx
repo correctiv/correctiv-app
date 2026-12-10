@@ -1043,14 +1043,18 @@ const PodcastRailModule: HomeModule = ({ section }) => {
 /** How many cards the listening rail holds. */
 const LISTEN_COUNT = 6;
 
-function playListed(series: PodcastSeries, episode: PodcastEpisode): void {
-  void playEpisode({
+function listedTrack(series: PodcastSeries, episode: PodcastEpisode) {
+  return {
     title: episode.title,
     subtitle: `${series.title} · ${series.publisher}`,
     url: episode.audio,
     episodeId: episode.id,
     artworkUrl: series.imageUrl ?? undefined,
-  });
+  };
+}
+
+function playListed(series: PodcastSeries, episode: PodcastEpisode): void {
+  void playEpisode(listedTrack(series, episode));
 }
 
 /**
@@ -1079,6 +1083,7 @@ const ListenRailModule: HomeModule = ({ section }) => {
             title={episode.title}
             imageUrl={show.imageUrl}
             onPlay={() => playListed(show, episode)}
+            queueTrack={listedTrack(show, episode)}
           />
         ))}
       </Rail>
