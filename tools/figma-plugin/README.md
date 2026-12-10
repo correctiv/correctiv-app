@@ -1,6 +1,7 @@
 # @correctiv/figma-plugin
 
-The app's Figma plugin. It draws the app's screens onto a Figma board at 360x800 —
+The app's Figma plugin, **CORRECTIV App Bridge**. It reads designs (see
+[Reading a design](#reading-a-design)) and it draws the app's screens onto a Figma board at 360x800 —
 the logical size of the Android screenshots in [`screens/`](../../screens) — and the
 components they are built from beside them.
 
@@ -478,14 +479,46 @@ heap, because the guess is nowhere near a real size — an `ArticleRow` is four 
 wide and the type sheet is a screen tall, and neither number exists before Figma has
 drawn them.
 
-## What the plugin does not do any more
+## Reading a design
 
-It used to read a board back out into a description, which is how these screens were
-recovered from an earlier, imperative version of this plugin that no longer existed.
-That job is done: `spec.json` is the source and the board is the output, so the
-importer was dead code — and it was the only thing that made the spec server accept a
-write. It is gone, along with the `/export` endpoint. `git log` has it if a board is
-ever edited by hand faster than the spec can follow.
+The plugin is called **CORRECTIV App Bridge** because it goes both ways: it draws the
+app's board, and it reads a design drawn by somebody else, so the app can be held
+against it. The plugin id is unchanged, so existing installs keep working.
+
+This is not the importer that used to be here. That one read a board back into a
+description, to recover screens from an earlier imperative version of this plugin; the
+job was done, `spec.json` is the source and the board is the output, so it went as dead
+code together with the `/export` endpoint. Reading is a different role: any selected
+frame in any file, serialised as data, with no round trip into `spec.json`.
+
+    node tools/figma-plugin/server.mjs [--out <dir>]    # or FIGMA_READ_DIR
+
+Select a node, press **Read selection** (or type node ids, comma separated, for nodes on
+the open page). The plugin walks the subtree and posts JSON to `POST /read`, which writes
+`<node name>-<timestamp>.json` into the output directory.
+
+What a node carries: id, name, type, absolute box, auto layout (direction, padding, gap,
+alignment, sizing), corner radii, fills and strokes as resolved hex plus the bound
+variable's name, effects, opacity, `clipsContent`, and for text the characters, font
+family and style, weight, size, line height and letter spacing in px and %, and text
+case. Images are a marker (`imageHash`), never bytes. Depth (12) and node count (2000)
+are bounded, and a cut is reported in `truncated` and `truncation`, never silent.
+
+**The output directory is outside the repository on purpose.** A design read from a
+Figma file is often internal, and this repository is public. The default is
+`<tmpdir>/figma-read`; the server refuses to start, and `/read` refuses to write, when
+the directory (symlinks resolved) is inside this or any other git working tree.
+`/read` also accepts only loopback peers, a localhost `Host`, JSON, and 5 MB.
+
+**Dev Mode.** The manifest lists `editorType: ["figma", "dev"]` and
+`capabilities: ["inspect"]`: a Dev Mode plugin must declare `inspect`, otherwise it does
+not appear in the Inspect panel. Dev Mode is read-only, so there the UI skips the spec
+polling and a draw request is refused with a sentence. The panel is as tall as the
+Inspect panel, so the layout only has to cope with being narrow.
+
+Not done: comparing a dump against `measure.mjs` output through `diff.mjs`. The two
+describe different things (a Figma tree against a DOM measurement), so it needs a
+mapping step of its own and is left as a follow-up.
 
 ## Why a plugin and not the MCP server
 

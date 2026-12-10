@@ -1,4 +1,4 @@
-// CORRECTIV Wireframes — an interpreter, not a builder.
+// CORRECTIV App Bridge — an interpreter, not a builder (and a reader, see "reading").
 //
 // This file draws whatever `spec.json` describes and knows nothing about the app.
 // That split is the point: the screens are DATA, served over 127.0.0.1 by
@@ -1091,12 +1091,386 @@ async function draw(spec) {
   );
 }
 
+// ---------------------------------------------------------------- reading
+//
+// The other direction: a design somebody else drew, serialised as data so the app can be
+// held against it. Not the board round trip the plugin once had; that described a board
+// this plugin drew itself, and this describes anything.
+//
+// The block between the markers is a pure function of the nodes it is given: it touches
+// no Plugin API global, takes `figma.mixed` and the variable lookup as `env`, and is
+// loaded by `test/read.test.ts` straight out of this file. `code.js` cannot import
+// anything, which is why it is a marked region and not a module.
+//
+// Bounded on purpose: a whole page is thousands of nodes, and what the app is compared
+// against is one frame. The cut is reported, never silent. Images are a marker
+// (`imageHash`), never bytes.
+
+// <read-serializer>
+const READ_LIMITS = { maxDepth: 12, maxNodes: 2000 };
+
+const READ_WEIGHTS = {
+  thin: 100,
+  extralight: 200,
+  ultralight: 200,
+  light: 300,
+  regular: 400,
+  normal: 400,
+  medium: 500,
+  semibold: 600,
+  demibold: 600,
+  bold: 700,
+  extrabold: 800,
+  ultrabold: 800,
+  black: 900,
+  heavy: 900,
+};
+
+function readRound(value) {
+  return typeof value === 'number' ? Math.round(value * 100) / 100 : value;
+}
+
+function readHex(color) {
+  const channel = (v) =>
+    Math.round(v * 255)
+      .toString(16)
+      .padStart(2, '0');
+  return '#' + channel(color.r) + channel(color.g) + channel(color.b);
+}
+
+/** The variable's name, looked up once per id. A failed lookup is "unbound", not an error. */
+async function readVariableName(env, alias) {
+  if (!alias || alias.type !== 'VARIABLE_ALIAS') return undefined;
+  if (!env.names.has(alias.id)) {
+    let name = null;
+    try {
+      name = await env.variableName(alias.id);
+    } catch {
+      name = null;
+    }
+    env.names.set(alias.id, name || null);
+  }
+  return env.names.get(alias.id) || undefined;
+}
+
+async function readPaints(node, key, env) {
+  const list = node[key];
+  if (list === env.mixed) return 'mixed';
+  if (!Array.isArray(list)) return undefined;
+  const bound = (node.boundVariables && node.boundVariables[key]) || [];
+  const out = [];
+  for (let i = 0; i < list.length; i++) {
+    const paint = list[i];
+    const one = { type: paint.type };
+    if (paint.visible === false) one.visible = false;
+    if (paint.opacity !== undefined && paint.opacity !== 1) one.opacity = readRound(paint.opacity);
+    if (paint.type === 'SOLID') {
+      one.hex = readHex(paint.color);
+      const alias = (paint.boundVariables && paint.boundVariables.color) || bound[i];
+      const variable = await readVariableName(env, alias);
+      if (variable) one.variable = variable;
+    } else if (typeof paint.type === 'string' && paint.type.startsWith('GRADIENT')) {
+      one.stops = (paint.gradientStops || []).map((stop) => ({
+        position: readRound(stop.position),
+        hex: readHex(stop.color),
+        opacity: stop.color.a === undefined ? 1 : readRound(stop.color.a),
+      }));
+    } else if (paint.type === 'IMAGE') {
+      one.imageHash = paint.imageHash || null;
+      one.scaleMode = paint.scaleMode;
+    }
+    out.push(one);
+  }
+  return out;
+}
+
+function readEffects(node, env) {
+  const list = node.effects;
+  if (list === env.mixed) return 'mixed';
+  if (!Array.isArray(list)) return undefined;
+  return list.map((effect) => {
+    const one = { type: effect.type };
+    if (effect.visible === false) one.visible = false;
+    if (effect.radius !== undefined) one.radius = readRound(effect.radius);
+    if (effect.spread !== undefined) one.spread = readRound(effect.spread);
+    if (effect.offset)
+      one.offset = { x: readRound(effect.offset.x), y: readRound(effect.offset.y) };
+    if (effect.color) {
+      one.hex = readHex(effect.color);
+      one.opacity = effect.color.a === undefined ? 1 : readRound(effect.color.a);
+    }
+    return one;
+  });
+}
+
+function readLayout(node) {
+  const out = {};
+  if (node.layoutMode !== undefined && node.layoutMode !== 'NONE') {
+    out.direction = node.layoutMode;
+    if (node.layoutWrap && node.layoutWrap !== 'NO_WRAP') out.wrap = node.layoutWrap;
+    out.padding = {
+      top: readRound(node.paddingTop),
+      right: readRound(node.paddingRight),
+      bottom: readRound(node.paddingBottom),
+      left: readRound(node.paddingLeft),
+    };
+    out.gap = readRound(node.itemSpacing);
+    if (node.counterAxisSpacing !== undefined && node.counterAxisSpacing !== null) {
+      out.crossGap = readRound(node.counterAxisSpacing);
+    }
+    out.primaryAlign = node.primaryAxisAlignItems;
+    out.counterAlign = node.counterAxisAlignItems;
+    if (node.primaryAxisSizingMode) out.primarySizing = node.primaryAxisSizingMode;
+    if (node.counterAxisSizingMode) out.counterSizing = node.counterAxisSizingMode;
+  }
+  // How this node sizes itself inside an auto-layout parent, and on text nodes.
+  if (node.layoutSizingHorizontal !== undefined) out.sizingHorizontal = node.layoutSizingHorizontal;
+  if (node.layoutSizingVertical !== undefined) out.sizingVertical = node.layoutSizingVertical;
+  if (node.layoutPositioning === 'ABSOLUTE') out.positioning = 'ABSOLUTE';
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
+function readRadii(node, env) {
+  const all = node.cornerRadius;
+  if (all === undefined) return undefined;
+  if (all !== env.mixed) return all === 0 ? undefined : readRound(all);
+  return {
+    topLeft: readRound(node.topLeftRadius),
+    topRight: readRound(node.topRightRadius),
+    bottomRight: readRound(node.bottomRightRadius),
+    bottomLeft: readRound(node.bottomLeftRadius),
+  };
+}
+
+function readStroke(node, env) {
+  if (!Array.isArray(node.strokes) || node.strokes.length === 0) return undefined;
+  const out = { align: node.strokeAlign };
+  if (node.strokeWeight === env.mixed) {
+    out.weights = {
+      top: readRound(node.strokeTopWeight),
+      right: readRound(node.strokeRightWeight),
+      bottom: readRound(node.strokeBottomWeight),
+      left: readRound(node.strokeLeftWeight),
+    };
+  } else {
+    out.weight = readRound(node.strokeWeight);
+  }
+  if (Array.isArray(node.dashPattern) && node.dashPattern.length > 0) {
+    out.dash = node.dashPattern.map(readRound);
+  }
+  return out;
+}
+
+function readWeight(node, env) {
+  if (typeof node.fontWeight === 'number') return node.fontWeight;
+  const style = node.fontName && node.fontName !== env.mixed ? node.fontName.style : '';
+  const key = String(style || '')
+    .toLowerCase()
+    .replace(/[^a-z]/g, '')
+    .replace(/italic|oblique/g, '');
+  return READ_WEIGHTS[key] === undefined ? null : READ_WEIGHTS[key];
+}
+
+/** A line height or letter spacing in both units, whichever one Figma holds. */
+function readSpacing(value, size, env, auto) {
+  if (value === env.mixed) return 'mixed';
+  if (!value) return undefined;
+  if (value.unit === 'AUTO') return { auto: true };
+  const hasSize = typeof size === 'number' && size > 0;
+  if (value.unit === 'PIXELS') {
+    const out = { px: readRound(value.value) };
+    if (hasSize) out.percent = readRound((value.value / size) * 100);
+    return out;
+  }
+  if (value.unit === 'PERCENT') {
+    const out = { percent: readRound(value.value) };
+    if (hasSize) out.px = readRound((value.value / 100) * size);
+    return out;
+  }
+  return auto ? undefined : { unit: value.unit, value: readRound(value.value) };
+}
+
+function readText(node, env) {
+  const size = node.fontSize === env.mixed ? 'mixed' : readRound(node.fontSize);
+  const font =
+    node.fontName === env.mixed
+      ? 'mixed'
+      : node.fontName
+        ? { family: node.fontName.family, style: node.fontName.style }
+        : undefined;
+  return {
+    characters: node.characters,
+    font,
+    weight: readWeight(node, env),
+    size,
+    lineHeight: readSpacing(node.lineHeight, size, env),
+    letterSpacing: readSpacing(node.letterSpacing, size, env),
+    textCase: node.textCase === env.mixed ? 'mixed' : node.textCase,
+    align: node.textAlignHorizontal,
+    verticalAlign: node.textAlignVertical,
+    autoResize: node.textAutoResize,
+  };
+}
+
+async function readNode(node, env, state, depth) {
+  state.count++;
+  const out = { id: node.id, name: node.name, type: node.type };
+  if (node.visible === false) out.visible = false;
+  const box = node.absoluteBoundingBox;
+  out.box = box
+    ? {
+        x: readRound(box.x),
+        y: readRound(box.y),
+        width: readRound(box.width),
+        height: readRound(box.height),
+      }
+    : {
+        x: readRound(node.x),
+        y: readRound(node.y),
+        width: readRound(node.width),
+        height: readRound(node.height),
+      };
+  if (typeof node.rotation === 'number' && node.rotation !== 0)
+    out.rotation = readRound(node.rotation);
+  if (typeof node.opacity === 'number' && node.opacity !== 1) out.opacity = readRound(node.opacity);
+  if (typeof node.clipsContent === 'boolean') out.clipsContent = node.clipsContent;
+  const layout = readLayout(node);
+  if (layout) out.layout = layout;
+  const radius = readRadii(node, env);
+  if (radius !== undefined) out.cornerRadius = radius;
+  const fills = await readPaints(node, 'fills', env);
+  if (fills !== undefined && (fills === 'mixed' || fills.length > 0)) out.fills = fills;
+  const strokes = await readPaints(node, 'strokes', env);
+  if (strokes !== undefined && (strokes === 'mixed' || strokes.length > 0)) {
+    out.strokes = strokes;
+    const stroke = readStroke(node, env);
+    if (stroke) out.stroke = stroke;
+  }
+  const effects = readEffects(node, env);
+  if (effects !== undefined && (effects === 'mixed' || effects.length > 0)) out.effects = effects;
+  if (node.type === 'TEXT') out.text = readText(node, env);
+
+  const children = Array.isArray(node.children) ? node.children : [];
+  if (children.length > 0) {
+    if (depth >= state.maxDepth) {
+      state.depth = true;
+      out.childrenOmitted = children.length;
+    } else {
+      out.children = [];
+      for (let i = 0; i < children.length; i++) {
+        if (state.count >= state.maxNodes) {
+          state.nodes = true;
+          out.childrenOmitted = children.length - i;
+          break;
+        }
+        out.children.push(await readNode(children[i], env, state, depth + 1));
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * The given nodes and everything below them, as plain JSON.
+ *
+ * `env` supplies what only the Plugin API has: `mixed` (`figma.mixed`) and
+ * `variableName(id)`, an async lookup that may return nothing.
+ */
+async function serializeSelection(roots, env, limits) {
+  const max = Object.assign({}, READ_LIMITS, limits || {});
+  const scoped = { mixed: env.mixed, variableName: env.variableName, names: new Map() };
+  const state = {
+    count: 0,
+    depth: false,
+    nodes: false,
+    maxDepth: max.maxDepth,
+    maxNodes: max.maxNodes,
+  };
+  const out = [];
+  for (const root of roots) {
+    if (state.count >= max.maxNodes) {
+      state.nodes = true;
+      break;
+    }
+    out.push(await readNode(root, scoped, state, 0));
+  }
+  return {
+    schema: 1,
+    roots: out,
+    nodeCount: state.count,
+    limits: max,
+    truncated: state.depth || state.nodes,
+    truncation: { depth: state.depth, nodes: state.nodes },
+  };
+}
+// </read-serializer>
+
+/** The nodes a read means: the ids typed in, or else what is selected. */
+async function readTargets(ids) {
+  if (Array.isArray(ids) && ids.length > 0) {
+    const found = [];
+    for (const id of ids) {
+      const node = await figma.getNodeByIdAsync(String(id));
+      if (!node) throw new Error('no node with id ' + id + ' (is its page open?)');
+      found.push(node);
+    }
+    return found;
+  }
+  return figma.currentPage.selection.slice();
+}
+
+async function readRequested(ids) {
+  const roots = await readTargets(ids);
+  if (roots.length === 0) throw new Error('nothing selected');
+  return serializeSelection(roots, {
+    mixed: figma.mixed,
+    variableName: async (id) => {
+      const variable = await figma.variables.getVariableByIdAsync(id);
+      return variable ? variable.name : undefined;
+    },
+  });
+}
+
 // Tall enough for the refusal: the status line plus three keys. A panel that clipped
-// its own warning would report that it is holding a redraw and not say what for.
-figma.showUI(__html__, { width: 320, height: 230, title: 'CORRECTIV Wireframes' });
+// its own warning would report that it is holding a redraw and not say what for. The
+// read controls sit below it. In Dev Mode Figma ignores the size and gives the iframe
+// the whole inspect panel, so the layout has to cope with being tall and narrow.
+figma.showUI(__html__, { width: 320, height: 330, title: 'CORRECTIV App Bridge' });
 
 figma.ui.onmessage = async (msg) => {
   if (msg === null || msg === undefined) return;
+
+  // The UI asks which editor it is in, because only the design editor may draw.
+  if (msg.type === 'hello') {
+    figma.ui.postMessage({ type: 'mode', editorType: figma.editorType });
+    return;
+  }
+
+  if (msg.type === 'read') {
+    try {
+      const payload = await readRequested(msg.ids);
+      figma.ui.postMessage({ type: 'readResult', payload: payload, error: null });
+    } catch (err) {
+      figma.ui.postMessage({
+        type: 'readResult',
+        payload: null,
+        error: String((err && err.message) || err),
+      });
+    }
+    return;
+  }
+
+  // Dev Mode is read-only: the Plugin API throws on any write there. Refuse up front
+  // with a sentence instead of a half-drawn page and a stack trace.
+  if (figma.editorType === 'dev' && msg.type === 'spec') {
+    figma.ui.postMessage({
+      type: 'done',
+      summary: null,
+      board: null,
+      error: 'Dev Mode is read-only; drawing needs the design editor',
+    });
+    return;
+  }
 
   // A request to describe the board, not to draw it. The UI asks before a
   // redraw so the server can diff the current board against the last draw and

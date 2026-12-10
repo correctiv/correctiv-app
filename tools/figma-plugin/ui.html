@@ -47,6 +47,22 @@
   #wait.on {
     display: block;
   }
+  #read {
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #ddd;
+  }
+  #ids {
+    box-sizing: border-box;
+    width: 100%;
+    margin-bottom: 6px;
+  }
+  #readlog {
+    margin-top: 6px;
+    color: #555;
+    line-height: 1.5;
+    word-break: break-all;
+  }
   #keys {
     margin: 4px 0 0;
     padding-left: 16px;
@@ -54,8 +70,13 @@
     word-break: break-all;
   }
 </style>
-<div><span id="dot"></span><b>CORRECTIV Wireframes</b></div>
+<div><span id="dot"></span><b>CORRECTIV App Bridge</b></div>
 <div id="log">connecting …</div>
+<div id="read">
+  <input id="ids" placeholder="node ids, comma separated (optional)" />
+  <button id="go">Read selection</button>
+  <div id="readlog"></div>
+</div>
 <div id="wait">
   <b id="count"></b>
   <ul id="keys"></ul>
@@ -228,6 +249,15 @@
     const m = event.data.pluginMessage;
     if (!m) return;
 
+    if (m.type === 'mode') {
+      start(m.editorType);
+      return;
+    }
+    if (m.type === 'readResult') {
+      await sendRead(m);
+      return;
+    }
+
     // An answer to `describe`, which the redraw above is waiting on.
     if (m.type === 'board') {
       if (describeResolve) describeResolve(m);
@@ -246,6 +276,54 @@
     }
   };
 
-  setInterval(tick, 700);
-  tick();
+  // Reading: the plugin code serialises, this iframe posts. Only data crosses.
+  const readlog = document.getElementById('readlog');
+  document.getElementById('go').onclick = () => {
+    const ids = document
+      .getElementById('ids')
+      .value.split(',')
+      .map((v) => v.trim())
+      .filter(Boolean);
+    readlog.textContent = 'reading …';
+    parent.postMessage({ pluginMessage: { type: 'read', ids } }, '*');
+  };
+
+  async function sendRead(m) {
+    if (m.error) {
+      readlog.textContent = m.error;
+      return;
+    }
+    try {
+      const r = await fetch(BASE + '/read', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(m.payload),
+      });
+      const answer = await r.json();
+      if (!r.ok) throw new Error(answer.error || 'read ' + r.status);
+      readlog.textContent =
+        answer.nodes +
+        ' nodes' +
+        (answer.truncated ? ' (truncated: ' + answer.truncatedBy.join(', ') + ')' : '') +
+        ' written to ' +
+        answer.file;
+    } catch (e) {
+      readlog.textContent = 'not written: ' + (e && e.message ? e.message : e);
+    }
+  }
+
+  // Dev Mode is read-only: no drawing, so no polling of the spec either.
+  let started = false;
+  function start(editorType) {
+    if (started) return;
+    started = true;
+    if (editorType === 'dev') {
+      status('on', 'Dev Mode: read only');
+      return;
+    }
+    setInterval(tick, 700);
+    tick();
+  }
+  parent.postMessage({ pluginMessage: { type: 'hello' } }, '*');
+  setTimeout(() => start('figma'), 1500);
 </script>
