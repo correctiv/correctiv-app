@@ -9,8 +9,13 @@ vi.mock('../src/services/wp.service', async (importOriginal) => ({
 import { dossiers, resolveDossier } from '../src/data/dossiers';
 import { DOSSIERS_FLOOR } from '../src/data/dossiers-floor';
 import {
+  FEATURED_POSTS,
   MAX_SHEETS,
+  dossierShareUrl,
+  kindOfPost,
   kindsOf,
+  postsOfKind,
+  splitFeatured,
   loadDossierPosts,
   loadDossierStacks,
   stackOf,
@@ -198,5 +203,40 @@ describe('loading one dossier’s posts', () => {
     vi.mocked(fetchWpFeed).mockRejectedValue(new Error('offline'));
     clearMemoryCache();
     expect(await loadDossierPosts('afd-verbot')).toHaveLength(2);
+  });
+});
+
+describe('the dossier page helpers', () => {
+  const check = post(1, { feed: 'faktencheck' });
+  const byPath = post(2, { url: 'https://correctiv.org/faktencheck/2026/11/01/x/' });
+  const research = post(3);
+
+  it('reads a fact check off the feed or the path', () => {
+    expect(kindOfPost(check)).toBe('factcheck');
+    expect(kindOfPost(byPath)).toBe('factcheck');
+    expect(kindOfPost(research)).toBe('research');
+    expect(kindsOf([research, byPath])).toEqual(['research', 'factcheck']);
+  });
+
+  it('filters by kind and keeps the order', () => {
+    const all = [research, check, byPath, post(4)];
+    expect(postsOfKind(all, 'factcheck').map((p) => p.id)).toEqual([check.id, byPath.id]);
+    expect(postsOfKind(all, 'research').map((p) => p.id)).toEqual([research.id, 'wp-4']);
+    expect(postsOfKind([research], 'factcheck')).toEqual([]);
+  });
+
+  it('splits the newest for the bento from the rest', () => {
+    const { featured, rest } = splitFeatured(posts(5));
+    expect(featured).toHaveLength(FEATURED_POSTS);
+    expect(rest.map((p) => p.id)).toEqual(['wp-3', 'wp-4']);
+    expect(splitFeatured(posts(2))).toEqual({ featured: posts(2), rest: [] });
+  });
+
+  it('shares the app link of the dossier', () => {
+    expect(dossierShareUrl('afd-verbot')).toBe('correctiv://dossier/afd-verbot');
+  });
+
+  it('gives every defined dossier a summary in this demo', () => {
+    for (const d of dossiers) expect(d.summary?.length).toBeGreaterThan(20);
   });
 });
