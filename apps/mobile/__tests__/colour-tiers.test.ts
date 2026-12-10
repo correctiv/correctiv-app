@@ -219,7 +219,6 @@ const STILL_ON_THE_V1_TIER: Record<string, number> = {
   'app/faktenforum.tsx: grey-500': 1,
   'app/formular.tsx: grey-500': 1,
   'app/gespeichert.tsx: grey-500': 2,
-  'app/player.tsx: grey-500': 3,
   'app/spotlight.tsx: grey-500': 1,
   'app/suche.tsx: grey-500': 1,
   'app/tagebuch/[id].tsx: grey-500': 1,

@@ -966,6 +966,14 @@
   "player.radioTitle": {
     "defaultMessage": "Salon5 Radio"
   },
+  "player.skipBack": {
+    "defaultMessage": "Back 15 seconds",
+    "description": "The accessible name of the player button that jumps 15 seconds back."
+  },
+  "player.skipForward": {
+    "defaultMessage": "Forward 15 seconds",
+    "description": "The accessible name of the player button that jumps 15 seconds forward."
+  },
   "player.stop": {
     "defaultMessage": "Stop playback"
   },

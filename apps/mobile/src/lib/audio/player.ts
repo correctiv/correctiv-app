@@ -31,6 +31,7 @@ export const playEpisode = (track: Omit<AudioTrack, 'kind'>): Promise<void> =>
 
 export const togglePlay = (): void => coreActions.audio.togglePlay();
 export const seekTo = (seconds: number): Promise<void> => coreActions.audio.seekTo(seconds);
+export const skipBy = (seconds: number): Promise<void> => coreActions.audio.skipBy(seconds);
 export const setSpeed = (rate: number): void => coreActions.audio.setSpeed(rate);
 export const stop = (): void => coreActions.audio.stop();
 

@@ -433,6 +433,19 @@ export const seekTo =
     dispatch(positionSet(seconds));
   };
 
+/**
+ * Moves the position by `deltaSec`, clamped to the start and to the end. The 15-second
+ * buttons of the full player are this with 15 and -15. Live streams have no position,
+ * so `seekTo` ignores them.
+ */
+export const skipBy =
+  (deltaSec: number): AppThunk<Promise<void>> =>
+  async (dispatch, getState) => {
+    const { positionSec, durationSec } = getState().audio;
+    const target = Math.max(0, positionSec + deltaSec);
+    await dispatch(seekTo(durationSec > 0 ? Math.min(durationSec, target) : target));
+  };
+
 export const setSpeed =
   (rate: number): AppThunk =>
   (dispatch) => {
