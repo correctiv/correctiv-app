@@ -54,8 +54,8 @@ export function DossierKindBar({
     <ScrollView
       horizontal
       showsHorizontalScrollIndicator={false}
-      className="flex-1 rounded-full border"
-      style={[{ flexGrow: 0 }, glass]}
+      className="rounded-full border"
+      style={[{ flexGrow: 0, flexShrink: 1, width: segments.length * 44 + 8 }, glass]}
       contentContainerStyle={{ paddingHorizontal: 4, alignItems: 'center' }}
       accessibilityRole="tablist"
     >
