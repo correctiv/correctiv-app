@@ -1,10 +1,11 @@
 /**
  * Events for the participation tab's calendar.
  *
- * There is no source yet (SOURCES.md, question 9), so `sampleEvents` invents four in the
+ * There is no source yet (SOURCES.md, question 9), so `sampleEvents` invents six in the
  * shape one would deliver. They are dated from the day they are asked for rather than on
- * fixed days, so the calendar shows upcoming events whenever it is opened, and the last
- * one lies more than a month ahead, so a second month heading is always drawn.
+ * fixed days, so the calendar shows upcoming events whenever it is opened, the last
+ * one lies more than a month ahead, so a second month heading is always drawn, and two
+ * lie behind, so the past list is never empty.
  */
 export interface CalendarEvent {
   readonly id: string;
@@ -34,6 +35,24 @@ interface Sample {
 }
 
 const SAMPLES: readonly Sample[] = [
+  {
+    id: 'sample-past-recherche',
+    title: 'Recherche-Werkstatt: Wie wir Daten prüfen',
+    series: null,
+    place: null,
+    inDays: -12,
+    hour: 18,
+    hours: 2,
+  },
+  {
+    id: 'sample-past-exile',
+    title: 'Exile Talks: Belarus',
+    series: 'Exile Talks',
+    place: null,
+    inDays: -4,
+    hour: 19,
+    hours: 2,
+  },
   {
     id: 'sample-akten-screening',
     title: '„Akten des Missbrauchs“: Film-Screening mit Nachgespräch',
@@ -93,4 +112,22 @@ export function sampleEvents(now: Date): CalendarEvent[] {
       url: EVENTS_URL,
     };
   });
+}
+
+/** Whether the event is over: it ended, or, with no end given, it has started. */
+export function hasEnded(event: CalendarEvent, now: Date): boolean {
+  return new Date(event.ends ?? event.starts).getTime() < now.getTime();
+}
+
+/** The events that have not ended yet, soonest first, and those that have, latest first. */
+export function splitEvents(
+  events: readonly CalendarEvent[],
+  now: Date,
+): { readonly upcoming: CalendarEvent[]; readonly past: CalendarEvent[] } {
+  const ended = (event: CalendarEvent) => hasEnded(event, now);
+  const start = (event: CalendarEvent) => new Date(event.starts).getTime();
+  return {
+    upcoming: events.filter((e) => !ended(e)).sort((a, b) => start(a) - start(b)),
+    past: events.filter(ended).sort((a, b) => start(b) - start(a)),
+  };
 }

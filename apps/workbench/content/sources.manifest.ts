@@ -536,7 +536,7 @@ export const SOURCES: SourceEntry[] = [
     status: 'sample',
     module: 'packages/app-core/src/data/events-sample.ts',
     standsIn: 'the events site’s calendar, which offers no feed the app can read yet',
-    note: 'Four invented events, dated from the day they are asked for so the calendar always looks ahead and always spans two months. Signing up opens the events site in the browser.',
+    note: 'Six invented events, dated from the day they are asked for so the calendar always looks ahead, always spans two months and always has some behind it. Signing up opens the events site in the browser.',
     questions: [9],
   },
   {

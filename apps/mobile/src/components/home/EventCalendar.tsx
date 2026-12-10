@@ -1,8 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useMemo, useState } from 'react';
 import { defineMessages, useIntl, type IntlShape } from 'react-intl';
-import { View } from 'react-native';
+import { Pressable, View } from 'react-native';
 
-import type { CalendarEvent } from '@correctiv/app-core/data/events-sample';
+import { hasEnded, splitEvents, type CalendarEvent } from '@correctiv/app-core/data/events-sample';
 
 import { Button, Thumbnail, Typo } from '@/components/ui';
 import { useColors } from '@/lib/theme';
@@ -12,6 +13,23 @@ const COPY = defineMessages({
     id: 'participate.events.upcoming',
     defaultMessage: 'Upcoming',
     description: 'The heading inside the events calendar, over the events still to come.',
+  },
+  past: {
+    id: 'participate.events.past',
+    defaultMessage: 'Past',
+    description: 'The heading inside the events calendar, over the events that already took place.',
+  },
+  showPast: {
+    id: 'participate.events.showPast',
+    defaultMessage: 'Show past events',
+    description:
+      'The hint read aloud on the calendar heading while it lists upcoming events; pressing it switches to the past ones.',
+  },
+  showUpcoming: {
+    id: 'participate.events.showUpcoming',
+    defaultMessage: 'Show upcoming events',
+    description:
+      'The hint read aloud on the calendar heading while it lists past events; pressing it switches to the upcoming ones.',
   },
   time: {
     id: 'participate.events.time',
@@ -79,9 +97,12 @@ function MonthRule({ label }: { label: string }) {
 function EventRow({
   event,
   onRegister,
+  over,
 }: {
   event: CalendarEvent;
   onRegister: (event: CalendarEvent) => void;
+  /** The event has ended, so there is nothing left to sign up for. */
+  over: boolean;
 }) {
   const intl = useIntl();
   const colors = useColors();
@@ -119,46 +140,73 @@ function EventRow({
             {event.place}
           </Typo>
         )}
-        <Button
-          title={intl.formatMessage(COPY.register)}
-          accessibilityLabel={intl.formatMessage(COPY.registerFor, { title: event.title })}
-          onPress={() => onRegister(event)}
-          fullWidth
-          className="mt-sm"
-        />
+        {!over && (
+          <Button
+            title={intl.formatMessage(COPY.register)}
+            accessibilityLabel={intl.formatMessage(COPY.registerFor, { title: event.title })}
+            onPress={() => onRegister(event)}
+            fullWidth
+            className="mt-sm"
+          />
+        )}
       </View>
     </View>
   );
 }
 
 /**
- * The events to come, grouped by month: a day column beside each event, its picture, when
- * and where it is, and the button that signs the reader up on the events site.
+ * The events grouped by month: a day column beside each event, its picture, when and where
+ * it is, and the button that signs the reader up on the events site. The bar above them
+ * names the list ("Upcoming") and is a toggle to the events that already took place.
  */
 export function EventCalendar({
   events,
   onRegister,
+  now,
 }: {
   events: readonly CalendarEvent[];
   onRegister: (event: CalendarEvent) => void;
+  /** The moment that divides upcoming from past; the clock unless a specimen pins it. */
+  now?: Date;
 }) {
   const intl = useIntl();
   const colors = useColors();
+  const [showPast, setShowPast] = useState(false);
+  const clock = useMemo(() => now ?? new Date(), [now]);
+  const split = useMemo(() => splitEvents(events, clock), [events, clock]);
   if (events.length === 0) return null;
+  const shown = showPast ? split.past : split.upcoming;
   return (
-    <View className="pt-xs" style={{ paddingBottom: 32 }}>
-      <View className="flex-row items-center" style={{ gap: 4 }}>
-        <Typo variant="headline-l" weight="normal">
-          {intl.formatMessage(COPY.upcoming)}
+    <View className="bg-canvas" style={{ paddingTop: 8, paddingBottom: 32 }}>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={intl.formatMessage(showPast ? COPY.past : COPY.upcoming)}
+        accessibilityHint={intl.formatMessage(showPast ? COPY.showUpcoming : COPY.showPast)}
+        accessibilityState={{ expanded: showPast }}
+        onPress={() => setShowPast((past) => !past)}
+        className="flex-row items-center active:opacity-80"
+        style={{ gap: 4, minHeight: 44 }}
+      >
+        <Typo variant="headline-l" weight="bold">
+          {intl.formatMessage(showPast ? COPY.past : COPY.upcoming)}
         </Typo>
-        <Ionicons name="chevron-forward" size={22} color={colors.accent} />
-      </View>
-      {byMonth(events, intl).map((month, index) => (
+        <Ionicons
+          name={showPast ? 'chevron-back' : 'chevron-forward'}
+          size={22}
+          color={colors.accent}
+        />
+      </Pressable>
+      {byMonth(shown, intl).map((month, index) => (
         <View key={month.key} className={index === 0 ? 'mt-sm' : 'mt-ml'}>
           <MonthRule label={month.label} />
           <View className={index === 0 ? 'mt-[20px] gap-ml' : 'mt-ml gap-ml'}>
             {month.events.map((event) => (
-              <EventRow key={event.id} event={event} onRegister={onRegister} />
+              <EventRow
+                key={event.id}
+                event={event}
+                onRegister={onRegister}
+                over={hasEnded(event, clock)}
+              />
             ))}
           </View>
         </View>

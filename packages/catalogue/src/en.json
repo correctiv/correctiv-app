@@ -824,6 +824,10 @@
   "participate.communityNote": {
     "defaultMessage": "In the community area you discuss investigations with other members, and soon in the app as well."
   },
+  "participate.events.past": {
+    "defaultMessage": "Past",
+    "description": "The heading inside the events calendar, over the events that already took place."
+  },
   "participate.events.register": {
     "defaultMessage": "Sign up",
     "description": "The button under an event that opens its registration page in the browser."
@@ -831,6 +835,14 @@
   "participate.events.registerFor": {
     "defaultMessage": "Sign up for {title}",
     "description": "The accessible name of the sign-up button, read aloud and never seen. {title} is the event's title."
+  },
+  "participate.events.showPast": {
+    "defaultMessage": "Show past events",
+    "description": "The hint read aloud on the calendar heading while it lists upcoming events; pressing it switches to the past ones."
+  },
+  "participate.events.showUpcoming": {
+    "defaultMessage": "Show upcoming events",
+    "description": "The hint read aloud on the calendar heading while it lists past events; pressing it switches to the upcoming ones."
   },
   "participate.events.time": {
     "defaultMessage": "{date} at {start, time, short}",

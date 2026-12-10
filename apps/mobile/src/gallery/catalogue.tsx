@@ -150,7 +150,8 @@ const SUDOKU_PLAYED = (() => {
 /** Every handler in the gallery. Nothing here navigates or plays. */
 const noop = () => {};
 /** Dated from a fixed day, so the specimen reads the same whenever the gallery opens. */
-const GALLERY_EVENTS = sampleEvents(new Date('2026-11-21T12:00:00'));
+const GALLERY_NOW = new Date('2026-11-21T12:00:00');
+const GALLERY_EVENTS = sampleEvents(GALLERY_NOW);
 /** `onNavigate` must answer whether the embedded document may follow a link. */
 const block = () => false;
 
@@ -932,7 +933,7 @@ const LISTED = [
         specimens: [
           {
             label: 'two months',
-            node: <EventCalendar events={GALLERY_EVENTS} onRegister={noop} />,
+            node: <EventCalendar events={GALLERY_EVENTS} onRegister={noop} now={GALLERY_NOW} />,
           },
         ],
       },
