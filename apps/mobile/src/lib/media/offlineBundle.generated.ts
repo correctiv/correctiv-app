@@ -15,7 +15,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-11-12T15:30:07+00:00",
    "description": "Die Union steckt derzeit in dem internen Dilemma: weiter nach rechts oder eine eigene Haltung finden, was christlich-demokratische Politik der Mitte auszeichnet. Der Publizist Roger de Weck zeigt im Gespräch mit CORRECTIV-Chefredakteur Justus von Daniels, warum es Gift sei, reaktionäre Ideen zu kopi",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "fQMs4ZfsS58",
@@ -25,7 +29,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-10-22T14:30:21+00:00",
    "description": "Menschen sind nicht mit der Demokratie an sich unzufrieden, sondern mit der Politik und ihren Ergebnissen, sagt Claudine Nierth, Vorstandssprecherin von Mehr Demokratie e.V. im Gespräch mit CORRECTIV-Chefredakteur Justus von Daniels. Nierth sieht veraltete Debattenformate und wenig Begeisterung für ",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "opT05B_PsnY",
@@ -35,7 +43,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-10-15T14:30:36+00:00",
    "description": "Der Journalist und Autor Alan Posener ist seit Jahren eine etablierte und mitunter streitlustige Stimme im politischen Feuilleton. Im Gespräch mit CORRECTIV Publisher David Schraven beschreibt Posener seinen politischen Werdegang vom einstigen K-Gruppen-Mitglied zum Liberalen genauso wie sein Unbeha",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "zWi4OrygXLs",
@@ -45,7 +57,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-07-23T14:30:36+00:00",
    "description": "Übernimmt künstliche Intelligenz die Kontrolle oder können wir sie so einsetzen, dass sie der Gesellschaft dient? Digitalexperte Markus Beckedahl spricht im CORRECTIV-Interview darüber, warum er die Angst vor einem KI-Doomsday für übertrieben hält und was die EU tun könnte (und müsste), um KI zu ein",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "R2z5rpg9prI",
@@ -55,7 +71,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-07-16T17:30:35+00:00",
    "description": "Sieben Monate, nachdem Russland seine Vollinvasion der Ukraine begonnen hatte, explodierten am 26. September 2022 die Gaspipelines Nord Stream I und II nahe der dänischen Ostseeinsel Bornholm. Die Pipelines standen sinnbildlich für das besondere deutsch-russische Verhältnis; bis zum Lieferstopp im A",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "jNiILj8N48Y",
@@ -65,7 +85,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-07-02T17:00:23+00:00",
    "description": "Zweihundert Milliarden Euro – so hoch ist die Verschuldung aller Städte und Gemeinden in Deutschland zusammen. Das erschwert den Erhalt der bestehenden Infrastruktur und macht Zukunftsprojekte wie sozialen Wohnungsbau vielerorts fast unmöglich. Abhilfe schaffen könnte das 500 Milliarden Euro schwere",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "pcfCYhhMjoQ",
@@ -75,7 +99,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-06-25T14:30:40+00:00",
    "description": "Wenn es um rechtsextreme Gewalt in Deutschland geht, dann kennen sich wenige Menschen so gut aus wie Heike Kleffner. Die engagierte Journalistin und Autorin recherchiert und publiziert seit Anfang der 90er Jahre zu Gewalt von rechts. Sie war bei den rassistischen Ausschreitungen von Rostock-Lichtenh",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "0KmQ5_iN3do",
@@ -85,7 +113,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-06-11T14:45:19+00:00",
    "description": "Knapp 26 Millionen Menschen in Deutschland – und damit 30 Prozent der Gesamtbevölkerung der Bundesrepublik – haben Migrationsgeschichte; das heißt mindestens ein Elternteil besitzt keine deutsche Staatsangehörigkeit durch Geburt. Einer dieser Menschen ist Musa Deli. Er wurde 1982 als Kind türkischer",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "6xz23UXKsNo",
@@ -95,7 +127,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-04-16T14:45:01+00:00",
    "description": "Migrationswende, Fünf-Punkte-Plan, gestrichene Sprachkurse und zuletzt die Abstimmung über „Return Hubs” im EU-Parlament mit Stimmen von Rechtsaußen: Die Union gibt sich in Migrationsfragen ausgesprochen konservativ, vor allem im Vergleich zur Ära Merkel. Serap Güler ist Expertin für Integration in ",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "leLacv1okfY",
@@ -105,7 +141,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-03-12T15:30:27+00:00",
    "description": "In der Integrationsdebatte, so wirkt es oft, ist wenig Platz für Zwischentöne. Die radikalsten Positionen sind am lautesten, ein notwendiger faktenbasierter Diskurs bleibt häufig auf der Strecke. Emotionen und Gefühle statt Fakten und Zahlen – das spielt Populisten in die Hände, unser gesellschaftli",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "timGjj1j5MA",
@@ -115,7 +155,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-02-26T17:02:43+00:00",
    "description": "In dieser Folge spricht CORRECTIV Chefredakteur Justus von Daniels mit Anna-Mira Brandau und Maximilian Steinbeis. Brandau und Steinbeis sind Juristen und arbeiten für das Verfassungsblog. Dort haben sie unter anderem das Thüringen-Projekt umgesetzt, ein Forschungsprojekt zur Stärkung der Resilienz ",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "-uuD1rltza0",
@@ -125,7 +169,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-02-12T15:30:00+00:00",
    "description": "Martin Fuchs ist Politikberater und berät Parteien, Behörden und Politiker in digitaler Kommunikation. Im Gespräch mit CORRECTIV.Faktencheck-Chefredakteurin Sophie Timmermann erklärt er, was gelungene politische Kommunikation im digitalen Raum ausmacht; wer es aktuell gut macht und wer nicht. Warum ",
    "channel": "gespraech",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   }
  ],
  "hauptkanal": [
@@ -136,7 +184,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "thumbnailUrl": "https://i1.ytimg.com/vi/01cD3JCaJco/hqdefault.jpg",
    "publishedAt": "2026-11-24T05:49:30+00:00",
    "channel": "hauptkanal",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "JlPxsNDL2L0",
@@ -146,7 +198,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-11-12T15:30:07+00:00",
    "description": "Die Union steckt derzeit in dem internen Dilemma: weiter nach rechts oder eine eigene Haltung finden, was christlich-demokratische Politik der Mitte auszeichnet. Der Publizist Roger de Weck zeigt im Gespräch mit CORRECTIV-Chefredakteur Justus von Daniels, warum es Gift sei, reaktionäre Ideen zu kopi",
    "channel": "hauptkanal",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "fQMs4ZfsS58",
@@ -156,7 +212,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-10-22T14:30:21+00:00",
    "description": "Menschen sind nicht mit der Demokratie an sich unzufrieden, sondern mit der Politik und ihren Ergebnissen, sagt Claudine Nierth, Vorstandssprecherin von Mehr Demokratie e.V. im Gespräch mit CORRECTIV-Chefredakteur Justus von Daniels. Nierth sieht veraltete Debattenformate und wenig Begeisterung für ",
    "channel": "hauptkanal",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "F7QBHZuwRQk",
@@ -166,7 +226,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-10-20T15:22:42+00:00",
    "description": "Das Thema des Tages: Hybride Kriegsführung (ab Min 00:41) Drohnen über Militärgeländen, mögliche Sabotage an Bahnanlagen und Spionage gegen Menschen in Deutschland: Interne Dokumente aus dem neuen Gemeinsamen Abwehrzentrum Hybrid zeigen, mit wie vielen möglichen Angriffen sich deutsche Sicherheitsbe",
    "channel": "hauptkanal",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "0vVOp7lgkGQ",
@@ -176,7 +240,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-10-19T15:16:56+00:00",
    "description": "Das Thema des Tages: Frankreichs Schülerproteste (ab Min 00:41) Marode Schulen, fehlende Lehrkräfte und überfüllte Klassen: Dafür gehen Schülerinnen und Schüler in Frankreich auf die Straße. Doch inzwischen bestimmen gewaltsame Ausschreitungen die Schlagzeilen. Gleichzeitig versuchen politische Kräf",
    "channel": "hauptkanal",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "XZ9sxg5YwyM",
@@ -186,7 +254,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-10-16T15:20:08+00:00",
    "description": "Das Thema des Tages: (ab Min 01:19) Im Thema des Tages geht es heute um die Frage, ob Politikerinnen und Frauen in der Öffentlichkeit härter angefeindet werden als Männer. Außerdem geht es um eine Recherche zu dem Portal Nius und die Kampagne rund um Frauke Brosius-Gersdorf. Lest hier (https://corre",
    "channel": "hauptkanal",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "MZ2BNUtdpzw",
@@ -197,7 +269,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "Unser erster Kinofilm „Akten des Missbrauchs” ist jetzt online! Acht Jahre Recherche über die Rolle des Papstes und des Vatikans. Unterstützt unsere Arbeit und streamt unseren Film! Zum Film: https://correctiv.link/vatikan-doku Ein Film von CORRECTIV. Produktion: David Schraven Regie: Cem Bozdogan C",
    "channel": "hauptkanal",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "qvHhyinTuaA",
@@ -207,7 +283,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-10-15T15:39:08+00:00",
    "description": "Seit acht Jahren recherchieren wir zu sexuellem Missbrauch in der katholischen Kirche. Dabei stießen wir auf ein ausgeklügeltes System der Vertuschung. Die Spuren führten uns von Bistümern auf der ganzen Welt bis tief in den innersten Zirkel des Vatikan. Wir stießen auf Briefwechsel, die nie öffentl",
    "channel": "hauptkanal",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "opT05B_PsnY",
@@ -217,7 +297,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-10-15T14:30:36+00:00",
    "description": "Der Journalist und Autor Alan Posener ist seit Jahren eine etablierte und mitunter streitlustige Stimme im politischen Feuilleton. Im Gespräch mit CORRECTIV Publisher David Schraven beschreibt Posener seinen politischen Werdegang vom einstigen K-Gruppen-Mitglied zum Liberalen genauso wie sein Unbeha",
    "channel": "hauptkanal",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "Q4fHeukfHi8",
@@ -227,7 +311,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-10-14T14:56:10+00:00",
    "description": "Das Thema des Tages: (ab Min 01:00) Im Thema des Tages geht es heute um den Prozessauftakt zur Sprengung der Nord-Stream-Pipelines am Oberlandesgericht in Hamburg. Lest hier (https://correctiv.org/aktuelles/russland-ukraine-2/2026/10/13/nord-stream-sprengung-kriegsverbrechen-oder-anschlag-auf-legiti",
    "channel": "hauptkanal",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "RcUmKPGP2Gg",
@@ -237,7 +325,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-10-13T15:34:54+00:00",
    "description": "Das Thema des Tages: (ab Min 01:15) Im Thema des Tages geht es heute nochmal um den Rücktritt von Bärbel Bas, woher die Angriffe kommen und was das ganze über unsere politische Debattenkultur aussagt. Der Tag auf einen Blick (ab Min 06:15) Im Nachrichtenüberblick blicken wir heute auf die Festnahme ",
    "channel": "hauptkanal",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "mMqFbcuhtFg",
@@ -247,7 +339,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "publishedAt": "2026-10-12T16:31:55+00:00",
    "description": "Das Thema des Tages: (ab Min 00:50) Im Thema des Tages geht es heute um den Rücktritt von Bärbel Bas als SPD-Chefin und Bundesarbeitsministerin und Was der Rücktritt von Bas über den Ton und den Umgang in der Politik aussagt. Der Tag auf einen Blick (ab Min 05:45) Im Nachrichtenüberblick blicken wir",
    "channel": "hauptkanal",
-   "source": "youtube"
+   "source": "youtube",
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   }
  ],
  "clips": [
@@ -260,7 +356,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "Unser erster Kinofilm „Akten des Missbrauchs” ist jetzt online! Acht Jahre Recherche über die Rolle des Papstes und des Vatikans. Unterstützt unsere Arbeit und streamt unseren Film! Zum Film: https://correctiv.link/vatikan-doku Ein Film von CORRECTIV. Produktion: David Schraven Regie: Cem Bozdogan C",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "sISaw-YHNhk",
@@ -271,7 +371,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "Schlagzeilen von früheren Hitzetagen werden immer wieder herangezogen, um den Klimawandel in Frage zu stellen. Warum das nicht funktioniert, Wetter nicht gleich Klima ist und was es wirklich mit den 56 Grad in den 50ern auf sich hatte, erklären wir im Video. Unsere Recherchen dazu findet ihr auch au",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "Z-osqhPbm4w",
@@ -282,7 +386,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "Anfang Juni war der Christopher Street Day (CSD) in Dresden. Manche auf Social Media behaupten, Medien hätten von 250.000 Besuchern berichtet, eine Aufnahme von vor Ort zeige aber deutlich weniger Personen. Was dahinter steckt, erklären wir euch im Video.",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "ZwdHJMDeKHo",
@@ -293,7 +401,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "CORRECTIV ist ein gemeinwohlorientiertes Medienhaus. Wir stärken Demokratie mit den Mitteln des Journalismus, der Medienbildung sowie Technologie. Als vielfach ausgezeichnetes Non-Profit-Medium werfen wir Schlaglichter auf Macht und Missstände, entlarven Desinformation und vermitteln Argumente und M",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "LeruTbtTlHU",
@@ -304,7 +416,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "CORRECTIV ist ein gemeinwohlorientiertes Medienhaus. Wir stärken Demokratie mit den Mitteln des Journalismus, der Medienbildung sowie Technologie. Als vielfach ausgezeichnetes Non-Profit-Medium werfen wir Schlaglichter auf Macht und Missstände, entlarven Desinformation und vermitteln Argumente und M",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "yA_S_RuqwDc",
@@ -315,7 +431,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "CORRECTIV ist ein gemeinwohlorientiertes Medienhaus. Wir stärken Demokratie mit den Mitteln des Journalismus, der Medienbildung sowie Technologie. Als vielfach ausgezeichnetes Non-Profit-Medium werfen wir Schlaglichter auf Macht und Missstände, entlarven Desinformation und vermitteln Argumente und M",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "RKAkGjrmz0s",
@@ -326,7 +446,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "Ein Video soll zeigen, wie das Kind einer Geflüchteten ein Sofa bei Ikea bemalt – die Mutter soll den Vandalismus gegenüber Mitarbeitenden und der Polizei verteidigt haben. Laut Ikea gab es den Vorfall nicht. Die Szene ist KI-generiert. Im Video erklären wir, woran man das erkennt. Weil wir nicht au",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "ZbauTUlu-oA",
@@ -337,7 +461,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "Hilf mit, Lebensläufe, Abschlüsse und Angaben von Kandidierenden zu prüfen und falsche oder geschönte Informationen sichtbar zu machen – bevor politische Macht vergeben wird. In den nächsten vier Wochen wollen wir 300.000 Euro sammeln, um Kandidierenden-Checks als neuen Standard für mehr Transparenz",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "fAEldoY68tc",
@@ -348,7 +476,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "Eine Karte mit angeblichen Hantavirus-Fällen auf der ganzen Welt sorgt online für Panikmache. Wir erklären, warum es dafür keinen Grund gibt und was die Karte eigentlich zeigt. Hantaviren sind seit Jahrzehnten bekannte Viren. Anfang Mai 2026 starben drei Menschen nach einer Infektion mit einer besti",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "tC11KwhHHhs",
@@ -359,7 +491,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "Wir können jetzt alle über eine Investitionsplattform der Bundesregierung reich werden? Das soll angeblich Friedrich Merz gesagt haben – zumindest laut Videos, die momentan immer wieder kurzzeitig auf Tiktok auftauchen. Doch Vorsicht, die Videos sind manipuliert und führen zu Fake-Webseiten. Über ei",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "5HkfKQYsRSs",
@@ -370,7 +506,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "Wir haben mehr als 20 angebliche Frauen gefunden, die auf Social Media für rechte bis rechtsextreme Positionen oder die AfD werben. Erst der zweite Blick zeigt: Sie alle verlinken auf Erotik-Plattformen, um dort mit Nackt-Inhalten Geld zu verdienen und sie alle nutzen KI. So erschaffen sie eine küns",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   },
   {
    "id": "t_ckikLaBQM",
@@ -381,7 +521,11 @@ export const OFFLINE_VIDEOS: Partial<Record<MediaChannel, Video[]>> = {
    "description": "Im Iran-Krieg wurde auch die Energieinfrastruktur angegriffen. Ein Satellitenbild soll Mitte März brennende Öl-Anlagen unter anderem in Saudi-Arabien und Kuwait zeigen. Wir erklären, warum das Bild fake ist.",
    "channel": "clips",
    "source": "youtube",
-   "aspectRatio": 0.5625
+   "aspectRatio": 0.5625,
+   "provider": {
+    "label": "YouTube",
+    "icon": "youtube"
+   }
   }
  ]
 };

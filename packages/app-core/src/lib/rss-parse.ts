@@ -78,6 +78,8 @@ export function parseWpFeed<K extends string>(xml: string, feed: K): ParsedFeedI
   return items;
 }
 
+const YOUTUBE_PROVIDER = { label: 'YouTube', icon: 'youtube' };
+
 export interface ParsedVideo<C extends string = string> {
   id: string;
   title: string;
@@ -87,6 +89,7 @@ export interface ParsedVideo<C extends string = string> {
   description?: string;
   channel?: C;
   source: 'youtube';
+  provider: { label: string; icon: string };
   aspectRatio?: number;
 }
 
@@ -122,6 +125,7 @@ export function parseYoutubeFeed<C extends string>(xml: string, channel?: C): Pa
       description: blockTag(block, 'media:description').slice(0, 300) || undefined,
       channel,
       source: 'youtube',
+      provider: YOUTUBE_PROVIDER,
       ...(short ? { aspectRatio: 9 / 16 } : {}),
     });
   }
