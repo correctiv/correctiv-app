@@ -14,7 +14,7 @@ import { linearGradient, sizes, useColors } from '@/lib/theme';
  * Everything a dossier teaser says, in ENGLISH; the German ships in
  * `packages/catalogue/src/de/home.ts` (ADR 0026 §6).
  */
-const COPY = defineMessages({
+export const COPY = defineMessages({
   meta: {
     id: 'home.dossier.meta',
     defaultMessage: 'Last update {date} · {count, plural, one {# piece} other {# pieces}}',

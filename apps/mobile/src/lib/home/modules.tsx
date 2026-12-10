@@ -172,7 +172,11 @@ const COPY = defineMessages({
     defaultMessage: 'No connection. You are seeing saved articles.',
   },
   latestResearch: { id: 'home.latestResearch', defaultMessage: 'Latest investigations' },
-  factChecks: { id: 'home.factChecks', defaultMessage: 'Fact checks' },
+  factChecks: {
+    id: 'home.factChecks',
+    defaultMessage: 'Fact checks',
+    description: 'The heading of the home section that lists the newest fact checks.',
+  },
   participate: {
     id: 'home.participate',
     defaultMessage: 'Take part',

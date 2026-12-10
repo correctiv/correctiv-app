@@ -20,7 +20,12 @@ import { useLocale } from '@/lib/store/core';
  * looks fine until the second language.
  */
 const COPY = defineMessages({
-  kickerFallback: { id: 'article.kickerFallback', defaultMessage: 'Investigation' },
+  kickerFallback: {
+    id: 'article.kickerFallback',
+    defaultMessage: 'Investigation',
+    description:
+      'The label over an article teaser whose feed names no section: a piece of research.',
+  },
   readingTime: {
     id: 'article.readingTime',
     defaultMessage: '{count, plural, one {# min read} other {# min read}}',
