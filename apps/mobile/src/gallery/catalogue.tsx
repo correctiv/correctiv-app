@@ -403,6 +403,18 @@ const LISTED = [
             label: 'with onAction',
             node: <SectionHeader title="Aus dem Backstage" actionLabel="Alles" onAction={noop} />,
           },
+          {
+            label: 'brand, external',
+            node: (
+              <SectionHeader
+                title="Neu auf"
+                brand={{ icon: 'logo-youtube', name: 'YouTube' }}
+                external
+                actionLabel="Öffnet die Playlist auf YouTube"
+                onAction={noop}
+              />
+            ),
+          },
         ],
       },
       {

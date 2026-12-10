@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { Ionicons } from '@expo/vector-icons';
+import { useState, type ComponentProps } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { seeThrough, useGlass } from './glass';
@@ -10,6 +11,13 @@ export type SectionHeaderProps = {
   /** What following the heading does ("Alle ansehen"). The words only; the arrow is this file's. */
   actionLabel?: string;
   onAction?: () => void;
+  /**
+   * A platform's logo and name after the title ("Neu auf ▶ YouTube"). The name is
+   * part of the heading's spoken name; the logo is decoration beside it.
+   */
+  brand?: { icon: ComponentProps<typeof Ionicons>['name']; name: string };
+  /** The action leaves the app: the arrow points up and out instead of along. */
+  external?: boolean;
   className?: string;
 };
 
@@ -37,27 +45,75 @@ const REACH = 10;
  * pill shows under the heading (the tab bar's glass, `useGlass`), reaching 10 px past
  * the words on each side as in the design.
  */
-export function SectionHeader({ title, actionLabel, onAction, className }: SectionHeaderProps) {
+export function SectionHeader({
+  title,
+  actionLabel,
+  onAction,
+  brand,
+  external = false,
+  className,
+}: SectionHeaderProps) {
   if (!onAction) {
     return (
-      <View className={className}>
-        <Typo variant="headline-m">{title}</Typo>
+      <View className={['flex-row', className ?? ''].join(' ')}>
+        <Heading title={title} brand={brand} grouped />
       </View>
     );
   }
   return (
     <View className={['flex-row', className ?? ''].join(' ')}>
-      <HeadingLink title={title} hint={actionLabel} onPress={onAction} />
+      <HeadingLink
+        title={title}
+        brand={brand}
+        external={external}
+        hint={actionLabel}
+        onPress={onAction}
+      />
+    </View>
+  );
+}
+
+/**
+ * The words, and a brand's logo and name after them. The design's 6 px between the
+ * three, and the logo at the line's 20 px. `grouped` when nothing around it names the
+ * heading already: inside the link the `Pressable` does, and a second accessible
+ * element in it would be read twice.
+ */
+function Heading({
+  title,
+  brand,
+  grouped = false,
+}: {
+  readonly title: string;
+  readonly brand: SectionHeaderProps['brand'];
+  readonly grouped?: boolean;
+}) {
+  const colors = useColors();
+  if (!brand) return <Typo variant="headline-m">{title}</Typo>;
+  return (
+    <View
+      className="flex-row items-center gap-2xs"
+      accessible={grouped}
+      accessibilityRole={grouped ? 'header' : undefined}
+      accessibilityLabel={grouped ? `${title} ${brand.name}` : undefined}
+    >
+      <Typo variant="headline-m">{title}</Typo>
+      <Ionicons name={brand.icon} size={20} color={colors['on-canvas']} />
+      <Typo variant="headline-m">{brand.name}</Typo>
     </View>
   );
 }
 
 function HeadingLink({
   title,
+  brand,
+  external,
   hint,
   onPress,
 }: {
   readonly title: string;
+  readonly brand: SectionHeaderProps['brand'];
+  readonly external: boolean;
   readonly hint: string | undefined;
   readonly onPress: () => void;
 }) {
@@ -76,7 +132,7 @@ function HeadingLink({
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
       accessibilityRole="link"
-      accessibilityLabel={title}
+      accessibilityLabel={brand ? `${title} ${brand.name}` : title}
       accessibilityHint={hint}
       className="flex-row items-center"
       style={{
@@ -102,9 +158,9 @@ function HeadingLink({
           ]}
         />
       )}
-      <Typo variant="headline-m">{title}</Typo>
+      <Heading title={title} brand={brand} />
       <Typo variant="headline-l" color="on-canvas-muted" className="ml-2xs" accessible={false}>
-        →
+        {external ? '↗' : '→'}
       </Typo>
     </Pressable>
   );

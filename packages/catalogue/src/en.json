@@ -544,8 +544,8 @@
     "description": "The heading over the rail of the newest podcast episodes, as cards."
   },
   "home.newOnYoutube": {
-    "defaultMessage": "New on YouTube",
-    "description": "The heading over the rail of CORRECTIV's newest long videos. YouTube is the platform's name."
+    "defaultMessage": "New on",
+    "description": "The heading over the rail of CORRECTIV's newest long videos. The YouTube logo and the name YouTube follow it, so the whole heading reads 'New on YouTube'."
   },
   "home.news": {
     "defaultMessage": "News",
@@ -553,6 +553,10 @@
   },
   "home.offlineArticles": {
     "defaultMessage": "No connection. You are seeing saved articles."
+  },
+  "home.openOnYoutube": {
+    "defaultMessage": "Opens the playlist on YouTube",
+    "description": "What tapping the heading \"New on YouTube\" does: it leaves the app for the YouTube page of the playlist the rail shows."
   },
   "home.participate": {
     "defaultMessage": "Take part",

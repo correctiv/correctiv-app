@@ -141,6 +141,17 @@ export const YOUTUBE_FEEDS = {
 } as const;
 
 /**
+ * The page a reader opens for a YouTube feed: the playlist or the channel the feed reads.
+ * Derived from the feed address, so the two cannot point at different things.
+ */
+export function youtubePage(key: keyof typeof YOUTUBE_FEEDS): string {
+  const feed = new URL(YOUTUBE_FEEDS[key]);
+  const playlist = feed.searchParams.get('playlist_id');
+  if (playlist) return `https://www.youtube.com/playlist?list=${playlist}`;
+  return `https://www.youtube.com/channel/${feed.searchParams.get('channel_id') ?? ''}`;
+}
+
+/**
  * Source platform per media channel. FunFacts moved to CORRECTIV's own PeerTube
  * instance (native player, duration/views, no Google); the other channels stay
  * on YouTube for now (hybrid).

@@ -21,6 +21,7 @@ import { sampleEvents, type CalendarEvent } from '@correctiv/app-core/data/event
 import { participateStage, type ParticipateCard } from '@correctiv/app-core/data/participate-stage';
 import { atlasStats } from '@correctiv/app-core/data/abriss-atlas';
 import { claims } from '@correctiv/app-core/data/claims';
+import { youtubePage } from '@correctiv/app-core/data/feeds.config';
 import { projectGroups, type Project } from '@correctiv/app-core/data/projects';
 import { bonusMedia, type BonusMedia } from '@correctiv/app-core/data/backstage';
 import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
@@ -82,6 +83,7 @@ import {
   SectionHeader,
   SplitRow,
   Typo,
+  type SectionHeaderProps,
 } from '@/components/ui';
 import {
   CALLOUT_BRIEF,
@@ -206,9 +208,15 @@ const COPY = defineMessages({
   },
   newOnYoutube: {
     id: 'home.newOnYoutube',
-    defaultMessage: 'New on YouTube',
+    defaultMessage: 'New on',
     description:
-      "The heading over the rail of CORRECTIV's newest long videos. YouTube is the platform's name.",
+      "The heading over the rail of CORRECTIV's newest long videos. The YouTube logo and the name YouTube follow it, so the whole heading reads 'New on YouTube'.",
+  },
+  openOnYoutube: {
+    id: 'home.openOnYoutube',
+    defaultMessage: 'Opens the playlist on YouTube',
+    description:
+      'What tapping the heading "New on YouTube" does: it leaves the app for the YouTube page of the playlist the rail shows.',
   },
   videosUnavailable: {
     id: 'mediathek.videosUnavailable',
@@ -1079,15 +1087,24 @@ function VideoRail({
   channel,
   clip = false,
   tile = false,
+  brand,
   onTitle,
+  titleHint,
 }: {
   section: HomeSection;
   title: string;
+  /** A platform's logo and name after the title. */
+  brand?: SectionHeaderProps['brand'];
   channel: YoutubeKey;
   clip?: boolean;
   tile?: boolean;
   /** Where the heading leads, when it leads anywhere. */
   onTitle?: () => void;
+  /**
+   * What following the heading does, when it leaves the app. Given, the arrow points
+   * out; without it the heading leads to another screen and says "See everything".
+   */
+  titleHint?: string;
 }) {
   const intl = useIntl();
   const { videos, status } = useVideoChannel(channel);
@@ -1103,8 +1120,10 @@ function VideoRail({
     <Place section={section} className="mt-l" frameable>
       <SectionHeader
         title={title}
+        brand={brand}
+        external={titleHint !== undefined}
         className="mb-s"
-        actionLabel={onTitle ? intl.formatMessage(COPY.viewEverything) : undefined}
+        actionLabel={onTitle ? (titleHint ?? intl.formatMessage(COPY.viewEverything)) : undefined}
         onAction={onTitle}
       />
       {status === 'error' && videos.length === 0 ? (
@@ -1154,20 +1173,23 @@ const ClipRailModule: HomeModule = ({ section, screen }) => {
  * The newest long videos, the interviews, as tiles. The heading leads to the media
  * screen, as the Clips one does, and to nothing on it or where the layout has none.
  */
-const YoutubeRailModule: HomeModule = ({ section, screen }) => {
+const YoutubeRailModule: HomeModule = ({ section }) => {
   const intl = useIntl();
-  const media = useScreenLink('media');
-  const link = screen === SCREEN_ROLES.media ? null : media;
   return (
     <VideoRail
       section={section}
       title={intl.formatMessage(COPY.newOnYoutube)}
+      brand={YOUTUBE_BRAND}
       channel="gespraech"
       tile
-      onTitle={link === null ? undefined : () => router.push(link as never)}
+      onTitle={() => openExternal(youtubePage('gespraech'))}
+      titleHint={intl.formatMessage(COPY.openOnYoutube)}
     />
   );
 };
+
+/** The platform's mark and name, which no locale translates. */
+const YOUTUBE_BRAND = { icon: 'logo-youtube', name: 'YouTube' } as const;
 
 /**
  * One teaser per dossier, almost edge to edge. A tap opens the dossier's own screen, which
