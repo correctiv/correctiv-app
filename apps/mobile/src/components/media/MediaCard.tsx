@@ -25,7 +25,7 @@ const COPY = defineMessages({
 
 /**
  * Video tile in a media rail: a video as a rail teaser, 16:9, with a play mark and
- * the duration on the preview. The duration only ever comes from PeerTube — the
+ * the duration on the preview (a tile has no play mark, and one pill carries duration and host). The duration only ever comes from PeerTube — the
  * YouTube Atom feed does not carry it, so it is optional rather than a bogus "0 Min.".
  *
  * Everything inside the preview is `always-*`: it sits on a photograph, which no
@@ -53,6 +53,13 @@ export function MediaCard({
   const intl = useIntl();
   const locale = useLocale();
   const duration = video.durationSec ? formatTimeHm(video.durationSec) : null;
+  const label = [
+    intl.formatMessage(COPY.label, { title: video.title }),
+    tile && duration ? duration : null,
+    tile ? video.provider?.label : null,
+  ]
+    .filter(Boolean)
+    .join(', ');
 
   return (
     <Teaser
@@ -69,26 +76,10 @@ export function MediaCard({
       // card: the tour used to tap one by name, and the name scrolled out of the rail
       // the next time FunFacts published, which is a MISS and a shot of the wrong
       // screen.
-      accessibilityLabel={intl.formatMessage(COPY.label, { title: video.title })}
+      accessibilityLabel={label}
       imageOverlay={
         <>
-          {tile ? (
-            <View className="absolute bottom-2xs left-2xs flex-row items-center gap-3xs rounded-sm bg-always-dark px-3xs">
-              {duration ? (
-                <Typo variant="caption" weight="semibold" color="always-light">
-                  {`${duration} ·`}
-                </Typo>
-              ) : null}
-              {video.source === 'youtube' ? (
-                <>
-                  <Ionicons name="logo-youtube" size={12} color={colors['always-light']} />
-                  <Typo variant="caption" weight="semibold" color="always-light">
-                    YouTube
-                  </Typo>
-                </>
-              ) : null}
-            </View>
-          ) : null}
+          {tile ? <SourceBadge duration={duration} provider={video.provider} /> : null}
           {clip || tile ? null : (
             <View
               className="items-center justify-center rounded-full bg-always-dark/70"
@@ -108,5 +99,53 @@ export function MediaCard({
       }
       onPress={() => onPress(video)}
     />
+  );
+}
+
+/** The brand icons the app has, by the key a video's `provider.icon` carries. */
+const PROVIDER_ICONS: Record<string, React.ComponentProps<typeof Ionicons>['name']> = {
+  youtube: 'logo-youtube',
+};
+
+/**
+ * The pill at the foot of a tile's picture: duration, then where the video is hosted with an
+ * arrow out. The host comes from the video's `provider`, never from the component, so a
+ * video from another host needs no change here. With no provider, only the duration shows;
+ * with neither, no pill.
+ */
+function SourceBadge({
+  duration,
+  provider,
+}: {
+  duration: string | null;
+  provider: Video['provider'];
+}) {
+  if (!duration && !provider) return null;
+  const icon = provider?.icon ? (PROVIDER_ICONS[provider.icon] ?? null) : null;
+  return (
+    <View
+      className="absolute bottom-2xs left-2xs flex-row items-center gap-3xs rounded-md bg-always-dark px-2xs py-4xs"
+      accessible={false}
+    >
+      {duration ? (
+        <Typo variant="caption" weight="semibold" color="always-light">
+          {provider ? `${duration} ·` : duration}
+        </Typo>
+      ) : null}
+      {provider ? (
+        <>
+          {icon ? <Ionicons name={icon} size={12} color={colors['always-light']} /> : null}
+          <Typo variant="caption" weight="semibold" color="always-light">
+            {provider.label}
+          </Typo>
+          <Ionicons
+            name="arrow-up"
+            size={10}
+            color={colors['always-light']}
+            style={{ transform: [{ rotate: '45deg' }] }}
+          />
+        </>
+      ) : null}
+    </View>
   );
 }

@@ -111,6 +111,7 @@ describe('parseYoutubeFeed', () => {
     const tagged = parseYoutubeFeed(YT_ATOM, 'funfacts');
     expect(tagged.every((v) => v.channel === 'funfacts')).toBe(true);
     expect(tagged.every((v) => v.source === 'youtube')).toBe(true);
+    expect(tagged.every((v) => v.provider.label === 'YouTube')).toBe(true);
   });
 
   /**

@@ -45,6 +45,7 @@ const VIDEO_VARIANTS = [
       publishedAt: '2026-08-21T09:00:00.000Z',
       channel: 'hauptkanal',
       source: 'youtube',
+      provider: { label: 'YouTube', icon: 'youtube' },
     },
   ),
   variant(
@@ -58,6 +59,7 @@ const VIDEO_VARIANTS = [
       publishedAt: '2026-10-15T10:00:00.000Z',
       channel: 'clips',
       source: 'youtube',
+      provider: { label: 'YouTube', icon: 'youtube' },
       aspectRatio: 9 / 16,
     },
   ),

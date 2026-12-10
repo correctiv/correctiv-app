@@ -55,6 +55,12 @@ export type { Article, FactcheckRating } from '../articles/types';
 /** The media library's channels. See MEDIA_SOURCE for which platform each streams from. */
 export type MediaChannel = 'gespraech' | 'funfacts' | 'hauptkanal' | 'clips';
 
+export interface VideoProvider {
+  label: string;
+  /** A brand the app has an icon for, such as `youtube`. An unknown key draws no icon. */
+  icon?: string;
+}
+
 export interface Video {
   id: string;
   title: string;
@@ -66,6 +72,12 @@ export interface Video {
   channel?: MediaChannel;
   /** Source platform — drives playback (native PeerTube player vs YouTube WebView). */
   source?: 'youtube' | 'peertube';
+  /**
+   * Where the video is hosted, as the reader sees it: a label and an optional brand key for
+   * the icon. Absent means the source is not named. Unlike `source`, which drives playback,
+   * this is display only, so a video from another host needs no change in the components.
+   */
+  provider?: VideoProvider;
   /** Duration in seconds (PeerTube only — YouTube Atom feed has none). */
   durationSec?: number;
   /** View count (PeerTube only). */
