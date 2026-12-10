@@ -143,12 +143,16 @@ export function EventCalendar({
   onRegister: (event: CalendarEvent) => void;
 }) {
   const intl = useIntl();
+  const colors = useColors();
   if (events.length === 0) return null;
   return (
     <View className="pt-xs" style={{ paddingBottom: 32 }}>
-      <Typo variant="headline-l" weight="normal">
-        {intl.formatMessage(COPY.upcoming)}
-      </Typo>
+      <View className="flex-row items-center" style={{ gap: 4 }}>
+        <Typo variant="headline-l" weight="normal">
+          {intl.formatMessage(COPY.upcoming)}
+        </Typo>
+        <Ionicons name="chevron-forward" size={22} color={colors.accent} />
+      </View>
       {byMonth(events, intl).map((month, index) => (
         <View key={month.key} className={index === 0 ? 'mt-sm' : 'mt-ml'}>
           <MonthRule label={month.label} />
