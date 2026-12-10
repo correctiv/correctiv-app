@@ -1,7 +1,7 @@
 import { defineMessages, useIntl } from 'react-intl';
 import { View } from 'react-native';
 
-import { Button, SectionCard, Typo } from '@/components/ui';
+import { Button, InfoCard, Typo } from '@/components/ui';
 
 import { SudokuBoard } from './SudokuBoard';
 
@@ -59,7 +59,7 @@ export function SudokuCard({ givens, values, state, onPress }: SudokuCardProps) 
   const action =
     state.kind === 'playing' ? COPY.resume : state.kind === 'solved' ? COPY.table : COPY.play;
   return (
-    <SectionCard label={intl.formatMessage(COPY.label)}>
+    <InfoCard label={intl.formatMessage(COPY.label)}>
       <View className="flex-row gap-s">
         <View style={{ width: BOARD_WIDTH }}>
           <SudokuBoard givens={givens} values={values} compact />
@@ -71,13 +71,7 @@ export function SudokuCard({ givens, values, state, onPress }: SudokuCardProps) 
           </Typo>
         </View>
       </View>
-      <Button
-        title={intl.formatMessage(action)}
-        variant={state.kind === 'solved' ? 'outline' : 'primary'}
-        fullWidth
-        onPress={onPress}
-        className="mt-s"
-      />
-    </SectionCard>
+      <Button title={intl.formatMessage(action)} fullWidth onPress={onPress} className="mt-s" />
+    </InfoCard>
   );
 }
