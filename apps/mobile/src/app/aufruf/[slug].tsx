@@ -96,7 +96,7 @@ export default function AufrufScreen() {
       <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} />
 
       {!callout ? (
-        <View className="flex-1 items-center justify-center px-m">
+        <View className="flex-1 items-center justify-center px-sm">
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.unknownHeadline)}
           </Typo>
@@ -110,7 +110,7 @@ export default function AufrufScreen() {
         <>
           <ScrollView
             className="flex-1"
-            contentContainerClassName="px-m pt-m pb-l"
+            contentContainerClassName="px-sm pt-m pb-l"
             showsVerticalScrollIndicator={false}
           >
             <ContentColumn>
@@ -155,7 +155,7 @@ export default function AufrufScreen() {
 
           <View className="bg-canvas">
             <Hairline />
-            <View className="px-m py-s">
+            <View className="px-sm py-s">
               <ContentColumn>
                 <Button
                   title={intl.formatMessage(submitted ? COPY.contributeAgain : COPY.cta)}

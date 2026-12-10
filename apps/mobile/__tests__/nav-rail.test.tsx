@@ -40,9 +40,9 @@ describe('the space beside the rail', () => {
   it('keeps the reading column inside what the rail leaves, from the breakpoint up', () => {
     for (let width = sizes.railBreakpoint; width <= 1194; width++) {
       const beside = width - sizes.railWidth;
-      expect(columnGutter(beside)).toBeGreaterThanOrEqual(spacingPx.m);
+      expect(columnGutter(beside)).toBeGreaterThanOrEqual(sizes.pageGutter);
       expect(
-        2 * columnGutter(beside) + Math.min(sizes.contentColumn, beside - 2 * spacingPx.m),
+        2 * columnGutter(beside) + Math.min(sizes.contentColumn, beside - 2 * sizes.pageGutter),
       ).toBe(beside);
     }
   });

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { useWindowDimensions, View, type ViewProps } from 'react-native';
 
-import { sizes, spacingPx } from '@/lib/theme';
+import { sizes } from '@/lib/theme';
 
 /**
  * Caps a screen's content at the reading width and centres it; a phone is narrower.
@@ -34,11 +34,11 @@ export function ContentColumn({
 
 /**
  * How far the column's edge sits from the window's, for a padded `Screen`: its
- * `px-m`, plus half of whatever the window has beyond the column.
+ * margin (`sizes.pageGutter`), plus half of whatever the window has beyond the column.
  */
 export function columnGutter(windowWidth: number): number {
-  const spare = windowWidth - 2 * spacingPx.m - sizes.contentColumn;
-  return spacingPx.m + Math.max(0, spare / 2);
+  const spare = windowWidth - 2 * sizes.pageGutter - sizes.contentColumn;
+  return sizes.pageGutter + Math.max(0, spare / 2);
 }
 
 /**

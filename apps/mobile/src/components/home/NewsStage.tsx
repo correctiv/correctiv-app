@@ -13,7 +13,7 @@ import { useFocusEffect } from 'expo-router';
 
 import { Typo } from '@/components/ui';
 import { useFrameInset } from '@/components/ui/SectionFrame';
-import { spacingPx } from '@/lib/theme';
+import { sizes } from '@/lib/theme';
 import { useReduceMotion } from '@/lib/useReduceMotion';
 import { useLocale } from '@/lib/store/core';
 import {
@@ -59,7 +59,7 @@ export function NewsStage({
   // The stage runs to the frame's edge (the window's, unframed) and takes that distance back
   // as the item's padding, so the text lines up with the heading and a swipe uses the whole
   // width, as in the design. `Bleed` does the same for a picture.
-  const inset = useFrameInset() ?? spacingPx.m;
+  const inset = useFrameInset() ?? sizes.pageGutter;
   const [index, setIndex] = useState(0);
   const scroller = useRef<ScrollView>(null);
   const progress = useRef(new Animated.Value(0)).current;

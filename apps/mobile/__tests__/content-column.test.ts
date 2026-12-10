@@ -16,9 +16,13 @@ function screenFiles(dir: string = APP): string[] {
 
 describe('the column gutter a rail bleeds by', () => {
   it('is the screen padding wherever the column fills the window', () => {
-    for (const width of [320, 390, 402, sizes.contentColumn + 2 * spacingPx.m]) {
-      expect(columnGutter(width)).toBe(spacingPx.m);
+    for (const width of [320, 390, 402, sizes.contentColumn + 2 * sizes.pageGutter]) {
+      expect(columnGutter(width)).toBe(sizes.pageGutter);
     }
+  });
+
+  it('is the step of the scale the screens write as their margin, `px-sm`', () => {
+    expect(sizes.pageGutter).toBe(spacingPx.sm);
   });
 
   it('puts the column edge where the centred column starts on a wide window', () => {
@@ -66,5 +70,19 @@ describe('a screen that owns its scroller', () => {
       .filter(({ source }) => !/contentContainerStyle/.test(source))
       .map(({ path }) => path.replace(`${APP}/`, ''));
     expect(uncapped.sort()).toEqual([]);
+  });
+});
+
+describe('the page margin', () => {
+  // A screen writes its margin as a class and a bleed computes it from
+  // `sizes.pageGutter`. A screen left on the old `px-m` would put its text 8 px further
+  // in than its rails and pictures run out, which no rendered-tree assertion sees.
+  it('is `px-sm` on every scroller a screen owns', () => {
+    const stale = screenFiles()
+      .filter((path) =>
+        /contentContainerClassName=[^\n]*\bpx-m\b/.test(readFileSync(path, 'utf-8')),
+      )
+      .map((path) => path.replace(`${APP}/`, ''));
+    expect(stale).toEqual([]);
   });
 });

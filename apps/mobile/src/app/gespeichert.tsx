@@ -95,7 +95,7 @@ export default function GespeichertScreen() {
           </Typo>
         }
         ListEmptyComponent={Empty}
-        contentContainerClassName="w-full self-center px-m pt-m pb-2xl"
+        contentContainerClassName="w-full self-center px-sm pt-m pb-2xl"
         contentContainerStyle={{ maxWidth: sizes.contentColumn }}
         showsVerticalScrollIndicator={false}
       />

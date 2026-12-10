@@ -1,7 +1,7 @@
 import { createContext, useContext, type ReactNode } from 'react';
 import { View } from 'react-native';
 
-import { spacingPx } from '@/lib/theme';
+import { sizes, spacingPx } from '@/lib/theme';
 
 /**
  * How far the nearest frame's edge is from the content inside it, or `null` outside one.
@@ -30,7 +30,7 @@ export type SectionFrameProps = {
  * One section of a screen as a surface of its own: `canvas` on the page's `background`,
  * a few pixels of page left and right, the screen's padding inside.
  *
- * The frame steps out of the screen's `px-m` to the page's edge less `MARGIN`, so the
+ * The frame steps out of the screen's margin (`sizes.pageGutter`) to the page's edge less `MARGIN`, so the
  * screen keeps one padding for everything that is not framed, the header and the stage,
  * and the frame does not have to know what that padding is beyond the token.
  *
@@ -42,7 +42,7 @@ export function SectionFrame({ className, children }: SectionFrameProps) {
   return (
     <View
       className={['bg-canvas', className ?? ''].join(' ')}
-      style={{ marginHorizontal: MARGIN - spacingPx.m, padding: INSET }}
+      style={{ marginHorizontal: MARGIN - sizes.pageGutter, padding: INSET }}
     >
       <FrameInset.Provider value={INSET}>{children}</FrameInset.Provider>
     </View>

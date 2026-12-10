@@ -135,7 +135,7 @@ export default function SucheScreen() {
       <KeyboardAvoiding className="flex-1">
         <ScrollView
           className="flex-1"
-          contentContainerClassName="px-m pt-s pb-2xl"
+          contentContainerClassName="px-sm pt-s pb-2xl"
           showsVerticalScrollIndicator={false}
           // Without "handled", the first tap on a result only swallows the keyboard
           // instead of opening the article.

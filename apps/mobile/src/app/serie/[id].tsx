@@ -79,7 +79,7 @@ export default function SerieScreen() {
       <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} />
 
       {!series ? (
-        <View className="flex-1 items-center justify-center px-m">
+        <View className="flex-1 items-center justify-center px-sm">
           {status === 'loading' || status === 'idle' ? (
             <ActivityIndicator color={colors.accent} />
           ) : (
@@ -101,7 +101,7 @@ export default function SerieScreen() {
           renderItem={({ item }: ListRenderItemInfo<PodcastEpisode>) => (
             <SeriesEpisodeRow series={series} episode={item} />
           )}
-          contentContainerClassName="w-full self-center px-m pt-m pb-2xl"
+          contentContainerClassName="w-full self-center px-sm pt-m pb-2xl"
           contentContainerStyle={{ maxWidth: sizes.contentColumn }}
           ListHeaderComponentClassName="mb-m"
           showsVerticalScrollIndicator={false}

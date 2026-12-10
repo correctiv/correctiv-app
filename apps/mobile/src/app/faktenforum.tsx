@@ -49,7 +49,7 @@ export default function FaktenforumScreen() {
       <ScreenHeader title="Faktenforum" />
       <ScrollView
         className="flex-1"
-        contentContainerClassName="px-m pt-m pb-2xl"
+        contentContainerClassName="px-sm pt-m pb-2xl"
         showsVerticalScrollIndicator={false}
       >
         <ContentColumn>
