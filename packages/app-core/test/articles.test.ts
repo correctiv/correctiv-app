@@ -809,6 +809,22 @@ describe('reader html', () => {
     // were 11px and 13px until a review caught it.
     expect(READER_LAYOUT_CSS.match(/font-size:\s*[\d.]+px/g) ?? []).toEqual([]);
   });
+
+  it('insets the page by the app page margin, 16, and keeps inner spacings at 24', () => {
+    // The app's screens use `sizes.pageGutter` (16); the article must line up with them.
+    for (const rule of [
+      /\.reader-header\{padding:0 var\(--var-spacing-sm\)\}/,
+      /\.reader-body\{padding:0 var\(--var-spacing-sm\);/,
+      /\.excerpt\{[^}]*padding:0 var\(--var-spacing-sm\) var\(--var-spacing-m\)\}/,
+      /\.reader-footer\{margin:var\(--var-spacing-xl\) var\(--var-spacing-sm\) 0;/,
+    ]) {
+      expect(READER_LAYOUT_CSS).toMatch(rule);
+    }
+    // Inner spacings of blocks stay on the 24 step.
+    expect(READER_LAYOUT_CSS).toMatch(
+      /\.reader-body \.infobox\{margin:var\(--var-spacing-m\) 0;padding:var\(--var-spacing-m\)/,
+    );
+  });
 });
 
 describe('decodeEntities', () => {
