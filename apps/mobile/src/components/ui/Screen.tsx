@@ -17,7 +17,7 @@ import {
   SNAP_SCROLLER,
   ViewportHeightContext,
 } from '@/lib/navigation/scrollTicks';
-import { spacingPx } from '@/lib/theme';
+import { linearGradient, spacingPx } from '@/lib/theme';
 
 import { ContentColumn } from './ContentColumn';
 import { GlassButton, GLASS_BUTTON_SIZE } from './GlassButton';
@@ -57,6 +57,17 @@ export function usePageTone(): PageTone {
 const NAV_BAND = spacingPx.xs + GLASS_BUTTON_SIZE + spacingPx.s;
 
 const Band = createContext(0);
+
+/**
+ * The shade the page scrolls under at the top, so the round buttons stay legible over a
+ * photograph. It stays put while the page moves. The design draws it 68 px tall, a little
+ * deeper than the band, and blurs what is behind it by 3 px; the blur is left out, because
+ * a plain view cannot blur what is behind it on a device and web alone would differ.
+ */
+const SCRIM_HEIGHT = 68;
+const SCRIM = linearGradient(
+  'linear-gradient(to bottom, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.08) 45%, rgba(0,0,0,0) 100%)',
+);
 
 /**
  * How far the page's first section sits below the top because the round buttons float
@@ -130,6 +141,11 @@ export function Screen({
           </ScrollView>
           {nav !== null && (
             <View pointerEvents="box-none" className="absolute inset-x-0 top-0">
+              <View
+                pointerEvents="none"
+                className="absolute inset-x-0 top-0"
+                style={[{ height: SCRIM_HEIGHT }, SCRIM]}
+              />
               {nav}
             </View>
           )}
