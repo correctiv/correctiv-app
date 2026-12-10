@@ -1,10 +1,17 @@
 {
   "version": 4,
-  "title": { "de": "Mediathek" },
-  "icon": "play",
+  "title": { "de": "Audio" },
+  "icon": "headphones",
   "sections": [
     { "id": "title", "module": "screen-header" },
-    { "id": "listen", "module": "listen-rail", "settings": { "frame": true } },
+    {
+      "id": "listen",
+      "module": "listen-rail",
+      "settings": {
+        "title": { "de": "Recherchen zum Hören", "en": "Investigations to listen to" },
+        "frame": true
+      }
+    },
     { "id": "podcasts", "module": "podcast-shows", "settings": { "frame": true } }
   ]
 }
