@@ -16,6 +16,7 @@ import {
 } from '../features/features';
 import { audioMiddleware, audioReducer } from './audio';
 import { feedsReducer } from './feeds';
+import { followingReducer } from './following';
 import { homeLayoutReducer } from './homeLayout';
 import { interestsReducer } from './interests';
 import { mediaReducer } from './media';
@@ -46,6 +47,7 @@ const combined = combineReducers({
   session: sessionReducer,
   savedArticles: savedArticlesReducer,
   reading: readingReducer,
+  following: followingReducer,
   interests: interestsReducer,
   participation: participationReducer,
   feeds: feedsReducer,

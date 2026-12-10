@@ -55,6 +55,10 @@ import {
   type RadioStatusState,
 } from '@correctiv/app-core/stores/radio';
 import {
+  isFollowing as selectIsFollowing,
+  toggleFollowing,
+} from '@correctiv/app-core/stores/following';
+import {
   isNew as selectIsNew,
   isRead as selectIsRead,
   markRead,
@@ -263,6 +267,12 @@ export const useVideoIsActive = () => useAppSelector((s) => s.video.current !== 
 export const useSavedArticles = () => useAppSelector((s) => s.savedArticles.items);
 export const useIsSaved = (url: string) =>
   useAppSelector((s) => selectIsSaved(s.savedArticles, url));
+
+/** Whether the dossier with this id is followed. */
+export const useIsFollowing = (id: string) =>
+  useAppSelector((s) => selectIsFollowing(s.following, id));
+/** The ids of the followed dossiers, the one followed last first. */
+export const useFollowedDossiers = () => useAppSelector((s) => s.following.dossiers);
 
 /** Whether the article at `url` has been opened in the reader. */
 export const useIsRead = (url: string) => useAppSelector((s) => selectIsRead(s.reading, url));
@@ -485,6 +495,7 @@ function bindCoreActions(dispatch: AppDispatch) {
     },
     savedArticles: bindActionCreators(savedArticlesActions, dispatch),
     reading: bindActionCreators({ markRead }, dispatch),
+    following: bindActionCreators({ toggle: toggleFollowing }, dispatch),
     interests: bindActionCreators(interestsActions, dispatch),
     participation: bindActionCreators(participationActions, dispatch),
 
