@@ -114,13 +114,17 @@ export function sampleEvents(now: Date): CalendarEvent[] {
   });
 }
 
+/** Whether the event is over: it ended, or, with no end given, it has started. */
+export function hasEnded(event: CalendarEvent, now: Date): boolean {
+  return new Date(event.ends ?? event.starts).getTime() < now.getTime();
+}
+
 /** The events that have not ended yet, soonest first, and those that have, latest first. */
 export function splitEvents(
   events: readonly CalendarEvent[],
   now: Date,
 ): { readonly upcoming: CalendarEvent[]; readonly past: CalendarEvent[] } {
-  const ended = (event: CalendarEvent) =>
-    new Date(event.ends ?? event.starts).getTime() < now.getTime();
+  const ended = (event: CalendarEvent) => hasEnded(event, now);
   const start = (event: CalendarEvent) => new Date(event.starts).getTime();
   return {
     upcoming: events.filter((e) => !ended(e)).sort((a, b) => start(a) - start(b)),

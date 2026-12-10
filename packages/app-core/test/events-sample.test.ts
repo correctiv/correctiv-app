@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { sampleEvents, splitEvents, type CalendarEvent } from '../src/data/events-sample';
+import { hasEnded, sampleEvents, splitEvents, type CalendarEvent } from '../src/data/events-sample';
 
 const NOW = new Date('2026-11-21T12:00:00');
 
@@ -44,5 +44,16 @@ describe('splitEvents', () => {
     const { upcoming, past } = splitEvents(sampleEvents(NOW), NOW);
     expect(upcoming.length).toBeGreaterThan(0);
     expect(past.length).toBeGreaterThan(0);
+  });
+});
+
+describe('hasEnded', () => {
+  it('is true once the end has passed and false while it runs', () => {
+    expect(hasEnded(event('a', '2026-11-21T09:00:00', '2026-11-21T11:00:00'), NOW)).toBe(true);
+    expect(hasEnded(event('b', '2026-11-21T10:00:00', '2026-11-21T14:00:00'), NOW)).toBe(false);
+  });
+  it('uses the start when no end is given', () => {
+    expect(hasEnded(event('c', '2026-11-21T09:00:00'), NOW)).toBe(true);
+    expect(hasEnded(event('d', '2026-11-22T09:00:00'), NOW)).toBe(false);
   });
 });

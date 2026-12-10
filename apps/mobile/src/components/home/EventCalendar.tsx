@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { defineMessages, useIntl, type IntlShape } from 'react-intl';
 import { Pressable, View } from 'react-native';
 
-import { splitEvents, type CalendarEvent } from '@correctiv/app-core/data/events-sample';
+import { hasEnded, splitEvents, type CalendarEvent } from '@correctiv/app-core/data/events-sample';
 
 import { Button, Thumbnail, Typo } from '@/components/ui';
 import { useColors } from '@/lib/theme';
@@ -97,9 +97,12 @@ function MonthRule({ label }: { label: string }) {
 function EventRow({
   event,
   onRegister,
+  over,
 }: {
   event: CalendarEvent;
   onRegister: (event: CalendarEvent) => void;
+  /** The event has ended, so there is nothing left to sign up for. */
+  over: boolean;
 }) {
   const intl = useIntl();
   const colors = useColors();
@@ -137,13 +140,15 @@ function EventRow({
             {event.place}
           </Typo>
         )}
-        <Button
-          title={intl.formatMessage(COPY.register)}
-          accessibilityLabel={intl.formatMessage(COPY.registerFor, { title: event.title })}
-          onPress={() => onRegister(event)}
-          fullWidth
-          className="mt-sm"
-        />
+        {!over && (
+          <Button
+            title={intl.formatMessage(COPY.register)}
+            accessibilityLabel={intl.formatMessage(COPY.registerFor, { title: event.title })}
+            onPress={() => onRegister(event)}
+            fullWidth
+            className="mt-sm"
+          />
+        )}
       </View>
     </View>
   );
@@ -167,7 +172,8 @@ export function EventCalendar({
   const intl = useIntl();
   const colors = useColors();
   const [showPast, setShowPast] = useState(false);
-  const split = useMemo(() => splitEvents(events, now ?? new Date()), [events, now]);
+  const clock = useMemo(() => now ?? new Date(), [now]);
+  const split = useMemo(() => splitEvents(events, clock), [events, clock]);
   if (events.length === 0) return null;
   const shown = showPast ? split.past : split.upcoming;
   return (
@@ -195,7 +201,12 @@ export function EventCalendar({
           <MonthRule label={month.label} />
           <View className={index === 0 ? 'mt-[20px] gap-ml' : 'mt-ml gap-ml'}>
             {month.events.map((event) => (
-              <EventRow key={event.id} event={event} onRegister={onRegister} />
+              <EventRow
+                key={event.id}
+                event={event}
+                onRegister={onRegister}
+                over={hasEnded(event, clock)}
+              />
             ))}
           </View>
         </View>
