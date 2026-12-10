@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useMemo, type ReactNode } from 'react';
+import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { defineMessages, useIntl, type IntlShape, type MessageDescriptor } from 'react-intl';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
@@ -353,6 +353,14 @@ export interface HomeModuleProps {
 export type HomeModule = (props: HomeModuleProps) => ReactNode;
 
 /**
+ * The id of the place that sits flush under the page's top: the first block of a screen
+ * that opens without `screen-header`. The nav band already puts the gap under the round
+ * buttons there, so the block's own spacing above would be a second one.
+ */
+export const FlushTop = createContext<string | null>(null);
+const ZERO_TOP = { marginTop: 0 } as const;
+
+/**
  * One place's root element, carrying the section's id and the spacing above it.
  *
  * The spacing is the renderer's rather than the document's, because a margin is not
@@ -377,12 +385,14 @@ function Place({
   frameable?: boolean;
   children: ReactNode;
 }) {
+  const flush = useContext(FlushTop) === section.id;
+  const top = flush ? ZERO_TOP : undefined;
   return frameable && flagSet(section.settings, SECTION_FRAME) ? (
-    <View testID={placeTestID(section.id)} className="mt-s">
+    <View testID={placeTestID(section.id)} className="mt-s" style={top}>
       <SectionFrame>{children}</SectionFrame>
     </View>
   ) : (
-    <View testID={placeTestID(section.id)} className={className}>
+    <View testID={placeTestID(section.id)} className={className} style={top}>
       {children}
     </View>
   );
@@ -1234,7 +1244,7 @@ const ClipFeedModule: HomeModule = ({ section }) => {
   };
 
   return (
-    <View testID={placeTestID(section.id)} className="mt-l">
+    <Place section={section} className="mt-l">
       {videos.length > 0 ? (
         <ClipFeed
           videos={videos.slice(0, 10)}
@@ -1246,7 +1256,7 @@ const ClipFeedModule: HomeModule = ({ section }) => {
           {intl.formatMessage(COPY.videosUnavailable)}
         </Typo>
       ) : null}
-    </View>
+    </Place>
   );
 };
 

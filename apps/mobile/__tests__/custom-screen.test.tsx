@@ -95,6 +95,45 @@ describe('/s/<id>', () => {
   });
 });
 
+describe('the gap under the round buttons', () => {
+  const topOf = (tree: ReturnType<typeof render>, id: string) => {
+    const place = tree.root.findAll((node) => node.props.testID === `home-section-${id}`)[0];
+    return place?.props.style;
+  };
+
+  it('is the nav band alone on a screen that opens without a header', () => {
+    hold({
+      lose: {
+        version: 4,
+        title: { de: 'Lose' },
+        sections: [
+          { id: 'one', module: 'spotlight-briefing' },
+          { id: 'two', module: 'spotlight-briefing' },
+        ],
+      },
+    });
+    params.mockReturnValue({ id: 'lose' });
+    const tree = render(<CustomScreen />);
+    expect(topOf(tree, 'one')).toEqual({ marginTop: 0 });
+    expect(topOf(tree, 'two')).toBeUndefined();
+  });
+
+  it('is left to the header on a screen that opens with one', () => {
+    hold({
+      kopf: {
+        version: 4,
+        title: { de: 'Kopf' },
+        sections: [
+          { id: 'head', module: 'screen-header' },
+          { id: 'one', module: 'spotlight-briefing' },
+        ],
+      },
+    });
+    params.mockReturnValue({ id: 'kopf' });
+    expect(topOf(render(<CustomScreen />), 'one')).toBeUndefined();
+  });
+});
+
 describe('a screen the bundle has always carried', () => {
   it('is drawn by this route like any other, under the id it always had', () => {
     params.mockReturnValue({ id: 'mitmachen' });

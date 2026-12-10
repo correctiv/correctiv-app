@@ -5,7 +5,7 @@ import { sectionsAtInstant, type HomeLayout } from '@correctiv/app-core/lib/home
 
 import { MODULE_FEATURES } from '@/lib/features';
 import { useHomeInstant } from '@/lib/home/clock';
-import { HOME_MODULES } from '@/lib/home/modules';
+import { FlushTop, HOME_MODULES } from '@/lib/home/modules';
 import { useReachable, useSession } from '@/lib/store/core';
 
 /**
@@ -34,8 +34,11 @@ export function ScreenBlocks({ screen, layout }: { screen: string; layout: HomeL
     return gate === undefined || reachable(gate.feature);
   });
 
+  const first = sections[0];
+  const flush = first !== undefined && first.module !== 'screen-header' ? first.id : null;
+
   return (
-    <>
+    <FlushTop.Provider value={flush}>
       {sections.map((section) => {
         const Module = HOME_MODULES[section.module];
         return Module ? (
@@ -48,6 +51,6 @@ export function ScreenBlocks({ screen, layout }: { screen: string; layout: HomeL
           />
         ) : null;
       })}
-    </>
+    </FlushTop.Provider>
   );
 }
