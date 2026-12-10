@@ -189,7 +189,7 @@ export function LoginGate() {
       <KeyboardAvoiding className="flex-1">
         <ScrollView
           className="flex-1"
-          contentContainerClassName="grow px-m pt-l pb-m"
+          contentContainerClassName="grow px-sm pt-l pb-m"
           keyboardShouldPersistTaps="handled"
           showsVerticalScrollIndicator={false}
         >

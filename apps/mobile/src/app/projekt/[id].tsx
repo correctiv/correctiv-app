@@ -166,7 +166,7 @@ export default function ProjektScreen() {
       <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} />
 
       {!project ? (
-        <View className="flex-1 items-center justify-center px-m">
+        <View className="flex-1 items-center justify-center px-sm">
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.notFound)}
           </Typo>
@@ -245,7 +245,7 @@ function ProjectBody({ project, action }: { project: Project; action: ScreenActi
   ) : (
     <ScrollView
       className="flex-1"
-      contentContainerClassName="px-m pt-m pb-2xl"
+      contentContainerClassName="px-sm pt-m pb-2xl"
       showsVerticalScrollIndicator={false}
     >
       <ContentColumn>
@@ -365,7 +365,7 @@ function ProjectFeed({
       data={items}
       keyExtractor={keyExtractor}
       renderItem={renderItem}
-      contentContainerClassName="w-full self-center px-m pt-m pb-2xl"
+      contentContainerClassName="w-full self-center px-sm pt-m pb-2xl"
       contentContainerStyle={{ maxWidth: sizes.contentColumn }}
       showsVerticalScrollIndicator={false}
       ListHeaderComponent={

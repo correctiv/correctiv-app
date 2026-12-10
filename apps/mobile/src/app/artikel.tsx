@@ -173,7 +173,7 @@ export default function ArtikelScreen() {
           onScroll={onReaderScroll}
         />
       ) : (
-        <View className="flex-1 items-center justify-center px-m">
+        <View className="flex-1 items-center justify-center px-sm">
           {error ? (
             <>
               <Typo variant="headline-s" className="text-center">

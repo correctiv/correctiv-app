@@ -57,7 +57,7 @@ export default function DossierScreen() {
       <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} />
 
       {!dossier ? (
-        <View className="flex-1 items-center justify-center px-m">
+        <View className="flex-1 items-center justify-center px-sm">
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.notFound)}
           </Typo>
@@ -71,7 +71,7 @@ export default function DossierScreen() {
           data={posts ?? []}
           keyExtractor={keyExtractor}
           renderItem={renderItem}
-          contentContainerClassName="w-full self-center px-m pt-m pb-2xl"
+          contentContainerClassName="w-full self-center px-sm pt-m pb-2xl"
           contentContainerStyle={{ maxWidth: sizes.contentColumn }}
           showsVerticalScrollIndicator={false}
           ListHeaderComponent={

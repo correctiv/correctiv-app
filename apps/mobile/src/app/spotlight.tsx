@@ -47,7 +47,7 @@ export default function SpotlightScreen() {
       <ScreenHeader title="Spotlight" />
       <ScrollView
         className="flex-1"
-        contentContainerClassName="px-m pt-m pb-2xl"
+        contentContainerClassName="px-sm pt-m pb-2xl"
         showsVerticalScrollIndicator={false}
       >
         <ContentColumn>

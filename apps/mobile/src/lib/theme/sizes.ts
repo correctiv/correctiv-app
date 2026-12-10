@@ -31,6 +31,12 @@ export const sizes = {
    * keeps a new control from landing under it.
    */
   tapTarget: 44,
+  /**
+   * The page's margin left and right, the design's 16 beside a 375-wide phone. It is the
+   * `sm` step of the spacing scale, so a screen writes it as `px-sm`; this is the same
+   * figure for the code that has to compute with it (a bleed, a frame, the column).
+   */
+  pageGutter: 16,
   /** Widest a column of reading runs — draft: `--container-content: 38.75rem`. */
   contentColumn: 620,
   /**

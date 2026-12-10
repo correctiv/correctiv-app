@@ -183,7 +183,7 @@ export default function EinstellungenScreen() {
       <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} />
       <ScrollView
         className="flex-1"
-        contentContainerClassName="px-m pt-m pb-2xl"
+        contentContainerClassName="px-sm pt-m pb-2xl"
         showsVerticalScrollIndicator={false}
       >
         <ContentColumn>

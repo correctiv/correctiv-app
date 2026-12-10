@@ -55,7 +55,7 @@ export default function TagebuchScreen() {
       <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} />
 
       {!entry ? (
-        <View className="flex-1 items-center justify-center px-m">
+        <View className="flex-1 items-center justify-center px-sm">
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.notFound)}
           </Typo>
@@ -66,7 +66,7 @@ export default function TagebuchScreen() {
       ) : (
         <ScrollView
           className="flex-1"
-          contentContainerClassName="px-m pt-m pb-2xl"
+          contentContainerClassName="px-sm pt-m pb-2xl"
           showsVerticalScrollIndicator={false}
         >
           <ContentColumn>

@@ -130,7 +130,7 @@ export default function OnboardingScreen() {
       edges={['top', 'bottom']}
       className={mission ? 'flex-1 bg-accent' : 'flex-1 bg-canvas'}
     >
-      <View className="px-m py-s">
+      <View className="px-sm py-s">
         <ContentColumn>
           <SplitRow>
             <View className="flex-row gap-2xs">
@@ -180,7 +180,7 @@ export default function OnboardingScreen() {
         // The mission screen has nothing to scroll, so its block is anchored to the
         // bottom of the viewport, which is where the design draft puts it.
         // Top-aligning it left a screen-height of empty red below.
-        contentContainerClassName={mission ? 'px-m pb-l grow justify-end' : 'px-m pt-m pb-l'}
+        contentContainerClassName={mission ? 'px-sm pb-l grow justify-end' : 'px-sm pt-m pb-l'}
         showsVerticalScrollIndicator={false}
       >
         <ContentColumn>
@@ -251,7 +251,7 @@ export default function OnboardingScreen() {
         </ContentColumn>
       </ScrollView>
 
-      <View className="px-m pb-m">
+      <View className="px-sm pb-m">
         <ContentColumn>
           <Button
             title={intl.formatMessage(step === 0 ? COPY.start : step === 2 ? COPY.done : COPY.next)}

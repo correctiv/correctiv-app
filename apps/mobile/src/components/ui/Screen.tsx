@@ -27,7 +27,7 @@ export type ScreenProps = {
   children: ReactNode;
   /** Scrolling content (the default), or a fixed screen. */
   scroll?: boolean;
-  /** Drop the default horizontal padding (px-m) — for edge-to-edge lists and heroes. */
+  /** Drop the page margin (`px-sm`, `sizes.pageGutter`) — for edge-to-edge lists and heroes. */
   noPadding?: boolean;
   className?: string;
   /**
@@ -89,7 +89,7 @@ export function Screen({
   className,
   tone = 'canvas',
 }: ScreenProps) {
-  const pad = noPadding ? '' : 'px-m';
+  const pad = noPadding ? '' : 'px-sm';
   const page = tone === 'background' ? 'flex-1 bg-background' : 'flex-1 bg-canvas';
   const barInset = useFloatingBarInset();
   const buttons = useHeaderButtons();
@@ -205,7 +205,7 @@ function NavButtons({
   readonly end: HeaderButton | null;
 }) {
   return (
-    <ContentColumn pointerEvents="box-none" className="flex-row px-m pt-xs">
+    <ContentColumn pointerEvents="box-none" className="flex-row px-sm pt-xs">
       <NavSide button={start} />
       <View pointerEvents="none" className="flex-1" />
       <NavSide button={end} />

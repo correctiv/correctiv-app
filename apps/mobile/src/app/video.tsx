@@ -90,7 +90,7 @@ export default function VideoScreen() {
     <View className="flex-1 bg-canvas">
       <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} />
       {!current ? (
-        <View className="flex-1 items-center justify-center px-m">
+        <View className="flex-1 items-center justify-center px-sm">
           <Typo variant="body-m" color="on-canvas-muted">
             {intl.formatMessage(COPY.none)}
           </Typo>
@@ -232,7 +232,7 @@ function VideoMeta({ video }: { video: Video }) {
   const host = (video.url || '').replace(/^https?:\/\//, '').split('/')[0];
 
   return (
-    <View className="px-m pb-2xl pt-m">
+    <View className="px-sm pb-2xl pt-m">
       <View className="flex-row items-center">
         <Overline
           label={intl.formatMessage(days <= 7 ? COPY.newEpisode : COPY.kicker)}

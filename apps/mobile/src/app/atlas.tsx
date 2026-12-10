@@ -45,7 +45,7 @@ export default function AtlasScreen() {
       <ScreenHeader title="Abriss-Atlas" />
       <ScrollView
         className="flex-1"
-        contentContainerClassName="px-m pt-m pb-2xl"
+        contentContainerClassName="px-sm pt-m pb-2xl"
         showsVerticalScrollIndicator={false}
       >
         <ContentColumn>

@@ -110,7 +110,7 @@ export default function BehauptungScreen() {
       <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} />
 
       {!claim ? (
-        <View className="flex-1 items-center justify-center px-m">
+        <View className="flex-1 items-center justify-center px-sm">
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.unknownHeadline)}
           </Typo>
@@ -121,7 +121,7 @@ export default function BehauptungScreen() {
       ) : (
         <ScrollView
           className="flex-1"
-          contentContainerClassName="px-m pt-m pb-2xl"
+          contentContainerClassName="px-sm pt-m pb-2xl"
           showsVerticalScrollIndicator={false}
         >
           <ContentColumn>

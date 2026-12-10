@@ -78,14 +78,14 @@ export default function PlayerScreen() {
       </View>
 
       {!track ? (
-        <View className="flex-1 items-center justify-center px-m">
+        <View className="flex-1 items-center justify-center px-sm">
           <Typo variant="body-m" color="on-canvas-muted">
             {intl.formatMessage(COPY.nothingPlaying)}
           </Typo>
         </View>
       ) : (
         <>
-          <View className="flex-1 justify-center px-m">
+          <View className="flex-1 justify-center px-sm">
             <View
               className="items-center justify-center self-center rounded-md bg-surface"
               style={{ width: 180, height: 180 }}
@@ -109,7 +109,7 @@ export default function PlayerScreen() {
             )}
           </View>
 
-          <View className="px-m pb-m">
+          <View className="px-sm pb-m">
             {live ? (
               <Typo variant="body-s" color="on-canvas-muted" className="mb-s">
                 {intl.formatMessage(COPY.liveNote)}

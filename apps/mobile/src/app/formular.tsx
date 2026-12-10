@@ -94,7 +94,7 @@ export default function FormularScreen() {
     return (
       <View className="flex-1 bg-canvas">
         <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} drawnBar />
-        <View className="flex-1 items-center justify-center px-m">
+        <View className="flex-1 items-center justify-center px-sm">
           <Typo variant="headline-s" className="text-center">
             {intl.formatMessage(COPY.unknownHeadline)}
           </Typo>
@@ -161,7 +161,7 @@ export default function FormularScreen() {
       />
 
       {/* Step indicator: one bar per slide, filled up to the current one. */}
-      <View className="px-m pt-2xs">
+      <View className="px-sm pt-2xs">
         <ContentColumn>
           <View className="flex-row gap-3xs">
             {slides.map((s, i) => (
@@ -182,7 +182,7 @@ export default function FormularScreen() {
       <KeyboardAvoiding className="flex-1">
         <ScrollView
           className="flex-1"
-          contentContainerClassName="px-m pt-s pb-l"
+          contentContainerClassName="px-sm pt-s pb-l"
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
           keyboardDismissMode="on-drag"
@@ -214,7 +214,7 @@ export default function FormularScreen() {
 
         <View className="bg-canvas">
           <Hairline />
-          <View className="px-m py-s">
+          <View className="px-sm py-s">
             <ContentColumn>
               <View className="flex-row gap-s">
                 {step > 0 && (
@@ -248,7 +248,7 @@ function ThankYou({ callout }: { callout: Callout }) {
 
   return (
     <View className="flex-1 bg-canvas">
-      <View className="flex-1 items-center justify-center px-m">
+      <View className="flex-1 items-center justify-center px-sm">
         <Ionicons name="checkmark-circle" size={64} color={colors.accent} />
         <Typo variant="headline-xl" className="mt-m text-center">
           {intl.formatMessage(COPY.thanksHeadline)}
@@ -260,7 +260,7 @@ function ThankYou({ callout }: { callout: Callout }) {
           {intl.formatMessage(COPY.contributors, { count: callout.responseCount + extra })}
         </Typo>
       </View>
-      <View className="px-m pb-l">
+      <View className="px-sm pb-l">
         <ContentColumn>
           <Button
             title={intl.formatMessage(COPY.moreCallouts)}
