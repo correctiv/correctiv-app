@@ -3,6 +3,7 @@ import { defineMessages, useIntl } from 'react-intl';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
 import { ProgressBar } from '@/components/player/ProgressBar';
+import { UpNext } from '@/components/player/UpNext';
 import { SafeAreaView, SplitRow, Typo } from '@/components/ui';
 import { AUDIO_ERROR_LABELS } from '@correctiv/app-core/stores/audio';
 import { formatTimeHm } from '@correctiv/app-core/lib/format';
@@ -78,11 +79,16 @@ export default function PlayerScreen() {
       </View>
 
       {!track ? (
-        <View className="flex-1 items-center justify-center px-sm">
-          <Typo variant="body-m" color="on-canvas-muted">
-            {intl.formatMessage(COPY.nothingPlaying)}
-          </Typo>
-        </View>
+        <>
+          <View className="flex-1 items-center justify-center px-sm">
+            <Typo variant="body-m" color="on-canvas-muted">
+              {intl.formatMessage(COPY.nothingPlaying)}
+            </Typo>
+          </View>
+          <View className="px-sm pb-m">
+            <UpNext hintWhenEmpty={false} />
+          </View>
+        </>
       ) : (
         <>
           <View className="flex-1 justify-center px-sm">
@@ -173,6 +179,7 @@ export default function PlayerScreen() {
                 )}
               </Pressable>
             </View>
+            <UpNext hintWhenEmpty />
           </View>
         </>
       )}

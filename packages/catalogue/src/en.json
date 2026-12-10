@@ -670,6 +670,14 @@
     "defaultMessage": "Play {title}",
     "description": "The accessible name of the play button on a listening card, read aloud and never seen. {title} is the episode's title. The words are the same as `mediathek.playEpisode`, which names a whole row instead of a button."
   },
+  "mediathek.listenQueueAdd": {
+    "defaultMessage": "Add {title} to the queue",
+    "description": "The accessible name of the queue button on a listening card while the episode is not queued, read aloud and never seen. {title} is the episode's title."
+  },
+  "mediathek.listenQueueRemove": {
+    "defaultMessage": "Remove {title} from the queue",
+    "description": "The accessible name of the queue button on a listening card while the episode is queued, read aloud and never seen. {title} is the episode's title."
+  },
   "mediathek.listeners": {
     "defaultMessage": "{count, plural, one {# listener} other {# listeners}}",
     "description": "Inside the live radio banner, in the row beside the Live badge. {count} is how many people are listening right now."
@@ -960,6 +968,31 @@
   },
   "player.stop": {
     "defaultMessage": "Stop playback"
+  },
+  "player.upNext": {
+    "defaultMessage": "Up next"
+  },
+  "player.upNextClear": {
+    "defaultMessage": "Clear",
+    "description": "The label of the button that empties the listening queue."
+  },
+  "player.upNextClearLabel": {
+    "defaultMessage": "Clear the queue"
+  },
+  "player.upNextEmpty": {
+    "defaultMessage": "The queue is empty. Add episodes with the plus on a listening card."
+  },
+  "player.upNextMoveDown": {
+    "defaultMessage": "Move {title} down",
+    "description": "The accessible name of the button that moves a queued episode one place towards the back. {title} is the episode's title."
+  },
+  "player.upNextMoveUp": {
+    "defaultMessage": "Move {title} up",
+    "description": "The accessible name of the button that moves a queued episode one place towards the front. {title} is the episode's title."
+  },
+  "player.upNextRemove": {
+    "defaultMessage": "Remove {title} from the queue",
+    "description": "The accessible name of the button that takes a queued episode out of the queue, on the player. {title} is the episode's title. Same words as `mediathek.listenQueueRemove`, which names the button on a listening card."
   },
   "profile.area.section": {
     "defaultMessage": "Your area"

@@ -55,6 +55,13 @@ import {
   type RadioStatusState,
 } from '@correctiv/app-core/stores/radio';
 import {
+  added as queueAdded,
+  cleared as queueCleared,
+  movedDown as queueMovedDown,
+  movedUp as queueMovedUp,
+  removed as queueRemoved,
+} from '@correctiv/app-core/stores/queue';
+import {
   isFollowing as selectIsFollowing,
   toggleFollowing,
 } from '@correctiv/app-core/stores/following';
@@ -496,6 +503,16 @@ function bindCoreActions(dispatch: AppDispatch) {
     savedArticles: bindActionCreators(savedArticlesActions, dispatch),
     reading: bindActionCreators({ markRead }, dispatch),
     following: bindActionCreators({ toggle: toggleFollowing }, dispatch),
+    queue: bindActionCreators(
+      {
+        add: queueAdded,
+        remove: queueRemoved,
+        moveUp: queueMovedUp,
+        moveDown: queueMovedDown,
+        clear: queueCleared,
+      },
+      dispatch,
+    ),
     interests: bindActionCreators(interestsActions, dispatch),
     participation: bindActionCreators(participationActions, dispatch),
 

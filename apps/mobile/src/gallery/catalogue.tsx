@@ -62,6 +62,7 @@ import { ClaimStatusTag } from '@/components/participate/ClaimStatusTag';
 import { FormField } from '@/components/participate/FormField';
 import { MiniPlayer } from '@/components/player/MiniPlayer';
 import { ProgressBar } from '@/components/player/ProgressBar';
+import { UpNext } from '@/components/player/UpNext';
 import { ClubCard } from '@/components/profile/ClubCard';
 import { NavCard } from '@/components/profile/NavCard';
 import { SettingRow } from '@/components/profile/SettingRow';
@@ -1131,6 +1132,11 @@ const LISTED = [
                 episodeId={SERIES.episodes[0].id}
                 title={SERIES.episodes[0].title}
                 onPlay={noop}
+                queueTrack={{
+                  title: SERIES.episodes[0].title,
+                  url: SERIES.episodes[0].audio,
+                  episodeId: SERIES.episodes[0].id,
+                }}
               />
             ),
           },
@@ -1257,6 +1263,11 @@ const LISTED = [
         name: 'MiniPlayer',
         note: 'Draws nothing unless something is playing, so an empty box here is correct.',
         specimens: [{ label: 'default', node: <MiniPlayer /> }],
+      },
+      {
+        name: 'UpNext',
+        note: 'Reads the listening queue, so it shows the hint while the queue is empty.',
+        specimens: [{ label: 'empty, with the hint', node: <UpNext hintWhenEmpty /> }],
       },
     ],
   },

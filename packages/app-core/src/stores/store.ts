@@ -22,6 +22,7 @@ import { interestsReducer } from './interests';
 import { mediaReducer } from './media';
 import { participationReducer } from './participation';
 import { podcastsReducer } from './podcasts';
+import { queueReducer } from './queue';
 import { radioReducer } from './radio';
 import { readingReducer } from './reading';
 import { savedArticlesReducer } from './savedArticles';
@@ -56,6 +57,7 @@ const combined = combineReducers({
   spotlight: spotlightReducer,
   radio: radioReducer,
   audio: audioReducer,
+  queue: queueReducer,
   video: videoReducer,
   homeLayout: homeLayoutReducer,
   features: featuresReducer,

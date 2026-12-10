@@ -15,6 +15,8 @@ export const mediathek: Record<string, string> = {
   'mediathek.playRadio': 'Radio abspielen',
   'mediathek.listenPlay': '{title} abspielen',
   'mediathek.listenPause': '{title} pausieren',
+  'mediathek.listenQueueAdd': '{title} zur Warteschlange hinzufügen',
+  'mediathek.listenQueueRemove': '{title} aus der Warteschlange entfernen',
   'mediathek.podcastEpisodeCount': '{count, plural, one {# Folge} other {# Folgen}}',
   'mediathek.podcastPlayEpisode': '{title} abspielen',
   'mediathek.podcastPauseEpisode': '{title} pausieren',

@@ -54,6 +54,7 @@ export type ComponentId =
   | 'participate/FormField'
   | 'player/MiniPlayer'
   | 'player/ProgressBar'
+  | 'player/UpNext'
   | 'profile/ClubCard'
   | 'profile/NavCard'
   | 'profile/SettingRow'
