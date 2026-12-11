@@ -33,4 +33,6 @@ export const MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[]>> =
   'news-stage': [{ key: 'tag', kind: 'tag', fallback: 2316 }, { key: 'layout', kind: 'choice', options: ['stage', 'list'], fallback: 'stage' }, { key: 'frame', kind: 'flag', fallback: false }],
   'spotlight-graphic': [{ key: 'frame', kind: 'flag', fallback: false }],
   'bonus-audio-list': [{ key: 'frame', kind: 'flag', fallback: false }],
+  'topic-rail': [{ key: 'heading', kind: 'flag', fallback: false }],
+  'link-list': [{ key: 'title', kind: 'text', fallback: null }],
 };

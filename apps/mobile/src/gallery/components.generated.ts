@@ -14,6 +14,7 @@
  * reason not to have one.
  */
 export type ComponentId =
+  | 'discover/LinkList'
   | 'discover/ProjectRow'
   | 'discover/SampleHitRow'
   | 'discover/SearchEntry'

@@ -489,6 +489,16 @@ export const SOURCES: SourceEntry[] = [
     questions: [1],
   },
   {
+    id: 'more-links',
+    label: 'Links to pages of correctiv.org on Entdecken',
+    kind: 'directory',
+    status: 'sample',
+    module: 'packages/app-core/src/data/more-links.ts',
+    standsIn: 'the pages the website lists under "More"',
+    note: 'Public addresses, checked by hand; the one-line descriptions are placeholders until the website supplies them.',
+    questions: [1],
+  },
+  {
     id: 'home-pins',
     label: 'What a home block can be pinned to',
     kind: 'articles',

@@ -6,6 +6,7 @@
     { "id": "title", "module": "screen-header" },
     { "id": "search", "module": "search-entry" },
     { "id": "topics", "module": "topic-rail" },
-    { "id": "projects", "module": "project-directory" }
+    { "id": "projects", "module": "project-directory" },
+    { "id": "more", "module": "link-list" }
   ]
 }

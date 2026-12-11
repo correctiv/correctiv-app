@@ -280,6 +280,13 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The topics that have a feed of their own, as a row of chips.',
     }),
   },
+  'link-list': {
+    label: wbMessage({ id: 'home.module.linkList', defaultMessage: 'Link list' }),
+    what: wbMessage({
+      id: 'home.module.linkList.what',
+      defaultMessage: 'Pages of correctiv.org as rows under a heading, with the legal links below.',
+    }),
+  },
   'project-directory': {
     label: wbMessage({ id: 'home.module.projectDirectory', defaultMessage: 'Project directory' }),
     what: wbMessage({
@@ -727,10 +734,32 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
   'mediathek-reihe.frame': FRAME_WORDS,
   'podcast-rail.frame': FRAME_WORDS,
   'listen-rail.title': {
-    label: wbMessage({ id: 'home.setting.listenRail.title', defaultMessage: 'The heading' }),
+    label: wbMessage({
+      id: 'home.setting.listenRail.title',
+      defaultMessage: 'The heading',
+      description: 'The setting for the words over the rail of newest podcast episodes.',
+    }),
     what: wbMessage({
       id: 'home.setting.listenRail.title.what',
       defaultMessage: 'The words over the rail. Empty leaves the standard heading.',
+    }),
+  },
+  'topic-rail.heading': {
+    label: wbMessage({ id: 'home.setting.topicRail.heading', defaultMessage: 'With a heading' }),
+    what: wbMessage({
+      id: 'home.setting.topicRail.heading.what',
+      defaultMessage: 'Puts a Topics heading over the chips.',
+    }),
+  },
+  'link-list.title': {
+    label: wbMessage({
+      id: 'home.setting.linkList.title',
+      defaultMessage: 'The heading',
+      description: 'The setting for the words over the list of links to correctiv.org pages.',
+    }),
+    what: wbMessage({
+      id: 'home.setting.linkList.title.what',
+      defaultMessage: 'The words over the list. Empty leaves the standard heading.',
     }),
   },
   'listen-rail.frame': FRAME_WORDS,

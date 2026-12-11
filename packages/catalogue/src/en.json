@@ -282,7 +282,8 @@
     "defaultMessage": "Open search"
   },
   "discover.searchPlaceholder": {
-    "defaultMessage": "Investigations, fact checks, projects …"
+    "defaultMessage": "Articles, dossiers, topics",
+    "description": "The hint in the search entry on Discover, which opens the search screen."
   },
   "dossier.about": {
     "defaultMessage": "What it is about",
@@ -625,6 +626,10 @@
     "defaultMessage": "New to listen to",
     "description": "The heading over the rail of the newest podcast episodes, as cards."
   },
+  "home.moreFromCorrectiv": {
+    "defaultMessage": "More from CORRECTIV",
+    "description": "The heading over the links to pages of correctiv.org on the explore screen."
+  },
   "home.newOnYoutube": {
     "defaultMessage": "New on",
     "description": "The heading over the rail of CORRECTIV's newest long videos. The YouTube logo and the name YouTube follow it, so the whole heading reads 'New on YouTube'."
@@ -652,6 +657,10 @@
   },
   "home.spotlightOfflineArchive": {
     "defaultMessage": "No connection. You are seeing saved issues from the end of the summer."
+  },
+  "home.topicsHeading": {
+    "defaultMessage": "Topics",
+    "description": "The heading over the list of topics on the explore screen."
   },
   "home.viewAll": {
     "defaultMessage": "See all"
@@ -1197,7 +1206,8 @@
     "description": "Shown when a search finds nothing. {query} is what was typed, unchanged, in quotation marks."
   },
   "search.placeholder": {
-    "defaultMessage": "Search …"
+    "defaultMessage": "Articles, dossiers, topics",
+    "description": "The hint inside the empty search field on the search screen."
   },
   "search.projectsHeading": {
     "defaultMessage": "From the projects"
