@@ -276,8 +276,11 @@ export default function PlayerScreen() {
               )}
             </View>
 
-            {!live && (
-              <SplitRow className="mt-s">
+            {/* The live stream has no speed, but it can still have a queue. */}
+            <SplitRow className="mt-s">
+              {live ? (
+                <View />
+              ) : (
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={intl.formatMessage(COPY.changeSpeed)}
@@ -295,18 +298,18 @@ export default function PlayerScreen() {
                     {intl.formatNumber(speed)}×
                   </Typo>
                 </Pressable>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={intl.formatMessage(COPY.openQueue)}
-                  accessibilityState={{ expanded: queueOpen }}
-                  onPress={() => setQueueOpen(true)}
-                  className="items-center justify-center active:opacity-70"
-                  style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
-                >
-                  <Ionicons name="list" size={24} color={ink} />
-                </Pressable>
-              </SplitRow>
-            )}
+              )}
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={intl.formatMessage(COPY.openQueue)}
+                accessibilityState={{ expanded: queueOpen }}
+                onPress={() => setQueueOpen(true)}
+                className="items-center justify-center active:opacity-70"
+                style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
+              >
+                <Ionicons name="list" size={24} color={ink} />
+              </Pressable>
+            </SplitRow>
           </ContentColumn>
         </ScrollView>
       )}
