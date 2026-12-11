@@ -20,6 +20,7 @@ import { diary } from './diary';
 import { discover } from './discover';
 import { dossier } from './dossier';
 import { empty } from './empty';
+import { episode } from './episode';
 import { faktenforum } from './faktenforum';
 import { form } from './form';
 import { gallery } from './gallery';
@@ -51,6 +52,7 @@ export const de: Record<string, string> = {
   ...discover,
   ...dossier,
   ...empty,
+  ...episode,
   ...faktenforum,
   ...form,
   ...gallery,

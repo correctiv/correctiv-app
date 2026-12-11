@@ -382,6 +382,43 @@
     "defaultMessage": "Coming soon",
     "description": "What the app says when its layout holds no screen yet. A heading on an otherwise empty page, so it has to stand alone."
   },
+  "episode.moreInAudio": {
+    "defaultMessage": "More in Audio"
+  },
+  "episode.noId": {
+    "defaultMessage": "No identifier was passed.",
+    "description": "Shown when the episode screen is opened with no identifier at all. Five other screens say the same thing under series.noId, callout.detail.noSlug, claim.noId, diary.noId and project.noId."
+  },
+  "episode.notFound": {
+    "defaultMessage": "This episode does not exist"
+  },
+  "episode.openEpisode": {
+    "defaultMessage": "Open episode {title}",
+    "description": "The accessible name of a control that opens an episode's own page, read aloud and never seen. {title} is the episode's title."
+  },
+  "episode.pause": {
+    "defaultMessage": "Pause",
+    "description": "The label of the button on an episode page while that episode plays. Same words as `player.pause`, which labels the player's own button."
+  },
+  "episode.play": {
+    "defaultMessage": "Play",
+    "description": "The label of the button on an episode page that starts that episode. Same words as `player.play`, which labels the player's own button; here the button also carries a glyph and sits beside \"Share\"."
+  },
+  "episode.screenTitle": {
+    "defaultMessage": "Episode"
+  },
+  "episode.share": {
+    "defaultMessage": "Share",
+    "description": "The label of the button on an episode page that hands the episode's link to the share sheet."
+  },
+  "episode.shareEpisode": {
+    "defaultMessage": "Share {title}",
+    "description": "The accessible name of the share button on an episode page, read aloud and never seen. {title} is the episode's title."
+  },
+  "episode.unknownId": {
+    "defaultMessage": "Unknown identifier \"{id}\".",
+    "description": "Shown when the episode screen is opened with an identifier no episode has. {id} is that identifier, unchanged, in quotation marks. Four other screens say the same under `series.unknownId`, `claim.unknownId`, `diary.unknownId` and `project.unknownId`."
+  },
   "faktenforum.lead": {
     "defaultMessage": "The community checks claims together with the CORRECTIV newsroom. Have a look at what is being worked on."
   },
