@@ -973,6 +973,10 @@
   "player.radioTitle": {
     "defaultMessage": "Salon5 Radio"
   },
+  "player.remaining": {
+    "defaultMessage": "{time} left",
+    "description": "The line under the title in the mini player: how much of the track is left. {time} is minutes and seconds as m:ss, for example 7:10, so the line reads like '7:10 left'."
+  },
   "player.share": {
     "defaultMessage": "Share this episode"
   },

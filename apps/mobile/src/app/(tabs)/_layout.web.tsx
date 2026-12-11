@@ -4,7 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { BottomTabBar, TAB_BAR_GAP, TAB_BAR_HEIGHT } from '@/components/ui/BottomTabBar';
 import { NavRail } from '@/components/ui/NavRail';
-import { MiniPlayer } from '@/components/player/MiniPlayer';
+import { MiniPlayer, MINI_PLAYER_SPACE } from '@/components/player/MiniPlayer';
+import { useAudioIsActive } from '@/lib/audio/useAudio';
 import { FloatingBarInset } from '@/lib/navigation/floatingBar';
 import { HeaderButtonsProvider } from '@/lib/navigation/headerButtons';
 import { activeTabOf, tabHref } from '@/lib/navigation/tabRoutes';
@@ -46,13 +47,16 @@ export default function TabsLayout() {
   // above the edge where it does not.
   const barBottom = Math.max(insets.bottom, spacingPx.s);
   const barInset = drawn && !rail ? TAB_BAR_HEIGHT + barBottom : 0;
+  // The card floats over the page too, so the page ends above it while something is loaded.
+  const playing = useAudioIsActive();
+  const miniSpace = playing && !rail ? MINI_PLAYER_SPACE : 0;
 
   return (
     <View className="flex-1 flex-row">
       {rail ? <NavRail active={active} onSelect={select} insets={insets} /> : null}
       <View className="flex-1">
         <View className="flex-1">
-          <FloatingBarInset.Provider value={barInset}>
+          <FloatingBarInset.Provider value={barInset + miniSpace}>
             {/* Over a tab only: a screen opened from a button is not one, and draws a way back. */}
             <HeaderButtonsProvider tabs={tabs} off={active === null}>
               <Slot />
@@ -80,7 +84,10 @@ export default function TabsLayout() {
           <View
             pointerEvents="box-none"
             className="absolute left-0 right-0"
-            style={{ bottom: barInset > 0 ? barInset + spacingPx.xs : 0 }}
+            style={{
+              bottom: barInset > 0 ? barInset + spacingPx.xs : Math.max(insets.bottom, spacingPx.s),
+              paddingHorizontal: sizes.pageGutter,
+            }}
           >
             <MiniPlayer />
           </View>

@@ -1318,8 +1318,11 @@ const LISTED = [
       },
       {
         name: 'MiniPlayer',
-        note: 'Draws nothing unless something is playing, so an empty box here is correct.',
-        specimens: [{ label: 'default', node: <MiniPlayer /> }],
+        note: 'A floating glass card. Draws nothing unless something is playing, so an empty box here is correct.',
+        specimens: [
+          { label: 'default', node: <MiniPlayer /> },
+          { label: 'compact (rail)', node: <MiniPlayer compact /> },
+        ],
       },
       {
         name: 'UpNext',

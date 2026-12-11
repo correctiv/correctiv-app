@@ -205,7 +205,15 @@ export function formatTimeHm(sec: number): string {
  * add up to the length.
  */
 export function formatTimeRemaining(positionSec: number, durationSec: number): string {
-  return `\u2212${formatTimeHm(Math.ceil(Math.max(0, durationSec - positionSec)))}`;
+  return `\u2212${formatTimeLeft(positionSec, durationSec)}`;
+}
+
+/**
+ * What is left of a track as plain m:ss, for a sentence that says "left" in its own
+ * words. The same rounding as `formatTimeRemaining`, without the minus sign.
+ */
+export function formatTimeLeft(positionSec: number, durationSec: number): string {
+  return formatTimeHm(Math.ceil(Math.max(0, durationSec - positionSec)));
 }
 
 /**

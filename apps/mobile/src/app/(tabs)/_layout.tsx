@@ -9,7 +9,7 @@ import { MiniPlayer } from '@/components/player/MiniPlayer';
 import { LABELS_FIT_UP_TO } from '@/components/ui/BottomTabBar';
 import { HeaderButtonsProvider } from '@/lib/navigation/headerButtons';
 import { useStartTabs } from '@/lib/navigation/tabWords';
-import { useColors } from '@/lib/theme';
+import { sizes, spacingPx, useColors } from '@/lib/theme';
 
 /**
  * The tab bar on iOS and Android is the system's, and it is decided once per start
@@ -178,7 +178,8 @@ export default function TabsLayout() {
         pointerEvents="box-none"
         className="absolute left-0 right-0"
         style={{
-          bottom: (bar.kind === 'tabs' ? ANDROID_TAB_BAR_HEIGHT : 0) + insets.bottom,
+          bottom: (bar.kind === 'tabs' ? ANDROID_TAB_BAR_HEIGHT : 0) + insets.bottom + spacingPx.xs,
+          paddingHorizontal: sizes.pageGutter,
         }}
       >
         <MiniPlayer />

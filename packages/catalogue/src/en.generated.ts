@@ -293,6 +293,7 @@ export const en: Record<string, string> = {
   "player.position": "Playback position",
   "player.radioSubtitle": "24/7 from Bottrop",
   "player.radioTitle": "Salon5 Radio",
+  "player.remaining": "{time} left",
   "player.share": "Share this episode",
   "player.skipBack": "Back 15 seconds",
   "player.skipForward": "Forward 15 seconds",
