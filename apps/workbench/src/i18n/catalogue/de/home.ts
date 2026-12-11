@@ -39,6 +39,14 @@ export const home: Record<string, string> = {
   'home.module.impact.what': 'Was die Recherchen verändert haben, und ein Dankeschön.',
   'home.module.searchEntry': 'Sucheinstieg',
   'home.module.searchEntry.what': 'Das Feld, das die Suche öffnet.',
+  'home.module.linkList': 'Linkliste',
+  'home.module.linkList.what':
+    'Seiten von correctiv.org als Zeilen unter einer Überschrift, darunter die rechtlichen Links.',
+  'home.setting.topicRail.heading': 'Mit Überschrift',
+  'home.setting.topicRail.heading.what': 'Setzt eine Überschrift „Themen“ über die Chips.',
+  'home.setting.linkList.title': 'Die Überschrift',
+  'home.setting.linkList.title.what':
+    'Die Worte über der Liste. Leer lässt die Standardüberschrift stehen.',
   'home.module.topicRail': 'Themenleiste',
   'home.module.topicRail.what': 'Die Themen mit eigenem Feed, als Reihe von Chips.',
   'home.module.projectDirectory': 'Projektverzeichnis',

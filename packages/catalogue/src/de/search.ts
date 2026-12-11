@@ -1,7 +1,7 @@
 /** German for the `search.*` ids: the search screen. */
 export const search: Record<string, string> = {
   'search.screenTitle': 'Suche',
-  'search.placeholder': 'Suchen …',
+  'search.placeholder': 'Beiträge, Dossiers, Themen',
   'search.fieldLabel': 'Suchbegriff',
   'search.hint':
     'Suchen Sie über Recherchen, Faktenchecks, Projekte, Podcasts und Mitmach-Aktionen.',

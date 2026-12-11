@@ -14,6 +14,8 @@ export const home: Record<string, string> = {
   'home.newOnYoutube': 'Neu auf',
   'home.openOnYoutube': 'Öffnet die Playlist auf YouTube',
   'home.listenTitle': 'Neu zum Hören',
+  'home.topicsHeading': 'Themen',
+  'home.moreFromCorrectiv': 'Mehr von CORRECTIV',
   'home.graphic.heading': 'Grafik des Tages',
   'home.graphic.from': 'aus',
   'home.graphic.fullscreen': 'Vollbild',

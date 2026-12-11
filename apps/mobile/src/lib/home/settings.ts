@@ -231,6 +231,12 @@ export const NEWS_LAYOUT: ChoiceSetting = {
  */
 export const LISTEN_TITLE: TextSetting = { key: 'title', kind: 'text', fallback: null };
 
+/** Whether the topics stand under a "Topics" heading, as the explore screen's list does. */
+export const TOPIC_HEADING: FlagSetting = { key: 'heading', kind: 'flag', fallback: false };
+
+/** The heading over the list of links to correctiv.org; empty leaves the standard one. */
+export const LINKS_TITLE: TextSetting = { key: 'title', kind: 'text', fallback: null };
+
 /**
  * Module name, as the document writes it, to the settings it understands.
  *
@@ -270,4 +276,6 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'news-stage': [NEWS_TAG, NEWS_LAYOUT, SECTION_FRAME],
   'spotlight-graphic': [SECTION_FRAME],
   'bonus-audio-list': [SECTION_FRAME],
+  'topic-rail': [TOPIC_HEADING],
+  'link-list': [LINKS_TITLE],
 };

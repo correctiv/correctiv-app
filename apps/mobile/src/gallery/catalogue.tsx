@@ -19,7 +19,9 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
 
+import { LinkList } from '@/components/discover/LinkList';
 import { ProjectRow } from '@/components/discover/ProjectRow';
+import { legalLinks, moreLinks } from '@correctiv/app-core/data/more-links';
 import { SampleHitRow } from '@/components/discover/SampleHitRow';
 import { SearchEntry } from '@/components/discover/SearchEntry';
 import { TopicRail } from '@/components/discover/TopicRail';
@@ -1023,6 +1025,16 @@ const LISTED = [
         name: 'TopicRail',
         block: 'topic-rail',
         specimens: [{ label: 'default', node: <TopicRail onOpenTopic={noop} /> }],
+      },
+      {
+        name: 'LinkList',
+        block: 'link-list',
+        specimens: [
+          {
+            label: 'with legal footer',
+            node: <LinkList items={moreLinks.slice(0, 3)} footer={legalLinks} onOpen={noop} />,
+          },
+        ],
       },
       {
         name: 'ProjectRow',

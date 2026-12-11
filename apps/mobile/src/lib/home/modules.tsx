@@ -66,7 +66,9 @@ import { NavCard } from '@/components/profile/NavCard';
 import { SettingRow } from '@/components/profile/SettingRow';
 import { ProjectRow } from '@/components/discover/ProjectRow';
 import { SearchEntry } from '@/components/discover/SearchEntry';
+import { LinkList } from '@/components/discover/LinkList';
 import { TopicRail } from '@/components/discover/TopicRail';
+import { legalLinks, moreLinks } from '@correctiv/app-core/data/more-links';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
 import { ListenCard } from '@/components/media/ListenCard';
 import { LiveBanner } from '@/components/media/LiveBanner';
@@ -106,6 +108,7 @@ import {
   HERO_CATEGORY,
   HERO_PIN,
   LINK_SCREEN,
+  LINKS_TITLE,
   LISTEN_TITLE,
   NEWS_LAYOUT,
   NEWS_TAG,
@@ -115,6 +118,7 @@ import {
   RESEARCH_LEADS,
   RESEARCH_PIN,
   RESEARCH_TAG,
+  TOPIC_HEADING,
 } from '@/lib/home/settings';
 import { ClipFeed } from '@/lib/home/ClipFeed';
 import { useScreenLayout } from '@/lib/home/layout';
@@ -202,6 +206,16 @@ const COPY = defineMessages({
   offlineEpisodes: {
     id: 'mediathek.offlineEpisodes',
     defaultMessage: 'No connection. You are seeing sample episodes.',
+  },
+  topicsHeading: {
+    id: 'home.topicsHeading',
+    defaultMessage: 'Topics',
+    description: 'The heading over the list of topics on the explore screen.',
+  },
+  moreFromCorrectiv: {
+    id: 'home.moreFromCorrectiv',
+    defaultMessage: 'More from CORRECTIV',
+    description: 'The heading over the links to pages of correctiv.org on the explore screen.',
   },
   listenTitle: {
     id: 'home.listenTitle',
@@ -724,11 +738,39 @@ const SearchEntryModule: HomeModule = ({ section }) => (
   </Place>
 );
 
-const TopicRailModule: HomeModule = ({ section }) => (
-  <Place section={section} className="mt-s">
-    <TopicRail onOpenTopic={openProject} />
-  </Place>
-);
+const TopicRailModule: HomeModule = ({ section }) => {
+  const intl = useIntl();
+  const headed = flagSet(section.settings, TOPIC_HEADING);
+  return (
+    <Place section={section} className={headed ? 'mt-m' : 'mt-s'}>
+      {headed ? (
+        <Typo variant="headline-l" className="pb-s">
+          {intl.formatMessage(COPY.topicsHeading)}
+        </Typo>
+      ) : null}
+      <TopicRail onOpenTopic={openProject} />
+    </Place>
+  );
+};
+
+/**
+ * Pages of correctiv.org under a heading, then the legal links. The items are the
+ * catalogue's (`data/more-links`), the way the project directory's are, so a source that
+ * supplies them later changes one import and not this block.
+ */
+const LinkListModule: HomeModule = ({ section }) => {
+  const intl = useIntl();
+  const locale = useLocale();
+  const words = textOf(section.settings, LINKS_TITLE);
+  return (
+    <Place section={section} className="mt-ml">
+      <Typo variant="headline-l" className="pb-s">
+        {words === null ? intl.formatMessage(COPY.moreFromCorrectiv) : resolveText(words, locale)}
+      </Typo>
+      <LinkList items={moreLinks} footer={legalLinks} onOpen={(link) => openExternal(link.url)} />
+    </Place>
+  );
+};
 
 /**
  * The seven groups of the ecosystem, as one block. A group is not a place of its own: the
@@ -1739,6 +1781,7 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'search-entry': SearchEntryModule,
   'topic-rail': TopicRailModule,
   'project-directory': ProjectDirectoryModule,
+  'link-list': LinkListModule,
   'live-radio-banner': LiveRadioBannerModule,
   'podcast-rail': PodcastRailModule,
   'listen-rail': ListenRailModule,

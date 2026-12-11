@@ -37,6 +37,7 @@ export const MODULE_FEATURES: Readonly<Record<string, { readonly feature: string
   'search-entry': { feature: 'search' },
   'topic-rail': { feature: 'discover' },
   'project-directory': { feature: 'discover' },
+  'link-list': { feature: 'discover' },
   'live-radio-banner': { feature: 'live-radio' },
   'podcast-rail': { feature: 'podcasts' },
   'listen-rail': { feature: 'podcasts' },

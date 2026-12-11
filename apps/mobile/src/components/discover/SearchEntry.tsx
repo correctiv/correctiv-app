@@ -2,7 +2,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { defineMessages, useIntl } from 'react-intl';
 import { Pressable } from 'react-native';
 
-import { Typo, usePageTone } from '@/components/ui';
+import { Typo } from '@/components/ui';
+import { useGlass } from '@/components/ui/glass';
 import { useColors } from '@/lib/theme';
 
 /**
@@ -14,7 +15,8 @@ const COPY = defineMessages({
   openSearch: { id: 'discover.openSearch', defaultMessage: 'Open search' },
   placeholder: {
     id: 'discover.searchPlaceholder',
-    defaultMessage: 'Investigations, fact checks, projects …',
+    defaultMessage: 'Articles, dossiers, topics',
+    description: 'The hint in the search entry on Discover, which opens the search screen.',
   },
 });
 
@@ -26,13 +28,13 @@ const COPY = defineMessages({
 export function SearchEntry({ onPress }: { onPress: () => void }) {
   const intl = useIntl();
   const colors = useColors();
-  const fill = usePageTone() === 'background' ? 'bg-canvas' : 'bg-surface';
+  const glass = useGlass();
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={intl.formatMessage(COPY.openSearch)}
-      className={`flex-row items-center rounded-md ${fill} px-s py-xs active:opacity-80`}
+      className="flex-row items-center rounded-full border px-s py-xs active:opacity-80"
       /*
        * A MINIMUM height, and it was a fixed one. 44 dp is the target size the
        * empty field has to keep; it is not the size the line inside it is
@@ -41,7 +43,7 @@ export function SearchEntry({ onPress }: { onPress: () => void }) {
        * below the field's own border across the chip rail under it (#158). The
        * padding is what the fixed height used to stand in for.
        */
-      style={{ minHeight: 44 }}
+      style={[{ minHeight: 44 }, glass]}
     >
       <Ionicons name="search" size={18} color={colors['on-canvas-muted']} />
       {/* `flex-1`, so the line wraps inside what is left of the row rather than

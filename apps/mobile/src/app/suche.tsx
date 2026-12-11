@@ -1,3 +1,4 @@
+import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
@@ -18,6 +19,7 @@ import {
 import { MIN_SEARCH_QUERY, searchProjectHits } from '@correctiv/app-core/stores/search';
 import type { FeedItem } from '@correctiv/app-core/types/models';
 import { openArticle } from '@/lib/openArticle';
+import { useGlass } from '@/components/ui/glass';
 import { useCoreActions, useReachable } from '@/lib/store/core';
 import { sizes, typography, useColors } from '@/lib/theme';
 import { useDebounced } from '@/lib/useDebounced';
@@ -34,7 +36,11 @@ const DEBOUNCE_MS = 300;
  */
 const COPY = defineMessages({
   screenTitle: { id: 'search.screenTitle', defaultMessage: 'Search' },
-  placeholder: { id: 'search.placeholder', defaultMessage: 'Search …' },
+  placeholder: {
+    id: 'search.placeholder',
+    defaultMessage: 'Articles, dossiers, topics',
+    description: 'The hint inside the empty search field on the search screen.',
+  },
   fieldLabel: { id: 'search.fieldLabel', defaultMessage: 'Search term' },
   hint: {
     id: 'search.hint',
@@ -67,6 +73,7 @@ export default function SucheScreen() {
   const intl = useIntl();
   const linker = useScreenLinker();
   const colors = useColors();
+  const glass = useGlass();
   const actions = useCoreActions();
   const reachable = useReachable();
   const [query, setQuery] = useState('');
@@ -115,18 +122,27 @@ export default function SucheScreen() {
           the platform's own search field is a different interaction on each of
           them and this screen's three empty states are bound to this one. */}
       <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} drawnBar>
-        <ScaledTextInput
-          value={query}
-          onChangeText={setQuery}
-          placeholder={intl.formatMessage(COPY.placeholder)}
-          placeholderTextColor={colors['grey-500']}
-          accessibilityLabel={intl.formatMessage(COPY.fieldLabel)}
-          autoFocus
-          autoCorrect={false}
-          returnKeyType="search"
-          className="rounded-sm bg-surface px-s py-xs"
-          style={[typography['body-m'], { color: colors['on-canvas'], minHeight: sizes.tapTarget }]}
-        />
+        <View
+          className="flex-row items-center rounded-full border px-s"
+          style={[{ minHeight: sizes.tapTarget }, glass]}
+        >
+          <Ionicons name="search" size={18} color={colors['on-canvas-muted']} />
+          <ScaledTextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder={intl.formatMessage(COPY.placeholder)}
+            placeholderTextColor={colors['grey-500']}
+            accessibilityLabel={intl.formatMessage(COPY.fieldLabel)}
+            autoFocus
+            autoCorrect={false}
+            returnKeyType="search"
+            className="ml-xs flex-1"
+            style={[
+              typography['body-m'],
+              { color: colors['on-canvas'], minHeight: sizes.tapTarget },
+            ]}
+          />
+        </View>
       </ScreenHeader>
 
       {/* Results, not the field: the field sits in the bar above and does not

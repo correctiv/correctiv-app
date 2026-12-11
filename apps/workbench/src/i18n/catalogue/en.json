@@ -1858,6 +1858,12 @@
   "home.module.latest.what": {
     "defaultMessage": "The newest investigations as a list, under the lead or opened by leads of its own."
   },
+  "home.module.linkList": {
+    "defaultMessage": "Link list"
+  },
+  "home.module.linkList.what": {
+    "defaultMessage": "Pages of correctiv.org as rows under a heading, with the legal links below."
+  },
   "home.module.listenRail": {
     "defaultMessage": "Listening rail"
   },
@@ -2249,8 +2255,16 @@
   "home.setting.latestResearch.tag.what": {
     "defaultMessage": "Limits the list under the lead article to one tag."
   },
+  "home.setting.linkList.title": {
+    "defaultMessage": "The heading",
+    "description": "The setting for the words over the list of links to correctiv.org pages."
+  },
+  "home.setting.linkList.title.what": {
+    "defaultMessage": "The words over the list. Empty leaves the standard heading."
+  },
   "home.setting.listenRail.title": {
-    "defaultMessage": "The heading"
+    "defaultMessage": "The heading",
+    "description": "The setting for the words over the rail of newest podcast episodes."
   },
   "home.setting.listenRail.title.what": {
     "defaultMessage": "The words over the rail. Empty leaves the standard heading."
@@ -2389,6 +2403,12 @@
     "defaultMessage": "{language} is missing",
     "description": "The mark on a block card beside the field of a text setting, for a language the word does not carry. {language} is that language’s own name in the reader’s language, as Intl.DisplayNames writes it, and never the word being typed — a gap is a mark and not a fault (ADR 0075 §2)."
   },
+  "home.setting.topicRail.heading": {
+    "defaultMessage": "With a heading"
+  },
+  "home.setting.topicRail.heading.what": {
+    "defaultMessage": "Puts a Topics heading over the chips."
+  },
   "home.setting.unknown.what": {
     "defaultMessage": "No description for it.",
     "description": "Under a setting the core declares that SETTING_LABELS has no entry for, where the label above it is the setting’s raw key. home.module.unknown.what is the same kind of stand-in one level up, for a whole module, and says more because a module’s id says less about it than a setting’s key does."
@@ -2514,7 +2534,7 @@
     "description": "The last paragraph under the drawing. <code> marks an import path, which stays as it is written."
   },
   "insideCore.alt.lede": {
-    "defaultMessage": "<code>packages/app-core</code>, 102 TypeScript files. Imports point down the stack. Layers from the top:",
+    "defaultMessage": "<code>packages/app-core</code>, 103 TypeScript files. Imports point down the stack. Layers from the top:",
     "description": "The paragraph opening the list under the drawing. <code> marks the package path, which stays as it is written. The file count is held to what packages/app-core/src holds by test/diagrams.test.ts, which reads this file, so the numeral and the two words after it are load-bearing in English."
   },
   "insideCore.alt.lib": {
@@ -2574,7 +2594,7 @@
     "description": "The line beside the two small chips reading string and DOM. <file> marks a type name in monospace, which stays as it is written."
   },
   "insideCore.files": {
-    "defaultMessage": "102 TypeScript files",
+    "defaultMessage": "103 TypeScript files",
     "description": "The right-hand label on the core’s box, opposite the package path. The numeral is read out of this file by test/diagrams.test.ts and held to what packages/app-core/src holds, so it and the two words after it are load-bearing in English."
   },
   "insideCore.imports": {
@@ -2582,7 +2602,7 @@
     "description": "The label on the long arrow down the left edge, set on its side. It is as long as the stack is tall, about 500 units, so length is not the constraint here."
   },
   "insideCore.lede": {
-    "defaultMessage": "102 TypeScript files in seven layers. Imports point down the stack, the contracts sit at the bottom, and below them is a line nothing in the package crosses.",
+    "defaultMessage": "103 TypeScript files in seven layers. Imports point down the stack, the contracts sit at the bottom, and below them is a line nothing in the package crosses.",
     "description": "The paragraph under that heading. The file count is read out of this file by test/diagrams.test.ts and held to what packages/app-core/src actually holds, so the numeral and the two words after it are load-bearing in English."
   },
   "insideCore.lib": {
