@@ -3,6 +3,7 @@ import { defineMessages, useIntl } from 'react-intl';
 import { Pressable, View } from 'react-native';
 
 import { Thumbnail, Typo } from '@/components/ui';
+import { OPEN_EPISODE_COPY } from '@/components/media/EpisodeOpenLabel';
 import { QueueButton } from '@/components/media/QueueButton';
 import type { AudioTrack } from '@correctiv/app-core/types/models';
 
@@ -25,6 +26,9 @@ const COPY = defineMessages({
   },
 });
 
+/** The cover's height at the card's width; the pill is placed against its bottom edge. */
+const COVER_HEIGHT = Math.round((sizes.railListen * 126) / 224);
+
 /** The text area's height, fixed so cards of one and two title lines stand level in a rail. */
 const TEXT_HEIGHT = 58;
 
@@ -40,18 +44,26 @@ const PILL_INSET = 6;
  * The pill holds the play button and, behind a thin divider, the queue button. It sits
  * on a photograph, so it keeps its white and its dark glyphs in both schemes. Without
  * `queueTrack` the queue half is left out and the pill shrinks to the play half.
+ *
+ * With `onOpen` the cover and the title open the episode's page. That link and the pill
+ * are SIBLINGS, the pill placed over the cover by its own position: a button inside a
+ * link is a nested interactive element on the web, and a screen reader reads it as one
+ * control swallowing the other two.
  */
 export function ListenCard({
   episodeId,
   title,
   imageUrl,
   onPlay,
+  onOpen,
   queueTrack,
 }: {
   episodeId: string;
   title: string;
   imageUrl?: string | null;
   onPlay: () => void;
+  /** Opens the episode's own page; without it the cover and the title do nothing. */
+  onOpen?: () => void;
   /** The finished track to queue, with the same fields `onPlay` starts. */
   queueTrack?: Omit<AudioTrack, 'kind'>;
 }) {
@@ -60,41 +72,56 @@ export function ListenCard({
   const playing = status === 'playing';
   const colors = useColors();
 
-  return (
-    <View className="overflow-hidden rounded-lg bg-surface" style={{ width: sizes.railListen }}>
-      <View>
-        <Thumbnail uri={imageUrl} aspectRatio={224 / 126} icon="mic-outline" />
-        <View
-          className="absolute flex-row items-center rounded-full bg-always-light"
-          style={{
-            right: PILL_INSET,
-            bottom: PILL_INSET,
-            height: PILL_HEIGHT,
-            width: queueTrack ? PILL_WIDTH : PILL_HEIGHT,
-          }}
-        >
-          <Pressable
-            // An episode already loaded is play/pause, not a restart.
-            onPress={status === 'off' ? onPlay : togglePlay}
-            accessibilityRole="button"
-            accessibilityLabel={intl.formatMessage(playing ? COPY.pause : COPY.play, { title })}
-            className="flex-1 items-center justify-center active:opacity-70"
-            style={{ minHeight: sizes.tapTarget }}
-          >
-            <Ionicons name={playing ? 'pause' : 'play'} size={22} color={colors['always-dark']} />
-          </Pressable>
-          {queueTrack && (
-            <>
-              <View className="bg-stroke" style={{ width: 1, height: 20 }} />
-              <QueueButton episodeId={episodeId} title={title} track={queueTrack} onCover />
-            </>
-          )}
-        </View>
-      </View>
+  const face = (
+    <>
+      <Thumbnail uri={imageUrl} aspectRatio={224 / 126} icon="mic-outline" />
       <View style={{ height: TEXT_HEIGHT, paddingTop: 8, paddingHorizontal: 10 }}>
         <Typo variant="body-s" weight="bold" leading="snug" numberOfLines={2}>
           {title}
         </Typo>
+      </View>
+    </>
+  );
+
+  return (
+    <View className="overflow-hidden rounded-lg bg-surface" style={{ width: sizes.railListen }}>
+      {onOpen ? (
+        <Pressable
+          onPress={onOpen}
+          accessibilityRole="link"
+          accessibilityLabel={intl.formatMessage(OPEN_EPISODE_COPY.open, { title })}
+          className="active:opacity-70"
+        >
+          {face}
+        </Pressable>
+      ) : (
+        face
+      )}
+      <View
+        className="absolute flex-row items-center rounded-full bg-always-light"
+        style={{
+          right: PILL_INSET,
+          top: COVER_HEIGHT - PILL_INSET - PILL_HEIGHT,
+          height: PILL_HEIGHT,
+          width: queueTrack ? PILL_WIDTH : PILL_HEIGHT,
+        }}
+      >
+        <Pressable
+          // An episode already loaded is play/pause, not a restart.
+          onPress={status === 'off' ? onPlay : togglePlay}
+          accessibilityRole="button"
+          accessibilityLabel={intl.formatMessage(playing ? COPY.pause : COPY.play, { title })}
+          className="flex-1 items-center justify-center active:opacity-70"
+          style={{ minHeight: sizes.tapTarget }}
+        >
+          <Ionicons name={playing ? 'pause' : 'play'} size={22} color={colors['always-dark']} />
+        </Pressable>
+        {queueTrack && (
+          <>
+            <View className="bg-stroke" style={{ width: 1, height: 20 }} />
+            <QueueButton episodeId={episodeId} title={title} track={queueTrack} onCover />
+          </>
+        )}
       </View>
     </View>
   );

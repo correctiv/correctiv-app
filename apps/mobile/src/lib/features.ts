@@ -79,6 +79,7 @@ export const ROUTE_FEATURES: readonly { readonly route: string; readonly feature
   { route: 'projekt/[id]', feature: 'discover' },
   { route: 'dossier/[id]', feature: 'reader' },
   { route: 'serie/[id]', feature: 'podcasts' },
+  { route: 'folge', feature: 'podcasts' },
   { route: 'video', feature: 'video' },
   { route: 'spotlight', feature: 'spotlight' },
   { route: 'aufruf/[slug]', feature: 'callouts' },

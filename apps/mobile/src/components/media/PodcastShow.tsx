@@ -5,6 +5,7 @@ import { Pressable, View } from 'react-native';
 import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
 import { formatDateNumeric } from '@correctiv/app-core/lib/format';
 import { episodesNewestFirst } from '@correctiv/app-core/stores/podcasts';
+import { OPEN_EPISODE_COPY } from '@/components/media/EpisodeOpenLabel';
 import { QueueButton } from '@/components/media/QueueButton';
 import { Hairline, Thumbnail, Typo } from '@/components/ui';
 import { togglePlay } from '@/lib/audio/player';
@@ -68,10 +69,13 @@ export function PodcastShow({
   series,
   onPlay,
   onOpen,
+  onOpenEpisode,
 }: {
   series: PodcastSeries;
   onPlay: (series: PodcastSeries, episode: PodcastEpisode) => void;
   onOpen: (series: PodcastSeries) => void;
+  /** Opens one episode's own page; without it the episode's title is plain text. */
+  onOpenEpisode?: (series: PodcastSeries, episode: PodcastEpisode) => void;
 }) {
   const intl = useIntl();
   const colors = useColors();
@@ -101,6 +105,7 @@ export function PodcastShow({
               series={series}
               episode={episode}
               onPlay={() => onPlay(series, episode)}
+              onOpen={onOpenEpisode && (() => onOpenEpisode(series, episode))}
             />
             <Hairline />
           </View>
@@ -124,25 +129,41 @@ function EpisodeBlock({
   series,
   episode,
   onPlay,
+  onOpen,
 }: {
   series: PodcastSeries;
   episode: PodcastEpisode;
   onPlay: () => void;
+  onOpen?: () => void;
 }) {
   const intl = useIntl();
   const colors = useColors();
   const locale = useLocale();
   const status = useEpisodeStatus(episode.id);
   const playing = status === 'playing';
+  const words = (
+    <View style={{ gap: 4 }}>
+      <Typo variant="headline-s">{episode.title}</Typo>
+      <Typo variant="byline" color="on-canvas-muted">
+        {formatDateNumeric(episode.date, locale)}
+      </Typo>
+    </View>
+  );
 
   return (
     <View style={{ paddingVertical: 12, gap: 10 }}>
-      <View style={{ gap: 4 }}>
-        <Typo variant="headline-s">{episode.title}</Typo>
-        <Typo variant="byline" color="on-canvas-muted">
-          {formatDateNumeric(episode.date, locale)}
-        </Typo>
-      </View>
+      {onOpen ? (
+        <Pressable
+          onPress={onOpen}
+          accessibilityRole="link"
+          accessibilityLabel={intl.formatMessage(OPEN_EPISODE_COPY.open, { title: episode.title })}
+          className="active:opacity-70"
+        >
+          {words}
+        </Pressable>
+      ) : (
+        words
+      )}
       <View className="flex-row items-center" style={{ gap: 8 }}>
         <Pressable
           // An episode already loaded is play/pause, not a restart.

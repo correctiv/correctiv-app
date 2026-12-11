@@ -77,6 +77,7 @@ import { MediaCard } from '@/components/media/MediaCard';
 import { SeriesTile } from '@/components/media/SeriesTile';
 import { playEpisode, togglePlay } from '@/lib/audio/player';
 import { listedTrack } from '@/lib/audio/tracks';
+import { openEpisode } from '@/lib/navigation/openEpisode';
 import { useEpisodeStatus } from '@/lib/audio/useAudio';
 import { CalloutCard } from '@/components/participate/CalloutCard';
 import { SudokuCard, type SudokuCardState } from '@/components/sudoku/SudokuCard';
@@ -1114,6 +1115,7 @@ const ListenRailModule: HomeModule = ({ section }) => {
             title={episode.title}
             imageUrl={show.imageUrl}
             onPlay={() => playListed(show, episode)}
+            onOpen={() => openEpisode(show.id, episode.id)}
             queueTrack={listedTrack(show, episode)}
           />
         ))}
@@ -1136,7 +1138,13 @@ const PodcastShowsModule: HomeModule = ({ section }) => {
       )}
       <View style={{ gap: 24 }}>
         {podcasts.series.map((show) => (
-          <PodcastShow key={show.id} series={show} onPlay={playListed} onOpen={openSeries} />
+          <PodcastShow
+            key={show.id}
+            series={show}
+            onPlay={playListed}
+            onOpen={openSeries}
+            onOpenEpisode={(owner, episode) => openEpisode(owner.id, episode.id)}
+          />
         ))}
       </View>
     </Place>
