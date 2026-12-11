@@ -8,6 +8,8 @@ import {
   type PlaybackStatus,
 } from '../src/ports';
 import {
+  PLAYBACK_SPEEDS,
+  clampSpeed,
   isLive,
   playEpisode,
   playRadio,
@@ -300,6 +302,27 @@ describe('stopping and coordinating', () => {
 
     expect(backend.calls).toContain('rate:1.5');
     expect(store.getState().audio.speed).toBe(1.5);
+  });
+
+  it('offers six speeds from half to double', () => {
+    expect([...PLAYBACK_SPEEDS]).toEqual([0.5, 0.75, 1, 1.25, 1.5, 2]);
+  });
+
+  it('snaps a speed to the nearest offered step and falls back to normal', () => {
+    expect(clampSpeed(1.2)).toBe(1.25);
+    expect(clampSpeed(0.1)).toBe(0.5);
+    expect(clampSpeed(9)).toBe(2);
+    expect(clampSpeed(0.875)).toBe(0.75);
+    expect(clampSpeed(Number.NaN)).toBe(1);
+    expect(clampSpeed(Infinity)).toBe(1);
+  });
+
+  it('sets only offered speeds, on the backend as well as in state', async () => {
+    await store.dispatch(playEpisode(EPISODE));
+    store.dispatch(setSpeed(1.2));
+
+    expect(backend.calls).toContain('rate:1.25');
+    expect(store.getState().audio.speed).toBe(1.25);
   });
 
   it('skips forward and back relative to the position, within the track', async () => {

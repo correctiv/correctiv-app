@@ -946,8 +946,15 @@
   "player.nothingPlaying": {
     "defaultMessage": "Nothing is playing."
   },
+  "player.nowPlaying": {
+    "defaultMessage": "Now playing",
+    "description": "The label that marks the episode that is playing right now, at the top of the queue."
+  },
   "player.open": {
     "defaultMessage": "Open the player"
+  },
+  "player.openQueue": {
+    "defaultMessage": "Show the queue"
   },
   "player.pause": {
     "defaultMessage": "Pause",
@@ -966,6 +973,9 @@
   "player.radioTitle": {
     "defaultMessage": "Salon5 Radio"
   },
+  "player.share": {
+    "defaultMessage": "Share this episode"
+  },
   "player.skipBack": {
     "defaultMessage": "Back 15 seconds",
     "description": "The accessible name of the player button that jumps 15 seconds back."
@@ -973,6 +983,12 @@
   "player.skipForward": {
     "defaultMessage": "Forward 15 seconds",
     "description": "The accessible name of the player button that jumps 15 seconds forward."
+  },
+  "player.speedDismiss": {
+    "defaultMessage": "Close the speed menu"
+  },
+  "player.speedTitle": {
+    "defaultMessage": "Playback speed"
   },
   "player.stop": {
     "defaultMessage": "Stop playback"
@@ -986,6 +1002,9 @@
   },
   "player.upNextClearLabel": {
     "defaultMessage": "Clear the queue"
+  },
+  "player.upNextClose": {
+    "defaultMessage": "Close the queue"
   },
   "player.upNextEmpty": {
     "defaultMessage": "The queue is empty. Add episodes with the plus on a listening card."

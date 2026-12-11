@@ -99,6 +99,8 @@ export interface AudioTrack {
   artworkUrl?: string;
   url: string;
   episodeId?: string;
+  /** The page the player's share button sends; without one the button is hidden. */
+  shareUrl?: string;
 }
 
 // --- the account, and what it is entitled to ------------------------------------
