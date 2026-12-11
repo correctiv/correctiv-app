@@ -681,11 +681,11 @@
   },
   "mediathek.listenQueueAdd": {
     "defaultMessage": "Add {title} to the queue",
-    "description": "The accessible name of the queue button on a listening card while the episode is not queued, read aloud and never seen. {title} is the episode's title."
+    "description": "The accessible name of the queue button on an episode while it is not queued, read aloud and never seen. {title} is the episode's title."
   },
   "mediathek.listenQueueRemove": {
     "defaultMessage": "Remove {title} from the queue",
-    "description": "The accessible name of the queue button on a listening card while the episode is queued, read aloud and never seen. {title} is the episode's title."
+    "description": "The accessible name of the queue button on an episode while it is queued, read aloud and never seen. {title} is the episode's title."
   },
   "mediathek.listeners": {
     "defaultMessage": "{count, plural, one {# listener} other {# listeners}}",

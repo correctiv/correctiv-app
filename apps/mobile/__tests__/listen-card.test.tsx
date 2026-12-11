@@ -36,18 +36,15 @@ describe('a listening card', () => {
     jest.clearAllMocks();
   });
 
-  it('names the play pill with a word beside the glyph', () => {
+  it('names the play half by the episode, with no word beside the glyph', () => {
     const tree = card();
-    expect(renderedText(tree)).toContain('Abspielen');
+    expect(renderedText(tree)).not.toContain('Abspielen');
     expect(findPressable(tree, 'Folge 1 abspielen')).toBeTruthy();
   });
 
-  it('switches the word and the accessible name while the episode plays', () => {
-    const idle = renderedText(card());
+  it('switches the accessible name while the episode plays', () => {
     mockStatus = 'playing';
     const tree = card();
-    expect(renderedText(tree)).not.toBe(idle);
-    expect(renderedText(tree)).toContain('Pausieren');
     expect(findPressable(tree, 'Folge 1 pausieren')).toBeTruthy();
   });
 

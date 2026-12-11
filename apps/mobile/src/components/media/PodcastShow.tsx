@@ -5,8 +5,10 @@ import { Pressable, View } from 'react-native';
 import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
 import { formatDateNumeric } from '@correctiv/app-core/lib/format';
 import { episodesNewestFirst } from '@correctiv/app-core/stores/podcasts';
+import { QueueButton } from '@/components/media/QueueButton';
 import { Hairline, Thumbnail, Typo } from '@/components/ui';
 import { togglePlay } from '@/lib/audio/player';
+import { listedTrack } from '@/lib/audio/tracks';
 import { useEpisodeStatus } from '@/lib/audio/useAudio';
 import { useLocale } from '@/lib/store/core';
 import { sizes, useColors } from '@/lib/theme';
@@ -95,7 +97,11 @@ export function PodcastShow({
         <Hairline />
         {episodes.map((episode) => (
           <View key={episode.id}>
-            <EpisodeBlock episode={episode} onPlay={() => onPlay(series, episode)} />
+            <EpisodeBlock
+              series={series}
+              episode={episode}
+              onPlay={() => onPlay(series, episode)}
+            />
             <Hairline />
           </View>
         ))}
@@ -114,7 +120,15 @@ export function PodcastShow({
   );
 }
 
-function EpisodeBlock({ episode, onPlay }: { episode: PodcastEpisode; onPlay: () => void }) {
+function EpisodeBlock({
+  series,
+  episode,
+  onPlay,
+}: {
+  series: PodcastSeries;
+  episode: PodcastEpisode;
+  onPlay: () => void;
+}) {
   const intl = useIntl();
   const colors = useColors();
   const locale = useLocale();
@@ -129,21 +143,28 @@ function EpisodeBlock({ episode, onPlay }: { episode: PodcastEpisode; onPlay: ()
           {formatDateNumeric(episode.date, locale)}
         </Typo>
       </View>
-      <Pressable
-        // An episode already loaded is play/pause, not a restart.
-        onPress={status === 'off' ? onPlay : togglePlay}
-        accessibilityRole="button"
-        accessibilityLabel={intl.formatMessage(playing ? COPY.pauseEpisode : COPY.playEpisode, {
-          title: episode.title,
-        })}
-        className="flex-row items-center self-start rounded-full bg-on-surface active:opacity-80"
-        style={{ minHeight: sizes.tapTarget, gap: 6, paddingLeft: 14, paddingRight: 16 }}
-      >
-        <Ionicons name={playing ? 'pause' : 'play'} size={18} color={colors.surface} />
-        <Typo variant="body-m" weight="bold" color="surface">
-          {intl.formatMessage(playing ? COPY.pause : COPY.play)}
-        </Typo>
-      </Pressable>
+      <View className="flex-row items-center" style={{ gap: 8 }}>
+        <Pressable
+          // An episode already loaded is play/pause, not a restart.
+          onPress={status === 'off' ? onPlay : togglePlay}
+          accessibilityRole="button"
+          accessibilityLabel={intl.formatMessage(playing ? COPY.pauseEpisode : COPY.playEpisode, {
+            title: episode.title,
+          })}
+          className="flex-row items-center justify-center rounded-full bg-on-surface active:opacity-80"
+          style={{ minHeight: sizes.tapTarget, minWidth: 151, gap: 6, paddingHorizontal: 16 }}
+        >
+          <Ionicons name={playing ? 'pause' : 'play'} size={18} color={colors.surface} />
+          <Typo variant="body-m" weight="bold" color="surface">
+            {playing ? intl.formatMessage(COPY.pause) : episode.durationLabel}
+          </Typo>
+        </Pressable>
+        <QueueButton
+          episodeId={episode.id}
+          title={episode.title}
+          track={listedTrack(series, episode)}
+        />
+      </View>
     </View>
   );
 }

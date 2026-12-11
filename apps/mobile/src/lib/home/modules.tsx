@@ -76,6 +76,7 @@ import { PodcastShow } from '@/components/media/PodcastShow';
 import { MediaCard } from '@/components/media/MediaCard';
 import { SeriesTile } from '@/components/media/SeriesTile';
 import { playEpisode, togglePlay } from '@/lib/audio/player';
+import { listedTrack } from '@/lib/audio/tracks';
 import { useEpisodeStatus } from '@/lib/audio/useAudio';
 import { CalloutCard } from '@/components/participate/CalloutCard';
 import { SudokuCard, type SudokuCardState } from '@/components/sudoku/SudokuCard';
@@ -1082,17 +1083,6 @@ const PodcastRailModule: HomeModule = ({ section }) => {
 
 /** How many cards the listening rail holds. */
 const LISTEN_COUNT = 6;
-
-function listedTrack(series: PodcastSeries, episode: PodcastEpisode) {
-  return {
-    title: episode.title,
-    subtitle: `${series.title} · ${series.publisher}`,
-    url: episode.audio,
-    episodeId: episode.id,
-    artworkUrl: series.imageUrl ?? undefined,
-    shareUrl: episode.link,
-  };
-}
 
 function playListed(series: PodcastSeries, episode: PodcastEpisode): void {
   void playEpisode(listedTrack(series, episode));
