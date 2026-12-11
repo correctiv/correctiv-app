@@ -57,6 +57,7 @@ import { ClipPage } from '@/components/media/ClipPage';
 import { MediaCard } from '@/components/media/MediaCard';
 import { ListenCard } from '@/components/media/ListenCard';
 import { PodcastShow } from '@/components/media/PodcastShow';
+import { QueueButton } from '@/components/media/QueueButton';
 import { SeriesTile } from '@/components/media/SeriesTile';
 import { VideoFrame } from '@/components/media/VideoFrame';
 import { CalloutCard } from '@/components/participate/CalloutCard';
@@ -1166,6 +1167,25 @@ const LISTED = [
                 title={SERIES.episodes[0].title}
                 onPlay={noop}
                 queueTrack={{
+                  title: SERIES.episodes[0].title,
+                  url: SERIES.episodes[0].audio,
+                  episodeId: SERIES.episodes[0].id,
+                }}
+              />
+            ),
+          },
+        ],
+      },
+      {
+        name: 'QueueButton',
+        specimens: [
+          {
+            label: 'beside a play pill',
+            node: (
+              <QueueButton
+                episodeId={SERIES.episodes[0].id}
+                title={SERIES.episodes[0].title}
+                track={{
                   title: SERIES.episodes[0].title,
                   url: SERIES.episodes[0].audio,
                   episodeId: SERIES.episodes[0].id,

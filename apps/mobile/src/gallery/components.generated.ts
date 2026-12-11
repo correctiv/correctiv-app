@@ -48,6 +48,7 @@ export type ComponentId =
   | 'media/LiveBanner'
   | 'media/MediaCard'
   | 'media/PodcastShow'
+  | 'media/QueueButton'
   | 'media/SeriesTile'
   | 'media/VideoFrame'
   | 'participate/CalloutCard'

@@ -1,5 +1,6 @@
 import { defineMessages, type IntlShape } from 'react-intl';
 
+import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
 import type { RadioCopy } from '@correctiv/app-core/stores/audio';
 
 /**
@@ -47,5 +48,17 @@ export function salon5RadioCopy(intl: IntlShape): RadioCopy {
   return {
     title: intl.formatMessage(SALON5_RADIO_COPY.title),
     subtitle: intl.formatMessage(SALON5_RADIO_COPY.liveSubtitle),
+  };
+}
+
+/** The finished track for one episode of a show, as the play and queue buttons both start it. */
+export function listedTrack(series: PodcastSeries, episode: PodcastEpisode) {
+  return {
+    title: episode.title,
+    subtitle: `${series.title} · ${series.publisher}`,
+    url: episode.audio,
+    episodeId: episode.id,
+    artworkUrl: series.imageUrl ?? undefined,
+    shareUrl: episode.link,
   };
 }
