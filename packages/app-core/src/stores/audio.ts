@@ -446,11 +446,29 @@ export const skipBy =
     await dispatch(seekTo(durationSec > 0 ? Math.min(durationSec, target) : target));
   };
 
+/** The playback rates the player offers, slowest first. */
+export const PLAYBACK_SPEEDS = [0.5, 0.75, 1, 1.25, 1.5, 2] as const;
+
+/**
+ * The offered rate closest to `rate`, so a stored or foreign value can never put the player on a
+ * speed its menu does not list. Anything that is not a finite number is normal speed; a tie goes
+ * to the slower step.
+ */
+export function clampSpeed(rate: number): number {
+  if (!Number.isFinite(rate)) return 1;
+  let best: number = PLAYBACK_SPEEDS[0];
+  for (const step of PLAYBACK_SPEEDS) {
+    if (Math.abs(step - rate) < Math.abs(best - rate)) best = step;
+  }
+  return best;
+}
+
 export const setSpeed =
   (rate: number): AppThunk =>
   (dispatch) => {
-    platform().audio?.setRate(rate);
-    dispatch(speedSet(rate));
+    const speed = clampSpeed(rate);
+    platform().audio?.setRate(speed);
+    dispatch(speedSet(speed));
   };
 
 export const stop = (): AppThunk => (dispatch) => {

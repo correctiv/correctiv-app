@@ -1048,6 +1048,7 @@ function listedTrack(series: PodcastSeries, episode: PodcastEpisode) {
     url: episode.audio,
     episodeId: episode.id,
     artworkUrl: series.imageUrl ?? undefined,
+    shareUrl: episode.link,
   };
 }
 

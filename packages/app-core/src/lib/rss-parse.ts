@@ -139,6 +139,8 @@ export interface ParsedPodcastEpisode {
   date: string;
   durationSec: number;
   audioUrl: string;
+  /** The episode's page, when the feed gives one. */
+  link?: string;
 }
 
 export interface ParsedPodcast {
@@ -176,12 +178,14 @@ export function parsePodcastFeed(xml: string): ParsedPodcast {
     const enclosure = /<enclosure[^>]+url="([^"]+)"/.exec(block);
     if (!enclosure) continue; // no audio → not a playable episode
     const pub = blockTag(block, 'pubDate');
+    const link = blockTag(block, 'link').trim();
     episodes.push({
       id: blockTag(block, 'guid') || enclosure[1],
       title: blockTag(block, 'title'),
       date: pub ? new Date(pub).toISOString() : new Date(0).toISOString(),
       durationSec: parseDuration(blockTag(block, 'itunes:duration')),
       audioUrl: enclosure[1],
+      link: /^https?:\/\//.test(link) ? link : undefined,
     });
   }
 

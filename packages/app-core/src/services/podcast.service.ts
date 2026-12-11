@@ -49,6 +49,7 @@ export async function fetchPodcastSeries(handle: string): Promise<PodcastSeries>
     date: e.date,
     durationLabel: formatMinutesDe(e.durationSec),
     audio: e.audioUrl,
+    link: e.link,
   }));
   return {
     id: handle,

@@ -13,6 +13,8 @@ export interface PodcastEpisode {
   durationLabel: string;
   /** Path relative to the app folder, or a URL */
   audio: string;
+  /** The episode's web page, shared from the player; absent when the source has none. */
+  link?: string;
 }
 
 export interface PodcastSeries {
