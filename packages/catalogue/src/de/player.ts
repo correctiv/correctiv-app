@@ -31,5 +31,6 @@ export const player: Record<string, string> = {
   'player.live': '● LIVE',
   'player.open': 'Player öffnen',
   'player.stop': 'Wiedergabe beenden',
+  'player.remaining': 'noch {time}',
   'player.position': 'Wiedergabeposition',
 };

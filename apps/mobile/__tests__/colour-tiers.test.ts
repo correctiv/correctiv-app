@@ -233,7 +233,6 @@ const STILL_ON_THE_V1_TIER: Record<string, number> = {
   'components/participate/CalloutCard.tsx: grey-500': 1,
   'components/participate/ClaimStatusTag.tsx: grey-250': 1,
   'components/participate/FormField.tsx: grey-500': 1,
-  'components/player/MiniPlayer.tsx: grey-500': 1,
   'components/profile/NavCard.tsx: grey-500': 1,
   'components/profile/SettingRow.tsx: grey-300': 1,
   'components/profile/SettingRow.tsx: grey-500': 1,

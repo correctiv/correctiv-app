@@ -14,12 +14,18 @@ export function SkipButton({
   label,
   onPress,
   color,
+  size = 44,
+  box = sizes.skipButton,
 }: {
   direction: 'back' | 'forward';
   seconds: number;
   label: string;
   onPress: () => void;
   color: string;
+  /** The glyph's size; the number inside it scales with it. */
+  size?: number;
+  /** The touch box's edge, a floor and not a height. */
+  box?: number;
 }) {
   return (
     <Pressable
@@ -27,11 +33,11 @@ export function SkipButton({
       accessibilityLabel={label}
       onPress={onPress}
       className="items-center justify-center active:opacity-70"
-      style={{ minWidth: sizes.skipButton, minHeight: sizes.skipButton }}
+      style={{ minWidth: box, minHeight: box }}
     >
       <Ionicons
         name="reload-outline"
-        size={44}
+        size={size}
         color={color}
         style={{ transform: [{ scaleX: direction === 'back' ? -1 : 1 }] }}
       />
@@ -39,7 +45,10 @@ export function SkipButton({
         variant="caption"
         weight="bold"
         importantForAccessibility="no"
-        style={{ position: 'absolute', color }}
+        style={[
+          { position: 'absolute', color },
+          size < 40 ? { fontSize: 9, lineHeight: 12 } : null,
+        ]}
       >
         {seconds}
       </Typo>

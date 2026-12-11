@@ -93,7 +93,9 @@ export function NavRail({ active, onSelect, insets }: NavRailProps) {
             );
           })}
         </View>
-        <MiniPlayer />
+        <View className="items-center" style={{ paddingBottom: spacingPx.xs }}>
+          <MiniPlayer compact />
+        </View>
       </View>
     </View>
   );

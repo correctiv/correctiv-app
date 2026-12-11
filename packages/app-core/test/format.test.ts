@@ -10,6 +10,7 @@ import {
   minutesOf,
   formatNumber,
   formatTimeHm,
+  formatTimeLeft,
   formatTimeRemaining,
 } from '../src/lib/format';
 
@@ -186,6 +187,18 @@ describe('formatTimeRemaining', () => {
   it('never goes below zero, and survives an unknown length', () => {
     expect(formatTimeRemaining(700, 600)).toBe('\u22120:00');
     expect(formatTimeRemaining(10, 0)).toBe('\u22120:00');
+  });
+});
+
+describe('formatTimeLeft', () => {
+  it('writes the rest as plain m:ss, rounded up', () => {
+    expect(formatTimeLeft(192, 622)).toBe('7:10');
+    expect(formatTimeLeft(192.4, 600)).toBe('6:48');
+  });
+
+  it('never goes below zero, and survives an unknown length', () => {
+    expect(formatTimeLeft(700, 600)).toBe('0:00');
+    expect(formatTimeLeft(10, 0)).toBe('0:00');
   });
 });
 
