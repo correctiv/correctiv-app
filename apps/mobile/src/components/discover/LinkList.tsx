@@ -3,7 +3,7 @@ import { Pressable, View } from 'react-native';
 
 import { Hairline, Typo } from '@/components/ui';
 import type { MoreLink } from '@correctiv/app-core/data/more-links';
-import { useColors } from '@/lib/theme';
+import { sizes, useColors } from '@/lib/theme';
 
 /** Separates the footer links. */
 const DOT = '·';
@@ -56,7 +56,7 @@ export function LinkList({
         </View>
       ))}
       {footer.length > 0 ? (
-        <View className="flex-row flex-wrap items-center pb-m pt-sm">
+        <View className="flex-row flex-wrap items-center pb-s pt-2xs">
           {footer.map((link, index) => (
             <View key={link.id} className="flex-row items-center">
               {index > 0 ? (
@@ -69,6 +69,7 @@ export function LinkList({
                 accessibilityRole="link"
                 accessibilityLabel={link.title}
                 className="flex-row items-center active:opacity-70"
+                style={{ minHeight: sizes.tapTarget }}
               >
                 <Typo variant="body-s" color="on-canvas-muted">
                   {link.title}
