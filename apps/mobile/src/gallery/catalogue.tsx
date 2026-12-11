@@ -64,6 +64,7 @@ import { MiniPlayer } from '@/components/player/MiniPlayer';
 import { PlayerCover } from '@/components/player/PlayerCover';
 import { ProgressBar } from '@/components/player/ProgressBar';
 import { SkipButton } from '@/components/player/SkipButton';
+import { SpeedMenu } from '@/components/player/SpeedMenu';
 import { UpNext } from '@/components/player/UpNext';
 import { ClubCard } from '@/components/profile/ClubCard';
 import { NavCard } from '@/components/profile/NavCard';
@@ -1322,8 +1323,18 @@ const LISTED = [
       },
       {
         name: 'UpNext',
-        note: 'Reads the listening queue, so it shows the hint while the queue is empty.',
-        specimens: [{ label: 'empty, with the hint', node: <UpNext hintWhenEmpty /> }],
+        note: 'A sheet over the player: it reads the listening queue and draws nothing until it is opened.',
+        specimens: [{ label: 'open, empty queue', node: <UpNext visible onClose={noop} /> }],
+      },
+      {
+        name: 'SpeedMenu',
+        note: 'A menu of the six playback speeds with a check on the current one; it draws nothing until it is opened.',
+        specimens: [
+          {
+            label: 'open, normal speed',
+            node: <SpeedMenu visible speed={1} onSelect={noop} onClose={noop} />,
+          },
+        ],
       },
     ],
   },

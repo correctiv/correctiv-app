@@ -7,17 +7,17 @@ import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 import { PlayerCover } from '@/components/player/PlayerCover';
 import { ProgressBar } from '@/components/player/ProgressBar';
 import { SkipButton } from '@/components/player/SkipButton';
+import { SpeedMenu } from '@/components/player/SpeedMenu';
 import { UpNext } from '@/components/player/UpNext';
 import { ContentColumn, SafeAreaView, SplitRow, Typo } from '@/components/ui';
 import { AUDIO_ERROR_LABELS } from '@correctiv/app-core/stores/audio';
 import { formatTimeHm, formatTimeRemaining } from '@correctiv/app-core/lib/format';
 import { seekTo, setSpeed, skipBy, togglePlay } from '@/lib/audio/player';
+import { shareArticle } from '@/lib/shareArticle';
 import { useAudio } from '@/lib/audio/useAudio';
 import { goBack } from '@/lib/navigation/goBack';
 import { useDocumentTitle } from '@/lib/navigation/documentTitle';
 import { sizes, useColors } from '@/lib/theme';
-
-const SPEEDS = [1, 1.2, 1.5];
 
 const SKIP_SECONDS = 15;
 
@@ -56,6 +56,8 @@ const COPY = defineMessages({
     description: 'The accessible name of the player button that jumps 15 seconds forward.',
   },
   changeSpeed: { id: 'player.changeSpeed', defaultMessage: 'Change the speed' },
+  share: { id: 'player.share', defaultMessage: 'Share this episode' },
+  openQueue: { id: 'player.openQueue', defaultMessage: 'Show the queue' },
   pause: {
     id: 'player.pause',
     defaultMessage: 'Pause',
@@ -90,6 +92,9 @@ export default function PlayerScreen() {
   const artwork = track?.artworkUrl;
   const [artFailed, setArtFailed] = useState<string | null>(null);
   const onArt = artwork != null && artFailed !== artwork;
+  const [queueOpen, setQueueOpen] = useState(false);
+  const [speedOpen, setSpeedOpen] = useState(false);
+  const shareUrl = track?.shareUrl;
 
   const ink = onArt ? colors['always-light'] : colors['on-canvas'];
   const chip = onArt ? WHITE_FILL : colors.surface;
@@ -127,7 +132,7 @@ export default function PlayerScreen() {
         </View>
       )}
 
-      <View className="flex-row px-sm py-2xs">
+      <SplitRow className="px-sm py-2xs">
         <Pressable
           accessibilityRole="button"
           accessibilityLabel={intl.formatMessage(COPY.close)}
@@ -142,7 +147,23 @@ export default function PlayerScreen() {
             <Ionicons name="chevron-down" size={22} color={ink} />
           </View>
         </Pressable>
-      </View>
+        {shareUrl != null && (
+          <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={intl.formatMessage(COPY.share)}
+            onPress={() => shareArticle(shareUrl, track?.title)}
+            className="items-center justify-center active:opacity-70"
+            style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
+          >
+            <View
+              className="items-center justify-center rounded-full"
+              style={{ width: 36, height: 36, backgroundColor: chip }}
+            >
+              <Ionicons name="share-outline" size={20} color={ink} />
+            </View>
+          </Pressable>
+        )}
+      </SplitRow>
 
       {!track ? (
         <>
@@ -150,9 +171,6 @@ export default function PlayerScreen() {
             <Typo variant="body-m" color="on-canvas-muted">
               {intl.formatMessage(COPY.nothingPlaying)}
             </Typo>
-          </View>
-          <View className="px-sm pb-m">
-            <UpNext hintWhenEmpty={false} />
           </View>
         </>
       ) : (
@@ -259,32 +277,46 @@ export default function PlayerScreen() {
             </View>
 
             {!live && (
-              <View className="mt-s flex-row">
+              <SplitRow className="mt-s">
                 <Pressable
                   accessibilityRole="button"
                   accessibilityLabel={intl.formatMessage(COPY.changeSpeed)}
-                  onPress={() => setSpeed(SPEEDS[(SPEEDS.indexOf(speed) + 1) % SPEEDS.length])}
+                  accessibilityState={{ expanded: speedOpen }}
+                  onPress={() => setSpeedOpen(true)}
                   className="items-center justify-center rounded-full active:opacity-70"
                   style={{
                     minWidth: sizes.tapTarget,
                     minHeight: sizes.tapTarget,
+                    paddingHorizontal: 12,
                     backgroundColor: chip,
                   }}
                 >
                   <Typo variant="body-m" weight="bold" style={{ color: ink }}>
-                    {speed}×
+                    {intl.formatNumber(speed)}×
                   </Typo>
                 </Pressable>
-              </View>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityLabel={intl.formatMessage(COPY.openQueue)}
+                  accessibilityState={{ expanded: queueOpen }}
+                  onPress={() => setQueueOpen(true)}
+                  className="items-center justify-center active:opacity-70"
+                  style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
+                >
+                  <Ionicons name="list" size={24} color={ink} />
+                </Pressable>
+              </SplitRow>
             )}
-
-            {/* The queue keeps its own surface: its text follows the scheme, so it cannot sit on the picture. */}
-            <View className="mt-m rounded-lg bg-canvas px-s pb-s">
-              <UpNext hintWhenEmpty />
-            </View>
           </ContentColumn>
         </ScrollView>
       )}
+      <SpeedMenu
+        visible={speedOpen}
+        speed={speed}
+        onSelect={setSpeed}
+        onClose={() => setSpeedOpen(false)}
+      />
+      <UpNext visible={queueOpen} onClose={() => setQueueOpen(false)} />
     </SafeAreaView>
   );
 }

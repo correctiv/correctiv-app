@@ -56,6 +56,7 @@ export type ComponentId =
   | 'player/PlayerCover'
   | 'player/ProgressBar'
   | 'player/SkipButton'
+  | 'player/SpeedMenu'
   | 'player/UpNext'
   | 'profile/ClubCard'
   | 'profile/NavCard'
