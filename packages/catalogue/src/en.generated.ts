@@ -230,7 +230,7 @@ export const en: Record<string, string> = {
   "mediathek.podcastAllEpisodesOf": "All episodes of {title}",
   "mediathek.podcastEpisodeCount": "{count, plural, one {# episode} other {# episodes}}",
   "mediathek.podcastPauseEpisode": "Pause {title}",
-  "mediathek.podcastPlayEpisode": "Play {title}",
+  "mediathek.podcastPlayEpisodeLength": "{length}, play {title}",
   "mediathek.podcasts": "Podcasts",
   "mediathek.radioPlaying": "Salon5 Radio is on air",
   "mediathek.radioTapToListen": "24/7 from Bottrop · tap to listen",

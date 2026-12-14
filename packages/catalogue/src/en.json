@@ -764,11 +764,11 @@
   },
   "mediathek.podcastPauseEpisode": {
     "defaultMessage": "Pause {title}",
-    "description": "The accessible name of an episode's play button while it plays, read aloud and never seen. {title} is the episode's title."
+    "description": "The accessible name of an episode's play button while it plays, read aloud. It carries the word the button shows (`player.pause`), so voice control finds the button by that word. {title} is the episode's title."
   },
-  "mediathek.podcastPlayEpisode": {
-    "defaultMessage": "Play {title}",
-    "description": "The accessible name of an episode's play button, read aloud and never seen. {title} is the episode's title."
+  "mediathek.podcastPlayEpisodeLength": {
+    "defaultMessage": "{length}, play {title}",
+    "description": "The accessible name of an episode's play button, read aloud. The button shows only the length, so the name starts with exactly that text: voice control finds a button by the words on it. {length} is the visible length (e.g. \"8 Min.\"), {title} the episode's title."
   },
   "mediathek.podcasts": {
     "defaultMessage": "Podcasts"

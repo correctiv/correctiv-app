@@ -34,16 +34,16 @@ const COPY = defineMessages({
       "The label of the control that pauses playback, shown on the player's own button and on an episode's button in a podcast block. Same words as `player.play` but the opposite action.",
   },
   playEpisode: {
-    id: 'mediathek.podcastPlayEpisode',
-    defaultMessage: 'Play {title}',
+    id: 'mediathek.podcastPlayEpisodeLength',
+    defaultMessage: '{length}, play {title}',
     description:
-      "The accessible name of an episode's play button, read aloud and never seen. {title} is the episode's title.",
+      'The accessible name of an episode\'s play button, read aloud. The button shows only the length, so the name starts with exactly that text: voice control finds a button by the words on it. {length} is the visible length (e.g. "8 Min."), {title} the episode\'s title.',
   },
   pauseEpisode: {
     id: 'mediathek.podcastPauseEpisode',
     defaultMessage: 'Pause {title}',
     description:
-      "The accessible name of an episode's play button while it plays, read aloud and never seen. {title} is the episode's title.",
+      "The accessible name of an episode's play button while it plays, read aloud. It carries the word the button shows (`player.pause`), so voice control finds the button by that word. {title} is the episode's title.",
   },
   allEpisodes: { id: 'mediathek.podcastAllEpisodes', defaultMessage: 'All episodes' },
   allEpisodesOf: {
@@ -169,9 +169,14 @@ function EpisodeBlock({
           // An episode already loaded is play/pause, not a restart.
           onPress={status === 'off' ? onPlay : togglePlay}
           accessibilityRole="button"
-          accessibilityLabel={intl.formatMessage(playing ? COPY.pauseEpisode : COPY.playEpisode, {
-            title: episode.title,
-          })}
+          accessibilityLabel={
+            playing
+              ? intl.formatMessage(COPY.pauseEpisode, { title: episode.title })
+              : intl.formatMessage(COPY.playEpisode, {
+                  length: episode.durationLabel,
+                  title: episode.title,
+                })
+          }
           className="flex-row items-center justify-center rounded-full bg-on-surface active:opacity-80"
           style={{ minHeight: sizes.tapTarget, minWidth: 151, gap: 6, paddingHorizontal: 16 }}
         >
