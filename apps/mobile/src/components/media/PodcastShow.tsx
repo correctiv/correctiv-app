@@ -1,7 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
 import { Pressable, View } from 'react-native';
 
+import {
+  PODCAST_FALLBACK_COLOURS,
+  type PodcastColours,
+} from '@correctiv/app-core/data/feeds.config';
 import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
 import { formatDateNumeric } from '@correctiv/app-core/lib/format';
 import { episodesNewestFirst } from '@correctiv/app-core/stores/podcasts';
@@ -12,7 +17,7 @@ import { togglePlay } from '@/lib/audio/player';
 import { listedTrack } from '@/lib/audio/tracks';
 import { useEpisodeStatus } from '@/lib/audio/useAudio';
 import { useLocale } from '@/lib/store/core';
-import { sizes, useColors } from '@/lib/theme';
+import { linearGradient, sizes, useColors } from '@/lib/theme';
 
 const COPY = defineMessages({
   episodeCount: {
@@ -58,20 +63,24 @@ const COPY = defineMessages({
 const LISTED = 3;
 
 /**
- * One podcast as a block: its title and episode count, then a card with the cover, the
- * three newest episodes and a link to all of them.
+ * One podcast as a block: its title and episode count on the show's colour gradient, then
+ * a card with the cover, the three newest episodes and a link to all of them.
  *
- * The design sets some titles in white over a dark cover. That needs the cover's own
- * colour, which the feed does not carry, so the heading follows the scheme instead.
- * The design's follow button has nothing to act on: the app keeps no subscriptions.
+ * The block is as wide as its parent and draws its own background, so a parent that
+ * lets it bleed gets blocks that touch. The gradient is the same in both schemes, it is
+ * the show's colour; the card keeps the scheme's own. A follow button has nothing to act
+ * on: the app keeps no subscriptions.
  */
 export function PodcastShow({
   series,
+  colours = PODCAST_FALLBACK_COLOURS,
   onPlay,
   onOpen,
   onOpenEpisode,
 }: {
   series: PodcastSeries;
+  /** The gradient's top and bottom colour; a neutral dark when the show has none. */
+  colours?: PodcastColours;
   onPlay: (series: PodcastSeries, episode: PodcastEpisode) => void;
   onOpen: (series: PodcastSeries) => void;
   /** Opens one episode's own page; without it the episode's title is plain text. */
@@ -81,16 +90,28 @@ export function PodcastShow({
   const colors = useColors();
   const episodes = episodesNewestFirst(series).slice(0, LISTED);
 
+  const [top, bottom] = colours;
+  const background = useMemo(
+    () =>
+      linearGradient(
+        `linear-gradient(to bottom, ${top} 0%, ${top} 7.5%, ${bottom} 40.5%, ${bottom} 100%)`,
+      ),
+    [top, bottom],
+  );
+
   return (
-    <View>
-      <Typo variant="headline-l">{series.title}</Typo>
-      <Typo variant="body-s" color="on-canvas-muted" className="mt-3xs">
-        {intl.formatMessage(COPY.episodeCount, { count: series.episodes.length })}
-      </Typo>
-      <View
-        className="mt-s rounded-lg bg-surface"
-        style={{ paddingHorizontal: 16, paddingTop: 16 }}
-      >
+    <View
+      style={[{ paddingTop: 20, paddingHorizontal: 16, paddingBottom: 20, gap: 12 }, background]}
+    >
+      <View>
+        <Typo variant="headline-l" color="always-light">
+          {series.title}
+        </Typo>
+        <Typo variant="body-s" color="always-light" className="mt-3xs">
+          {intl.formatMessage(COPY.episodeCount, { count: series.episodes.length })}
+        </Typo>
+      </View>
+      <View className="rounded-lg bg-surface" style={{ paddingHorizontal: 16, paddingTop: 16 }}>
         <Thumbnail
           uri={series.imageUrl}
           aspectRatio={1}

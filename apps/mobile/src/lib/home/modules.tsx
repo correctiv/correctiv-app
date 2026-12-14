@@ -22,7 +22,7 @@ import { sampleEvents, type CalendarEvent } from '@correctiv/app-core/data/event
 import { participateStage, type ParticipateCard } from '@correctiv/app-core/data/participate-stage';
 import { atlasStats } from '@correctiv/app-core/data/abriss-atlas';
 import { claims } from '@correctiv/app-core/data/claims';
-import { youtubePage } from '@correctiv/app-core/data/feeds.config';
+import { podcastColours, youtubePage } from '@correctiv/app-core/data/feeds.config';
 import { projectGroups, type Project } from '@correctiv/app-core/data/projects';
 import { bonusMedia, type BonusMedia } from '@correctiv/app-core/data/backstage';
 import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
@@ -1124,30 +1124,37 @@ const ListenRailModule: HomeModule = ({ section }) => {
   );
 };
 
-/** Every podcast as a block of its own, under one heading. */
+/**
+ * Every podcast as a block of its own under one heading. The heading sits in the section
+ * frame when the document asks for one; the blocks are outside it, because each runs on
+ * its own colour from window edge to window edge and touches the next.
+ */
 const PodcastShowsModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   const podcasts = usePodcastLibrary();
   return (
-    <Place section={section} className="mt-l" frameable>
-      <SectionHeader title={intl.formatMessage(COPY.podcasts)} className="mb-s" />
-      {podcasts.status === 'offline' && (
-        <Typo variant="body-s" color="on-canvas-muted" className="mb-2xs">
-          {intl.formatMessage(COPY.offlineEpisodes)}
-        </Typo>
-      )}
-      <View style={{ gap: 24 }}>
+    <>
+      <Place section={section} className="mt-l" frameable>
+        <SectionHeader title={intl.formatMessage(COPY.podcasts)} className="mb-s" />
+        {podcasts.status === 'offline' && (
+          <Typo variant="body-s" color="on-canvas-muted" className="mb-2xs">
+            {intl.formatMessage(COPY.offlineEpisodes)}
+          </Typo>
+        )}
+      </Place>
+      <Bleed>
         {podcasts.series.map((show) => (
           <PodcastShow
             key={show.id}
             series={show}
+            colours={podcastColours(show.id)}
             onPlay={playListed}
             onOpen={openSeries}
             onOpenEpisode={(owner, episode) => openEpisode(owner.id, episode.id)}
           />
         ))}
-      </View>
-    </Place>
+      </Bleed>
+    </>
   );
 };
 
