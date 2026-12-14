@@ -117,7 +117,9 @@ function EventRow({
         <Typo variant="body-s" color="on-canvas-muted">
           {intl.formatDate(start, { weekday: 'short' }).toLocaleUpperCase()}
         </Typo>
-        <Typo variant="headline-xs">{intl.formatDate(start, { day: 'numeric' })}</Typo>
+        <Typo variant="headline-xs" leading="loose">
+          {intl.formatDate(start, { day: 'numeric' })}
+        </Typo>
       </View>
       <View className="flex-1">
         <Thumbnail uri={event.image} aspectRatio={PICTURE_RATIO} icon="calendar-outline" />
@@ -187,7 +189,7 @@ export function EventCalendar({
         className="flex-row items-center active:opacity-80"
         style={{ gap: 4, minHeight: 44 }}
       >
-        <Typo variant="headline-l" weight="bold">
+        <Typo variant="headline-l" weight="normal">
           {intl.formatMessage(showPast ? COPY.past : COPY.upcoming)}
         </Typo>
         <Ionicons
