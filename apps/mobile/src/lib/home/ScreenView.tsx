@@ -34,7 +34,11 @@ export function ScreenView({ id }: { id: string | undefined }) {
   const page = (
     <Screen
       tone={
-        layout.sections.some((s) => flagSet(s.settings, SECTION_FRAME)) ? 'background' : 'canvas'
+        layout.sections.some(
+          (s) => flagSet(s.settings, SECTION_FRAME) || s.module === 'settings-group',
+        )
+          ? 'background'
+          : 'canvas'
       }
     >
       <ScreenBlocks screen={id} layout={layout} />

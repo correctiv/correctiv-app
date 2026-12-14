@@ -489,6 +489,16 @@ export const SOURCES: SourceEntry[] = [
     questions: [1],
   },
   {
+    id: 'account-groups',
+    label: 'The rows of the account screen',
+    kind: 'directory',
+    status: 'sample',
+    module: 'packages/app-core/src/data/account-groups.ts',
+    standsIn: 'the account screen’s lists',
+    note: 'The two account rows and the local region point at stand-ins on correctiv.org; the rest reads the app’s own stores.',
+    questions: [1],
+  },
+  {
     id: 'more-links',
     label: 'Links to pages of correctiv.org on Entdecken',
     kind: 'directory',

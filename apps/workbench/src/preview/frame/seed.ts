@@ -70,6 +70,7 @@ const ONBOARDED = {
   pushOptIn: false,
   textSize: 'system',
   newsletter: { spotlight: false, spotlightCh: false, klima: false },
+  notifications: { breaking: true, morning: false, noon: false, evening: false },
   theme: 'system',
   nickname: null,
 };

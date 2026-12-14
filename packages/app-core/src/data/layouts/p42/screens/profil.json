@@ -1,9 +1,17 @@
 {
   "version": 4,
-  "title": { "de": "Profil" },
+  "title": { "de": "Konto" },
   "icon": "person",
   "sections": [
     { "id": "title", "module": "screen-header" },
+    { "id": "account", "module": "settings-group", "settings": { "group": "account" } },
+    { "id": "saved", "module": "settings-group", "settings": { "group": "saved" } },
+    { "id": "following", "module": "settings-group", "settings": { "group": "following" } },
+    { "id": "notifications", "module": "settings-group", "settings": { "group": "notifications" } },
+    { "id": "local", "module": "settings-group", "settings": { "group": "local" } },
+    { "id": "more", "module": "settings-group", "settings": { "group": "more" } },
+    { "id": "legal", "module": "settings-group", "settings": { "group": "legal" } },
+    { "id": "sign-out", "module": "settings-group", "settings": { "group": "sign-out" } },
     { "id": "club", "module": "profile-club-card" },
     { "id": "membership", "module": "profile-membership" },
     { "id": "impact", "module": "profile-impact" },

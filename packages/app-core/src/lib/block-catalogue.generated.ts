@@ -54,6 +54,7 @@ export const MODULE_CATEGORIES: Readonly<Record<string, BlockCategory>> = {
   'profile-impact': 'club',
   'profile-area': 'club',
   'profile-newsletter': 'club',
+  'settings-group': 'club',
 };
 
 /**
