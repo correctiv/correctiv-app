@@ -231,3 +231,33 @@ export const PODCAST_CHANNELS = [
   'sport',
   'pyjama_party',
 ] as const;
+
+/** The two colours of a show's block: the gradient runs from the first to the second. */
+export type PodcastColours = readonly [top: string, bottom: string];
+
+/**
+ * EDITORIAL DEMO VALUES. The feeds carry no show colour, so these are picked by hand to
+ * suit each show's cover, darkened until white text reads on both ends (the test
+ * `podcast-colours.test.ts` holds every pair to WCAG AA). Replace them with the show's
+ * own colour as soon as the CMS delivers one.
+ */
+export const PODCAST_COLOURS: Readonly<Record<(typeof PODCAST_CHANNELS)[number], PodcastColours>> =
+  {
+    pausenbrot: ['#9a6a00', '#5c3d00'],
+    klima: ['#3f7a2e', '#1f4a22'],
+    salon5_erklart: ['#4f6b7a', '#2c3e4a'],
+    politik: ['#3b66b8', '#1f3a7a'],
+    europa_was_geht: ['#4f6fa0', '#2b3f66'],
+    sport: ['#6a4aa8', '#3a2470'],
+    pyjama_party: ['#b04a9c', '#6e2a62'],
+  };
+
+/** What a show without a colour of its own gets: a neutral dark. */
+export const PODCAST_FALLBACK_COLOURS: PodcastColours = ['#3a3a3a', '#1a1a1a'];
+
+/** The colours of one show's block, by its handle or series id. */
+export function podcastColours(id: string): PodcastColours {
+  return (
+    (PODCAST_COLOURS as Readonly<Record<string, PodcastColours>>)[id] ?? PODCAST_FALLBACK_COLOURS
+  );
+}
