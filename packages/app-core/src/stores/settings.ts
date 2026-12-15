@@ -2,6 +2,13 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 
 import { normaliseNickname } from '../lib/player-name';
 
+/**
+ * The four pushes the account screen offers. They are switches and nothing more: no
+ * provider is wired (ADR 0082), so nothing is scheduled from them yet, and they hold the
+ * reader's choice for the day a provider reads it.
+ */
+export type NotificationKey = 'breaking' | 'morning' | 'noon' | 'evening';
+
 export type TabId = 'home' | 'discover' | 'media' | 'participate' | 'profile';
 export type ThemePreference = 'system' | 'light' | 'dark';
 
@@ -58,6 +65,8 @@ export interface SettingsState {
     spotlightCh: boolean;
     klima: boolean;
   };
+  /** Which pushes the reader wants (Konto → Mitteilungen). Held only; nothing schedules them. */
+  notifications: Record<NotificationKey, boolean>;
   /** Theme preference (Profile → Darstellung). 'system' follows the OS. */
   theme: ThemePreference;
   /**
@@ -104,6 +113,7 @@ export const PERSISTED_KEYS = [
   'pushOptIn',
   'textSize',
   'newsletter',
+  'notifications',
   'theme',
   'nickname',
 ] satisfies Array<keyof SettingsState>;
@@ -118,6 +128,7 @@ export const settingsInitialState: SettingsState = {
     spotlightCh: false,
     klima: false,
   },
+  notifications: { breaking: true, morning: false, noon: false, evening: false },
   theme: 'system',
   locale: 'de',
   nickname: null,
@@ -148,6 +159,14 @@ const slice = createSlice({
         state.newsletter[action.payload.key] = action.payload.subscribed;
       },
       prepare: (key: NewsletterKey, subscribed: boolean) => ({ payload: { key, subscribed } }),
+    },
+
+    /** One push switch. Keyed, so a host cannot invent a fifth. */
+    setNotification: {
+      reducer(state, action: PayloadAction<{ key: NotificationKey; on: boolean }>) {
+        state.notifications[action.payload.key] = action.payload.on;
+      },
+      prepare: (key: NotificationKey, on: boolean) => ({ payload: { key, on } }),
     },
 
     /** Ignores anything that is neither `'system'` nor one of `TEXT_SIZE_STEPS`. */
@@ -256,6 +275,7 @@ export const {
   completeOnboarding,
   setTheme,
   setNewsletter,
+  setNotification,
   setTextSize,
   setPushOptIn,
   setNickname,

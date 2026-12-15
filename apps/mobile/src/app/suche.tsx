@@ -47,7 +47,11 @@ const COPY = defineMessages({
     defaultMessage:
       'Search across investigations, fact checks, projects, podcasts and ways to take part.',
   },
-  articlesHeading: { id: 'search.articlesHeading', defaultMessage: 'Articles' },
+  articlesHeading: {
+    id: 'search.articlesHeading',
+    defaultMessage: 'Articles',
+    description: 'The heading over the article results of the search.',
+  },
   projectsHeading: { id: 'search.projectsHeading', defaultMessage: 'From the projects' },
   noResults: {
     id: 'search.noResults',

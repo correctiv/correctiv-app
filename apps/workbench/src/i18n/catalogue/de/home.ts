@@ -42,6 +42,12 @@ export const home: Record<string, string> = {
   'home.module.linkList': 'Linkliste',
   'home.module.linkList.what':
     'Seiten von correctiv.org als Zeilen unter einer Überschrift, darunter die rechtlichen Links.',
+  'home.module.settingsGroup': 'Konto-Gruppe',
+  'home.module.settingsGroup.what':
+    'Eine Liste des Konto-Bildschirms: ihre Zeilen auf weißer Fläche, mit optionaler Überschrift.',
+  'home.setting.settingsGroup.group': 'Die Gruppe',
+  'home.setting.settingsGroup.group.what':
+    'Welche Liste dieser Block zeichnet: Konto, Gemerkt, Gefolgt und so weiter.',
   'home.setting.topicRail.heading': 'Mit Überschrift',
   'home.setting.topicRail.heading.what': 'Setzt eine Überschrift „Themen“ über die Chips.',
   'home.setting.linkList.title': 'Die Überschrift',

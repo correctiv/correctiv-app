@@ -71,6 +71,8 @@ import { SpeedMenu } from '@/components/player/SpeedMenu';
 import { UpNext } from '@/components/player/UpNext';
 import { ClubCard } from '@/components/profile/ClubCard';
 import { NavCard } from '@/components/profile/NavCard';
+import { GroupList } from '@/components/profile/GroupList';
+import { AppSwitch } from '@/components/profile/AppSwitch';
 import { SettingRow } from '@/components/profile/SettingRow';
 import { ReaderView } from '@/components/reader/ReaderView';
 import { RecoveryScreen } from '@/components/recovery/RecoveryScreen';
@@ -1423,6 +1425,44 @@ const LISTED = [
               />
             ),
           },
+        ],
+      },
+      {
+        name: 'GroupList',
+        block: 'settings-group',
+        specimens: [
+          {
+            label: 'chevron, value, external',
+            node: (
+              <GroupList
+                heading="Gemerkt"
+                hint="Ein Hinweis unter der Liste."
+                rows={[
+                  { id: 'a', label: 'Beiträge', value: '3', onPress: noop },
+                  { id: 'b', label: 'Impressum', trailing: 'external', onPress: noop },
+                ]}
+              />
+            ),
+          },
+          {
+            label: 'switch, danger',
+            node: (
+              <GroupList
+                heading="Mitteilungen"
+                rows={[
+                  { id: 'a', label: 'Eilmeldungen', trailing: 'switch', on: true, onToggle: noop },
+                  { id: 'b', label: 'Abmelden', trailing: 'none', danger: true, onPress: noop },
+                ]}
+              />
+            ),
+          },
+        ],
+      },
+      {
+        name: 'AppSwitch',
+        specimens: [
+          { label: 'off', node: <AppSwitch value={false} onValueChange={noop} label="Aus" /> },
+          { label: 'on', node: <AppSwitch value onValueChange={noop} label="An" /> },
         ],
       },
       {

@@ -1956,6 +1956,12 @@
   "home.module.searchEntry.what": {
     "defaultMessage": "The field that opens the search."
   },
+  "home.module.settingsGroup": {
+    "defaultMessage": "Account group"
+  },
+  "home.module.settingsGroup.what": {
+    "defaultMessage": "One list of the account screen: its rows on a white surface, under an optional heading."
+  },
   "home.module.spotlight": {
     "defaultMessage": "Spotlight briefing",
     "description": "Spotlight is the name of a CORRECTIV newsletter and stays as it is in every language; “briefing” is what this block draws of it."
@@ -2367,6 +2373,13 @@
     "defaultMessage": "Searching…",
     "description": "Under the search field of a picker while WordPress has not answered yet."
   },
+  "home.setting.settingsGroup.group": {
+    "defaultMessage": "The group",
+    "description": "The setting that picks which list of the account screen a block draws."
+  },
+  "home.setting.settingsGroup.group.what": {
+    "defaultMessage": "Which list this block draws: account, saved, following, and so on."
+  },
   "home.setting.termDefault": {
     "defaultMessage": "The block’s own category",
     "description": "The first option of a category picker whose block draws one category by default, shown until the live list has told which one that is."
@@ -2534,7 +2547,7 @@
     "description": "The last paragraph under the drawing. <code> marks an import path, which stays as it is written."
   },
   "insideCore.alt.lede": {
-    "defaultMessage": "<code>packages/app-core</code>, 103 TypeScript files. Imports point down the stack. Layers from the top:",
+    "defaultMessage": "<code>packages/app-core</code>, 104 TypeScript files. Imports point down the stack. Layers from the top:",
     "description": "The paragraph opening the list under the drawing. <code> marks the package path, which stays as it is written. The file count is held to what packages/app-core/src holds by test/diagrams.test.ts, which reads this file, so the numeral and the two words after it are load-bearing in English."
   },
   "insideCore.alt.lib": {
@@ -2594,7 +2607,7 @@
     "description": "The line beside the two small chips reading string and DOM. <file> marks a type name in monospace, which stays as it is written."
   },
   "insideCore.files": {
-    "defaultMessage": "103 TypeScript files",
+    "defaultMessage": "104 TypeScript files",
     "description": "The right-hand label on the core’s box, opposite the package path. The numeral is read out of this file by test/diagrams.test.ts and held to what packages/app-core/src holds, so it and the two words after it are load-bearing in English."
   },
   "insideCore.imports": {
@@ -2602,7 +2615,7 @@
     "description": "The label on the long arrow down the left edge, set on its side. It is as long as the stack is tall, about 500 units, so length is not the constraint here."
   },
   "insideCore.lede": {
-    "defaultMessage": "103 TypeScript files in seven layers. Imports point down the stack, the contracts sit at the bottom, and below them is a line nothing in the package crosses.",
+    "defaultMessage": "104 TypeScript files in seven layers. Imports point down the stack, the contracts sit at the bottom, and below them is a line nothing in the package crosses.",
     "description": "The paragraph under that heading. The file count is read out of this file by test/diagrams.test.ts and held to what packages/app-core/src actually holds, so the numeral and the two words after it are load-bearing in English."
   },
   "insideCore.lib": {

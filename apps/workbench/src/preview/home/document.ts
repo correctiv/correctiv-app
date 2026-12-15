@@ -287,6 +287,14 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'Pages of correctiv.org as rows under a heading, with the legal links below.',
     }),
   },
+  'settings-group': {
+    label: wbMessage({ id: 'home.module.settingsGroup', defaultMessage: 'Account group' }),
+    what: wbMessage({
+      id: 'home.module.settingsGroup.what',
+      defaultMessage:
+        'One list of the account screen: its rows on a white surface, under an optional heading.',
+    }),
+  },
   'project-directory': {
     label: wbMessage({ id: 'home.module.projectDirectory', defaultMessage: 'Project directory' }),
     what: wbMessage({
@@ -760,6 +768,17 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
     what: wbMessage({
       id: 'home.setting.linkList.title.what',
       defaultMessage: 'The words over the list. Empty leaves the standard heading.',
+    }),
+  },
+  'settings-group.group': {
+    label: wbMessage({
+      id: 'home.setting.settingsGroup.group',
+      defaultMessage: 'The group',
+      description: 'The setting that picks which list of the account screen a block draws.',
+    }),
+    what: wbMessage({
+      id: 'home.setting.settingsGroup.group.what',
+      defaultMessage: 'Which list this block draws: account, saved, following, and so on.',
     }),
   },
   'listen-rail.frame': FRAME_WORDS,

@@ -51,6 +51,25 @@ export const profile: Record<string, string> = {
   'profile.newsletter.spotlightCh': 'Recherchen aus der Schweiz',
   'profile.newsletter.klima': 'Die Klima-Recherchen der Woche',
 
+  'profile.group.accountHint':
+    'Daten und Mitgliedschaft verwalten Sie in Ihrem Konto auf correctiv.org.',
+  'profile.group.saved': 'Gemerkt',
+  'profile.group.following': 'Gefolgt',
+  'profile.group.notifications': 'Mitteilungen',
+  'profile.group.local': 'Lokal',
+  'profile.group.more': 'Mehr von CORRECTIV',
+  'profile.group.legal': 'Rechtliches',
+  'profile.row.personalData': 'Persönliche Daten',
+  'profile.row.membership': 'Mitgliedschaft',
+  'profile.row.articles': 'Beiträge',
+  'profile.row.dossiers': 'Dossiers',
+  'profile.row.topics': 'Themen',
+  'profile.row.breaking': 'Eilmeldungen',
+  'profile.row.morning': 'Morgens',
+  'profile.row.noon': 'Mittags',
+  'profile.row.evening': 'Abends',
+  'profile.row.signOut': 'Abmelden',
+
   'profile.saved.title': 'Gespeicherte Artikel',
   'profile.saved.empty':
     'Noch nichts gespeichert. Tippen Sie im Artikel auf das Lesezeichen, um ihn hier abzulegen.',

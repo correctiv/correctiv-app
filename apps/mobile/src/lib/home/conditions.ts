@@ -111,6 +111,8 @@ export const MODULE_CONDITIONS: Readonly<Record<string, IntrinsicCondition | nul
   'profile-impact': null,
   'profile-area': null,
   'profile-newsletter': null,
+  // The group itself decides what it holds, and a group that holds nothing draws nothing.
+  'settings-group': null,
 };
 
 /**

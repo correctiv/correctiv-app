@@ -1081,6 +1081,34 @@
     "defaultMessage": "{tier} · since {date}",
     "description": "Under the name on the membership card. {tier} is the tier's name, already translated, and {date} the day the membership began, already formatted."
   },
+  "profile.group.accountHint": {
+    "defaultMessage": "You manage your data and your membership in your account on correctiv.org.",
+    "description": "The line under the first list of the account screen."
+  },
+  "profile.group.following": {
+    "defaultMessage": "Following",
+    "description": "The heading of the list on the account screen about what the reader follows."
+  },
+  "profile.group.legal": {
+    "defaultMessage": "Legal",
+    "description": "The heading of the list of legal pages on the account screen."
+  },
+  "profile.group.local": {
+    "defaultMessage": "Local",
+    "description": "The heading of the list on the account screen about the reader’s region."
+  },
+  "profile.group.more": {
+    "defaultMessage": "More from CORRECTIV",
+    "description": "The heading of the list of pages on correctiv.org on the account screen."
+  },
+  "profile.group.notifications": {
+    "defaultMessage": "Notifications",
+    "description": "The heading of the list of push switches on the account screen."
+  },
+  "profile.group.saved": {
+    "defaultMessage": "Saved",
+    "description": "The heading of the list on the account screen that holds saved articles."
+  },
   "profile.impact.anonymous": {
     "defaultMessage": "Your contribution makes these investigations possible.{articles, select, some { Among others, these:} other {}}",
     "description": "The impact card's sentence when the membership carries no start date. {articles} is a choice and not a value: `some` when investigations are listed under the card, `other` when there are none. Where that clause goes, and whether the language wants a colon there at all, is the translator's decision."
@@ -1151,6 +1179,46 @@
   },
   "profile.newsletter.spotlightCh": {
     "defaultMessage": "Investigations from Switzerland"
+  },
+  "profile.row.articles": {
+    "defaultMessage": "Articles",
+    "description": "The row on the account screen that opens the saved articles; the number beside it is how many there are."
+  },
+  "profile.row.breaking": {
+    "defaultMessage": "Breaking news",
+    "description": "A push switch on the account screen."
+  },
+  "profile.row.dossiers": {
+    "defaultMessage": "Dossiers",
+    "description": "The row on the account screen that opens the dossiers; the number beside it is how many are followed."
+  },
+  "profile.row.evening": {
+    "defaultMessage": "Evenings",
+    "description": "A push switch on the account screen: the evening briefing."
+  },
+  "profile.row.membership": {
+    "defaultMessage": "Membership",
+    "description": "A row of the account screen that opens the account page on correctiv.org."
+  },
+  "profile.row.morning": {
+    "defaultMessage": "Mornings",
+    "description": "A push switch on the account screen: the morning briefing."
+  },
+  "profile.row.noon": {
+    "defaultMessage": "Noon",
+    "description": "A push switch on the account screen: the midday briefing."
+  },
+  "profile.row.personalData": {
+    "defaultMessage": "Personal data",
+    "description": "A row of the account screen that opens the account page on correctiv.org."
+  },
+  "profile.row.signOut": {
+    "defaultMessage": "Sign out",
+    "description": "The last row of the account screen, in the warning colour. It ends the session, like the same words in the settings."
+  },
+  "profile.row.topics": {
+    "defaultMessage": "Topics",
+    "description": "The row on the account screen that opens the explore screen; the number beside it is how many topics the reader chose."
   },
   "profile.saved.empty": {
     "defaultMessage": "Nothing saved yet. Tap the bookmark in an article to keep it here."
@@ -1234,7 +1302,8 @@
     "description": "Shown when the project screen is opened with an identifier no project has. {id} is that identifier, unchanged, in quotation marks. Three other screens say the same under `claim.unknownId`, `diary.unknownId` and `series.unknownId`."
   },
   "search.articlesHeading": {
-    "defaultMessage": "Articles"
+    "defaultMessage": "Articles",
+    "description": "The heading over the article results of the search."
   },
   "search.fieldLabel": {
     "defaultMessage": "Search term"
@@ -1309,7 +1378,8 @@
     "defaultMessage": "Account"
   },
   "settings.account.signOut": {
-    "defaultMessage": "Sign out"
+    "defaultMessage": "Sign out",
+    "description": "The button in the settings that ends the session."
   },
   "settings.account.signedOut": {
     "defaultMessage": "Not signed in"

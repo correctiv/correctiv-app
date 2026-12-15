@@ -238,6 +238,18 @@ export const TOPIC_HEADING: FlagSetting = { key: 'heading', kind: 'flag', fallba
 export const LINKS_TITLE: TextSetting = { key: 'title', kind: 'text', fallback: null };
 
 /**
+ * Which group of the account screen a `settings-group` block draws. The ids are the ones
+ * `data/account-groups` holds; a test keeps the two lists equal, because this file may
+ * import types only.
+ */
+export const GROUP_ID: ChoiceSetting = {
+  key: 'group',
+  kind: 'choice',
+  options: ['account', 'saved', 'following', 'notifications', 'local', 'more', 'legal', 'sign-out'],
+  fallback: 'account',
+};
+
+/**
  * Module name, as the document writes it, to the settings it understands.
  *
  * Different blocks want different settings: which article one highlights (the product
@@ -278,4 +290,5 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'bonus-audio-list': [SECTION_FRAME],
   'topic-rail': [TOPIC_HEADING],
   'link-list': [LINKS_TITLE],
+  'settings-group': [GROUP_ID],
 };

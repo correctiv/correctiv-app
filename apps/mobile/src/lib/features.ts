@@ -64,6 +64,7 @@ export const MODULE_FEATURES: Readonly<Record<string, { readonly feature: string
   'profile-impact': { feature: 'reader' },
   'profile-area': { feature: 'reader' },
   'profile-newsletter': { feature: 'reader' },
+  'settings-group': { feature: 'reader' },
 };
 
 /**

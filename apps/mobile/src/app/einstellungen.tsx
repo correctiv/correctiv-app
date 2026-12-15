@@ -40,7 +40,11 @@ const COPY = defineMessages({
   screenTitle: { id: 'settings.title', defaultMessage: 'Settings' },
   accountSection: { id: 'settings.account.section', defaultMessage: 'Account' },
   signedOut: { id: 'settings.account.signedOut', defaultMessage: 'Not signed in' },
-  signOut: { id: 'settings.account.signOut', defaultMessage: 'Sign out' },
+  signOut: {
+    id: 'settings.account.signOut',
+    defaultMessage: 'Sign out',
+    description: 'The button in the settings that ends the session.',
+  },
   accessNone: { id: 'settings.access.none', defaultMessage: 'No app access' },
   nicknameLabel: { id: 'settings.account.nickname', defaultMessage: 'Nickname' },
   nicknameNote: {

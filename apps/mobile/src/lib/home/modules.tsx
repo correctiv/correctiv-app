@@ -17,6 +17,7 @@ import {
   termOf,
   textOf,
 } from '@correctiv/app-core/lib/home-settings';
+import { accountGroups, type GroupRow } from '@correctiv/app-core/data/account-groups';
 import { callouts } from '@correctiv/app-core/data/callouts';
 import { sampleEvents, type CalendarEvent } from '@correctiv/app-core/data/events-sample';
 import { participateStage, type ParticipateCard } from '@correctiv/app-core/data/participate-stage';
@@ -63,6 +64,7 @@ import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
 import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
 import { ClubCard } from '@/components/profile/ClubCard';
 import { NavCard } from '@/components/profile/NavCard';
+import { GroupList, type GroupListRow } from '@/components/profile/GroupList';
 import { SettingRow } from '@/components/profile/SettingRow';
 import { ProjectRow } from '@/components/discover/ProjectRow';
 import { SearchEntry } from '@/components/discover/SearchEntry';
@@ -110,6 +112,7 @@ import {
   HERO_CATEGORY,
   HERO_PIN,
   LINK_SCREEN,
+  GROUP_ID,
   LINKS_TITLE,
   LISTEN_TITLE,
   NEWS_LAYOUT,
@@ -123,7 +126,7 @@ import {
   TOPIC_HEADING,
 } from '@/lib/home/settings';
 import { ClipFeed } from '@/lib/home/ClipFeed';
-import { useScreenLayout } from '@/lib/home/layout';
+import { screenIds, useScreenLayout } from '@/lib/home/layout';
 import { useDossierStacks } from '@/lib/home/useDossiers';
 import { useNewsStage } from '@/lib/home/useNewsStage';
 import { useLivePin, useRuleItems } from '@/lib/home/useRule';
@@ -145,6 +148,7 @@ import {
   usePodcastLibrary,
   useReachable,
   useSavedArticles,
+  useSelectedInterests,
   useSession,
   useSettings,
   useSpotlightGraphic,
@@ -1771,6 +1775,81 @@ const ProfileNewsletterModule: HomeModule = ({ section }) => {
   );
 };
 
+/**
+ * One group of the account screen: a list of rows on a white surface, from
+ * `data/account-groups`. The document names the group; this block reads the stores the
+ * rows point at (saved count, follows, the push switches, the session) and leaves a row or
+ * a whole group out when its source is not there.
+ */
+const SettingsGroupModule: HomeModule = ({ section }) => {
+  const intl = useIntl();
+  const actions = useCoreActions();
+  const settings = useSettings();
+  const reachable = useReachable();
+  const { account } = useSession();
+  const saved = useSavedArticles();
+  const followed = useFollowedDossiers();
+  const interests = useSelectedInterests();
+
+  const id = choiceOf(section.settings, GROUP_ID);
+  const group = accountGroups.find((candidate) => candidate.id === id);
+  if (!group) return null;
+  if (group.needs === 'account' && !account) return null;
+  if (group.needs === 'saved' && !reachable('saved')) return null;
+
+  const say = (text: GroupRow['title']) =>
+    typeof text === 'string' ? text : intl.formatMessage(text);
+  const counts = {
+    'saved-count': saved.length,
+    'followed-dossiers': followed.length,
+    'selected-interests': interests.length,
+  };
+  const screens = screenIds();
+
+  const rows: GroupListRow[] = [];
+  for (const row of group.rows) {
+    const base = { id: row.id, label: say(row.title) };
+    const value = row.value ? String(counts[row.value]) : undefined;
+    if (row.notification) {
+      const key = row.notification;
+      rows.push({
+        ...base,
+        trailing: 'switch',
+        on: settings.notifications[key],
+        onToggle: (on) => actions.settings.setNotification(key, on),
+      });
+    } else if (row.action === 'sign-out') {
+      rows.push({
+        ...base,
+        trailing: 'none',
+        danger: true,
+        onPress: () => actions.session.signOut(),
+      });
+    } else if (row.target?.kind === 'external') {
+      const url = row.target.url;
+      rows.push({ ...base, value, trailing: 'external', onPress: () => openExternal(url) });
+    } else if (row.target?.kind === 'route') {
+      const path = row.target.path;
+      rows.push({ ...base, value, onPress: () => router.push(path) });
+    } else if (row.target?.kind === 'screen') {
+      const target = row.target.id;
+      if (!screens.includes(target)) continue;
+      rows.push({ ...base, value, onPress: () => router.navigate(screenHref(target) as never) });
+    }
+  }
+  if (rows.length === 0) return null;
+
+  return (
+    <Place section={section} className="mt-m">
+      <GroupList
+        heading={group.heading ? intl.formatMessage(group.heading) : undefined}
+        hint={group.hint ? intl.formatMessage(group.hint) : undefined}
+        rows={rows}
+      />
+    </Place>
+  );
+};
+
 /** Module name, as the document writes it, to the thing that draws it. */
 export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'screen-header': ScreenHeaderModule,
@@ -1815,4 +1894,5 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'profile-impact': ProfileImpactModule,
   'profile-area': ProfileAreaModule,
   'profile-newsletter': ProfileNewsletterModule,
+  'settings-group': SettingsGroupModule,
 };
