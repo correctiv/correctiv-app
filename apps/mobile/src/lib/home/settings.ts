@@ -250,6 +250,14 @@ export const GROUP_ID: ChoiceSetting = {
 };
 
 /**
+ * Whether the account list leaves out its saved-articles row. A layout whose account
+ * screen already has a group for saved articles asks for this so the same list is not on
+ * the page twice; off unless the document says so, so a layout that never writes it draws
+ * what it drew before.
+ */
+export const AREA_HIDE_SAVED: FlagSetting = { key: 'hideSaved', kind: 'flag', fallback: false };
+
+/**
  * Module name, as the document writes it, to the settings it understands.
  *
  * Different blocks want different settings: which article one highlights (the product
@@ -291,4 +299,5 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'topic-rail': [TOPIC_HEADING],
   'link-list': [LINKS_TITLE],
   'settings-group': [GROUP_ID],
+  'profile-area': [AREA_HIDE_SAVED],
 };

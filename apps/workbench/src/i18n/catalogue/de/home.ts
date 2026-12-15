@@ -178,6 +178,9 @@ export const home: Record<string, string> = {
   'home.setting.calloutTeaser.brief': 'Kurze Karte',
   'home.setting.calloutTeaser.brief.what':
     'Zeigt nur Art, Überschrift und Knopf, ohne Anriss und ohne Zahl.',
+  'home.setting.profileArea.hideSaved': 'Ohne gespeicherte Artikel',
+  'home.setting.profileArea.hideSaved.what':
+    'Lässt die Zeile mit den gespeicherten Artikeln weg, für einen Bildschirm, der sie schon in einer eigenen Gruppe zeigt.',
   'home.setting.latestResearch.images.what':
     'Zeigt jede Recherche mit ihrem Bild rechts und ihrem Thema über dem Titel.',
   'home.setting.faktencheckRail.category': 'Aus welcher Kategorie die Faktenchecks kommen',
