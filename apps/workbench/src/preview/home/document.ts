@@ -712,6 +712,17 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'Shows kind, headline and button only, without the excerpt and the count.',
     }),
   },
+  'profile-area.hideSaved': {
+    label: wbMessage({
+      id: 'home.setting.profileArea.hideSaved',
+      defaultMessage: 'Without saved articles',
+    }),
+    what: wbMessage({
+      id: 'home.setting.profileArea.hideSaved.what',
+      defaultMessage:
+        'Leaves out the saved-articles row, for a screen that already lists them in a group of its own.',
+    }),
+  },
   'faktencheck-rail.category': {
     label: wbMessage({
       id: 'home.setting.faktencheckRail.category',

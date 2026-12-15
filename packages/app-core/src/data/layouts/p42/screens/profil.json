@@ -15,7 +15,7 @@
     { "id": "club", "module": "profile-club-card" },
     { "id": "membership", "module": "profile-membership" },
     { "id": "impact", "module": "profile-impact" },
-    { "id": "area", "module": "profile-area" },
+    { "id": "area", "module": "profile-area", "settings": { "hideSaved": true } },
     { "id": "newsletter", "module": "profile-newsletter" }
   ]
 }
