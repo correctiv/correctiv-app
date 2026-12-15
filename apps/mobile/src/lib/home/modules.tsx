@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { useMemo, useState } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
@@ -657,7 +657,8 @@ const SearchEntryModule: HomeModule = ({ section }) => (
   </Place>
 );
 
-const TopicRailModule: HomeModule = ({ section }) => {
+/** The place both topic blocks sit in: the optional "Topics" heading, then what they list. */
+function TopicsPlace({ section, children }: { section: HomeSection; children: ReactNode }) {
   const intl = useIntl();
   const headed = flagSet(section.settings, TOPIC_HEADING);
   return (
@@ -667,10 +668,16 @@ const TopicRailModule: HomeModule = ({ section }) => {
           {intl.formatMessage(COPY.topicsHeading)}
         </Typo>
       ) : null}
-      <TopicRail onOpenTopic={openProject} />
+      {children}
     </Place>
   );
-};
+}
+
+const TopicRailModule: HomeModule = ({ section }) => (
+  <TopicsPlace section={section}>
+    <TopicRail onOpenTopic={openProject} />
+  </TopicsPlace>
+);
 
 /**
  * Pages of correctiv.org under a heading, then the legal links. The items are the
@@ -695,20 +702,11 @@ const LinkListModule: HomeModule = ({ section }) => {
  * The topics as rows that open into their subtopics. A subtopic that is a topic of the app
  * opens its page; every other one leads to its correctiv.org page.
  */
-const TopicAccordionModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  const headed = flagSet(section.settings, TOPIC_HEADING);
-  return (
-    <Place section={section} className={headed ? 'mt-m' : 'mt-s'}>
-      {headed ? (
-        <Typo variant="headline-l" className="pb-s">
-          {intl.formatMessage(COPY.topicsHeading)}
-        </Typo>
-      ) : null}
-      <TopicAccordion groups={topicGroups} onOpen={openSubtopic} />
-    </Place>
-  );
-};
+const TopicAccordionModule: HomeModule = ({ section }) => (
+  <TopicsPlace section={section}>
+    <TopicAccordion groups={topicGroups} onOpen={openSubtopic} />
+  </TopicsPlace>
+);
 
 function openSubtopic(subtopic: Subtopic) {
   if (subtopic.interest) openProject(subtopic.interest);
