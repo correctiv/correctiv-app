@@ -34,6 +34,7 @@ export const MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[]>> =
   'spotlight-graphic': [{ key: 'frame', kind: 'flag', fallback: false }],
   'bonus-audio-list': [{ key: 'frame', kind: 'flag', fallback: false }],
   'topic-rail': [{ key: 'heading', kind: 'flag', fallback: false }],
+  'topic-accordion': [{ key: 'heading', kind: 'flag', fallback: false }],
   'link-list': [{ key: 'title', kind: 'text', fallback: null }],
   'settings-group': [{ key: 'group', kind: 'choice', options: ['account', 'saved', 'following', 'notifications', 'local', 'more', 'legal', 'sign-out'], fallback: 'account' }],
 };

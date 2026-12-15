@@ -289,6 +289,7 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'spotlight-graphic': [SECTION_FRAME],
   'bonus-audio-list': [SECTION_FRAME],
   'topic-rail': [TOPIC_HEADING],
+  'topic-accordion': [TOPIC_HEADING],
   'link-list': [LINKS_TITLE],
   'settings-group': [GROUP_ID],
 };

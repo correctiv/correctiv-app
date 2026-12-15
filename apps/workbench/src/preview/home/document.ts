@@ -760,10 +760,25 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
     }),
   },
   'topic-rail.heading': {
-    label: wbMessage({ id: 'home.setting.topicRail.heading', defaultMessage: 'With a heading' }),
+    label: wbMessage({
+      id: 'home.setting.topicRail.heading',
+      defaultMessage: 'With a heading',
+      description: 'The setting that puts a heading over the row of topic chips.',
+    }),
     what: wbMessage({
       id: 'home.setting.topicRail.heading.what',
       defaultMessage: 'Puts a Topics heading over the chips.',
+    }),
+  },
+  'topic-accordion.heading': {
+    label: wbMessage({
+      id: 'home.setting.topicAccordion.heading',
+      defaultMessage: 'With a heading',
+      description: 'The setting that puts a heading over the topic list that opens into subtopics.',
+    }),
+    what: wbMessage({
+      id: 'home.setting.topicAccordion.heading.what',
+      defaultMessage: 'Puts a Topics heading over the list.',
     }),
   },
   'link-list.title': {
