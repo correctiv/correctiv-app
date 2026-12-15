@@ -36,4 +36,5 @@ export const MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[]>> =
   'topic-rail': [{ key: 'heading', kind: 'flag', fallback: false }],
   'link-list': [{ key: 'title', kind: 'text', fallback: null }],
   'settings-group': [{ key: 'group', kind: 'choice', options: ['account', 'saved', 'following', 'notifications', 'local', 'more', 'legal', 'sign-out'], fallback: 'account' }],
+  'profile-area': [{ key: 'hideSaved', kind: 'flag', fallback: false }],
 };

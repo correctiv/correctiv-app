@@ -2309,6 +2309,12 @@
     "defaultMessage": "Search articles on correctiv.org",
     "description": "Placeholder and accessible name of the search field above the article picker."
   },
+  "home.setting.profileArea.hideSaved": {
+    "defaultMessage": "Without saved articles"
+  },
+  "home.setting.profileArea.hideSaved.what": {
+    "defaultMessage": "Leaves out the saved-articles row, for a screen that already lists them in a group of its own."
+  },
   "home.setting.sample": {
     "defaultMessage": "A fixed selection of real articles, standing in for what WordPress will send later.",
     "description": "Behind the ⓘ beside the sample-data badge, for the newsroom, so it names no file. The list of articles to pin is a checked-in stand-in until WordPress can answer which articles may lead the app."

@@ -99,6 +99,7 @@ import {
   type SectionHeaderProps,
 } from '@/components/ui';
 import {
+  AREA_HIDE_SAVED,
   CALLOUT_BRIEF,
   CALLOUT_HEADING,
   FACT_CHECK_CATEGORY,
@@ -1733,7 +1734,7 @@ const ProfileAreaModule: HomeModule = ({ section }) => {
             onPress={() => router.push('/backstage')}
           />
         )}
-        {reachable('saved') && (
+        {reachable('saved') && !flagSet(section.settings, AREA_HIDE_SAVED) && (
           <NavCard
             icon="bookmark-outline"
             title={intl.formatMessage(PROFILE_COPY.saved)}
