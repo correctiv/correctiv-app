@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
 import { Pressable, View } from 'react-native';
 
+import { GlassButton } from './GlassButton';
 import { Hairline } from './Hairline';
 import { SafeAreaView } from './SafeAreaView';
 import { Typo } from './Typo';
@@ -40,6 +41,12 @@ export type ScreenHeaderBarProps = {
   /** Label of the back control, and its accessibility name. */
   backLabel?: string;
   /**
+   * Draws the way out as a round glass button with a close glyph, named by this word,
+   * instead of the chevron: for a screen that is entered to be left again, as the search is.
+   * It does what back does.
+   */
+  closeLabel?: string;
+  /**
    * Sits right of the back control. When something is set, back shrinks to the
    * chevron alone — otherwise the row does not fit.
    */
@@ -56,7 +63,7 @@ export type ScreenHeaderBarProps = {
  * one. The gallery shows it under `ScreenHeader`, because on web that is exactly
  * what `ScreenHeader` draws.
  */
-export function ScreenHeaderBar({ onBack, backLabel, children }: ScreenHeaderBarProps) {
+export function ScreenHeaderBar({ onBack, backLabel, closeLabel, children }: ScreenHeaderBarProps) {
   const intl = useIntl();
   const colors = useColors();
   // The default used to sit on the parameter; a default cannot call a hook, so
@@ -64,35 +71,45 @@ export function ScreenHeaderBar({ onBack, backLabel, children }: ScreenHeaderBar
   const label = backLabel ?? intl.formatMessage(HEADER_COPY.back);
   return (
     <SafeAreaView edges={['top']} className="bg-canvas">
-      <View className="flex-row items-center px-s py-2xs">
-        <Pressable
-          onPress={onBack ?? goBack}
-          accessibilityRole="button"
-          accessibilityLabel={label}
-          className="flex-row items-center justify-center py-2xs active:opacity-60"
-          /*
-           * The box, not a slop rectangle. It used to be `hitSlop={8}`, and the two
-           * things that costs are both in #102: a slop rectangle is invisible to
-           * react-native-web, so the web export's back control measured 35 dp tall
-           * and — with `children` set, where the label goes and only the chevron is
-           * left — 20 dp WIDE, which is the smallest target in the app; and slop
-           * does not grow with the system font while padding does.
-           *
-           * `minWidth`/`minHeight`, so the label still decides the width when there
-           * is one and the type still decides the height when it is larger than
-           * this. The bar around it is 44 + `py-2xs` either side = 56, which is
-           * Android's own app-bar height.
-           */
-          style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
-        >
-          <Ionicons name="chevron-back" size={20} color={colors['on-canvas']} />
-          {!children && (
-            <Typo variant="body-m" weight="semibold" className="ml-4xs">
-              {label}
-            </Typo>
-          )}
-        </Pressable>
-        {children ? <View className="ml-2xs flex-1">{children}</View> : null}
+      <View
+        className={
+          closeLabel ? 'flex-row items-center px-sm py-2xs' : 'flex-row items-center px-s py-2xs'
+        }
+      >
+        {closeLabel ? (
+          <GlassButton icon="close" label={closeLabel} onPress={onBack ?? goBack} />
+        ) : (
+          <Pressable
+            onPress={onBack ?? goBack}
+            accessibilityRole="button"
+            accessibilityLabel={label}
+            className="flex-row items-center justify-center py-2xs active:opacity-60"
+            /*
+             * The box, not a slop rectangle. It used to be `hitSlop={8}`, and the two
+             * things that costs are both in #102: a slop rectangle is invisible to
+             * react-native-web, so the web export's back control measured 35 dp tall
+             * and — with `children` set, where the label goes and only the chevron is
+             * left — 20 dp WIDE, which is the smallest target in the app; and slop
+             * does not grow with the system font while padding does.
+             *
+             * `minWidth`/`minHeight`, so the label still decides the width when there
+             * is one and the type still decides the height when it is larger than
+             * this. The bar around it is 44 + `py-2xs` either side = 56, which is
+             * Android's own app-bar height.
+             */
+            style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
+          >
+            <Ionicons name="chevron-back" size={20} color={colors['on-canvas']} />
+            {!children && (
+              <Typo variant="body-m" weight="semibold" className="ml-4xs">
+                {label}
+              </Typo>
+            )}
+          </Pressable>
+        )}
+        {children ? (
+          <View className={closeLabel ? 'ml-xs flex-1' : 'ml-2xs flex-1'}>{children}</View>
+        ) : null}
       </View>
       <Hairline />
     </SafeAreaView>

@@ -2,6 +2,7 @@
 export const search: Record<string, string> = {
   'search.screenTitle': 'Suche',
   'search.placeholder': 'Beiträge, Dossiers, Themen',
+  'search.close': 'Suche schließen',
   'search.fieldLabel': 'Suchbegriff',
   'search.hint':
     'Suchen Sie über Recherchen, Faktenchecks, Projekte, Podcasts und Mitmach-Aktionen.',

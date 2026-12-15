@@ -41,6 +41,12 @@ const COPY = defineMessages({
     defaultMessage: 'Articles, dossiers, topics',
     description: 'The hint inside the empty search field on the search screen.',
   },
+  close: {
+    id: 'search.close',
+    defaultMessage: 'Close search',
+    description:
+      'The accessible name of the round button left of the search field that leaves the search.',
+  },
   fieldLabel: { id: 'search.fieldLabel', defaultMessage: 'Search term' },
   hint: {
     id: 'search.hint',
@@ -125,7 +131,11 @@ export default function SucheScreen() {
       {/* A named exception in ADR 0030: the drawn bar on every platform, because
           the platform's own search field is a different interaction on each of
           them and this screen's three empty states are bound to this one. */}
-      <ScreenHeader title={intl.formatMessage(COPY.screenTitle)} drawnBar>
+      <ScreenHeader
+        title={intl.formatMessage(COPY.screenTitle)}
+        drawnBar
+        closeLabel={intl.formatMessage(COPY.close)}
+      >
         <View
           className="flex-row items-center rounded-full border px-s"
           style={[{ minHeight: sizes.tapTarget }, glass]}

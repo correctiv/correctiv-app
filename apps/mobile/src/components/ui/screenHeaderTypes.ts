@@ -29,6 +29,7 @@ export type ScreenHeaderProps = {
   | {
       drawnBar?: false;
       backLabel?: never;
+      closeLabel?: never;
       children?: never;
     }
   | {
@@ -46,6 +47,11 @@ export type ScreenHeaderProps = {
        * meaning different things would be a trap.
        */
       backLabel?: string;
+      /**
+       * Swaps the back control for a round glass close button with this accessible name.
+       * The search sets it; it does what back does.
+       */
+      closeLabel?: string;
       /**
        * Sits right of the back control (the search field on `/suche`). When
        * something is set, back shrinks to the chevron alone — otherwise the row

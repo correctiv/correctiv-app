@@ -29,8 +29,12 @@ import { useDocumentTitle } from '@/lib/navigation/documentTitle';
  * right is a question about all the mounted screens at once rather than about
  * this one.
  */
-export function ScreenHeader({ title, backLabel, children }: ScreenHeaderProps) {
+export function ScreenHeader({ title, backLabel, closeLabel, children }: ScreenHeaderProps) {
   useDocumentTitle(title);
 
-  return <ScreenHeaderBar backLabel={backLabel}>{children}</ScreenHeaderBar>;
+  return (
+    <ScreenHeaderBar backLabel={backLabel} closeLabel={closeLabel}>
+      {children}
+    </ScreenHeaderBar>
+  );
 }

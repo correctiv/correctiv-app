@@ -1308,6 +1308,10 @@
     "defaultMessage": "Articles",
     "description": "The heading over the article results of the search."
   },
+  "search.close": {
+    "defaultMessage": "Close search",
+    "description": "The accessible name of the round button left of the search field that leaves the search."
+  },
   "search.fieldLabel": {
     "defaultMessage": "Search term"
   },

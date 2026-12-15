@@ -38,7 +38,13 @@ import { useColors } from '@/lib/theme';
  * into the header as it scrolls, and that is a design change to thirteen screens
  * rather than a line here (ADR 0030).
  */
-export function ScreenHeader({ title, drawnBar, backLabel, children }: ScreenHeaderProps) {
+export function ScreenHeader({
+  title,
+  drawnBar,
+  backLabel,
+  closeLabel,
+  children,
+}: ScreenHeaderProps) {
   const intl = useIntl();
   const colors = useColors();
 
@@ -82,7 +88,11 @@ export function ScreenHeader({ title, drawnBar, backLabel, children }: ScreenHea
       <Stack.Screen options={options} />
       {/* The two named exceptions keep the bar here as well as on web; the props
           type is what makes a call site say so. */}
-      {drawnBar ? <ScreenHeaderBar backLabel={backLabel}>{children}</ScreenHeaderBar> : null}
+      {drawnBar ? (
+        <ScreenHeaderBar backLabel={backLabel} closeLabel={closeLabel}>
+          {children}
+        </ScreenHeaderBar>
+      ) : null}
     </>
   );
 }
