@@ -5,7 +5,7 @@
   "sections": [
     { "id": "title", "module": "screen-header" },
     { "id": "search", "module": "search-entry" },
-    { "id": "topics", "module": "topic-rail", "settings": { "heading": true } },
+    { "id": "topics", "module": "topic-accordion", "settings": { "heading": true } },
     { "id": "more", "module": "link-list" }
   ]
 }

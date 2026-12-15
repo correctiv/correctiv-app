@@ -25,6 +25,8 @@ import { legalLinks, moreLinks } from '@correctiv/app-core/data/more-links';
 import { SampleHitRow } from '@/components/discover/SampleHitRow';
 import { SearchEntry } from '@/components/discover/SearchEntry';
 import { TopicRail } from '@/components/discover/TopicRail';
+import { TopicAccordion } from '@/components/discover/TopicAccordion';
+import { topicGroups } from '@correctiv/app-core/data/topic-groups';
 import { ArticleHero } from '@/components/feed/ArticleHero';
 import { ArticleRow } from '@/components/feed/ArticleRow';
 import { FaktencheckRail } from '@/components/feed/FaktencheckRail';
@@ -1029,6 +1031,16 @@ const LISTED = [
         name: 'TopicRail',
         block: 'topic-rail',
         specimens: [{ label: 'default', node: <TopicRail onOpenTopic={noop} /> }],
+      },
+      {
+        name: 'TopicAccordion',
+        block: 'topic-accordion',
+        specimens: [
+          {
+            label: 'default',
+            node: <TopicAccordion groups={topicGroups.slice(0, 3)} onOpen={noop} />,
+          },
+        ],
       },
       {
         name: 'LinkList',

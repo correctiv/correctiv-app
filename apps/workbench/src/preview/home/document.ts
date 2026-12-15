@@ -280,6 +280,13 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The topics that have a feed of their own, as a row of chips.',
     }),
   },
+  'topic-accordion': {
+    label: wbMessage({ id: 'home.module.topicAccordion', defaultMessage: 'Topic list' }),
+    what: wbMessage({
+      id: 'home.module.topicAccordion.what',
+      defaultMessage: 'The parent topics as rows that open into their subtopics, one at a time.',
+    }),
+  },
   'link-list': {
     label: wbMessage({ id: 'home.module.linkList', defaultMessage: 'Link list' }),
     what: wbMessage({
@@ -764,10 +771,25 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
     }),
   },
   'topic-rail.heading': {
-    label: wbMessage({ id: 'home.setting.topicRail.heading', defaultMessage: 'With a heading' }),
+    label: wbMessage({
+      id: 'home.setting.topicRail.heading',
+      defaultMessage: 'With a heading',
+      description: 'The setting that puts a heading over the row of topic chips.',
+    }),
     what: wbMessage({
       id: 'home.setting.topicRail.heading.what',
       defaultMessage: 'Puts a Topics heading over the chips.',
+    }),
+  },
+  'topic-accordion.heading': {
+    label: wbMessage({
+      id: 'home.setting.topicAccordion.heading',
+      defaultMessage: 'With a heading',
+      description: 'The setting that puts a heading over the topic list that opens into subtopics.',
+    }),
+    what: wbMessage({
+      id: 'home.setting.topicAccordion.heading.what',
+      defaultMessage: 'Puts a Topics heading over the list.',
     }),
   },
   'link-list.title': {

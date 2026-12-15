@@ -18,6 +18,7 @@ export type ComponentId =
   | 'discover/ProjectRow'
   | 'discover/SampleHitRow'
   | 'discover/SearchEntry'
+  | 'discover/TopicAccordion'
   | 'discover/TopicRail'
   | 'dossier/DossierBento'
   | 'dossier/DossierFollowedEmpty'

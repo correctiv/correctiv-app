@@ -285,6 +285,9 @@
     "defaultMessage": "Articles, dossiers, topics",
     "description": "The hint in the search entry on Discover, which opens the search screen."
   },
+  "discover.topicAccordion.hint": {
+    "defaultMessage": "Shows or hides the subtopics"
+  },
   "dossier.about": {
     "defaultMessage": "What it is about",
     "description": "The small line over the summary of a dossier."
