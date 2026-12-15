@@ -69,6 +69,8 @@ import { SettingRow } from '@/components/profile/SettingRow';
 import { ProjectRow } from '@/components/discover/ProjectRow';
 import { SearchEntry } from '@/components/discover/SearchEntry';
 import { LinkList } from '@/components/discover/LinkList';
+import { TopicAccordion } from '@/components/discover/TopicAccordion';
+import { topicGroups, type Subtopic } from '@correctiv/app-core/data/topic-groups';
 import { TopicRail } from '@/components/discover/TopicRail';
 import { legalLinks, moreLinks } from '@correctiv/app-core/data/more-links';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
@@ -777,6 +779,21 @@ const LinkListModule: HomeModule = ({ section }) => {
     </Place>
   );
 };
+
+/**
+ * The topics as rows that open into their subtopics. A subtopic that is a topic of the app
+ * opens its page; every other one leads to its correctiv.org page.
+ */
+const TopicAccordionModule: HomeModule = ({ section }) => (
+  <Place section={section} className="mt-s">
+    <TopicAccordion groups={topicGroups} onOpen={openSubtopic} />
+  </Place>
+);
+
+function openSubtopic(subtopic: Subtopic) {
+  if (subtopic.interest) openProject(subtopic.interest);
+  else if (subtopic.url) openLink(subtopic.url);
+}
 
 /**
  * The seven groups of the ecosystem, as one block. A group is not a place of its own: the
@@ -1867,6 +1884,7 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'topic-rail': TopicRailModule,
   'project-directory': ProjectDirectoryModule,
   'link-list': LinkListModule,
+  'topic-accordion': TopicAccordionModule,
   'live-radio-banner': LiveRadioBannerModule,
   'podcast-rail': PodcastRailModule,
   'listen-rail': ListenRailModule,

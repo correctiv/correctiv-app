@@ -280,6 +280,13 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The topics that have a feed of their own, as a row of chips.',
     }),
   },
+  'topic-accordion': {
+    label: wbMessage({ id: 'home.module.topicAccordion', defaultMessage: 'Topic list' }),
+    what: wbMessage({
+      id: 'home.module.topicAccordion.what',
+      defaultMessage: 'The parent topics as rows that open into their subtopics, one at a time.',
+    }),
+  },
   'link-list': {
     label: wbMessage({ id: 'home.module.linkList', defaultMessage: 'Link list' }),
     what: wbMessage({

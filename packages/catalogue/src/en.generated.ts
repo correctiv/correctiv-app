@@ -93,6 +93,7 @@ export const en: Record<string, string> = {
   "diary.unknownId": "Unknown identifier \"{id}\".",
   "discover.openSearch": "Open search",
   "discover.searchPlaceholder": "Articles, dossiers, topics",
+  "discover.topicAccordion.hint": "Shows or hides the subtopics",
   "dossier.about": "What it is about",
   "dossier.filtered": "All pieces of this type",
   "dossier.follow": "Follow",

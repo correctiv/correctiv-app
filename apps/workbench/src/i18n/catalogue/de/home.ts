@@ -39,6 +39,9 @@ export const home: Record<string, string> = {
   'home.module.impact.what': 'Was die Recherchen verändert haben, und ein Dankeschön.',
   'home.module.searchEntry': 'Sucheinstieg',
   'home.module.searchEntry.what': 'Das Feld, das die Suche öffnet.',
+  'home.module.topicAccordion': 'Themenliste',
+  'home.module.topicAccordion.what':
+    'Die Oberthemen als Zeilen, die sich zu ihren Unterthemen öffnen, eins nach dem anderen.',
   'home.module.linkList': 'Linkliste',
   'home.module.linkList.what':
     'Seiten von correctiv.org als Zeilen unter einer Überschrift, darunter die rechtlichen Links.',

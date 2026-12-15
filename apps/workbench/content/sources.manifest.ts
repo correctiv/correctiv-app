@@ -499,6 +499,16 @@ export const SOURCES: SourceEntry[] = [
     questions: [1],
   },
   {
+    id: 'topic-groups',
+    label: 'Parent topics and their subtopics on the search screen',
+    kind: 'directory',
+    status: 'sample',
+    module: 'packages/app-core/src/data/topic-groups.ts',
+    standsIn: 'the topic taxonomy of the content system',
+    note: "Editorial demo data: grouping, order and summary lines are written by hand; the subtopic addresses are the website's own category pages.",
+    questions: [1],
+  },
+  {
     id: 'more-links',
     label: 'Links to pages of correctiv.org on Entdecken',
     kind: 'directory',

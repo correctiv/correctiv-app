@@ -18,6 +18,7 @@ export const MODULE_CATEGORIES: Readonly<Record<string, BlockCategory>> = {
   'impact-footer': 'struktur',
   'screen-link': 'struktur',
   'link-list': 'struktur',
+  'topic-accordion': 'struktur',
   'article-hero': 'recherche',
   'latest-research': 'recherche',
   'news-stage': 'recherche',
