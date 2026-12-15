@@ -110,7 +110,13 @@ function PollField({ share, answer }: { share: number; answer: string }) {
         <Typo variant="headline-l" color="always-light">
           {intl.formatNumber(share, { style: 'percent', maximumFractionDigits: 0 })}
         </Typo>
-        <Typo variant="body-s" weight="semibold" color="always-light" numberOfLines={1}>
+        <Typo
+          variant="body-s"
+          weight="semibold"
+          leading="snug"
+          color="always-light"
+          numberOfLines={1}
+        >
           {answer}
         </Typo>
       </View>
@@ -132,7 +138,8 @@ function Picture({ card }: { card: ParticipateCard }) {
     case 'petition':
       return (
         <View className="bg-accent" style={{ aspectRatio: PICTURE_RATIO, padding: 10 }}>
-          <Typo variant="headline-xs" color="always-light" numberOfLines={2}>
+          {/* 19 px bold is large text, which white on the brand red (3.2:1) needs for AA; 17 px is not. */}
+          <Typo variant="headline-m" color="always-light" numberOfLines={2}>
             {card.topic}
           </Typo>
         </View>
