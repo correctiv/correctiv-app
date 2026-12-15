@@ -388,6 +388,7 @@ export const en: Record<string, string> = {
   "project.tipWhatsapp": "Send a tip on WhatsApp",
   "project.unknownId": "Unknown identifier \"{id}\".",
   "search.articlesHeading": "Articles",
+  "search.close": "Close search",
   "search.fieldLabel": "Search term",
   "search.hint": "Search across investigations, fact checks, projects, podcasts and ways to take part.",
   "search.noResults": "No hits for \"{query}\".",
