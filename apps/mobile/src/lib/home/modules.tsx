@@ -1,10 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { createContext, useContext, useMemo, useState, type ReactNode } from 'react';
-import { defineMessages, useIntl, type IntlShape, type MessageDescriptor } from 'react-intl';
+import { useMemo, useState } from 'react';
+import { defineMessages, useIntl } from 'react-intl';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 
-import type { Instant } from '@correctiv/app-core/lib/berlin-time';
 import type { HomeSection } from '@correctiv/app-core/lib/home-layout';
 import { leadItem, ruleOf } from '@correctiv/app-core/lib/home-rules';
 import {
@@ -17,7 +16,6 @@ import {
   termOf,
   textOf,
 } from '@correctiv/app-core/lib/home-settings';
-import { accountGroups, type GroupRow } from '@correctiv/app-core/data/account-groups';
 import { callouts } from '@correctiv/app-core/data/callouts';
 import { sampleEvents, type CalendarEvent } from '@correctiv/app-core/data/events-sample';
 import { participateStage, type ParticipateCard } from '@correctiv/app-core/data/participate-stage';
@@ -30,15 +28,7 @@ import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/pod
 import { newestEpisodes } from '@correctiv/app-core/stores/podcasts';
 import type { YoutubeKey } from '@correctiv/app-core/stores/media';
 import type { Video } from '@correctiv/app-core/types/models';
-import {
-  screenTabLabelOf,
-  screenTitleOf,
-  type ScreenWords,
-} from '@correctiv/app-core/lib/screen-layout';
-import { formatDateShort } from '@correctiv/app-core/lib/format';
-import { quarterlyReport } from '@correctiv/app-core/data/quartalsbericht';
-import type { NewsletterKey } from '@correctiv/app-core/stores/settings';
-import type { Entitlement } from '@correctiv/app-core/types/models';
+import { screenTabLabelOf, screenTitleOf } from '@correctiv/app-core/lib/screen-layout';
 import { elapsedSeconds, parkedDaily, todayOf } from '@correctiv/app-core/stores/sudoku';
 import { dailySeed, generatePuzzle, type Difficulty } from '@correctiv/app-core/sudoku/puzzle';
 import { dailyResult, formatDuration } from '@correctiv/app-core/sudoku/score';
@@ -62,10 +52,6 @@ import { Masthead } from '@/components/home/Masthead';
 import { MediathekReihe } from '@/components/home/MediathekReihe';
 import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
 import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
-import { ClubCard } from '@/components/profile/ClubCard';
-import { NavCard } from '@/components/profile/NavCard';
-import { GroupList, type GroupListRow } from '@/components/profile/GroupList';
-import { SettingRow } from '@/components/profile/SettingRow';
 import { ProjectRow } from '@/components/discover/ProjectRow';
 import { SearchEntry } from '@/components/discover/SearchEntry';
 import { LinkList } from '@/components/discover/LinkList';
@@ -92,16 +78,12 @@ import {
   Overline,
   Rail,
   InfoCard,
-  SectionCard,
-  SectionFrame,
   SectionHeader,
-  SplitRow,
   Typo,
   useNavCenter,
   type SectionHeaderProps,
 } from '@/components/ui';
 import {
-  AREA_HIDE_SAVED,
   CALLOUT_BRIEF,
   CALLOUT_HEADING,
   FACT_CHECK_CATEGORY,
@@ -111,11 +93,9 @@ import {
   HEADER_INTRO,
   HEADER_MARK,
   HEADER_SEARCH,
-  SECTION_FRAME,
   HERO_CATEGORY,
   HERO_PIN,
   LINK_SCREEN,
-  GROUP_ID,
   LINKS_TITLE,
   LISTEN_TITLE,
   NEWS_LAYOUT,
@@ -128,15 +108,30 @@ import {
   RESEARCH_TAG,
   TOPIC_HEADING,
 } from '@/lib/home/settings';
+import {
+  ProfileAreaModule,
+  ProfileClubCardModule,
+  ProfileImpactModule,
+  ProfileMembershipModule,
+  ProfileNewsletterModule,
+  SettingsGroupModule,
+} from '@/lib/home/profileModules';
+import {
+  Place,
+  FlushTop,
+  placeTestID,
+  type HomeModule,
+  type HomeModuleProps,
+} from '@/lib/home/place';
+export { FlushTop, placeTestID, type HomeModule, type HomeModuleProps };
 import { ClipFeed } from '@/lib/home/ClipFeed';
-import { screenIds, useScreenLayout } from '@/lib/home/layout';
+import { useScreenLayout } from '@/lib/home/layout';
 import { useDossierStacks } from '@/lib/home/useDossiers';
 import { useNewsStage } from '@/lib/home/useNewsStage';
 import { useLivePin, useRuleItems } from '@/lib/home/useRule';
 import { iconOf } from '@/lib/iconOf';
 import { projectTarget } from '@/lib/discover/target';
-import { useFeed, useInvestigations } from '@/lib/feeds/useFeed';
-import { TIER_LABELS } from '@/lib/membership/tierLabel';
+import { useFeed } from '@/lib/feeds/useFeed';
 import { openArticle } from '@/lib/openArticle';
 import { openExternal } from '@/lib/openExternal';
 import { openLink } from '@/lib/openLink';
@@ -150,15 +145,11 @@ import {
   useLocale,
   usePodcastLibrary,
   useReachable,
-  useSavedArticles,
-  useSelectedInterests,
-  useSession,
-  useSettings,
   useSpotlightGraphic,
   useSudoku,
   useVideoChannel,
 } from '@/lib/store/core';
-import { sizes, useColors } from '@/lib/theme';
+import { useColors } from '@/lib/theme';
 
 /**
  * Everything Home can draw, addressed by the name the layout document uses.
@@ -342,9 +333,6 @@ const BONUS_SHELF = 'Backstage · Club';
  */
 export const LIFTED_CALLOUT = 'callout-lifted';
 
-/** The address a section gets in the rendered tree, for tests and for the workbench. */
-export const placeTestID = (id: string): string => `home-section-${id}`;
-
 /*
  * The settings below come from `settings.ts` beside this file by name, and the default
  * each one carries comes with it. ADR 0039 §4 puts the TABLE in the core, because the
@@ -355,84 +343,6 @@ export const placeTestID = (id: string): string => `home-section-${id}`;
  * not a number in this file AND a number the editor has to repeat to show what happens
  * when nobody has chosen.
  */
-
-export interface HomeModuleProps {
-  readonly section: HomeSection;
-  /**
-   * The screen this placement is on. Most blocks draw the same everywhere; a block that
-   * is on two screens reads this where the second one differs (ADR 0071 §3), and the
-   * fact-check rail's "see all" is the case: it leads to Entdecken, so on Entdecken it
-   * would lead to itself.
-   */
-  readonly screen: string;
-  /**
-   * The instant the fold drew this render at — the screen's `useHomeInstant(layout)`,
-   * passed down rather than re-read, so that a module reading the time agrees with the
-   * one that decided whether it appears at all (#254). Most modules have no use for it;
-   * `ScreenHeaderModule` is the one that does.
-   */
-  readonly instant: Instant;
-  /**
-   * What the screen this placement is on is called, out of the same parsed document the
-   * placement came from (ADR 0075 §5) — `null` when that document's title was refused.
-   *
-   * A parameter rather than a second read of the layout for the reason `instant` is one:
-   * a block that fetched the words itself could draw a heading belonging to a document
-   * other than the one that put it there. `ScreenHeaderModule` is the only module that
-   * reads it, and it is on every module's props because the props are the seam and not a
-   * list of who happens to use what.
-   */
-  readonly words: ScreenWords | null;
-}
-
-/** A renderer for one place. Returns null when it has nothing to show. */
-export type HomeModule = (props: HomeModuleProps) => ReactNode;
-
-/**
- * The id of the place that sits flush under the page's top: the first block of a screen
- * that opens without `screen-header`. The nav band already puts the gap under the round
- * buttons there, so the block's own spacing above would be a second one.
- */
-export const FlushTop = createContext<string | null>(null);
-const ZERO_TOP = { marginTop: 0 } as const;
-
-/**
- * One place's root element, carrying the section's id and the spacing above it.
- *
- * The spacing is the renderer's rather than the document's, because a margin is not
- * something the newsroom edits (ADR 0036 §1) and because this wrapper is the `<View
- * className="mt-l">` the screen already had around most of these blocks — the same node,
- * now with a name.
- *
- * **`frameable` is a section**: a block that opens with a `SectionHeader` and has a list or
- * a rail under it. Whether it is framed is the document's `frame` setting (`SECTION_FRAME`);
- * framed, it is drawn on a surface of its own, and its distance to the block above is the
- * gap between two frames rather than `className`, because the page showing between them
- * now does the separating. The header and the stage are not sections and stay on the page.
- */
-function Place({
-  section,
-  className,
-  frameable = false,
-  children,
-}: {
-  section: HomeSection;
-  className?: string;
-  frameable?: boolean;
-  children: ReactNode;
-}) {
-  const flush = useContext(FlushTop) === section.id;
-  const top = flush ? ZERO_TOP : undefined;
-  return frameable && flagSet(section.settings, SECTION_FRAME) ? (
-    <View testID={placeTestID(section.id)} className="mt-s" style={top}>
-      <SectionFrame>{children}</SectionFrame>
-    </View>
-  ) : (
-    <View testID={placeTestID(section.id)} className={className} style={top}>
-      {children}
-    </View>
-  );
-}
 
 function openCallout(entry: { slug: string }): void {
   router.push({ pathname: '/aufruf/[slug]', params: { slug: entry.slug } });
@@ -1420,462 +1330,6 @@ function BonusRow({ bonus }: { bonus: BonusMedia }) {
 function openSeries(series: PodcastSeries) {
   router.push({ pathname: '/serie/[id]', params: { id: series.id } });
 }
-
-/*
- * Words and tables the profile's blocks share, moved from the screen unchanged.
- */
-
-const PROFILE_COPY = defineMessages({
-  membershipSection: { id: 'profile.membership.section', defaultMessage: 'Your membership' },
-  tierRow: { id: 'profile.membership.tier', defaultMessage: 'Tier' },
-  sourceRow: { id: 'profile.membership.source', defaultMessage: 'Access through' },
-  validUntilRow: { id: 'profile.membership.validUntil', defaultMessage: 'Runs until' },
-  localAreasRow: { id: 'profile.membership.localAreas', defaultMessage: 'Local newsletters' },
-  manageAccount: { id: 'profile.membership.manageAccount', defaultMessage: 'Manage account' },
-  manageAccountNote: {
-    id: 'profile.membership.note',
-    defaultMessage:
-      'You manage your contribution, your payment method and your data in your account on correctiv.org.',
-  },
-
-  impactSection: { id: 'profile.impact.section', defaultMessage: 'Your impact' },
-  /**
-   * The card's sentence when the entitlement carries no date, in two states.
-   *
-   * The clause about the list is a `select` INSIDE the message rather than a second
-   * sentence appended to it: where it goes, and whether the language wants a colon
-   * there at all, is the translator's question and not TypeScript's.
-   */
-  impactAnonymous: {
-    id: 'profile.impact.anonymous',
-    defaultMessage:
-      'Your contribution makes these investigations possible.{articles, select, some { Among others, these:} other {}}',
-    description:
-      "The impact card's sentence when the membership carries no start date. {articles} is a choice and not a value: `some` when investigations are listed under the card, `other` when there are none. Where that clause goes, and whether the language wants a colon there at all, is the translator's decision.",
-  },
-  /**
-   * The same sentence for somebody the app can count months for.
-   *
-   * A real ICU plural, not a ternary in disguise: German says "seit Kurzem" where
-   * the count is one and "seit N Monaten" otherwise, so the `one` branch is a
-   * PHRASE rather than a number, which is exactly what a plural form is for and
-   * exactly what a second language would have had to undo. `months` is never
-   * below 1 (see `impactLine`), so `one` is the short form and `other` counts.
-   */
-  impactSince: {
-    id: 'profile.impact.since',
-    defaultMessage:
-      'You have been supporting CORRECTIV {months, plural, one {for a short while} other {for # months}}.{articles, select, some { Among others, these investigations were made possible:} other {}}',
-    description:
-      "The impact card's sentence when the membership's months can be counted. {months} is never below one, so the singular branch is the phrase for ‘not long’ and the plural branch counts. {articles} is a choice and not a value: `some` when investigations are listed under the card, `other` when there are none.",
-  },
-
-  areaSection: { id: 'profile.area.section', defaultMessage: 'Your area' },
-  reportSubtitle: {
-    id: 'profile.nav.reportSubtitle',
-    defaultMessage: 'Where your contribution goes, broken down transparently.',
-  },
-  backstage: { id: 'profile.nav.backstage', defaultMessage: 'Your Backstage' },
-  backstageSubtitle: {
-    id: 'profile.nav.backstageSubtitle',
-    defaultMessage: 'Diaries, bonus episodes, events',
-  },
-  saved: {
-    id: 'profile.nav.saved',
-    defaultMessage: 'Saved articles',
-    description:
-      'The row in the profile that leads to the saved articles. profile.saved.title is the same words as the heading of the screen it opens.',
-  },
-  /**
-   * How full the saved list is, as one message with three cases.
-   *
-   * `=0` is a state and not a count, which is why it says something else entirely;
-   * `one` and `other` are German's two plural forms and the app's first. A language
-   * with more of them adds a branch here and changes no code.
-   */
-  savedCount: {
-    id: 'profile.nav.savedCount',
-    defaultMessage: '{count, plural, =0 {Nothing saved yet} one {# article} other {# articles}}',
-    description:
-      'The subtitle of the Saved articles row in the profile. {count} is how many articles are saved, and the zero case is a sentence rather than a number.',
-  },
-  settings: { id: 'profile.nav.settings', defaultMessage: 'App settings' },
-  settingsSubtitle: {
-    id: 'profile.nav.settingsSubtitle',
-    defaultMessage: 'Notifications, text size, About CORRECTIV',
-  },
-
-  newsletterSection: { id: 'profile.newsletter.section', defaultMessage: 'Newsletter' },
-  spotlight: {
-    id: 'profile.newsletter.spotlight',
-    defaultMessage: 'The most important stories, on weekday mornings',
-  },
-  spotlightCh: {
-    id: 'profile.newsletter.spotlightCh',
-    defaultMessage: 'Investigations from Switzerland',
-  },
-  klima: {
-    id: 'profile.newsletter.klima',
-    defaultMessage: 'The climate investigations of the week',
-  },
-});
-
-/**
- * Where "Konto verwalten" goes, and why it is a constant rather than a literal.
- *
- * The address is provisional. beabee will own the account page and does not have one
- * yet, so this points at the only page the app knows. What the link may SAY, and how
- * it may LOOK, is the part with rules behind it: outside the US a link to one's own
- * site needs Apple's External Link Account Entitlement, which permits managing an
- * account, forbids naming a price, and wants the link formatted as a plain text link
- * that names the domain, shown behind Apple's own interstitial sheet. So the label is
- * `PROFILE_COPY.manageAccount` and never an invitation to raise a contribution; the button form
- * and the missing sheet are open together with the address, and ADR 0020 records all
- * three. Separate from
- * the door's own link, which is an upgrade offer to somebody who has no access, so
- * that the two can be decided apart.
- */
-const ACCOUNT_URL = 'https://correctiv.org/unterstuetzen/';
-
-/**
- * Why the app is open, in the reader's words. Mirrors `EntitlementSource`.
- *
- * Typed as the record rather than left to inference, so a fourth source fails to
- * compile here instead of leaving this row blank.
- */
-const SOURCE_LABELS: Record<NonNullable<Entitlement['source']>, MessageDescriptor> = defineMessages(
-  {
-    paid: { id: 'profile.source.paid', defaultMessage: 'your contribution' },
-    'local-bundle': { id: 'profile.source.localBundle', defaultMessage: 'your local subscription' },
-    trial: { id: 'profile.source.trial', defaultMessage: 'your trial' },
-  },
-);
-
-/**
- * The three newsletters from the concept. State lives in the core store, so a
- * choice survives a restart.
- *
- * A newsletter's NAME is its name in every language — the same exception the door
- * makes for the wordmark — so only the line under it is a message.
- */
-const NEWSLETTERS: Array<{ key: NewsletterKey; label: string; description: MessageDescriptor }> = [
-  { key: 'spotlight', label: 'Spotlight', description: PROFILE_COPY.spotlight },
-  { key: 'spotlightCh', label: 'Spotlight Schweiz', description: PROFILE_COPY.spotlightCh },
-  { key: 'klima', label: 'Klima', description: PROFILE_COPY.klima },
-];
-
-/** How many investigations the impact card names. */
-const PROFILE_IMPACT_COUNT = 3;
-
-/**
- * How long they have been aboard — rough, but never "for 0 months".
- *
- * Tolerates a missing date, because one is reachable: an entitlement persisted by a
- * build before `memberSince` existed hydrates without it and is kept until the next
- * sign-in (see `Entitlement.memberSince`). An empty card is worse than a sentence
- * that does not count months.
- *
- * `hasArticles` exists because the list is loaded rather than bundled at module
- * scope: for the moment before the feed answers there is nothing to introduce, and
- * a sentence ending in a colon over an empty card reads as a defect. It reaches the
- * message as a `select` argument rather than as a choice between two ids, so the
- * clause it turns on stays inside the sentence it belongs to.
- *
- * Takes the `IntlShape` rather than calling the hook, because it is not a component
- * and the two states it answers for are the caller's to know.
- */
-function impactLine(intl: IntlShape, memberSince: string | null, hasArticles: boolean): string {
-  const articles = hasArticles ? 'some' : 'none';
-  if (!memberSince) return intl.formatMessage(PROFILE_COPY.impactAnonymous, { articles });
-  const months = Math.max(
-    1,
-    Math.round((Date.now() - new Date(memberSince).getTime()) / (30 * 864e5)),
-  );
-  return intl.formatMessage(PROFILE_COPY.impactSince, { months, articles });
-}
-
-/**
- * One label/value line in the membership card.
- *
- * `shrink text-right` is the guard against a value wider than the whole row, and
- * not a way of keeping it on the label's line: `SplitRow` wraps, and a flex line
- * breaks before anything on it is shrunk. At 200 % system font this card reads
- * with "Stufe" over its value, left aligned, and "Zugang über" beside its own,
- * right aligned, because only the first one is too long for the row — one card,
- * two readings, both whole. Photographed in both appearance settings as
- * `screens/evidence/158-membership-rows-at-200-light.webp` and its dark twin;
- * `ui/SplitRow`'s docblock carries the argument.
- */
-function MembershipRow({ label, value }: { label: string; value: string }) {
-  return (
-    <SplitRow align="baseline">
-      <Typo variant="body-m" color="on-canvas-muted">
-        {label}
-      </Typo>
-      <Typo variant="body-m" weight="semibold" className="shrink text-right">
-        {value}
-      </Typo>
-    </SplitRow>
-  );
-}
-
-/*
- * The profile's blocks. The screen keeps its heading and draws these in the document's
- * order; the margin each section carried moved from the element to its `Place`. The
- * Settings row is not a block of its own because it is the last row of the list the area
- * block draws, and splitting one list in two would change its pixels.
- */
-
-const ProfileClubCardModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  const { account, entitlement } = useSession();
-  return (
-    <Place section={section}>
-      <ClubCard
-        name={account?.name ?? ''}
-        tierLabel={intl.formatMessage(TIER_LABELS[entitlement?.tier ?? 'paid'])}
-        memberSince={entitlement?.memberSince ?? null}
-      />
-    </Place>
-  );
-};
-
-const ProfileMembershipModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  const locale = useLocale();
-  const { entitlement } = useSession();
-  const tierLabel = intl.formatMessage(TIER_LABELS[entitlement?.tier ?? 'paid']);
-  return (
-    <Place section={section} className="mt-l">
-      <SectionCard label={intl.formatMessage(PROFILE_COPY.membershipSection)}>
-        <MembershipRow label={intl.formatMessage(PROFILE_COPY.tierRow)} value={tierLabel} />
-        {entitlement?.source && (
-          <>
-            <Hairline className="my-2xs" />
-            <MembershipRow
-              label={intl.formatMessage(PROFILE_COPY.sourceRow)}
-              value={intl.formatMessage(SOURCE_LABELS[entitlement.source])}
-            />
-          </>
-        )}
-        {entitlement?.validUntil && (
-          <>
-            <Hairline className="my-2xs" />
-            <MembershipRow
-              label={intl.formatMessage(PROFILE_COPY.validUntilRow)}
-              value={formatDateShort(entitlement.validUntil, locale)}
-            />
-          </>
-        )}
-        {entitlement && entitlement.localAreas.length > 0 && (
-          <>
-            <Hairline className="my-2xs" />
-            <MembershipRow
-              label={intl.formatMessage(PROFILE_COPY.localAreasRow)}
-              value={entitlement.localAreas.join(', ')}
-            />
-          </>
-        )}
-        <Button
-          title={intl.formatMessage(PROFILE_COPY.manageAccount)}
-          variant="secondary"
-          fullWidth
-          onPress={() => openExternal(ACCOUNT_URL)}
-          className="mt-s"
-        />
-        <Typo variant="body-s" color="on-canvas-muted" className="mt-s">
-          {intl.formatMessage(PROFILE_COPY.manageAccountNote)}
-        </Typo>
-      </SectionCard>
-    </Place>
-  );
-};
-
-const ProfileImpactModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  const { entitlement } = useSession();
-  /**
-   * The impact card's investigations come through the store, not out of the generated
-   * bundle (`web-target.test.ts` keeps the direct import from coming back). That
-   * `recherchen` also carries fact checks is the core's to know.
-   */
-  const impactArticles = useInvestigations(PROFILE_IMPACT_COUNT);
-  return (
-    <Place section={section} className="mt-m">
-      <SectionCard label={intl.formatMessage(PROFILE_COPY.impactSection)} tone="surface">
-        <Typo variant="body-m">
-          {impactLine(intl, entitlement?.memberSince ?? null, impactArticles.length > 0)}
-        </Typo>
-        {/*
-          A LINK, not a paragraph that happens to be tappable: the Pressable carries the
-          role, the name and the press state; the Typo keeps the type.
-        */}
-        {impactArticles.map((article) => (
-          <Pressable
-            key={article.url}
-            onPress={() => openArticle(article)}
-            accessibilityRole="link"
-            accessibilityLabel={article.title}
-            className="mt-s justify-center active:opacity-70"
-            /*
-             * One line of `body-m` is 23 dp, and these are stacked directly under one
-             * another, which is the arrangement a thumb lands between (#102); the box
-             * can grow because the gap between them is a margin.
-             */
-            style={{ minHeight: sizes.tapTarget }}
-          >
-            <Typo variant="body-m" weight="semibold" numberOfLines={2}>
-              {article.title}
-            </Typo>
-          </Pressable>
-        ))}
-      </SectionCard>
-    </Place>
-  );
-};
-
-const ProfileAreaModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  const reachable = useReachable();
-  const saved = useSavedArticles();
-  return (
-    <Place section={section} className="mt-m">
-      <Overline label={intl.formatMessage(PROFILE_COPY.areaSection)} />
-      <View className="mt-2xs">
-        {reachable('quarterly-report') && (
-          <NavCard
-            icon="document-text-outline"
-            title={quarterlyReport.quarter}
-            subtitle={intl.formatMessage(PROFILE_COPY.reportSubtitle)}
-            club
-            onPress={() => router.push('/bericht')}
-          />
-        )}
-        {reachable('early-access') && (
-          <NavCard
-            icon="sparkles-outline"
-            title={intl.formatMessage(PROFILE_COPY.backstage)}
-            subtitle={intl.formatMessage(PROFILE_COPY.backstageSubtitle)}
-            club
-            onPress={() => router.push('/backstage')}
-          />
-        )}
-        {reachable('saved') && !flagSet(section.settings, AREA_HIDE_SAVED) && (
-          <NavCard
-            icon="bookmark-outline"
-            title={intl.formatMessage(PROFILE_COPY.saved)}
-            subtitle={intl.formatMessage(PROFILE_COPY.savedCount, { count: saved.length })}
-            onPress={() => router.push('/gespeichert')}
-          />
-        )}
-        <NavCard
-          icon="settings-outline"
-          title={intl.formatMessage(PROFILE_COPY.settings)}
-          subtitle={intl.formatMessage(PROFILE_COPY.settingsSubtitle)}
-          onPress={() => router.push('/einstellungen')}
-        />
-      </View>
-    </Place>
-  );
-};
-
-const ProfileNewsletterModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  const actions = useCoreActions();
-  const settings = useSettings();
-  return (
-    <Place section={section} className="mt-m">
-      <SectionCard label={intl.formatMessage(PROFILE_COPY.newsletterSection)}>
-        {NEWSLETTERS.map((newsletter, i) => (
-          <View key={newsletter.key}>
-            {i > 0 && <Hairline className="my-2xs" />}
-            <SettingRow
-              label={newsletter.label}
-              description={intl.formatMessage(newsletter.description)}
-              value={settings.newsletter[newsletter.key]}
-              onValueChange={(value) => actions.settings.setNewsletter(newsletter.key, value)}
-            />
-          </View>
-        ))}
-      </SectionCard>
-    </Place>
-  );
-};
-
-/**
- * One group of the account screen: a list of rows on a white surface, from
- * `data/account-groups`. The document names the group; this block reads the stores the
- * rows point at (saved count, follows, the push switches, the session) and leaves a row or
- * a whole group out when its source is not there.
- */
-const SettingsGroupModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  const actions = useCoreActions();
-  const settings = useSettings();
-  const reachable = useReachable();
-  const { account } = useSession();
-  const saved = useSavedArticles();
-  const followed = useFollowedDossiers();
-  const interests = useSelectedInterests();
-
-  const id = choiceOf(section.settings, GROUP_ID);
-  const group = accountGroups.find((candidate) => candidate.id === id);
-  if (!group) return null;
-  if (group.needs === 'account' && !account) return null;
-  if (group.needs === 'saved' && !reachable('saved')) return null;
-
-  const say = (text: GroupRow['title']) =>
-    typeof text === 'string' ? text : intl.formatMessage(text);
-  const counts = {
-    'saved-count': saved.length,
-    'followed-dossiers': followed.length,
-    'selected-interests': interests.length,
-  };
-  const screens = screenIds();
-
-  const rows: GroupListRow[] = [];
-  for (const row of group.rows) {
-    const base = { id: row.id, label: say(row.title) };
-    const value = row.value ? String(counts[row.value]) : undefined;
-    if (row.notification) {
-      const key = row.notification;
-      rows.push({
-        ...base,
-        trailing: 'switch',
-        on: settings.notifications[key],
-        onToggle: (on) => actions.settings.setNotification(key, on),
-      });
-    } else if (row.action === 'sign-out') {
-      rows.push({
-        ...base,
-        trailing: 'none',
-        danger: true,
-        onPress: () => actions.session.signOut(),
-      });
-    } else if (row.target?.kind === 'external') {
-      const url = row.target.url;
-      rows.push({ ...base, value, trailing: 'external', onPress: () => openExternal(url) });
-    } else if (row.target?.kind === 'route') {
-      const path = row.target.path;
-      rows.push({ ...base, value, onPress: () => router.push(path) });
-    } else if (row.target?.kind === 'screen') {
-      const target = row.target.id;
-      if (!screens.includes(target)) continue;
-      rows.push({ ...base, value, onPress: () => router.navigate(screenHref(target) as never) });
-    }
-  }
-  if (rows.length === 0) return null;
-
-  return (
-    <Place section={section} className="mt-m">
-      <GroupList
-        heading={group.heading ? intl.formatMessage(group.heading) : undefined}
-        hint={group.hint ? intl.formatMessage(group.hint) : undefined}
-        rows={rows}
-      />
-    </Place>
-  );
-};
 
 /** Module name, as the document writes it, to the thing that draws it. */
 export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
