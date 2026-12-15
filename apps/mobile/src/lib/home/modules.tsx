@@ -784,11 +784,20 @@ const LinkListModule: HomeModule = ({ section }) => {
  * The topics as rows that open into their subtopics. A subtopic that is a topic of the app
  * opens its page; every other one leads to its correctiv.org page.
  */
-const TopicAccordionModule: HomeModule = ({ section }) => (
-  <Place section={section} className="mt-s">
-    <TopicAccordion groups={topicGroups} onOpen={openSubtopic} />
-  </Place>
-);
+const TopicAccordionModule: HomeModule = ({ section }) => {
+  const intl = useIntl();
+  const headed = flagSet(section.settings, TOPIC_HEADING);
+  return (
+    <Place section={section} className={headed ? 'mt-m' : 'mt-s'}>
+      {headed ? (
+        <Typo variant="headline-l" className="pb-s">
+          {intl.formatMessage(COPY.topicsHeading)}
+        </Typo>
+      ) : null}
+      <TopicAccordion groups={topicGroups} onOpen={openSubtopic} />
+    </Place>
+  );
+};
 
 function openSubtopic(subtopic: Subtopic) {
   if (subtopic.interest) openProject(subtopic.interest);

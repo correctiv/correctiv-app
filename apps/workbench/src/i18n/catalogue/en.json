@@ -2422,8 +2422,16 @@
     "defaultMessage": "{language} is missing",
     "description": "The mark on a block card beside the field of a text setting, for a language the word does not carry. {language} is that language’s own name in the reader’s language, as Intl.DisplayNames writes it, and never the word being typed — a gap is a mark and not a fault (ADR 0075 §2)."
   },
+  "home.setting.topicAccordion.heading": {
+    "defaultMessage": "With a heading",
+    "description": "The setting that puts a heading over the topic list that opens into subtopics."
+  },
+  "home.setting.topicAccordion.heading.what": {
+    "defaultMessage": "Puts a Topics heading over the list."
+  },
   "home.setting.topicRail.heading": {
-    "defaultMessage": "With a heading"
+    "defaultMessage": "With a heading",
+    "description": "The setting that puts a heading over the row of topic chips."
   },
   "home.setting.topicRail.heading.what": {
     "defaultMessage": "Puts a Topics heading over the chips."

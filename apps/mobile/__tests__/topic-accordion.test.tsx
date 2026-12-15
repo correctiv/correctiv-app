@@ -3,9 +3,13 @@ jest.mock('expo-router', () => ({ router: { push: jest.fn() } }));
 import { topicGroups } from '@correctiv/app-core/data/topic-groups';
 import { interests } from '@correctiv/app-core/data/interests';
 
+import { parseHomeLayout } from '@correctiv/app-core/lib/home-layout';
+
 import { press, render, renderedText } from './support/rendering';
 
 import { TopicAccordion } from '@/components/discover/TopicAccordion';
+import { ScreenBlocks } from '@/lib/home/ScreenBlocks';
+import { HOME_MODULES } from '@/lib/home/modules';
 
 const [first, second] = topicGroups;
 
@@ -80,5 +84,28 @@ describe('the topic data', () => {
       const ids = group.subtopics.map((sub) => sub.id);
       expect(new Set(ids).size).toBe(ids.length);
     }
+  });
+});
+
+describe('the topic list as a block', () => {
+  const placed = (settings?: Record<string, unknown>) =>
+    parseHomeLayout(
+      {
+        version: 4,
+        title: { de: 'Bildschirm' },
+        sections: [{ id: 'topics', module: 'topic-accordion', ...(settings ? { settings } : {}) }],
+        moments: [],
+      },
+      new Set(Object.keys(HOME_MODULES)),
+    ).layout!;
+
+  it('draws the Themen heading when the heading setting is on', () => {
+    const tree = render(<ScreenBlocks screen="entdecken" layout={placed({ heading: true })} />);
+    expect(renderedText(tree)).toContain('Themen');
+  });
+
+  it('draws no heading by default', () => {
+    const tree = render(<ScreenBlocks screen="entdecken" layout={placed()} />);
+    expect(renderedText(tree)).not.toMatch(/Themen(?!\w)/);
   });
 });
