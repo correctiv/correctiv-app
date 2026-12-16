@@ -388,6 +388,14 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
         'One teaser per dossier, with the pictures of its next articles stacked behind it.',
     }),
   },
+  'time-stage': {
+    label: wbMessage({ id: 'home.module.timeStage', defaultMessage: 'Time stage' }),
+    what: wbMessage({
+      id: 'home.module.timeStage.what',
+      defaultMessage:
+        'One card per window of the day (morning, midday, evening); the current one is larger, later ones are locked and yesterday is a swipe back.',
+    }),
+  },
   'participate-stage': {
     label: wbMessage({ id: 'home.module.participateStage', defaultMessage: 'Ways to take part' }),
     what: wbMessage({

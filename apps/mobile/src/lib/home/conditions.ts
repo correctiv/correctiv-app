@@ -68,6 +68,7 @@ export const MODULE_CONDITIONS: Readonly<Record<string, IntrinsicCondition | nul
   'latest-research': 'has-more-research',
   // Nothing to say when the tag has no posts and the stage has no floor: the module returns null.
   'news-stage': null,
+  'time-stage': null,
   'faktencheck-rail': 'has-fact-checks',
   // The first callout whose status is `open`.
   'callout-teaser': 'has-open-callout',

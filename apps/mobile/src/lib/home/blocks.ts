@@ -64,6 +64,7 @@ export const MODULE_CATEGORIES: Readonly<Record<string, BlockCategory>> = {
   'article-hero': 'recherche',
   'latest-research': 'recherche',
   'news-stage': 'recherche',
+  'time-stage': 'recherche',
   'spotlight-briefing': 'recherche',
   'spotlight-graphic': 'recherche',
   'topic-rail': 'recherche',

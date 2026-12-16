@@ -1,5 +1,12 @@
 /** German for the `home.*` ids: the home tab, the Spotlight card and the Spotlight archive. */
 export const home: Record<string, string> = {
+  'home.timeStage.since': 'Seit {hour} Uhr',
+  'home.timeStage.locked': 'Ab {hour} Uhr',
+  'home.timeStage.yesterday': 'Gestern ab {hour} Uhr',
+  'home.timeStage.cardLabel': '{label}: {title}',
+  'home.timeStage.lockedLabel': '{label}: noch nicht verfügbar',
+  'home.timeStage.play': '{title} abspielen',
+  'home.timeStage.pause': '{title} pausieren',
   'home.offlineArticles': 'Ohne Verbindung. Sie sehen gespeicherte Artikel.',
   'home.header.news': '{count, plural, one {# neuer Beitrag} other {# neue Beiträge}}',
   'home.latestResearch': 'Neueste Recherchen',

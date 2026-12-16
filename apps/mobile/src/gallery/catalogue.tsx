@@ -51,6 +51,9 @@ import { DossierStatus } from '@/components/dossier/DossierStatus';
 import { DossierStack } from '@/components/home/DossierStack';
 import { EventCalendar } from '@/components/home/EventCalendar';
 import { ParticipateStage } from '@/components/home/ParticipateStage';
+import { TimeStage } from '@/components/home/TimeStage';
+import { timeBlock } from '@correctiv/app-core/data/time-blocks';
+import { timeCardsAtMinute } from '@correctiv/app-core/lib/time-block';
 import { spotlightGraphic } from '@correctiv/app-core/data/spotlight';
 import { KeyboardAvoiding } from '@/components/keyboard/KeyboardAvoiding';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
@@ -942,6 +945,17 @@ const LISTED = [
                 onPress={noop}
               />
             ),
+          },
+        ],
+      },
+      {
+        name: 'TimeStage',
+        block: 'time-stage',
+        feature: 'reader',
+        specimens: [
+          {
+            label: 'midday',
+            node: <TimeStage cards={timeCardsAtMinute(timeBlock, 12 * 60 + 30)} onOpen={noop} />,
           },
         ],
       },

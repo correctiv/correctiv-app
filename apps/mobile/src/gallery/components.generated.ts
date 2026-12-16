@@ -42,6 +42,7 @@ export type ComponentId =
   | 'home/ParticipateStage'
   | 'home/SpotlightBriefing'
   | 'home/SpotlightGraphic'
+  | 'home/TimeStage'
   | 'keyboard/KeyboardAvoiding'
   | 'media/ClipPage'
   | 'media/EpisodeRow'
