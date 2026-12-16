@@ -12,6 +12,8 @@ import {
   parseTimeOfDay,
   type HomeLayout,
 } from '@correctiv/app-core/lib/home-layout';
+import { timeBlock } from '@correctiv/app-core/data/time-blocks';
+import { nextWindowStartAfter } from '@correctiv/app-core/lib/time-block';
 
 /**
  * What time Home thinks it is, and the one place anything may tell it otherwise.
@@ -151,9 +153,13 @@ function subscribeToTime(listener: () => void): () => void {
 export const LONGEST_WAIT_MS = 24 * 60 * 60 * 1000;
 
 export function msUntilNextChange(layout: HomeLayout, now: Instant): number {
-  const fold = nextChangeAfter(layout, now);
-  const midnight = nextBerlinMidnightAfter(now);
-  const next = fold === null ? midnight : Math.min(fold, midnight);
+  const candidates = [nextBerlinMidnightAfter(now), nextChangeAfter(layout, now)];
+  // The time stage picks its window from the hour on its own (ADR 0090), which no moment
+  // of the document announces, so a screen that places it also wakes at the next start.
+  if (layout.sections.some((section) => section.module === 'time-stage')) {
+    candidates.push(nextWindowStartAfter(timeBlock, now));
+  }
+  const next = Math.min(...candidates.filter((at): at is Instant => at !== null));
   return Math.min(next - now, LONGEST_WAIT_MS);
 }
 

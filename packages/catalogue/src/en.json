@@ -201,6 +201,31 @@
     "defaultMessage": "Unknown identifier \"{id}\".",
     "description": "Shown when the claim screen is opened with an identifier no claim has. {id} is that identifier, unchanged, in quotation marks. Three other screens say the same under diary.unknownId, project.unknownId and series.unknownId."
   },
+  "clip.fullscreen": {
+    "defaultMessage": "Full screen",
+    "description": "The button on a clip’s own page that plays the clip on the video screen."
+  },
+  "clip.moreInVideo": {
+    "defaultMessage": "More in Video"
+  },
+  "clip.notFound": {
+    "defaultMessage": "This clip does not exist"
+  },
+  "clip.openClip": {
+    "defaultMessage": "Open clip: {title}",
+    "description": "The accessible name of a preview in the list of further clips. {title} is the clip’s title."
+  },
+  "clip.readArticle": {
+    "defaultMessage": "Read the article",
+    "description": "The button on a clip’s own page, and on the clip in the feed, that opens the full article the clip was cut from."
+  },
+  "clip.screenTitle": {
+    "defaultMessage": "Clip"
+  },
+  "clip.share": {
+    "defaultMessage": "Share",
+    "description": "The button on a clip’s own page that hands the clip to the share sheet."
+  },
   "core.audio.interrupted": {
     "defaultMessage": "Playback was interrupted. Check your connection and try again."
   },
@@ -406,6 +431,22 @@
   "episode.play": {
     "defaultMessage": "Play",
     "description": "The label of the button on an episode page that starts that episode. Same words as `player.play`, which labels the player's own button; here the button also carries a glyph and sits beside \"Share\"."
+  },
+  "episode.removeSaved": {
+    "defaultMessage": "Remove {title} from saved",
+    "description": "The accessible name of the save button on an episode page while the episode is saved, read aloud. {title} is the episode's title."
+  },
+  "episode.save": {
+    "defaultMessage": "Save",
+    "description": "The label of the button on an episode page that keeps the episode in the saved list."
+  },
+  "episode.saveEpisode": {
+    "defaultMessage": "Save {title}",
+    "description": "The accessible name of the save button on an episode page while the episode is not saved, read aloud. {title} is the episode's title."
+  },
+  "episode.saved": {
+    "defaultMessage": "Saved",
+    "description": "The label of the same button while the episode is saved; tapping it removes the episode."
   },
   "episode.screenTitle": {
     "defaultMessage": "Episode"
@@ -615,6 +656,10 @@
     "defaultMessage": "Clips",
     "description": "The heading over the rail of CORRECTIV's short portrait videos."
   },
+  "home.currentDossiers": {
+    "defaultMessage": "Current dossiers",
+    "description": "The heading over the row of dossier teasers on a news screen."
+  },
   "home.dossier.label": {
     "defaultMessage": "{title}, {kicker}. Last update {date}, {count, plural, one {# piece} other {# pieces}}",
     "description": "A dossier teaser's spoken name. {title} is the dossier's title, {kicker} its topic, {date} the date of its newest piece and {count} how many pieces it holds in all."
@@ -666,6 +711,18 @@
     "defaultMessage": "New to listen to",
     "description": "The heading over the rail of the newest podcast episodes, as cards."
   },
+  "home.localSpotlight.issue": {
+    "defaultMessage": "Issue of {date}",
+    "description": "Beside the mark over the local newsletter card. {date} is the day the issue came out, as digits such as 23.11.2026."
+  },
+  "home.localSpotlight.label": {
+    "defaultMessage": "{kicker}: {title}. Spotlight {city}, newsletter of {date}",
+    "description": "The accessible name of the local newsletter card. {kicker} is the subject area, {title} the headline, {city} the city the edition is written for and {date} the day the issue came out, as digits."
+  },
+  "home.localSpotlight.newsletter": {
+    "defaultMessage": "Newsletter of {date}",
+    "description": "The last line of the local newsletter card: which issue it is. {date} is the day the issue came out, as digits such as 23.11.2026."
+  },
   "home.moreFromCorrectiv": {
     "defaultMessage": "More from CORRECTIV",
     "description": "The heading over the links to pages of correctiv.org on the explore screen."
@@ -697,6 +754,34 @@
   },
   "home.spotlightOfflineArchive": {
     "defaultMessage": "No connection. You are seeing saved issues from the end of the summer."
+  },
+  "home.timeStage.cardLabel": {
+    "defaultMessage": "{label}: {title}",
+    "description": "The accessible name of a card of the time stage, read aloud and never seen. {label} is the small label on its picture, {title} the line under it."
+  },
+  "home.timeStage.locked": {
+    "defaultMessage": "From {hour}",
+    "description": "The label on a card of the time stage whose window has not started yet. Its content is not shown. {hour} is the start of the window as a number such as 12."
+  },
+  "home.timeStage.lockedLabel": {
+    "defaultMessage": "{label}: not available yet",
+    "description": "The accessible name of a locked card of the time stage, read aloud and never seen. {label} is the time it opens, such as \"From 12\"."
+  },
+  "home.timeStage.pause": {
+    "defaultMessage": "Pause {title}",
+    "description": "The accessible name of the play button on a card of the time stage while that episode is playing, read aloud and never seen. {title} is the episode's title."
+  },
+  "home.timeStage.play": {
+    "defaultMessage": "Play {title}",
+    "description": "The accessible name of the play button on a card of the time stage, read aloud and never seen. {title} is the episode's title."
+  },
+  "home.timeStage.since": {
+    "defaultMessage": "Since {hour}",
+    "description": "The label on the current card of the time stage, which says since when its content is the newest. {hour} is the start of the window as a number such as 6 or 6.30; the German adds the word for o’clock."
+  },
+  "home.timeStage.yesterday": {
+    "defaultMessage": "Yesterday from {hour}",
+    "description": "The label on a card of the time stage that belongs to a window of yesterday. {hour} is the start of the window as a number such as 18."
   },
   "home.topicsHeading": {
     "defaultMessage": "Topics",
@@ -774,7 +859,8 @@
     "description": "The accessible name of an episode's play button, read aloud. The button shows only the length, so the name starts with exactly that text: voice control finds a button by the words on it. {length} is the visible length (e.g. \"8 Min.\"), {title} the episode's title."
   },
   "mediathek.podcasts": {
-    "defaultMessage": "Podcasts"
+    "defaultMessage": "Podcasts",
+    "description": "The heading over the podcast shows on the audio screen. `profile.row.shows` is the same word on the account screen, where it counts the followed shows."
   },
   "mediathek.radioPlaying": {
     "defaultMessage": "Salon5 Radio is on air"
@@ -1195,6 +1281,10 @@
     "defaultMessage": "Dossiers",
     "description": "The row on the account screen that opens the dossiers; the number beside it is how many are followed."
   },
+  "profile.row.episodes": {
+    "defaultMessage": "Episodes",
+    "description": "The row on the account screen that opens the saved list; the number beside it is how many podcast episodes are saved."
+  },
   "profile.row.evening": {
     "defaultMessage": "Evenings",
     "description": "A push switch on the account screen: the evening briefing."
@@ -1214,6 +1304,10 @@
   "profile.row.personalData": {
     "defaultMessage": "Personal data",
     "description": "A row of the account screen that opens the account page on correctiv.org."
+  },
+  "profile.row.shows": {
+    "defaultMessage": "Podcasts",
+    "description": "The row on the account screen that opens the audio screen; the number beside it is how many podcast shows are followed. The followed shows are listed under it."
   },
   "profile.row.signOut": {
     "defaultMessage": "Sign out",
@@ -1332,6 +1426,18 @@
   "search.screenTitle": {
     "defaultMessage": "Search"
   },
+  "series.follow": {
+    "defaultMessage": "Follow",
+    "description": "The label of the pill that follows a podcast show."
+  },
+  "series.followShow": {
+    "defaultMessage": "Follow {title}",
+    "description": "The accessible name of the follow pill while the show is not followed, read aloud. {title} is the show's title."
+  },
+  "series.following": {
+    "defaultMessage": "Following",
+    "description": "The label of the pill on a podcast show that is already followed."
+  },
   "series.noId": {
     "defaultMessage": "No identifier was passed.",
     "description": "Shown when the series screen is opened with no identifier at all. Four other screens say the same thing under callout.detail.noSlug, claim.noId, diary.noId and project.noId."
@@ -1341,6 +1447,10 @@
   },
   "series.screenTitle": {
     "defaultMessage": "Podcast series"
+  },
+  "series.unfollowShow": {
+    "defaultMessage": "Stop following {title}",
+    "description": "The accessible name of the follow pill while the show is followed, read aloud. {title} is the show's title."
   },
   "series.unknownId": {
     "defaultMessage": "Unknown identifier \"{id}\".",
@@ -1586,6 +1696,10 @@
   "video.cardLabel": {
     "defaultMessage": "Video: {title}",
     "description": "The accessible name of a video card, read aloud and never seen. {title} is the video's title."
+  },
+  "video.clipArticle": {
+    "defaultMessage": "Read the article",
+    "description": "The pill over a clip in the feed that opens the clip’s own page with the article it was cut from."
   },
   "video.clipFullscreen": {
     "defaultMessage": "Full screen",

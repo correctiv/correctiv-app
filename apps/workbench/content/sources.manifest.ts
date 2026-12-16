@@ -479,6 +479,16 @@ export const SOURCES: SourceEntry[] = [
     note: 'Four real issues from the end of August 2026.',
   },
   {
+    id: 'local-spotlight',
+    label: 'Local Spotlight issue',
+    kind: 'newsletter',
+    status: 'sample',
+    module: 'packages/app-core/src/data/local-spotlight.ts',
+    standsIn: 'the newest issue of a local Spotlight edition, which has no feed yet',
+    note: 'One written-out issue for one city, in the shape of the national archive. When a local edition has an endpoint, the loader reads it and this file goes.',
+    questions: [4],
+  },
+  {
     id: 'projects',
     label: 'The Entdecken directory',
     kind: 'directory',
@@ -551,6 +561,16 @@ export const SOURCES: SourceEntry[] = [
     questions: [1],
   },
   {
+    id: 'time-blocks',
+    label: 'The time stage',
+    kind: 'articles',
+    status: 'sample',
+    module: 'packages/app-core/src/data/time-blocks.ts',
+    standsIn:
+      'a source that answers with the item each window of the day leads with, for today and yesterday',
+    note: 'Three windows (from 6, 12 and 18) for today and for yesterday, each with one item. The audio items point at episodes of the demo library, the article at a post of the news floor. Goes when a source exists.',
+  },
+  {
     id: 'participate-stage',
     label: 'The participation stage',
     kind: 'community',
@@ -568,6 +588,16 @@ export const SOURCES: SourceEntry[] = [
     standsIn: 'the events site’s calendar, which offers no feed the app can read yet',
     note: 'Six invented events, dated from the day they are asked for so the calendar always looks ahead, always spans two months and always has some behind it. Signing up opens the events site in the browser.',
     questions: [9],
+  },
+  {
+    id: 'clip-articles',
+    label: 'The article behind a clip',
+    kind: 'articles',
+    status: 'sample',
+    module: 'packages/app-core/src/data/clip-articles.ts',
+    standsIn: 'a link from a clip to the fact check it was cut from, which no feed carries',
+    note: 'Four invented entries keyed by the video id of clips in the Shorts playlist: verdict, opening text and article address. A clip without an entry has no article page.',
+    questions: [8],
   },
   {
     id: 'news-floor',

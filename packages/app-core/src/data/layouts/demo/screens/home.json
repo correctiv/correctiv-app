@@ -8,6 +8,7 @@
       "module": "screen-header",
       "settings": { "mark": true, "date": true, "news": true }
     },
+    { "id": "time-stage", "module": "time-stage" },
     { "id": "feed-status", "module": "feed-status" },
     { "id": "news", "module": "news-stage", "settings": { "frame": true } },
     {
@@ -26,6 +27,8 @@
       "module": "callout-teaser",
       "settings": { "heading": true, "brief": true, "frame": true }
     },
+    { "id": "dossiers", "module": "dossier-stack", "settings": { "layout": "stage" } },
+    { "id": "local-spotlight", "module": "local-spotlight", "settings": { "frame": true } },
     { "id": "clips", "module": "clip-rail", "settings": { "frame": true } },
     { "id": "graphic", "module": "spotlight-graphic", "settings": { "frame": true } },
     { "id": "briefing", "module": "spotlight-briefing" },

@@ -1521,6 +1521,10 @@
     "defaultMessage": "{name} ({id})",
     "description": "How a block is named to a screen reader, wherever a control has to say which one it means. {name} is the module’s label out of MODULE_LABELS and {id} the section’s own id, which is on screen at the end of every row. A translation keeps the brackets: the id is an identifier and the two halves must stay tellable apart."
   },
+  "home.block.sample": {
+    "defaultMessage": "This block shows checked-in stand-in data until the real source exists. Stands in for: {sources}.",
+    "description": "Behind the ⓘ beside the sample-data badge laid over a block in the editor. {sources} is the source inventory’s own labels, in English, comma separated."
+  },
   "home.block.unknown": {
     "defaultMessage": "Not shown: the app has no block called <name>{module}</name>.",
     "description": "Stands in for a block whose module this app has no renderer for, which happens while the document is ahead of the app. {module} is the word the document used, drawn in a monospace face."
@@ -1876,6 +1880,12 @@
   "home.module.liveRadioBanner.what": {
     "defaultMessage": "The Salon5 live radio, with what is on air."
   },
+  "home.module.localSpotlight": {
+    "defaultMessage": "Local Spotlight"
+  },
+  "home.module.localSpotlight.what": {
+    "defaultMessage": "The newest issue of the local SPOTLIGHT edition of a city, as one card."
+  },
   "home.module.mediathek": {
     "defaultMessage": "Mediathek",
     "description": "Mediathek is the app’s own name for that section, in the app’s own language, and is the same word in both catalogues."
@@ -1980,6 +1990,12 @@
   },
   "home.module.sudokuCard.what": {
     "defaultMessage": "The daily Sudoku in its small form, with the way into the full game."
+  },
+  "home.module.timeStage": {
+    "defaultMessage": "Time stage"
+  },
+  "home.module.timeStage.what": {
+    "defaultMessage": "One card per window of the day (morning, midday, evening); the current one is larger, later ones are locked and yesterday is a swipe back."
   },
   "home.module.tipCard": {
     "defaultMessage": "Tip card"
@@ -2212,6 +2228,18 @@
   },
   "home.setting.calloutTeaser.heading.what": {
     "defaultMessage": "Puts a “Take part” heading over the card that leads to the participate screen, and leaves that word out of the card."
+  },
+  "home.setting.dossierStack.layout": {
+    "defaultMessage": "How the dossiers are shown"
+  },
+  "home.setting.dossierStack.layout.list": {
+    "defaultMessage": "One under the other"
+  },
+  "home.setting.dossierStack.layout.stage": {
+    "defaultMessage": "Stage, a row to swipe"
+  },
+  "home.setting.dossierStack.layout.what": {
+    "defaultMessage": "One under the other, as on the Dossiers tab, or as a stage: a row of teasers to swipe under the heading “Current dossiers”."
   },
   "home.setting.faktencheckRail.category": {
     "defaultMessage": "Which category the fact checks come from"
@@ -2567,7 +2595,7 @@
     "description": "The last paragraph under the drawing. <code> marks an import path, which stays as it is written."
   },
   "insideCore.alt.lede": {
-    "defaultMessage": "<code>packages/app-core</code>, 105 TypeScript files. Imports point down the stack. Layers from the top:",
+    "defaultMessage": "<code>packages/app-core</code>, 110 TypeScript files. Imports point down the stack. Layers from the top:",
     "description": "The paragraph opening the list under the drawing. <code> marks the package path, which stays as it is written. The file count is held to what packages/app-core/src holds by test/diagrams.test.ts, which reads this file, so the numeral and the two words after it are load-bearing in English."
   },
   "insideCore.alt.lib": {
@@ -2627,7 +2655,7 @@
     "description": "The line beside the two small chips reading string and DOM. <file> marks a type name in monospace, which stays as it is written."
   },
   "insideCore.files": {
-    "defaultMessage": "105 TypeScript files",
+    "defaultMessage": "110 TypeScript files",
     "description": "The right-hand label on the core’s box, opposite the package path. The numeral is read out of this file by test/diagrams.test.ts and held to what packages/app-core/src holds, so it and the two words after it are load-bearing in English."
   },
   "insideCore.imports": {
@@ -2635,7 +2663,7 @@
     "description": "The label on the long arrow down the left edge, set on its side. It is as long as the stack is tall, about 500 units, so length is not the constraint here."
   },
   "insideCore.lede": {
-    "defaultMessage": "105 TypeScript files in seven layers. Imports point down the stack, the contracts sit at the bottom, and below them is a line nothing in the package crosses.",
+    "defaultMessage": "110 TypeScript files in seven layers. Imports point down the stack, the contracts sit at the bottom, and below them is a line nothing in the package crosses.",
     "description": "The paragraph under that heading. The file count is read out of this file by test/diagrams.test.ts and held to what packages/app-core/src actually holds, so the numeral and the two words after it are load-bearing in English."
   },
   "insideCore.lib": {
@@ -3897,6 +3925,10 @@
   "sources.title": {
     "defaultMessage": "Sources status board",
     "description": "The page’s heading. nav.sources is the same three words as the browser tab and the search palette carry for this page; shell.activity.sources is the shorter word the rail has room for."
+  },
+  "sources.usedBy": {
+    "defaultMessage": "Shown by these blocks: {blocks}",
+    "description": "In the detail of a source row. {blocks} is the blocks of the app that draw this source, by their editor names, comma separated."
   },
   "strings.empty": {
     "defaultMessage": "No string matches that.",

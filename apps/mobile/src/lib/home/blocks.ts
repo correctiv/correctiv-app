@@ -35,6 +35,7 @@
  */
 
 import type { BlockCategory } from '@correctiv/app-core/lib/block-category';
+import type { DataSourceId } from '@correctiv/app-core/features/sources';
 
 /**
  * Block name, as the document writes it, to the family it belongs to.
@@ -64,7 +65,9 @@ export const MODULE_CATEGORIES: Readonly<Record<string, BlockCategory>> = {
   'article-hero': 'recherche',
   'latest-research': 'recherche',
   'news-stage': 'recherche',
+  'time-stage': 'recherche',
   'spotlight-briefing': 'recherche',
+  'local-spotlight': 'recherche',
   'spotlight-graphic': 'recherche',
   'topic-rail': 'recherche',
   'project-directory': 'recherche',
@@ -102,4 +105,69 @@ export const MODULE_CATEGORIES: Readonly<Record<string, BlockCategory>> = {
   'profile-area': 'club',
   'profile-newsletter': 'club',
   'settings-group': 'club',
+};
+
+/**
+ * Block name to the data sources it shows, by the id the source inventory gives them.
+ *
+ * Every block has an entry, and `[]` is an answer: a block that draws only the app's own
+ * words and controls reads nothing. The workbench marks a block whose list holds a
+ * `sample` source, so a new demo block cannot reach a newsroom unmarked;
+ * `__tests__/home-layout.test.tsx` fails for a block without an entry.
+ *
+ * Offline floors and seeds that only stand in while a live source is down are left out:
+ * the block is then live, and marking it would cry wolf.
+ */
+export const MODULE_SOURCES: Readonly<Record<string, readonly DataSourceId[]>> = {
+  'screen-header': [],
+  'feed-status': ['articles'],
+  'search-entry': [],
+  'impact-footer': [],
+  'screen-link': [],
+  'link-list': ['more-links'],
+  'topic-accordion': ['topic-groups'],
+
+  'article-hero': ['articles'],
+  'latest-research': ['articles'],
+  'news-stage': ['articles'],
+  'spotlight-briefing': ['newsletter'],
+  'local-spotlight': ['local-spotlight'],
+  'spotlight-graphic': ['newsletter'],
+  'topic-rail': [],
+  'project-directory': ['projects'],
+  'dossier-stack': ['dossiers'],
+
+  'faktencheck-rail': ['articles'],
+  'faktenforum-card': ['claims'],
+  'tip-card': [],
+
+  'mediathek-reihe': ['peertube'],
+  'live-radio-banner': ['radio'],
+  'podcast-rail': ['podcasts'],
+  'listen-rail': ['podcasts'],
+  'podcast-shows': ['podcasts'],
+  'gespraech-rail': ['youtube'],
+  'funfacts-rail': ['peertube'],
+  'clip-rail': ['youtube'],
+  'time-stage': ['time-blocks', 'podcasts'],
+  'clip-feed': ['youtube'],
+  'youtube-rail': ['youtube'],
+  'bonus-audio-list': ['backstage'],
+
+  'callout-teaser': ['callouts'],
+  'callout-list': ['callouts'],
+  'participate-stage': ['participate-stage'],
+  'event-calendar': ['events-sample'],
+  'atlas-card': ['abriss-atlas'],
+  'community-note': [],
+  'sudoku-card': [],
+
+  'early-access-card': [],
+  'backstage-teaser': ['backstage'],
+  'profile-club-card': [],
+  'profile-membership': [],
+  'profile-impact': ['articles'],
+  'profile-area': ['quartalsbericht'],
+  'profile-newsletter': [],
+  'settings-group': ['account-groups'],
 };

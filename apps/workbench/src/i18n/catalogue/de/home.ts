@@ -19,6 +19,9 @@ export const home: Record<string, string> = {
     'Erscheint nur, solange Inhalte laden oder wenn die App ihre mitgelieferten Inhalte zeigt.',
   'home.module.articleHero': 'Aufmacher',
   'home.module.articleHero.what': 'Die neueste Recherche, über die volle Breite.',
+  'home.module.localSpotlight': 'Lokales Spotlight',
+  'home.module.localSpotlight.what':
+    'Die neueste Ausgabe des lokalen SPOTLIGHT-Newsletters einer Stadt, als eine Karte.',
   'home.module.spotlight': 'Spotlight-Briefing',
   'home.module.spotlight.what': 'Die aktuelle Ausgabe, mit einem Link ins Archiv.',
   'home.module.earlyAccess': 'Früher lesen',
@@ -89,6 +92,9 @@ export const home: Record<string, string> = {
   'home.module.participateStage': 'Mitmach-Bühne',
   'home.module.participateStage.what':
     'Eine Reihe kompakter Karten zum Wischen: ein CrowdNewsroom, eine Petition, eine Umfrage mit Ergebnis, das Faktenforum und Spenden.',
+  'home.module.timeStage': 'Zeitblock-Bühne',
+  'home.module.timeStage.what':
+    'Eine Karte je Tagesabschnitt (Morgen, Mittag, Abend): die aktuelle ist größer, spätere sind gesperrt, gestern liegt eine Wischgeste zurück.',
   'home.module.eventCalendar': 'Veranstaltungskalender',
   'home.module.eventCalendar.what':
     'Die kommenden Veranstaltungen nach Monat, jede mit einem Knopf zur Anmeldung auf der Veranstaltungsseite.',
@@ -162,6 +168,11 @@ export const home: Record<string, string> = {
   'home.setting.latestResearch.tag': 'Welches Schlagwort die Recherchen tragen',
   'home.setting.latestResearch.tag.what':
     'Begrenzt die Liste unter dem Aufmacher auf ein Schlagwort.',
+  'home.setting.dossierStack.layout': 'Wie die Dossiers gezeigt werden',
+  'home.setting.dossierStack.layout.what':
+    'Untereinander wie im Tab Dossiers, oder als Bühne: eine Reihe zum Wischen unter der Überschrift „Aktuelle Dossiers“.',
+  'home.setting.dossierStack.layout.list': 'Untereinander',
+  'home.setting.dossierStack.layout.stage': 'Bühne, eine Reihe zum Wischen',
   'home.setting.newsStage.layout': 'Wie die Nachrichten gezeigt werden',
   'home.setting.newsStage.layout.what':
     'Als Bühne, ein Beitrag nach dem anderen, die von selbst weiterrückt, oder als Liste der neuesten drei mit ihrer Uhrzeit.',
@@ -415,6 +426,8 @@ export const home: Record<string, string> = {
   'home.setting.termSearch': 'Schlagwörter suchen',
   'home.setting.sample':
     'Eine feste Auswahl echter Artikel, stellvertretend für das, was WordPress später liefert.',
+  'home.block.sample':
+    'Dieser Block zeigt eingecheckte Platzhalterdaten, bis die echte Quelle existiert. Platzhalter für: {sources}.',
   'home.setting.sampleQuote': 'In der Statusübersicht der Quellen:',
 
   // What a save says back (`preview/home/write.ts`). `{said}` is the dev server's

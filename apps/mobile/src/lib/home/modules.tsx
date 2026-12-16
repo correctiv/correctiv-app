@@ -17,8 +17,11 @@ import {
   textOf,
 } from '@correctiv/app-core/lib/home-settings';
 import { callouts } from '@correctiv/app-core/data/callouts';
+import { localSpotlightIssue } from '@correctiv/app-core/data/local-spotlight';
 import { sampleEvents, type CalendarEvent } from '@correctiv/app-core/data/events-sample';
 import { participateStage, type ParticipateCard } from '@correctiv/app-core/data/participate-stage';
+import { timeBlock, type TimeBlockItem } from '@correctiv/app-core/data/time-blocks';
+import { timeCardsAt, type TimeCard } from '@correctiv/app-core/lib/time-block';
 import { atlasStats } from '@correctiv/app-core/data/abriss-atlas';
 import { claims } from '@correctiv/app-core/data/claims';
 import { podcastColours, youtubePage } from '@correctiv/app-core/data/feeds.config';
@@ -41,6 +44,7 @@ import { DossierStatus } from '@/components/dossier/DossierStatus';
 import { DossierStack } from '@/components/home/DossierStack';
 import { EventCalendar } from '@/components/home/EventCalendar';
 import { ParticipateStage } from '@/components/home/ParticipateStage';
+import { TimeStage } from '@/components/home/TimeStage';
 import { ArticleRow } from '@/components/feed/ArticleRow';
 import { FaktencheckRail } from '@/components/feed/FaktencheckRail';
 import { BackstageTeaser } from '@/components/home/BackstageTeaser';
@@ -50,6 +54,7 @@ import { EarlyAccessCard } from '@/components/home/EarlyAccessCard';
 import { ImpactFooter } from '@/components/home/ImpactFooter';
 import { Masthead } from '@/components/home/Masthead';
 import { MediathekReihe } from '@/components/home/MediathekReihe';
+import { LocalSpotlight } from '@/components/home/LocalSpotlight';
 import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
 import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
 import { ProjectRow } from '@/components/discover/ProjectRow';
@@ -98,6 +103,7 @@ import {
   LINK_SCREEN,
   LINKS_TITLE,
   LISTEN_TITLE,
+  DOSSIER_LAYOUT,
   NEWS_LAYOUT,
   NEWS_TAG,
   RESEARCH_CATEGORY,
@@ -124,6 +130,7 @@ import {
   type HomeModuleProps,
 } from '@/lib/home/place';
 export { FlushTop, placeTestID, type HomeModule, type HomeModuleProps };
+import { openClipArticle } from '@/lib/navigation/openClip';
 import { ClipFeed } from '@/lib/home/ClipFeed';
 import { useScreenLayout } from '@/lib/home/layout';
 import { useDossierStacks } from '@/lib/home/useDossiers';
@@ -149,7 +156,7 @@ import {
   useSudoku,
   useVideoChannel,
 } from '@/lib/store/core';
-import { useColors } from '@/lib/theme';
+import { sizes, useColors } from '@/lib/theme';
 
 /**
  * Everything Home can draw, addressed by the name the layout document uses.
@@ -202,7 +209,12 @@ const COPY = defineMessages({
     id: 'mediathek.liveSubtitle',
     defaultMessage: '24/7 from Bottrop, by young people for young people',
   },
-  podcasts: { id: 'mediathek.podcasts', defaultMessage: 'Podcasts' },
+  podcasts: {
+    id: 'mediathek.podcasts',
+    defaultMessage: 'Podcasts',
+    description:
+      'The heading over the podcast shows on the audio screen. `profile.row.shows` is the same word on the account screen, where it counts the followed shows.',
+  },
   offlineEpisodes: {
     id: 'mediathek.offlineEpisodes',
     defaultMessage: 'No connection. You are seeing sample episodes.',
@@ -227,6 +239,11 @@ const COPY = defineMessages({
     id: 'home.news',
     defaultMessage: 'News',
     description: "The heading over the stage of CORRECTIV's newest short news posts.",
+  },
+  currentDossiers: {
+    id: 'home.currentDossiers',
+    defaultMessage: 'Current dossiers',
+    description: 'The heading over the row of dossier teasers on a news screen.',
   },
   clips: {
     id: 'home.clips',
@@ -474,6 +491,12 @@ const ArticleHeroModule: HomeModule = ({ section }) => {
 const SpotlightBriefingModule: HomeModule = ({ section }) => (
   <Place section={section} className="mt-l">
     <SpotlightBriefing onOpenArchive={() => router.push('/spotlight')} />
+  </Place>
+);
+
+const LocalSpotlightModule: HomeModule = ({ section }) => (
+  <Place section={section} className="mt-l" frameable>
+    <LocalSpotlight issue={localSpotlightIssue} onPress={(issue) => openLink(issue.url)} />
   </Place>
 );
 
@@ -793,6 +816,51 @@ const ParticipateStageModule: HomeModule = ({ section }) => {
   return (
     <Place section={section} className="mt-s">
       <ParticipateStage cards={cards} onPress={openStageCard} />
+    </Place>
+  );
+};
+
+function openTimeItem(item: TimeBlockItem, linker: ScreenLinker): void {
+  switch (item.kind) {
+    case 'episode':
+      openEpisode(item.series, item.episode);
+      return;
+    case 'article':
+      openArticle(item);
+      return;
+    case 'screen': {
+      const href = linker(item.role);
+      if (href !== null) router.push(href as never);
+    }
+  }
+}
+
+/**
+ * An episode card without a picture of its own shows its show's cover, once the library
+ * has it; the answer then needs no copy of what the feed already carries.
+ */
+function withShowCover(card: TimeCard, library: readonly PodcastSeries[]): TimeCard {
+  const { item } = card.window;
+  if (item.kind !== 'episode' || item.image !== null) return card;
+  const cover = library.find((show) => show.id === item.series)?.imageUrl ?? null;
+  if (cover === null) return card;
+  return { ...card, window: { ...card.window, item: { ...item, image: cover } } };
+}
+
+/**
+ * One card per window of the day, the current one largest (ADR 0090). The window comes
+ * from the instant the screen was folded at, so the simulated clock moves it too.
+ */
+const TimeStageModule: HomeModule = ({ section, instant }) => {
+  const linker = useScreenLinker();
+  const { series } = usePodcastLibrary();
+  const cards = useMemo(
+    () => timeCardsAt(timeBlock, instant).map((card) => withShowCover(card, series)),
+    [instant, series],
+  );
+  return (
+    <Place section={section} className="mt-s">
+      <TimeStage cards={cards} onOpen={(item) => openTimeItem(item, linker)} />
     </Place>
   );
 };
@@ -1213,12 +1281,33 @@ const YOUTUBE_BRAND = { icon: 'logo-youtube', name: 'YouTube' } as const;
  * always has one (its floor), so the tab is not left empty offline.
  */
 const DossierStackModule: HomeModule = ({ section }) => {
+  const intl = useIntl();
+  const stage = choiceOf(section.settings, DOSSIER_LAYOUT) === 'stage';
   const stacks = useDossierStacks();
   const followed = useFollowedDossiers();
   const [scope, setScope] = useState<DossierScope>('all');
   const bar = useMemo(() => <DossierScopeBar value={scope} onChange={setScope} />, [scope]);
-  useNavCenter(bar);
+  useNavCenter(stage ? null : bar);
   if (!stacks || stacks.length === 0) return null;
+  if (stage) {
+    return (
+      <Place section={section} className="mt-l">
+        <SectionHeader title={intl.formatMessage(COPY.currentDossiers)} className="mb-s" />
+        <Rail>
+          {stacks.map((stack) => (
+            <View key={stack.id} style={{ width: sizes.dossierStageWidth }}>
+              <DossierStack
+                stack={stack}
+                onPress={(opened) =>
+                  router.push({ pathname: '/dossier/[id]', params: { id: opened.id } })
+                }
+              />
+            </View>
+          ))}
+        </Rail>
+      </Place>
+    );
+  }
   const shown = scope === 'followed' ? followedStacks(stacks, followed) : stacks;
   return (
     <Place section={section} className="mt-0">
@@ -1264,6 +1353,7 @@ const ClipFeedModule: HomeModule = ({ section }) => {
           videos={videos.slice(0, 10)}
           onFullscreen={openVideo}
           onShare={(video) => shareArticle(video.url, video.title)}
+          onArticle={(video) => openClipArticle(video.id)}
         />
       ) : status === 'error' ? (
         <Typo variant="body-s" color="on-canvas-muted">
@@ -1359,9 +1449,11 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'youtube-rail': YoutubeRailModule,
   'news-stage': NewsStageModule,
   'spotlight-graphic': SpotlightGraphicModule,
+  'local-spotlight': LocalSpotlightModule,
   'bonus-audio-list': BonusAudioListModule,
   'callout-list': CalloutListModule,
   'participate-stage': ParticipateStageModule,
+  'time-stage': TimeStageModule,
   'event-calendar': EventCalendarModule,
   'faktenforum-card': FaktenforumCardModule,
   'atlas-card': AtlasCardModule,

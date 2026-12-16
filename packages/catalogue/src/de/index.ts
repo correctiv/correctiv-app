@@ -15,6 +15,7 @@ import { atlas } from './atlas';
 import { backstage } from './backstage';
 import { callout } from './callout';
 import { claim } from './claim';
+import { clip } from './clip';
 import { core } from './core';
 import { diary } from './diary';
 import { discover } from './discover';
@@ -47,6 +48,7 @@ export const de: Record<string, string> = {
   ...backstage,
   ...callout,
   ...claim,
+  ...clip,
   ...core,
   ...diary,
   ...discover,

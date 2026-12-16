@@ -28,6 +28,11 @@ import {
   type ParticipationState,
 } from '@correctiv/app-core/stores/participation';
 import {
+  PERSISTED_KEYS as SAVED_EPISODES_KEYS,
+  savedEpisodesActions,
+  type SavedEpisodesState,
+} from '@correctiv/app-core/stores/savedEpisodes';
+import {
   PERSISTED_KEYS as FOLLOWING_KEYS,
   followingActions,
   type FollowingState,
@@ -114,6 +119,11 @@ async function registerPersistence(): Promise<void> {
     // `onboardingDone`: hydrated late, a returning member would see the form.
     persisted<SessionState>('session', SESSION_KEYS, sessionActions.hydrate),
     persisted<SavedArticlesState>('savedArticles', ['items'], savedArticlesActions.hydrate),
+    persisted<SavedEpisodesState>(
+      'savedEpisodes',
+      SAVED_EPISODES_KEYS,
+      savedEpisodesActions.hydrate,
+    ),
     persisted<ReadingState>('reading', READING_KEYS, readingActions.hydrate),
     persisted<FollowingState>('following', FOLLOWING_KEYS, followingActions.hydrate),
     persisted<QueueState>('queue', QUEUE_KEYS, queueActions.hydrate),

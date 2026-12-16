@@ -180,6 +180,13 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The newest investigation, full width.',
     }),
   },
+  'local-spotlight': {
+    label: wbMessage({ id: 'home.module.localSpotlight', defaultMessage: 'Local Spotlight' }),
+    what: wbMessage({
+      id: 'home.module.localSpotlight.what',
+      defaultMessage: 'The newest issue of the local SPOTLIGHT edition of a city, as one card.',
+    }),
+  },
   'spotlight-briefing': {
     label: wbMessage({
       id: 'home.module.spotlight',
@@ -386,6 +393,14 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       id: 'home.module.dossierStack.what',
       defaultMessage:
         'One teaser per dossier, with the pictures of its next articles stacked behind it.',
+    }),
+  },
+  'time-stage': {
+    label: wbMessage({ id: 'home.module.timeStage', defaultMessage: 'Time stage' }),
+    what: wbMessage({
+      id: 'home.module.timeStage.what',
+      defaultMessage:
+        'One card per window of the day (morning, midday, evening); the current one is larger, later ones are locked and yesterday is a swipe back.',
     }),
   },
   'participate-stage': {
@@ -636,6 +651,17 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'Limits the list under the lead article to one tag.',
     }),
   },
+  'dossier-stack.layout': {
+    label: wbMessage({
+      id: 'home.setting.dossierStack.layout',
+      defaultMessage: 'How the dossiers are shown',
+    }),
+    what: wbMessage({
+      id: 'home.setting.dossierStack.layout.what',
+      defaultMessage:
+        'One under the other, as on the Dossiers tab, or as a stage: a row of teasers to swipe under the heading “Current dossiers”.',
+    }),
+  },
   'news-stage.layout': {
     label: wbMessage({
       id: 'home.setting.newsStage.layout',
@@ -821,6 +847,7 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
   'clip-rail.frame': FRAME_WORDS,
   'youtube-rail.frame': FRAME_WORDS,
   'spotlight-graphic.frame': FRAME_WORDS,
+  'local-spotlight.frame': FRAME_WORDS,
   'bonus-audio-list.frame': FRAME_WORDS,
 };
 
@@ -834,6 +861,14 @@ const UNKNOWN_SETTING_WHAT = wbMessage({
 
 /** The words for each option of a `choice` setting, keyed `module.key.option`. */
 export const CHOICE_LABELS: Readonly<Record<string, WorkbenchMessage>> = {
+  'dossier-stack.layout.list': wbMessage({
+    id: 'home.setting.dossierStack.layout.list',
+    defaultMessage: 'One under the other',
+  }),
+  'dossier-stack.layout.stage': wbMessage({
+    id: 'home.setting.dossierStack.layout.stage',
+    defaultMessage: 'Stage, a row to swipe',
+  }),
   'news-stage.layout.stage': wbMessage({
     id: 'home.setting.newsStage.layout.stage',
     defaultMessage: 'Stage, moving on by itself',

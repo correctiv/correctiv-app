@@ -42,6 +42,7 @@ import { MediathekReihe } from '@/components/home/MediathekReihe';
 import { NewsStage } from '@/components/home/NewsStage';
 import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
 import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
+import { LocalSpotlight } from '@/components/home/LocalSpotlight';
 import { DossierBento } from '@/components/dossier/DossierBento';
 import { DossierHero } from '@/components/dossier/DossierHero';
 import { DossierKindBar } from '@/components/dossier/DossierKindBar';
@@ -51,7 +52,11 @@ import { DossierStatus } from '@/components/dossier/DossierStatus';
 import { DossierStack } from '@/components/home/DossierStack';
 import { EventCalendar } from '@/components/home/EventCalendar';
 import { ParticipateStage } from '@/components/home/ParticipateStage';
+import { TimeStage } from '@/components/home/TimeStage';
+import { timeBlock } from '@correctiv/app-core/data/time-blocks';
+import { timeCardsAtMinute } from '@correctiv/app-core/lib/time-block';
 import { spotlightGraphic } from '@correctiv/app-core/data/spotlight';
+import { localSpotlightIssue } from '@correctiv/app-core/data/local-spotlight';
 import { KeyboardAvoiding } from '@/components/keyboard/KeyboardAvoiding';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
 import { LiveBanner } from '@/components/media/LiveBanner';
@@ -59,11 +64,13 @@ import { ClipPage } from '@/components/media/ClipPage';
 import { MediaCard } from '@/components/media/MediaCard';
 import { ListenCard } from '@/components/media/ListenCard';
 import { PodcastShow } from '@/components/media/PodcastShow';
+import { FollowShowButton } from '@/components/media/FollowShowButton';
 import { QueueButton } from '@/components/media/QueueButton';
 import { SeriesTile } from '@/components/media/SeriesTile';
 import { VideoFrame } from '@/components/media/VideoFrame';
 import { CalloutCard } from '@/components/participate/CalloutCard';
 import { ClaimStatusTag } from '@/components/participate/ClaimStatusTag';
+import { RatingTag } from '@/components/participate/RatingTag';
 import { FormField } from '@/components/participate/FormField';
 import { MiniPlayer } from '@/components/player/MiniPlayer';
 import { PlayerCover } from '@/components/player/PlayerCover';
@@ -930,6 +937,13 @@ const LISTED = [
         ],
       },
       {
+        name: 'LocalSpotlight',
+        block: 'local-spotlight',
+        specimens: [
+          { label: 'default', node: <LocalSpotlight issue={localSpotlightIssue} onPress={noop} /> },
+        ],
+      },
+      {
         name: 'DossierStack',
         block: 'dossier-stack',
         specimens: [
@@ -942,6 +956,17 @@ const LISTED = [
                 onPress={noop}
               />
             ),
+          },
+        ],
+      },
+      {
+        name: 'TimeStage',
+        block: 'time-stage',
+        feature: 'reader',
+        specimens: [
+          {
+            label: 'midday',
+            node: <TimeStage cards={timeCardsAtMinute(timeBlock, 12 * 60 + 30)} onOpen={noop} />,
           },
         ],
       },
@@ -1210,6 +1235,19 @@ const LISTED = [
         ],
       },
       {
+        name: 'FollowShowButton',
+        specimens: [
+          {
+            label: 'on the page',
+            node: <FollowShowButton seriesId={SERIES.id} title={SERIES.title} />,
+          },
+          {
+            label: 'on a show colour',
+            node: <FollowShowButton seriesId={SERIES.id} title={SERIES.title} onColour />,
+          },
+        ],
+      },
+      {
         name: 'PodcastShow',
         block: 'podcast-shows',
         specimens: [
@@ -1284,6 +1322,14 @@ const LISTED = [
         specimens: CLAIMS.map((claim) => ({
           label: `status="${claim.status}"`,
           node: <ClaimStatusTag claim={claim} />,
+        })),
+      },
+      {
+        name: 'RatingTag',
+        feature: 'video',
+        specimens: (['falsch', 'fehlender-kontext', 'richtig'] as const).map((rating) => ({
+          label: `rating="${rating}"`,
+          node: <RatingTag rating={rating} />,
         })),
       },
       {

@@ -38,6 +38,9 @@ import { Segmented } from '../ui/kit/segmented';
 import { Button } from '../ui/kit/button';
 import { InfoTip } from '../ui/kit/info-tip';
 import { useWorkbenchIntl } from '../i18n/Localisation';
+import { say } from '../i18n/messages';
+import { moduleLabel } from '../preview/home/document';
+import { modulesReading } from '../preview/home/sources';
 import { cn } from '../lib/cn';
 import { ageInWords, isStale, STALE_AFTER_DAYS } from '../lib/measured';
 import { feedId } from '../lib/slug';
@@ -302,6 +305,12 @@ const COPY = defineMessages({
     defaultMessage: 'none, no source named',
     description:
       'The Reads from cell of a row with neither an endpoint nor a module: a wanted feature nobody has pointed at anything yet. Lower case, because it completes the column head.',
+  },
+  usedBy: {
+    id: 'sources.usedBy',
+    defaultMessage: 'Shown by these blocks: {blocks}',
+    description:
+      'In the detail of a source row. {blocks} is the blocks of the app that draw this source, by their editor names, comma separated.',
   },
   standsIn: {
     id: 'sources.standsIn',
@@ -1064,6 +1073,7 @@ function sourceRow(entry: SourceEntry, intl: IntlShape): BoardRow {
   // that sentence is the whole finding: on screen it is a series that does not exist.
   const invented = entry.status === 'sample' && /\binvents\b/i.test(entry.note);
   const questions = entry.questions ?? [];
+  const blocks = modulesReading(entry.id);
 
   return {
     id: `row-${entry.id}`,
@@ -1132,6 +1142,13 @@ function sourceRow(entry: SourceEntry, intl: IntlShape): BoardRow {
       <>
         <p>{prose(entry.note)}</p>
         {gap && <p>{prose(gap.note)}</p>}
+        {blocks.length > 0 && (
+          <p>
+            {intl.formatMessage(COPY.usedBy, {
+              blocks: blocks.map((module) => say(intl, moduleLabel(module).label)).join(', '),
+            })}
+          </p>
+        )}
         {questionLinks(questions, intl)}
       </>
     ),

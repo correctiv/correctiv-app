@@ -44,6 +44,10 @@ export const DATA_SOURCES = {
   },
   'podcast-seed': { provenance: 'sample', module: 'packages/app-core/src/data/podcasts.ts' },
   'spotlight-seed': { provenance: 'sample', module: 'packages/app-core/src/data/spotlight.ts' },
+  'local-spotlight': {
+    provenance: 'sample',
+    module: 'packages/app-core/src/data/local-spotlight.ts',
+  },
   projects: { provenance: 'sample', module: 'packages/app-core/src/data/projects.ts' },
   'account-groups': {
     provenance: 'sample',
@@ -58,11 +62,13 @@ export const DATA_SOURCES = {
     module: 'packages/app-core/src/data/dossiers-floor.ts',
   },
   'news-floor': { provenance: 'sample', module: 'packages/app-core/src/data/news-floor.ts' },
+  'time-blocks': { provenance: 'sample', module: 'packages/app-core/src/data/time-blocks.ts' },
   'participate-stage': {
     provenance: 'sample',
     module: 'packages/app-core/src/data/participate-stage.ts',
   },
   'events-sample': { provenance: 'sample', module: 'packages/app-core/src/data/events-sample.ts' },
+  'clip-articles': { provenance: 'sample', module: 'packages/app-core/src/data/clip-articles.ts' },
 } as const satisfies Record<string, DataSource>;
 
 export type DataSourceId = keyof typeof DATA_SOURCES;
