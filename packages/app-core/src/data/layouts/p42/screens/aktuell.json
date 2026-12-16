@@ -8,8 +8,9 @@
       "module": "screen-header",
       "settings": { "mark": true, "date": true, "news": true }
     },
+    { "id": "time-stage", "module": "time-stage" },
     { "id": "feed-status", "module": "feed-status" },
-    { "id": "news", "module": "news-stage", "settings": { "frame": true } },
+    { "id": "news", "module": "news-stage", "settings": { "frame": true, "layout": "list" } },
     {
       "id": "latest-research",
       "module": "latest-research",
