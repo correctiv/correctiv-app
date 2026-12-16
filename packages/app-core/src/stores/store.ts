@@ -26,6 +26,7 @@ import { queueReducer } from './queue';
 import { radioReducer } from './radio';
 import { readingReducer } from './reading';
 import { savedArticlesReducer } from './savedArticles';
+import { savedEpisodesReducer } from './savedEpisodes';
 import { sessionReducer } from './session';
 import { settingsInitialState, settingsReducer, type Locale } from './settings';
 import { spotlightReducer } from './spotlight';
@@ -47,6 +48,7 @@ const combined = combineReducers({
   settings: settingsReducer,
   session: sessionReducer,
   savedArticles: savedArticlesReducer,
+  savedEpisodes: savedEpisodesReducer,
   reading: readingReducer,
   following: followingReducer,
   interests: interestsReducer,

@@ -1,12 +1,15 @@
 import { Ionicons } from '@expo/vector-icons';
+import { useMemo } from 'react';
 import { defineMessages, useIntl } from 'react-intl';
 import { FlatList, Pressable, View, type ListRenderItemInfo } from 'react-native';
 
 import { Overline, ScreenHeader, Typo } from '@/components/ui';
 import { formatDateShort } from '@correctiv/app-core/lib/format';
 import type { SavedArticle } from '@correctiv/app-core/stores/savedArticles';
+import type { SavedEpisode } from '@correctiv/app-core/stores/savedEpisodes';
+import { openEpisode } from '@/lib/navigation/openEpisode';
 import { openArticle } from '@/lib/openArticle';
-import { useCoreActions, useLocale, useSavedArticles } from '@/lib/store/core';
+import { useCoreActions, useLocale, useSavedArticles, useSavedEpisodes } from '@/lib/store/core';
 import { sizes, useColors } from '@/lib/theme';
 
 /**
@@ -43,9 +46,14 @@ const COPY = defineMessages({
   },
 });
 
-const keyExtractor = (article: SavedArticle) => article.url;
+/** One row of the list: an article opens the reader, an episode opens its own page. */
+type SavedItem = ({ kind: 'article' } & SavedArticle) | ({ kind: 'episode' } & SavedEpisode);
 
-const renderSavedRow = ({ item }: ListRenderItemInfo<SavedArticle>) => <SavedRow article={item} />;
+const keyExtractor = (item: SavedItem) =>
+  item.kind === 'article' ? item.url : `episode:${item.seriesId}:${item.episodeId}`;
+
+const renderSavedRow = ({ item }: ListRenderItemInfo<SavedItem>) =>
+  item.kind === 'article' ? <SavedRow article={item} /> : <SavedEpisodeRow episode={item} />;
 
 /**
  * The empty notice — a component now, where it used to be an element held in a
@@ -74,8 +82,17 @@ function Empty() {
  * were left alone.
  */
 export default function GespeichertScreen() {
-  const items = useSavedArticles();
+  const articles = useSavedArticles();
+  const episodes = useSavedEpisodes();
   const intl = useIntl();
+  const items = useMemo<SavedItem[]>(
+    () =>
+      [
+        ...articles.map((a) => ({ kind: 'article' as const, ...a })),
+        ...episodes.map((e) => ({ kind: 'episode' as const, ...e })),
+      ].sort((a, b) => b.savedAt.localeCompare(a.savedAt)),
+    [articles, episodes],
+  );
 
   return (
     <View className="flex-1 bg-canvas">
@@ -139,6 +156,42 @@ function SavedRow({ article }: { article: SavedArticle }) {
         style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
       >
         <Ionicons name="close" size={18} color={colors['grey-500']} />
+      </Pressable>
+    </View>
+  );
+}
+
+function SavedEpisodeRow({ episode }: { episode: SavedEpisode }) {
+  const actions = useCoreActions();
+  const colors = useColors();
+  const intl = useIntl();
+  const locale = useLocale();
+  return (
+    <View className="flex-row items-start border-b border-stroke py-s">
+      <Pressable
+        accessibilityRole="link"
+        accessibilityLabel={episode.title}
+        onPress={() => openEpisode(episode.seriesId, episode.episodeId)}
+        className="flex-1 pr-s active:opacity-70"
+      >
+        <Overline label={episode.seriesTitle} color="accent" />
+        <Typo variant="body-m" weight="bold" numberOfLines={2} className="mt-4xs">
+          {episode.title}
+        </Typo>
+        <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
+          {intl.formatMessage(COPY.savedOn, { date: formatDateShort(episode.savedAt, locale) })}
+        </Typo>
+      </Pressable>
+      <Pressable
+        accessibilityRole="button"
+        accessibilityLabel={intl.formatMessage(COPY.remove, { title: episode.title })}
+        onPress={() =>
+          actions.savedEpisodes.remove({ seriesId: episode.seriesId, episodeId: episode.episodeId })
+        }
+        className="items-center justify-center active:opacity-70"
+        style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
+      >
+        <Ionicons name="close" size={18} color={colors['on-canvas-muted']} />
       </Pressable>
     </View>
   );

@@ -62,6 +62,8 @@ export const profile: Record<string, string> = {
   'profile.row.personalData': 'Persönliche Daten',
   'profile.row.membership': 'Mitgliedschaft',
   'profile.row.articles': 'Beiträge',
+  'profile.row.episodes': 'Folgen',
+  'profile.row.shows': 'Podcasts',
   'profile.row.dossiers': 'Dossiers',
   'profile.row.topics': 'Themen',
   'profile.row.breaking': 'Eilmeldungen',

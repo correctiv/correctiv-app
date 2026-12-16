@@ -122,3 +122,22 @@ describe('the episode page', () => {
     expect(findPressable(tree, 'Erste Folge zur Warteschlange hinzufügen')).toBeTruthy();
   });
 });
+
+describe('follow and save', () => {
+  it('follows the show from the episode page and shows the state', () => {
+    const tree = render(<FolgeScreen />);
+    press(tree, 'Pausenbrot folgen');
+    expect(coreStore.getState().following.shows).toEqual(['pausenbrot']);
+    expect(renderedText(tree)).toContain('Gefolgt');
+  });
+
+  it('saves the episode and takes it out again', () => {
+    const tree = render(<FolgeScreen />);
+    press(tree, 'Erste Folge merken');
+    expect(coreStore.getState().savedEpisodes.items).toMatchObject([
+      { seriesId: 'pausenbrot', episodeId: 'e1', title: 'Erste Folge' },
+    ]);
+    press(tree, 'Erste Folge aus dem Merkzettel entfernen');
+    expect(coreStore.getState().savedEpisodes.items).toEqual([]);
+  });
+});
