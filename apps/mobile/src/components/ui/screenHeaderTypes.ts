@@ -25,6 +25,8 @@ export type ScreenHeaderProps = {
    * missing title looks like the address bar doing its job.
    */
   title: string;
+  /** Drawn light on a dark page (`always-dark`), whatever the appearance: for a screen that is dark in both. */
+  dark?: boolean;
 } & (
   | {
       drawnBar?: false;

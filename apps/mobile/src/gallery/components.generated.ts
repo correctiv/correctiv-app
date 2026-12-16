@@ -57,6 +57,7 @@ export type ComponentId =
   | 'participate/CalloutCard'
   | 'participate/ClaimStatusTag'
   | 'participate/FormField'
+  | 'participate/RatingTag'
   | 'player/MiniPlayer'
   | 'player/PlayerCover'
   | 'player/ProgressBar'

@@ -225,6 +225,17 @@ export const NEWS_LAYOUT: ChoiceSetting = {
 };
 
 /**
+ * How the dossier teasers are laid out: one under the other, which is the Dossiers tab, or
+ * as a stage, a row to swipe under a heading, which is what a news screen has room for.
+ */
+export const DOSSIER_LAYOUT: ChoiceSetting = {
+  key: 'layout',
+  kind: 'choice',
+  options: ['list', 'stage'],
+  fallback: 'list',
+};
+
+/**
  * The heading over the listening rail. The rail shows the newest podcast episodes, which
  * is all the app has to listen to, so its own words claim nothing more; a newsroom that
  * fills it with something narrower names it here.
@@ -294,6 +305,7 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'clip-rail': [SECTION_FRAME],
   'youtube-rail': [SECTION_FRAME],
   'news-stage': [NEWS_TAG, NEWS_LAYOUT, SECTION_FRAME],
+  'dossier-stack': [DOSSIER_LAYOUT],
   'spotlight-graphic': [SECTION_FRAME],
   'local-spotlight': [SECTION_FRAME],
   'bonus-audio-list': [SECTION_FRAME],
