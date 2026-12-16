@@ -7,6 +7,8 @@
  * one lies more than a month ahead, so a second month heading is always drawn, and two
  * lie behind, so the past list is never empty.
  */
+export type CalendarEventKind = 'talk' | 'screening' | 'workshop';
+
 export interface CalendarEvent {
   readonly id: string;
   readonly title: string;
@@ -19,6 +21,8 @@ export interface CalendarEvent {
   readonly image: string | null;
   /** Where a reader signs up. */
   readonly url: string;
+  /** What kind of event this is, for filtering. */
+  readonly kind: CalendarEventKind;
 }
 
 export const EVENTS_URL = 'https://events.correctiv.org/';
@@ -32,6 +36,7 @@ interface Sample {
   readonly inDays: number;
   readonly hour: number;
   readonly hours: number | null;
+  readonly kind: CalendarEventKind;
 }
 
 const SAMPLES: readonly Sample[] = [
@@ -43,6 +48,7 @@ const SAMPLES: readonly Sample[] = [
     inDays: -12,
     hour: 18,
     hours: 2,
+    kind: 'workshop',
   },
   {
     id: 'sample-past-exile',
@@ -52,6 +58,7 @@ const SAMPLES: readonly Sample[] = [
     inDays: -4,
     hour: 19,
     hours: 2,
+    kind: 'talk',
   },
   {
     id: 'sample-akten-screening',
@@ -61,6 +68,7 @@ const SAMPLES: readonly Sample[] = [
     inDays: 3,
     hour: 18,
     hours: 2,
+    kind: 'screening',
   },
   {
     id: 'sample-exile-talks',
@@ -70,6 +78,7 @@ const SAMPLES: readonly Sample[] = [
     inDays: 3,
     hour: 19,
     hours: 2,
+    kind: 'talk',
   },
   {
     id: 'sample-salon5',
@@ -79,6 +88,7 @@ const SAMPLES: readonly Sample[] = [
     inDays: 6,
     hour: 19,
     hours: null,
+    kind: 'talk',
   },
   {
     id: 'sample-gen-z',
@@ -88,6 +98,7 @@ const SAMPLES: readonly Sample[] = [
     inDays: 33,
     hour: 19,
     hours: null,
+    kind: 'talk',
   },
 ];
 
@@ -110,6 +121,7 @@ export function sampleEvents(now: Date): CalendarEvent[] {
       place: sample.place,
       image: null,
       url: EVENTS_URL,
+      kind: sample.kind,
     };
   });
 }
@@ -119,15 +131,16 @@ export function hasEnded(event: CalendarEvent, now: Date): boolean {
   return new Date(event.ends ?? event.starts).getTime() < now.getTime();
 }
 
+const startOf = (event: CalendarEvent): number => new Date(event.starts).getTime();
+
 /** The events that have not ended yet, soonest first, and those that have, latest first. */
 export function splitEvents(
   events: readonly CalendarEvent[],
   now: Date,
 ): { readonly upcoming: CalendarEvent[]; readonly past: CalendarEvent[] } {
   const ended = (event: CalendarEvent) => hasEnded(event, now);
-  const start = (event: CalendarEvent) => new Date(event.starts).getTime();
   return {
-    upcoming: events.filter((e) => !ended(e)).sort((a, b) => start(a) - start(b)),
-    past: events.filter(ended).sort((a, b) => start(b) - start(a)),
+    upcoming: events.filter((e) => !ended(e)).sort((a, b) => startOf(a) - startOf(b)),
+    past: events.filter(ended).sort((a, b) => startOf(b) - startOf(a)),
   };
 }

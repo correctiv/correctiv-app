@@ -13,6 +13,7 @@ const event = (id: string, starts: string, ends: string | null = null): Calendar
   place: null,
   image: null,
   url: 'https://events.correctiv.org/',
+  kind: 'talk',
 });
 
 describe('splitEvents', () => {
