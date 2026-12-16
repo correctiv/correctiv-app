@@ -18,5 +18,6 @@ export const video: Record<string, string> = {
   'video.clipSound': 'Ton',
   'video.clipShare': 'Teilen',
   'video.clipHint': 'Scrollen für mehr Clips',
+  'video.clipArticle': 'Beitrag lesen',
   'video.clipPlay': 'Clip abspielen: {title}',
 };

@@ -63,6 +63,7 @@ export const DATA_SOURCES = {
     module: 'packages/app-core/src/data/participate-stage.ts',
   },
   'events-sample': { provenance: 'sample', module: 'packages/app-core/src/data/events-sample.ts' },
+  'clip-articles': { provenance: 'sample', module: 'packages/app-core/src/data/clip-articles.ts' },
 } as const satisfies Record<string, DataSource>;
 
 export type DataSourceId = keyof typeof DATA_SOURCES;

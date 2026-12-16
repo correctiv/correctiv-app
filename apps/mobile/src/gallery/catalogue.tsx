@@ -65,6 +65,7 @@ import { SeriesTile } from '@/components/media/SeriesTile';
 import { VideoFrame } from '@/components/media/VideoFrame';
 import { CalloutCard } from '@/components/participate/CalloutCard';
 import { ClaimStatusTag } from '@/components/participate/ClaimStatusTag';
+import { RatingTag } from '@/components/participate/RatingTag';
 import { FormField } from '@/components/participate/FormField';
 import { MiniPlayer } from '@/components/player/MiniPlayer';
 import { PlayerCover } from '@/components/player/PlayerCover';
@@ -1298,6 +1299,14 @@ const LISTED = [
         specimens: CLAIMS.map((claim) => ({
           label: `status="${claim.status}"`,
           node: <ClaimStatusTag claim={claim} />,
+        })),
+      },
+      {
+        name: 'RatingTag',
+        feature: 'video',
+        specimens: (['falsch', 'fehlender-kontext', 'richtig'] as const).map((rating) => ({
+          label: `rating="${rating}"`,
+          node: <RatingTag rating={rating} />,
         })),
       },
       {

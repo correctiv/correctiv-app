@@ -201,6 +201,31 @@
     "defaultMessage": "Unknown identifier \"{id}\".",
     "description": "Shown when the claim screen is opened with an identifier no claim has. {id} is that identifier, unchanged, in quotation marks. Three other screens say the same under diary.unknownId, project.unknownId and series.unknownId."
   },
+  "clip.fullscreen": {
+    "defaultMessage": "Full screen",
+    "description": "The button on a clip’s own page that plays the clip on the video screen."
+  },
+  "clip.moreInVideo": {
+    "defaultMessage": "More in Video"
+  },
+  "clip.notFound": {
+    "defaultMessage": "This clip does not exist"
+  },
+  "clip.openClip": {
+    "defaultMessage": "Open clip: {title}",
+    "description": "The accessible name of a preview in the list of further clips. {title} is the clip’s title."
+  },
+  "clip.readArticle": {
+    "defaultMessage": "Read the article",
+    "description": "The button on a clip’s own page, and on the clip in the feed, that opens the full article the clip was cut from."
+  },
+  "clip.screenTitle": {
+    "defaultMessage": "Clip"
+  },
+  "clip.share": {
+    "defaultMessage": "Share",
+    "description": "The button on a clip’s own page that hands the clip to the share sheet."
+  },
   "core.audio.interrupted": {
     "defaultMessage": "Playback was interrupted. Check your connection and try again."
   },
@@ -1631,6 +1656,10 @@
   "video.cardLabel": {
     "defaultMessage": "Video: {title}",
     "description": "The accessible name of a video card, read aloud and never seen. {title} is the video's title."
+  },
+  "video.clipArticle": {
+    "defaultMessage": "Read the article",
+    "description": "The pill over a clip in the feed that opens the clip’s own page with the article it was cut from."
   },
   "video.clipFullscreen": {
     "defaultMessage": "Full screen",

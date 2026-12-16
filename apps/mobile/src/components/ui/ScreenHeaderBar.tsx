@@ -46,6 +46,8 @@ export type ScreenHeaderBarProps = {
    * It does what back does.
    */
   closeLabel?: string;
+  /** Light controls on an `always-dark` bar, for a page that is dark in both appearances. */
+  dark?: boolean;
   /**
    * Sits right of the back control. When something is set, back shrinks to the
    * chevron alone — otherwise the row does not fit.
@@ -63,14 +65,20 @@ export type ScreenHeaderBarProps = {
  * one. The gallery shows it under `ScreenHeader`, because on web that is exactly
  * what `ScreenHeader` draws.
  */
-export function ScreenHeaderBar({ onBack, backLabel, closeLabel, children }: ScreenHeaderBarProps) {
+export function ScreenHeaderBar({
+  onBack,
+  backLabel,
+  closeLabel,
+  dark = false,
+  children,
+}: ScreenHeaderBarProps) {
   const intl = useIntl();
   const colors = useColors();
   // The default used to sit on the parameter; a default cannot call a hook, so
   // the fallback is chosen here instead. Same word, same two call sites.
   const label = backLabel ?? intl.formatMessage(HEADER_COPY.back);
   return (
-    <SafeAreaView edges={['top']} className="bg-canvas">
+    <SafeAreaView edges={['top']} className={dark ? 'bg-always-dark' : 'bg-canvas'}>
       <View
         className={
           closeLabel ? 'flex-row items-center px-sm py-2xs' : 'flex-row items-center px-s py-2xs'
@@ -99,9 +107,18 @@ export function ScreenHeaderBar({ onBack, backLabel, closeLabel, children }: Scr
              */
             style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
           >
-            <Ionicons name="chevron-back" size={20} color={colors['on-canvas']} />
+            <Ionicons
+              name="chevron-back"
+              size={20}
+              color={dark ? colors['always-light'] : colors['on-canvas']}
+            />
             {!children && (
-              <Typo variant="body-m" weight="semibold" className="ml-4xs">
+              <Typo
+                variant="body-m"
+                weight="semibold"
+                color={dark ? 'always-light' : undefined}
+                className="ml-4xs"
+              >
                 {label}
               </Typo>
             )}
@@ -111,7 +128,7 @@ export function ScreenHeaderBar({ onBack, backLabel, closeLabel, children }: Scr
           <View className={closeLabel ? 'ml-xs flex-1' : 'ml-2xs flex-1'}>{children}</View>
         ) : null}
       </View>
-      <Hairline />
+      {dark ? null : <Hairline />}
     </SafeAreaView>
   );
 }

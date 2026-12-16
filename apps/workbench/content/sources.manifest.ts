@@ -570,6 +570,16 @@ export const SOURCES: SourceEntry[] = [
     questions: [9],
   },
   {
+    id: 'clip-articles',
+    label: 'The article behind a clip',
+    kind: 'articles',
+    status: 'sample',
+    module: 'packages/app-core/src/data/clip-articles.ts',
+    standsIn: 'a link from a clip to the fact check it was cut from, which no feed carries',
+    note: 'Four invented entries keyed by the video id of clips in the Shorts playlist: verdict, opening text and article address. A clip without an entry has no article page.',
+    questions: [8],
+  },
+  {
     id: 'news-floor',
     label: 'The news stage’s offline floor',
     kind: 'articles',

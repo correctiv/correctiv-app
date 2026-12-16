@@ -40,6 +40,7 @@ import { useColors } from '@/lib/theme';
  */
 export function ScreenHeader({
   title,
+  dark,
   drawnBar,
   backLabel,
   closeLabel,
@@ -75,12 +76,12 @@ export function ScreenHeader({
             // the drawn bar says the same word — a native header takes a string
             // and not JSX, so it is formatted here rather than rendered.
             headerBackTitle: intl.formatMessage(HEADER_COPY.back),
-            headerStyle: { backgroundColor: colors.canvas },
+            headerStyle: { backgroundColor: dark ? colors['always-dark'] : colors.canvas },
             // Colours the back chevron and its label. There is no `headerTitleStyle`
             // here because there is no title to style.
-            headerTintColor: colors['on-canvas'],
+            headerTintColor: dark ? colors['always-light'] : colors['on-canvas'],
           },
-    [colors, drawnBar, intl, title],
+    [colors, dark, drawnBar, intl, title],
   );
 
   return (
@@ -89,7 +90,7 @@ export function ScreenHeader({
       {/* The two named exceptions keep the bar here as well as on web; the props
           type is what makes a call site say so. */}
       {drawnBar ? (
-        <ScreenHeaderBar backLabel={backLabel} closeLabel={closeLabel}>
+        <ScreenHeaderBar dark={dark} backLabel={backLabel} closeLabel={closeLabel}>
           {children}
         </ScreenHeaderBar>
       ) : null}
