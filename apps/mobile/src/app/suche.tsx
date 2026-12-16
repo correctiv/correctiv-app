@@ -35,7 +35,11 @@ const DEBOUNCE_MS = 300;
  * language rather than in the markup.
  */
 const COPY = defineMessages({
-  screenTitle: { id: 'search.screenTitle', defaultMessage: 'Search' },
+  screenTitle: {
+    id: 'search.screenTitle',
+    defaultMessage: 'Search',
+    description: 'The title of the articles and dossiers search screen.',
+  },
   placeholder: {
     id: 'search.placeholder',
     defaultMessage: 'Articles, dossiers, topics',
