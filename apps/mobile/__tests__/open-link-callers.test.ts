@@ -26,6 +26,7 @@ const ALLOWED: Record<string, string> = {
   'components/reader/ReaderView.tsx': 'hands mailto: and tel: to the system',
   'components/gate/LoginGate.tsx': 'correctiv.org/unterstuetzen/, one segment',
   'lib/home/modules.tsx': 'wa.me, a handoff to WhatsApp',
+  'lib/home/videoModules.tsx': 'the YouTube playlist page, another host',
   'lib/home/profileModules.tsx': 'correctiv.org/unterstuetzen/, one segment',
   'app/projekt/[id].tsx': 'wa.me and correctiv.org/lokal/, which is a landing page',
   'app/backstage.tsx': 'shop.correctiv.org, another host',

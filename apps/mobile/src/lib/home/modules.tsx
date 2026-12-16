@@ -24,14 +24,8 @@ import { timeBlock, type TimeBlockItem } from '@correctiv/app-core/data/time-blo
 import { timeCardsAt, type TimeCard } from '@correctiv/app-core/lib/time-block';
 import { atlasStats } from '@correctiv/app-core/data/abriss-atlas';
 import { claims } from '@correctiv/app-core/data/claims';
-import { podcastColours, youtubePage } from '@correctiv/app-core/data/feeds.config';
 import { projectGroups, type Project } from '@correctiv/app-core/data/projects';
-import { bonusMedia, type BonusMedia } from '@correctiv/app-core/data/backstage';
-import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
-import { newestEpisodes } from '@correctiv/app-core/stores/podcasts';
-import { followedShowsFirst } from '@correctiv/app-core/stores/following';
-import type { YoutubeKey } from '@correctiv/app-core/stores/media';
-import type { Video } from '@correctiv/app-core/types/models';
+import type { PodcastSeries } from '@correctiv/app-core/data/podcasts';
 import { screenTabLabelOf, screenTitleOf } from '@correctiv/app-core/lib/screen-layout';
 import { elapsedSeconds, parkedDaily, todayOf } from '@correctiv/app-core/stores/sudoku';
 import { dailySeed, generatePuzzle, type Difficulty } from '@correctiv/app-core/sudoku/puzzle';
@@ -65,16 +59,7 @@ import { TopicAccordion } from '@/components/discover/TopicAccordion';
 import { topicGroups, type Subtopic } from '@correctiv/app-core/data/topic-groups';
 import { TopicRail } from '@/components/discover/TopicRail';
 import { legalLinks, moreLinks } from '@correctiv/app-core/data/more-links';
-import { EpisodeRow } from '@/components/media/EpisodeRow';
-import { ListenCard } from '@/components/media/ListenCard';
-import { LiveBanner } from '@/components/media/LiveBanner';
-import { PodcastShow } from '@/components/media/PodcastShow';
-import { MediaCard } from '@/components/media/MediaCard';
-import { SeriesTile } from '@/components/media/SeriesTile';
-import { playEpisode, togglePlay } from '@/lib/audio/player';
-import { listedTrack } from '@/lib/audio/tracks';
 import { openEpisode } from '@/lib/navigation/openEpisode';
-import { useEpisodeStatus } from '@/lib/audio/useAudio';
 import { CalloutCard } from '@/components/participate/CalloutCard';
 import { SudokuCard, type SudokuCardState } from '@/components/sudoku/SudokuCard';
 import {
@@ -87,7 +72,6 @@ import {
   SectionHeader,
   Typo,
   useNavCenter,
-  type SectionHeaderProps,
 } from '@/components/ui';
 import {
   CALLOUT_BRIEF,
@@ -103,7 +87,6 @@ import {
   HERO_PIN,
   LINK_SCREEN,
   LINKS_TITLE,
-  LISTEN_TITLE,
   DOSSIER_LAYOUT,
   NEWS_LAYOUT,
   NEWS_TAG,
@@ -124,6 +107,20 @@ import {
   SettingsGroupModule,
 } from '@/lib/home/profileModules';
 import {
+  BonusAudioListModule,
+  ListenRailModule,
+  LiveRadioBannerModule,
+  PodcastRailModule,
+  PodcastShowsModule,
+} from '@/lib/home/audioModules';
+import {
+  ClipFeedModule,
+  ClipRailModule,
+  FunfactsRailModule,
+  GespraechRailModule,
+  YoutubeRailModule,
+} from '@/lib/home/videoModules';
+import {
   Place,
   FlushTop,
   placeTestID,
@@ -131,8 +128,6 @@ import {
   type HomeModuleProps,
 } from '@/lib/home/place';
 export { FlushTop, placeTestID, type HomeModule, type HomeModuleProps };
-import { openClipArticle } from '@/lib/navigation/openClip';
-import { ClipFeed } from '@/lib/home/ClipFeed';
 import { useScreenLayout } from '@/lib/home/layout';
 import { useDossierStacks } from '@/lib/home/useDossiers';
 import { useNewsStage } from '@/lib/home/useNewsStage';
@@ -150,13 +145,11 @@ import { SCREEN_ROLES, type ScreenLinker } from '@/lib/navigation/screenRoles';
 import {
   useCoreActions,
   useFollowedDossiers,
-  useFollowedShows,
   useLocale,
   usePodcastLibrary,
   useReachable,
   useSpotlightGraphic,
   useSudoku,
-  useVideoChannel,
 } from '@/lib/store/core';
 import { sizes, useColors } from '@/lib/theme';
 
@@ -174,6 +167,10 @@ import { sizes, useColors } from '@/lib/theme';
  * type cannot see, and it is what stops a module being written, forgotten and never
  * drawn.
  *
+ * The profile's and the Mediathek's blocks live beside this file (`profileModules.tsx`,
+ * `audioModules.tsx`, `videoModules.tsx`), each exporting its modules the same way, and
+ * are imported into `HOME_MODULES` here.
+ *
  * It sits in `lib/` rather than in `components/` deliberately. These are compositions of
  * this one screen, not components of the app: the gallery walks `src/components` and
  * would ask each of them for a catalogue entry and a specimen, and a specimen of
@@ -188,7 +185,7 @@ import { sizes, useColors } from '@/lib/theme';
  * The arrows stay out of the messages, and out of the call site too: `SectionHeader`
  * draws its own, because decoration on a link belongs to whoever draws the link.
  */
-const COPY = defineMessages({
+export const COPY = defineMessages({
   offlineArticles: {
     id: 'home.offlineArticles',
     defaultMessage: 'No connection. You are seeing saved articles.',
@@ -207,20 +204,6 @@ const COPY = defineMessages({
   },
   viewAll: { id: 'home.viewAll', defaultMessage: 'See all' },
   viewEverything: { id: 'home.viewEverything', defaultMessage: 'See everything' },
-  liveSubtitle: {
-    id: 'mediathek.liveSubtitle',
-    defaultMessage: '24/7 from Bottrop, by young people for young people',
-  },
-  podcasts: {
-    id: 'mediathek.podcasts',
-    defaultMessage: 'Podcasts',
-    description:
-      'The heading over the podcast shows on the audio screen. `profile.row.shows` is the same word on the account screen, where it counts the followed shows.',
-  },
-  offlineEpisodes: {
-    id: 'mediathek.offlineEpisodes',
-    defaultMessage: 'No connection. You are seeing sample episodes.',
-  },
   topicsHeading: {
     id: 'home.topicsHeading',
     defaultMessage: 'Topics',
@@ -231,12 +214,6 @@ const COPY = defineMessages({
     defaultMessage: 'More from CORRECTIV',
     description: 'The heading over the links to pages of correctiv.org on the explore screen.',
   },
-  listenTitle: {
-    id: 'home.listenTitle',
-    defaultMessage: 'New to listen to',
-    description: 'The heading over the rail of the newest podcast episodes, as cards.',
-  },
-  fromBackstage: { id: 'mediathek.fromBackstage', defaultMessage: 'From Backstage' },
   news: {
     id: 'home.news',
     defaultMessage: 'News',
@@ -246,27 +223,6 @@ const COPY = defineMessages({
     id: 'home.currentDossiers',
     defaultMessage: 'Current dossiers',
     description: 'The heading over the row of dossier teasers on a news screen.',
-  },
-  clips: {
-    id: 'home.clips',
-    defaultMessage: 'Clips',
-    description: "The heading over the rail of CORRECTIV's short portrait videos.",
-  },
-  newOnYoutube: {
-    id: 'home.newOnYoutube',
-    defaultMessage: 'New on',
-    description:
-      "The heading over the rail of CORRECTIV's newest long videos. The YouTube logo and the name YouTube follow it, so the whole heading reads 'New on YouTube'.",
-  },
-  openOnYoutube: {
-    id: 'home.openOnYoutube',
-    defaultMessage: 'Opens the playlist on YouTube',
-    description:
-      'What tapping the heading "New on YouTube" does: it leaves the app for the YouTube page of the playlist the rail shows.',
-  },
-  videosUnavailable: {
-    id: 'mediathek.videosUnavailable',
-    defaultMessage: 'Videos cannot be reached at the moment.',
   },
 });
 
@@ -327,18 +283,6 @@ const ABRISS_ATLAS = 'Abriss-Atlas';
 
 /** A mark, not a sentence: the shelf keeps its name in every language. */
 const MEDIATHEK = 'Audio';
-
-/**
- * More marks, for the Mediathek screen: the two video channels and the club shelf a bonus
- * track is filed under on the lock screen. A catalogue entry mapping FunFacts to FunFacts
- * is a line for a translator to wonder about.
- *
- * `CHANNEL_GESPRAECH` is the one string `__tests__/localisation-seam.test.ts` excuses by
- * name: a name gets no id, and it carries an umlaut.
- */
-const CHANNEL_GESPRAECH = 'CORRECTIV im Gespräch';
-const CHANNEL_FUNFACTS = 'FunFacts';
-const BONUS_SHELF = 'Backstage · Club';
 
 /**
  * The lifted position of the callout, by the id the document gives it.
@@ -1056,232 +1000,6 @@ function openProjectCard(project: Project, linker: ScreenLinker) {
   }
 }
 
-/*
- * Mediathek's blocks. The screen was one function; each section of it is a place now, and
- * the margin each one carried moved from the element to its `Place`. The `reachable(...)`
- * test each section made is `MODULE_FEATURES` now, applied by `ScreenBlocks`.
- */
-
-const LiveRadioBannerModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  return (
-    <Place section={section}>
-      <LiveBanner subtitle={intl.formatMessage(COPY.liveSubtitle)} />
-    </Place>
-  );
-};
-
-const PodcastRailModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  const podcasts = usePodcastLibrary();
-  return (
-    <Place section={section} className="mt-l" frameable>
-      <SectionHeader title={intl.formatMessage(COPY.podcasts)} className="mb-s" />
-      {podcasts.status === 'offline' && (
-        <Typo variant="body-s" color="on-canvas-muted" className="mb-2xs">
-          {intl.formatMessage(COPY.offlineEpisodes)}
-        </Typo>
-      )}
-      <Rail>
-        {podcasts.series.map((series) => (
-          <SeriesTile key={series.id} series={series} onPress={openSeries} />
-        ))}
-      </Rail>
-    </Place>
-  );
-};
-
-/** How many cards the listening rail holds. */
-const LISTEN_COUNT = 6;
-
-function playListed(series: PodcastSeries, episode: PodcastEpisode): void {
-  void playEpisode(listedTrack(series, episode));
-}
-
-/**
- * The newest podcast episodes as compact cards. The app has no audio version of an
- * article, so this is the one thing it can offer to listen to; the heading is the
- * newsroom's to set, and says so plainly when it is not.
- */
-const ListenRailModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  const locale = useLocale();
-  const { series } = usePodcastLibrary();
-  const listed = useMemo(() => newestEpisodes({ series }, LISTEN_COUNT), [series]);
-  if (listed.length === 0) return null;
-  const words = textOf(section.settings, LISTEN_TITLE);
-  return (
-    <Place section={section} className="mt-l" frameable>
-      <SectionHeader
-        title={words === null ? intl.formatMessage(COPY.listenTitle) : resolveText(words, locale)}
-        className="mb-s"
-      />
-      <Rail>
-        {listed.map(({ series: show, episode }) => (
-          <ListenCard
-            key={episode.id}
-            episodeId={episode.id}
-            title={episode.title}
-            imageUrl={show.imageUrl}
-            onPlay={() => playListed(show, episode)}
-            onOpen={() => openEpisode(show.id, episode.id)}
-            queueTrack={listedTrack(show, episode)}
-          />
-        ))}
-      </Rail>
-    </Place>
-  );
-};
-
-/**
- * Every podcast as a block of its own under one heading. The heading sits in the section
- * frame when the document asks for one; the blocks are outside it, because each runs on
- * its own colour from window edge to window edge and touches the next.
- */
-const PodcastShowsModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  const podcasts = usePodcastLibrary();
-  const followed = useFollowedShows();
-  const shows = useMemo(
-    () => followedShowsFirst(followed, podcasts.series),
-    [followed, podcasts.series],
-  );
-  return (
-    <>
-      <Place section={section} className="mt-l" frameable>
-        <SectionHeader title={intl.formatMessage(COPY.podcasts)} className="mb-s" />
-        {podcasts.status === 'offline' && (
-          <Typo variant="body-s" color="on-canvas-muted" className="mb-2xs">
-            {intl.formatMessage(COPY.offlineEpisodes)}
-          </Typo>
-        )}
-      </Place>
-      <Bleed>
-        {shows.map((show) => (
-          <PodcastShow
-            key={show.id}
-            series={show}
-            colours={podcastColours(show.id)}
-            onPlay={playListed}
-            onOpen={openSeries}
-            onOpenEpisode={(owner, episode) => openEpisode(owner.id, episode.id)}
-          />
-        ))}
-      </Bleed>
-    </>
-  );
-};
-
-function VideoRail({
-  section,
-  title,
-  channel,
-  clip = false,
-  tile = false,
-  brand,
-  onTitle,
-  titleHint,
-}: {
-  section: HomeSection;
-  title: string;
-  /** A platform's logo and name after the title. */
-  brand?: SectionHeaderProps['brand'];
-  channel: YoutubeKey;
-  clip?: boolean;
-  tile?: boolean;
-  /** Where the heading leads, when it leads anywhere. */
-  onTitle?: () => void;
-  /**
-   * What following the heading does, when it leaves the app. Given, the arrow points
-   * out; without it the heading leads to another screen and says "See everything".
-   */
-  titleHint?: string;
-}) {
-  const intl = useIntl();
-  const { videos, status } = useVideoChannel(channel);
-  const actions = useCoreActions();
-
-  const openVideo = (video: Video) => {
-    // The core store owns the HLS resolution; the route reads it.
-    void actions.video.play(video);
-    router.push('/video');
-  };
-
-  return (
-    <Place section={section} className="mt-l" frameable>
-      <SectionHeader
-        title={title}
-        brand={brand}
-        external={titleHint !== undefined}
-        className="mb-s"
-        actionLabel={onTitle ? (titleHint ?? intl.formatMessage(COPY.viewEverything)) : undefined}
-        onAction={onTitle}
-      />
-      {status === 'error' && videos.length === 0 ? (
-        <Typo variant="body-s" color="on-canvas-muted">
-          {intl.formatMessage(COPY.videosUnavailable)}
-        </Typo>
-      ) : (
-        <Rail gap={tile ? 'xs' : undefined}>
-          {videos.slice(0, 6).map((video) => (
-            <MediaCard key={video.id} video={video} onPress={openVideo} clip={clip} tile={tile} />
-          ))}
-        </Rail>
-      )}
-    </Place>
-  );
-}
-
-const GespraechRailModule: HomeModule = ({ section }) => (
-  <VideoRail section={section} title={CHANNEL_GESPRAECH} channel="gespraech" />
-);
-
-const FunfactsRailModule: HomeModule = ({ section }) => (
-  <VideoRail section={section} title={CHANNEL_FUNFACTS} channel="funfacts" />
-);
-
-/**
- * CORRECTIV's Shorts, upright, in a rail of their own. The heading leads to the
- * media screen, as the one over the Mediathek row does, and to nothing when the
- * reader is on it or the layout has none.
- */
-const ClipRailModule: HomeModule = ({ section, screen }) => {
-  const intl = useIntl();
-  const media = useScreenLink('media');
-  const link = screen === SCREEN_ROLES.media ? null : media;
-  return (
-    <VideoRail
-      section={section}
-      title={intl.formatMessage(COPY.clips)}
-      channel="clips"
-      clip
-      onTitle={link === null ? undefined : () => router.push(link as never)}
-    />
-  );
-};
-
-/**
- * The newest long videos, the interviews, as tiles. The heading leads to the media
- * screen, as the Clips one does, and to nothing on it or where the layout has none.
- */
-const YoutubeRailModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  return (
-    <VideoRail
-      section={section}
-      title={intl.formatMessage(COPY.newOnYoutube)}
-      brand={YOUTUBE_BRAND}
-      channel="gespraech"
-      tile
-      onTitle={() => openExternal(youtubePage('gespraech'))}
-      titleHint={intl.formatMessage(COPY.openOnYoutube)}
-    />
-  );
-};
-
-/** The platform's mark and name, which no locale translates. */
-const YOUTUBE_BRAND = { icon: 'logo-youtube', name: 'YouTube' } as const;
-
 /**
  * One teaser per dossier, almost edge to edge. A tap opens the dossier's own screen, which
  * lists the pieces under its term. Nothing is drawn until the first answer, and the core
@@ -1337,94 +1055,6 @@ const DossierStackModule: HomeModule = ({ section }) => {
     </Place>
   );
 };
-
-/**
- * The clips as a full-screen feed, one page after another under the rest of the screen.
- * The player, the sound and the page height are `ClipFeed`'s; this is the channel and what
- * a page's two buttons lead to: the video screen, and the system share sheet.
- */
-const ClipFeedModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  const { videos, status } = useVideoChannel('clips');
-  const actions = useCoreActions();
-
-  const openVideo = (video: Video) => {
-    void actions.video.play(video);
-    router.push('/video');
-  };
-
-  return (
-    <Place section={section} className="mt-l">
-      {videos.length > 0 ? (
-        <ClipFeed
-          videos={videos.slice(0, 10)}
-          onFullscreen={openVideo}
-          onShare={(video) => shareArticle(video.url, video.title)}
-          onArticle={(video) => openClipArticle(video.id)}
-        />
-      ) : status === 'error' ? (
-        <Typo variant="body-s" color="on-canvas-muted">
-          {intl.formatMessage(COPY.videosUnavailable)}
-        </Typo>
-      ) : null}
-    </Place>
-  );
-};
-
-const BonusAudioListModule: HomeModule = ({ section }) => {
-  const intl = useIntl();
-  return (
-    <Place section={section} className="mt-l" frameable>
-      <SectionHeader title={intl.formatMessage(COPY.fromBackstage)} />
-      {/* No club label here: every row already carries the yellow Club badge, and a
-        coral one above them said the same word twice in the wrong colour — coral
-        is the journalism CTA, yellow is the club (see ui/Button.tsx). */}
-      <View className="mt-2xs">
-        {bonusMedia.map((bonus) => (
-          <BonusRow key={bonus.id} bonus={bonus} />
-        ))}
-      </View>
-    </Place>
-  );
-};
-
-/**
- * The club's bonus audio, played in full. The 60-second preview this comment used to
- * describe was dropped on 2026-08-06 (ADR 0006), and the note that named the
- * distinction went with ADR 0018, since behind the door there is nobody on the other
- * side of it. The CLUB badge stays as a label.
- */
-function BonusRow({ bonus }: { bonus: BonusMedia }) {
-  const status = useEpisodeStatus(bonus.id);
-
-  const track = {
-    title: bonus.title,
-    subtitle: BONUS_SHELF,
-    url: bonus.source,
-    episodeId: bonus.id,
-  };
-
-  return (
-    <EpisodeRow
-      episodeId={bonus.id}
-      title={bonus.title}
-      meta={bonus.durationLabel}
-      club={bonus.club}
-      onPress={() => {
-        // If this episode is already loaded, the tap is play/pause, not a restart.
-        if (status !== 'off') {
-          togglePlay();
-          return;
-        }
-        void playEpisode(track);
-      }}
-    />
-  );
-}
-
-function openSeries(series: PodcastSeries) {
-  router.push({ pathname: '/serie/[id]', params: { id: series.id } });
-}
 
 /** Module name, as the document writes it, to the thing that draws it. */
 export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
