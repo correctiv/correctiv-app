@@ -1521,6 +1521,10 @@
     "defaultMessage": "{name} ({id})",
     "description": "How a block is named to a screen reader, wherever a control has to say which one it means. {name} is the module’s label out of MODULE_LABELS and {id} the section’s own id, which is on screen at the end of every row. A translation keeps the brackets: the id is an identifier and the two halves must stay tellable apart."
   },
+  "home.block.sample": {
+    "defaultMessage": "This block shows checked-in stand-in data until the real source exists. Stands in for: {sources}.",
+    "description": "Behind the ⓘ beside the sample-data badge laid over a block in the editor. {sources} is the source inventory’s own labels, in English, comma separated."
+  },
   "home.block.unknown": {
     "defaultMessage": "Not shown: the app has no block called <name>{module}</name>.",
     "description": "Stands in for a block whose module this app has no renderer for, which happens while the document is ahead of the app. {module} is the word the document used, drawn in a monospace face."
@@ -3897,6 +3901,10 @@
   "sources.title": {
     "defaultMessage": "Sources status board",
     "description": "The page’s heading. nav.sources is the same three words as the browser tab and the search palette carry for this page; shell.activity.sources is the shorter word the rail has room for."
+  },
+  "sources.usedBy": {
+    "defaultMessage": "Shown by these blocks: {blocks}",
+    "description": "In the detail of a source row. {blocks} is the blocks of the app that draw this source, by their editor names, comma separated."
   },
   "strings.empty": {
     "defaultMessage": "No string matches that.",

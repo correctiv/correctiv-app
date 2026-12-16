@@ -79,6 +79,7 @@ export const sources: Record<string, string> = {
   'sources.feed.configured': 'Konfiguriert in <code>{module}</code>.',
 
   'sources.reads.none': 'nichts, keine Quelle benannt',
+  'sources.usedBy': 'Gezeigt von diesen Blöcken: {blocks}',
   'sources.standsIn': 'Platzhalter für:',
   'sources.measured.used': '{used} von {available} genutzt',
   'sources.measured.reachable': 'erreichbar',
