@@ -42,6 +42,12 @@ const COPY = defineMessages({
     description:
       'The hint on the first clip of the feed, beside a downward arrow, that there are more clips below.',
   },
+  article: {
+    id: 'video.clipArticle',
+    defaultMessage: 'Read the article',
+    description:
+      'The pill over a clip in the feed that opens the clip’s own page with the article it was cut from.',
+  },
   play: {
     id: 'video.clipPlay',
     defaultMessage: 'Play clip: {title}',
@@ -88,6 +94,7 @@ export function ClipPage({
   onToggleMute,
   onFullscreen,
   onShare,
+  onArticle,
 }: {
   video: Video;
   height: number;
@@ -102,6 +109,8 @@ export function ClipPage({
   onToggleMute: () => void;
   onFullscreen: () => void;
   onShare: () => void;
+  /** Opens the page with the article behind the clip; absent for a clip with none. */
+  onArticle?: () => void;
 }) {
   const intl = useIntl();
   const locale = useLocale();
@@ -157,6 +166,19 @@ export function ClipPage({
             <Typo variant="body-m" color="always-light" style={{ letterSpacing: 0.2 }}>
               {formatDateNumeric(video.publishedAt, locale)}
             </Typo>
+            {onArticle ? (
+              <Pressable
+                accessibilityRole="button"
+                accessibilityLabel={intl.formatMessage(COPY.article)}
+                onPress={onArticle}
+                className="mt-2xs flex-row items-center gap-3xs self-start rounded-full bg-always-dark/50 py-3xs pl-xs pr-2xs"
+              >
+                <Typo variant="caption" weight="semibold" color="always-light">
+                  {intl.formatMessage(COPY.article)}
+                </Typo>
+                <Ionicons name="chevron-forward" size={12} color={colors['always-light']} />
+              </Pressable>
+            ) : null}
           </View>
         </View>
         <View className="items-center gap-sm">

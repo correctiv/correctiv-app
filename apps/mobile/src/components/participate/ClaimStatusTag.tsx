@@ -53,7 +53,7 @@ const STATUS_LABELS: Record<ClaimStatus, MessageDescriptor> = defineMessages({
  */
 const CHECKED_TRUE_GREEN = '#2e7d4f';
 
-function toneFor(
+export function toneFor(
   claim: Claim,
   colors: Palette,
 ): { background: string; color: string; border?: string } {

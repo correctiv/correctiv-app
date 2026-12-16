@@ -124,6 +124,7 @@ import {
   type HomeModuleProps,
 } from '@/lib/home/place';
 export { FlushTop, placeTestID, type HomeModule, type HomeModuleProps };
+import { openClipArticle } from '@/lib/navigation/openClip';
 import { ClipFeed } from '@/lib/home/ClipFeed';
 import { useScreenLayout } from '@/lib/home/layout';
 import { useDossierStacks } from '@/lib/home/useDossiers';
@@ -1264,6 +1265,7 @@ const ClipFeedModule: HomeModule = ({ section }) => {
           videos={videos.slice(0, 10)}
           onFullscreen={openVideo}
           onShare={(video) => shareArticle(video.url, video.title)}
+          onArticle={(video) => openClipArticle(video.id)}
         />
       ) : status === 'error' ? (
         <Typo variant="body-s" color="on-canvas-muted">
