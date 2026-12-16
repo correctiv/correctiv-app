@@ -192,6 +192,7 @@ export const en: Record<string, string> = {
   "home.category.recherche": "News and investigations",
   "home.category.struktur": "Structure and notices",
   "home.clips": "Clips",
+  "home.currentDossiers": "Current dossiers",
   "home.dossier.label": "{title}, {kicker}. Last update {date}, {count, plural, one {# piece} other {# pieces}}",
   "home.dossier.meta": "Last update {date} · {count, plural, one {# piece} other {# pieces}}",
   "home.factCheckBadge": "Fact check",

@@ -6,6 +6,7 @@ export const home: Record<string, string> = {
   'home.news': 'Nachrichten',
   'home.factChecks': 'Faktenchecks',
   'home.participate': 'Mitmachen',
+  'home.currentDossiers': 'Aktuelle Dossiers',
   'home.clips': 'Clips',
   'home.dossier.meta':
     'Letztes Update {date} · {count, plural, one {# Beitrag} other {# Beiträge}}',
