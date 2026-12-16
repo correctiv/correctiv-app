@@ -790,7 +790,8 @@
     "description": "The accessible name of an episode's play button, read aloud. The button shows only the length, so the name starts with exactly that text: voice control finds a button by the words on it. {length} is the visible length (e.g. \"8 Min.\"), {title} the episode's title."
   },
   "mediathek.podcasts": {
-    "defaultMessage": "Podcasts"
+    "defaultMessage": "Podcasts",
+    "description": "The heading over the podcast shows on the audio screen. `profile.row.shows` is the same word on the account screen, where it counts the followed shows."
   },
   "mediathek.radioPlaying": {
     "defaultMessage": "Salon5 Radio is on air"

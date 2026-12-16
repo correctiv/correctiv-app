@@ -178,7 +178,7 @@ function SavedEpisodeRow({ episode }: { episode: SavedEpisode }) {
         <Typo variant="body-m" weight="bold" numberOfLines={2} className="mt-4xs">
           {episode.title}
         </Typo>
-        <Typo variant="body-s" color="grey-500" className="mt-2xs">
+        <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
           {intl.formatMessage(COPY.savedOn, { date: formatDateShort(episode.savedAt, locale) })}
         </Typo>
       </Pressable>
@@ -191,7 +191,7 @@ function SavedEpisodeRow({ episode }: { episode: SavedEpisode }) {
         className="items-center justify-center active:opacity-70"
         style={{ minWidth: sizes.tapTarget, minHeight: sizes.tapTarget }}
       >
-        <Ionicons name="close" size={18} color={colors['grey-500']} />
+        <Ionicons name="close" size={18} color={colors['on-canvas-muted']} />
       </Pressable>
     </View>
   );
