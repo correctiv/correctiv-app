@@ -18,17 +18,20 @@ const COPY = defineMessages({
   issueOf: {
     id: 'home.localSpotlight.issue',
     defaultMessage: 'Issue of {date}',
-    description: 'Beside the mark over the local newsletter card: the date of the issue.',
+    description:
+      'Beside the mark over the local newsletter card. {date} is the day the issue came out, as digits such as 23.11.2026.',
   },
   newsletterOf: {
     id: 'home.localSpotlight.newsletter',
     defaultMessage: 'Newsletter of {date}',
-    description: 'The last line of the local newsletter card: which issue it is.',
+    description:
+      'The last line of the local newsletter card: which issue it is. {date} is the day the issue came out, as digits such as 23.11.2026.',
   },
   label: {
     id: 'home.localSpotlight.label',
     defaultMessage: '{kicker}: {title}. Spotlight {city}, newsletter of {date}',
-    description: 'The accessible name of the local newsletter card.',
+    description:
+      'The accessible name of the local newsletter card. {kicker} is the subject area, {title} the headline, {city} the city the edition is written for and {date} the day the issue came out, as digits.',
   },
 });
 

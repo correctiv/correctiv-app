@@ -42,6 +42,7 @@ import { MediathekReihe } from '@/components/home/MediathekReihe';
 import { NewsStage } from '@/components/home/NewsStage';
 import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
 import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
+import { LocalSpotlight } from '@/components/home/LocalSpotlight';
 import { DossierBento } from '@/components/dossier/DossierBento';
 import { DossierHero } from '@/components/dossier/DossierHero';
 import { DossierKindBar } from '@/components/dossier/DossierKindBar';
@@ -52,6 +53,7 @@ import { DossierStack } from '@/components/home/DossierStack';
 import { EventCalendar } from '@/components/home/EventCalendar';
 import { ParticipateStage } from '@/components/home/ParticipateStage';
 import { spotlightGraphic } from '@correctiv/app-core/data/spotlight';
+import { localSpotlightIssue } from '@correctiv/app-core/data/local-spotlight';
 import { KeyboardAvoiding } from '@/components/keyboard/KeyboardAvoiding';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
 import { LiveBanner } from '@/components/media/LiveBanner';
@@ -928,6 +930,13 @@ const LISTED = [
               />
             ),
           },
+        ],
+      },
+      {
+        name: 'LocalSpotlight',
+        block: 'local-spotlight',
+        specimens: [
+          { label: 'default', node: <LocalSpotlight issue={localSpotlightIssue} onPress={noop} /> },
         ],
       },
       {

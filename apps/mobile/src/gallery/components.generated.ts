@@ -36,6 +36,7 @@ export type ComponentId =
   | 'home/EarlyAccessCard'
   | 'home/EventCalendar'
   | 'home/ImpactFooter'
+  | 'home/LocalSpotlight'
   | 'home/Masthead'
   | 'home/MediathekReihe'
   | 'home/NewsStage'
