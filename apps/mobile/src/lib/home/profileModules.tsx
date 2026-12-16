@@ -98,9 +98,9 @@ const PROFILE_COPY = defineMessages({
   },
   saved: {
     id: 'profile.nav.saved',
-    defaultMessage: 'Saved articles',
+    defaultMessage: 'Saved',
     description:
-      'The row in the profile that leads to the saved articles. profile.saved.title is the same words as the heading of the screen it opens.',
+      'The row in the profile that leads to the saved articles and podcast episodes. profile.saved.title is the same words as the heading of the screen it opens.',
   },
   /**
    * How full the saved list is, as one message with three cases.
@@ -111,9 +111,9 @@ const PROFILE_COPY = defineMessages({
    */
   savedCount: {
     id: 'profile.nav.savedCount',
-    defaultMessage: '{count, plural, =0 {Nothing saved yet} one {# article} other {# articles}}',
+    defaultMessage: '{count, plural, =0 {Nothing saved yet} one {# item} other {# items}}',
     description:
-      'The subtitle of the Saved articles row in the profile. {count} is how many articles are saved, and the zero case is a sentence rather than a number.',
+      'The subtitle of the Saved row in the profile. {count} is how many articles and podcast episodes are saved together, and the zero case is a sentence rather than a number.',
   },
   settings: { id: 'profile.nav.settings', defaultMessage: 'App settings' },
   settingsSubtitle: {
@@ -354,6 +354,7 @@ export const ProfileAreaModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   const reachable = useReachable();
   const saved = useSavedArticles();
+  const savedEpisodes = useSavedEpisodes();
   return (
     <Place section={section} className="mt-m">
       <Overline label={intl.formatMessage(PROFILE_COPY.areaSection)} />
@@ -380,7 +381,9 @@ export const ProfileAreaModule: HomeModule = ({ section }) => {
           <NavCard
             icon="bookmark-outline"
             title={intl.formatMessage(PROFILE_COPY.saved)}
-            subtitle={intl.formatMessage(PROFILE_COPY.savedCount, { count: saved.length })}
+            subtitle={intl.formatMessage(PROFILE_COPY.savedCount, {
+              count: saved.length + savedEpisodes.length,
+            })}
             onPress={() => router.push('/gespeichert')}
           />
         )}

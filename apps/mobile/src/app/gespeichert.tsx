@@ -24,13 +24,14 @@ import { sizes, useColors } from '@/lib/theme';
 const COPY = defineMessages({
   screenTitle: {
     id: 'profile.saved.title',
-    defaultMessage: 'Saved articles',
+    defaultMessage: 'Saved',
     description:
-      'The heading of the saved articles screen. profile.nav.saved is the same words on the row in the profile that opens it.',
+      'The heading of the screen that lists saved articles and podcast episodes together. profile.nav.saved is the same words on the row in the profile that opens it.',
   },
   empty: {
     id: 'profile.saved.empty',
-    defaultMessage: 'Nothing saved yet. Tap the bookmark in an article to keep it here.',
+    defaultMessage:
+      'Nothing saved yet. Tap the bookmark in an article or on an episode to keep it here.',
   },
   savedOn: {
     id: 'profile.saved.savedOn',

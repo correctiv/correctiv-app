@@ -29,6 +29,7 @@ import { projectGroups, type Project } from '@correctiv/app-core/data/projects';
 import { bonusMedia, type BonusMedia } from '@correctiv/app-core/data/backstage';
 import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
 import { newestEpisodes } from '@correctiv/app-core/stores/podcasts';
+import { followedShowsFirst } from '@correctiv/app-core/stores/following';
 import type { YoutubeKey } from '@correctiv/app-core/stores/media';
 import type { Video } from '@correctiv/app-core/types/models';
 import { screenTabLabelOf, screenTitleOf } from '@correctiv/app-core/lib/screen-layout';
@@ -149,6 +150,7 @@ import { SCREEN_ROLES, type ScreenLinker } from '@/lib/navigation/screenRoles';
 import {
   useCoreActions,
   useFollowedDossiers,
+  useFollowedShows,
   useLocale,
   usePodcastLibrary,
   useReachable,
@@ -1139,6 +1141,11 @@ const ListenRailModule: HomeModule = ({ section }) => {
 const PodcastShowsModule: HomeModule = ({ section }) => {
   const intl = useIntl();
   const podcasts = usePodcastLibrary();
+  const followed = useFollowedShows();
+  const shows = useMemo(
+    () => followedShowsFirst(followed, podcasts.series),
+    [followed, podcasts.series],
+  );
   return (
     <>
       <Place section={section} className="mt-l" frameable>
@@ -1150,7 +1157,7 @@ const PodcastShowsModule: HomeModule = ({ section }) => {
         )}
       </Place>
       <Bleed>
-        {podcasts.series.map((show) => (
+        {shows.map((show) => (
           <PodcastShow
             key={show.id}
             series={show}

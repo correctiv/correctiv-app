@@ -967,9 +967,41 @@
   "participate.communityNote": {
     "defaultMessage": "In the community area you discuss investigations with other members, and soon in the app as well."
   },
+  "participate.events.allKinds": {
+    "defaultMessage": "All",
+    "description": "Label for the chip that clears the kind filter in the events calendar."
+  },
+  "participate.events.filterToggle": {
+    "defaultMessage": "Filter by kind",
+    "description": "The accessibility label of the kind filter toggle button in the events calendar bar."
+  },
+  "participate.events.kindScreening": {
+    "defaultMessage": "Screening",
+    "description": "Label for the screening kind filter chip in the events calendar."
+  },
+  "participate.events.kindTalk": {
+    "defaultMessage": "Talk",
+    "description": "Label for the talk kind filter chip in the events calendar."
+  },
+  "participate.events.kindWorkshop": {
+    "defaultMessage": "Workshop",
+    "description": "Label for the workshop kind filter chip in the events calendar."
+  },
+  "participate.events.nextMonth": {
+    "defaultMessage": "Next month",
+    "description": "Accessibility label for the next month button in the month calendar view."
+  },
+  "participate.events.noResults": {
+    "defaultMessage": "No events found",
+    "description": "Shown when search or filter produces no results in the events calendar."
+  },
   "participate.events.past": {
     "defaultMessage": "Past",
     "description": "The heading inside the events calendar, over the events that already took place."
+  },
+  "participate.events.prevMonth": {
+    "defaultMessage": "Previous month",
+    "description": "Accessibility label for the previous month button in the month calendar view."
   },
   "participate.events.register": {
     "defaultMessage": "Sign up",
@@ -978,6 +1010,14 @@
   "participate.events.registerFor": {
     "defaultMessage": "Sign up for {title}",
     "description": "The accessible name of the sign-up button, read aloud and never seen. {title} is the event's title."
+  },
+  "participate.events.searchPlaceholder": {
+    "defaultMessage": "Search events",
+    "description": "Placeholder text for the events search field."
+  },
+  "participate.events.searchToggle": {
+    "defaultMessage": "Search",
+    "description": "The accessibility label of the search toggle button in the events calendar bar."
   },
   "participate.events.showPast": {
     "defaultMessage": "Show past events",
@@ -998,6 +1038,46 @@
   "participate.events.upcoming": {
     "defaultMessage": "Upcoming",
     "description": "The heading inside the events calendar, over the events still to come."
+  },
+  "participate.events.viewList": {
+    "defaultMessage": "List",
+    "description": "Accessibility label for switching the events calendar to list view."
+  },
+  "participate.events.viewMonth": {
+    "defaultMessage": "Month",
+    "description": "Accessibility label for switching the events calendar to month view."
+  },
+  "participate.events.viewToggle": {
+    "defaultMessage": "View",
+    "description": "The accessibility label of the view toggle button in the events calendar bar."
+  },
+  "participate.events.weekdayFri": {
+    "defaultMessage": "Fr",
+    "description": "Friday short label in month grid header."
+  },
+  "participate.events.weekdayMon": {
+    "defaultMessage": "Mo",
+    "description": "Monday short label in month grid header."
+  },
+  "participate.events.weekdaySat": {
+    "defaultMessage": "Sa",
+    "description": "Saturday short label in month grid header."
+  },
+  "participate.events.weekdaySun": {
+    "defaultMessage": "Su",
+    "description": "Sunday short label in month grid header."
+  },
+  "participate.events.weekdayThu": {
+    "defaultMessage": "Th",
+    "description": "Thursday short label in month grid header."
+  },
+  "participate.events.weekdayTue": {
+    "defaultMessage": "Tu",
+    "description": "Tuesday short label in month grid header."
+  },
+  "participate.events.weekdayWed": {
+    "defaultMessage": "We",
+    "description": "Wednesday short label in month grid header."
   },
   "participate.eventsHeading": {
     "defaultMessage": "Events",
@@ -1244,12 +1324,12 @@
     "defaultMessage": "Where your contribution goes, broken down transparently."
   },
   "profile.nav.saved": {
-    "defaultMessage": "Saved articles",
-    "description": "The row in the profile that leads to the saved articles. profile.saved.title is the same words as the heading of the screen it opens."
+    "defaultMessage": "Saved",
+    "description": "The row in the profile that leads to the saved articles and podcast episodes. profile.saved.title is the same words as the heading of the screen it opens."
   },
   "profile.nav.savedCount": {
-    "defaultMessage": "{count, plural, =0 {Nothing saved yet} one {# article} other {# articles}}",
-    "description": "The subtitle of the Saved articles row in the profile. {count} is how many articles are saved, and the zero case is a sentence rather than a number."
+    "defaultMessage": "{count, plural, =0 {Nothing saved yet} one {# item} other {# items}}",
+    "description": "The subtitle of the Saved row in the profile. {count} is how many articles and podcast episodes are saved together, and the zero case is a sentence rather than a number."
   },
   "profile.nav.settings": {
     "defaultMessage": "App settings"
@@ -1318,7 +1398,7 @@
     "description": "The row on the account screen that opens the explore screen; the number beside it is how many topics the reader chose."
   },
   "profile.saved.empty": {
-    "defaultMessage": "Nothing saved yet. Tap the bookmark in an article to keep it here."
+    "defaultMessage": "Nothing saved yet. Tap the bookmark in an article or on an episode to keep it here."
   },
   "profile.saved.remove": {
     "defaultMessage": "Remove {title}",
@@ -1329,8 +1409,8 @@
     "description": "Under a saved article. {date} is the day it was saved, already formatted, and the line reads as a fragment rather than a sentence."
   },
   "profile.saved.title": {
-    "defaultMessage": "Saved articles",
-    "description": "The heading of the saved articles screen. profile.nav.saved is the same words on the row in the profile that opens it."
+    "defaultMessage": "Saved",
+    "description": "The heading of the screen that lists saved articles and podcast episodes together. profile.nav.saved is the same words on the row in the profile that opens it."
   },
   "profile.source.localBundle": {
     "defaultMessage": "your local subscription"
@@ -1424,7 +1504,8 @@
     "defaultMessage": "From the projects"
   },
   "search.screenTitle": {
-    "defaultMessage": "Search"
+    "defaultMessage": "Search",
+    "description": "The title of the articles and dossiers search screen."
   },
   "series.follow": {
     "defaultMessage": "Follow",
