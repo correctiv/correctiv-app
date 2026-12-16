@@ -6,6 +6,7 @@ import { defineMessages, useIntl } from 'react-intl';
 import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 
 import { OPEN_EPISODE_COPY } from '@/components/media/EpisodeOpenLabel';
+import { FollowShowButton } from '@/components/media/FollowShowButton';
 import { QueueButton } from '@/components/media/QueueButton';
 import { ScreenHeader, SectionHeader, Thumbnail, Typo } from '@/components/ui';
 import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
@@ -16,7 +17,7 @@ import { listedTrack } from '@/lib/audio/tracks';
 import { useEpisodeStatus } from '@/lib/audio/useAudio';
 import { openEpisode } from '@/lib/navigation/openEpisode';
 import { shareArticle } from '@/lib/shareArticle';
-import { useLocale, usePodcastSeries } from '@/lib/store/core';
+import { useCoreActions, useIsEpisodeSaved, useLocale, usePodcastSeries } from '@/lib/store/core';
 import { linearGradient, sizes, useColors } from '@/lib/theme';
 
 /**
@@ -65,6 +66,30 @@ const COPY = defineMessages({
     defaultMessage: 'Share {title}',
     description:
       "The accessible name of the share button on an episode page, read aloud and never seen. {title} is the episode's title.",
+  },
+  save: {
+    id: 'episode.save',
+    defaultMessage: 'Save',
+    description:
+      'The label of the button on an episode page that keeps the episode in the saved list.',
+  },
+  saved: {
+    id: 'episode.saved',
+    defaultMessage: 'Saved',
+    description:
+      'The label of the same button while the episode is saved; tapping it removes the episode.',
+  },
+  saveEpisode: {
+    id: 'episode.saveEpisode',
+    defaultMessage: 'Save {title}',
+    description:
+      "The accessible name of the save button on an episode page while the episode is not saved, read aloud. {title} is the episode's title.",
+  },
+  removeSaved: {
+    id: 'episode.removeSaved',
+    defaultMessage: 'Remove {title} from saved',
+    description:
+      "The accessible name of the save button on an episode page while the episode is saved, read aloud. {title} is the episode's title.",
   },
   moreInAudio: { id: 'episode.moreInAudio', defaultMessage: 'More in Audio' },
 });
@@ -147,6 +172,7 @@ function EpisodePage({ series, episode }: { series: PodcastSeries; episode: Podc
           <Typo variant="body-m" color="accent">
             {series.title}
           </Typo>
+          <FollowShowButton seriesId={series.id} title={series.title} />
           <Typo variant="headline-xl" accessibilityRole="header">
             {episode.title}
           </Typo>
@@ -238,8 +264,9 @@ function Cover({ imageUrl }: { imageUrl?: string | null }) {
 /**
  * Play or pause this episode, share it, queue it.
  *
- * "Save" is not here: the app's bookmark store holds articles, keyed by their address and
- * opened by the reader, so an episode saved there would be a row the reader cannot open.
+ * "Save" keeps the episode in `savedEpisodes`, a list of its own: the article bookmarks are
+ * keyed by address and open in the reader, so an episode saved there would be a row the
+ * reader cannot open. A saved episode opens this page again.
  * "Share" appears only for an episode whose feed gave it a page of its own.
  *
  * The queue button follows the two pills because the design has none, and a page about
@@ -252,6 +279,8 @@ function Actions({ series, episode }: { series: PodcastSeries; episode: PodcastE
   const status = useEpisodeStatus(episode.id);
   const playing = status === 'playing';
   const link = episode.link;
+  const actions = useCoreActions();
+  const saved = useIsEpisodeSaved(series.id, episode.id);
 
   return (
     <View className="flex-row items-center" style={{ gap: 8 }}>
@@ -283,6 +312,33 @@ function Actions({ series, episode }: { series: PodcastSeries; episode: PodcastE
           </Typo>
         </Pressable>
       )}
+      <Pressable
+        onPress={() =>
+          actions.savedEpisodes.toggle({
+            seriesId: series.id,
+            episodeId: episode.id,
+            title: episode.title,
+            seriesTitle: series.title,
+            savedAt: new Date().toISOString(),
+          })
+        }
+        accessibilityRole="button"
+        accessibilityLabel={intl.formatMessage(saved ? COPY.removeSaved : COPY.saveEpisode, {
+          title: episode.title,
+        })}
+        accessibilityState={{ selected: saved }}
+        className="flex-row items-center justify-center rounded-full bg-surface active:opacity-80"
+        style={{ minHeight: sizes.tapTarget, gap: 6, paddingHorizontal: 16 }}
+      >
+        <Ionicons
+          name={saved ? 'bookmark' : 'bookmark-outline'}
+          size={16}
+          color={colors['on-canvas']}
+        />
+        <Typo variant="body-m" weight="semibold">
+          {intl.formatMessage(saved ? COPY.saved : COPY.save)}
+        </Typo>
+      </Pressable>
       <QueueButton
         episodeId={episode.id}
         title={episode.title}

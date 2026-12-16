@@ -49,6 +49,7 @@ import type {
 import { useLivePosts, useLivePostTitle, useTerms } from './liveSettings';
 
 import { SOURCES } from '../../../content/sources.manifest';
+import { sampleSourcesOf } from './sources';
 import { useWorkbenchIntl } from '../../i18n/Localisation';
 import { say } from '../../i18n/messages';
 import { AppHost } from '../../components/AppHost';
@@ -400,6 +401,13 @@ const COPY = defineMessages({
     defaultMessage: 'sample data',
     description:
       'Marks the article picker as a checked-in stand-in rather than a live feed. Read out of the source inventory, so it goes by itself on the day the row turns live.',
+  },
+  blockSample: {
+    id: 'home.block.sample',
+    defaultMessage:
+      'This block shows checked-in stand-in data until the real source exists. Stands in for: {sources}.',
+    description:
+      'Behind the ⓘ beside the sample-data badge laid over a block in the editor. {sources} is the source inventory’s own labels, in English, comma separated.',
   },
   sample: {
     id: 'home.setting.sample',
@@ -1626,6 +1634,7 @@ function Row({
    * what that cost in the accessibility tree.
    */
   const spoken = blockName(intl, section);
+  const samples = sampleSourcesOf(section.module);
   /*
    * The point being edited, as a time, or `null` for the day's start. Read once here
    * because several sentences below choose between two messages on it, and a second
@@ -1849,6 +1858,19 @@ function Row({
                 absent={!forReader}
                 screen={screen}
               />
+            )}
+
+            {samples.length > 0 && (
+              <div className="absolute left-3xs top-3xs z-30 flex items-center gap-3xs rounded-md border border-stroke bg-canvas/95 px-2xs py-4xs shadow-lg">
+                <Badge variant="outline">{intl.formatMessage(COPY.sampleBadge)}</Badge>
+                <InfoTip about={intl.formatMessage(COPY.sampleBadge)}>
+                  <p>
+                    {intl.formatMessage(COPY.blockSample, {
+                      sources: samples.map((entry) => entry.label).join(', '),
+                    })}
+                  </p>
+                </InfoTip>
+              </div>
             )}
 
             {/*

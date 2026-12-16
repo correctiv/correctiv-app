@@ -64,7 +64,9 @@ import {
 } from '@correctiv/app-core/stores/queue';
 import {
   isFollowing as selectIsFollowing,
+  isFollowingShow as selectIsFollowingShow,
   toggleFollowing,
+  toggleFollowingShow,
 } from '@correctiv/app-core/stores/following';
 import {
   isNew as selectIsNew,
@@ -76,6 +78,10 @@ import {
   isSaved as selectIsSaved,
   savedArticlesActions,
 } from '@correctiv/app-core/stores/savedArticles';
+import {
+  isEpisodeSaved as selectIsEpisodeSaved,
+  savedEpisodesActions,
+} from '@correctiv/app-core/stores/savedEpisodes';
 import {
   isAdmitted as selectIsAdmitted,
   refreshEntitlement,
@@ -275,6 +281,16 @@ export const useVideoIsActive = () => useAppSelector((s) => s.video.current !== 
 export const useSavedArticles = () => useAppSelector((s) => s.savedArticles.items);
 export const useIsSaved = (url: string) =>
   useAppSelector((s) => selectIsSaved(s.savedArticles, url));
+
+export const useSavedEpisodes = () => useAppSelector((s) => s.savedEpisodes.items);
+export const useIsEpisodeSaved = (seriesId: string, episodeId: string) =>
+  useAppSelector((s) => selectIsEpisodeSaved(s.savedEpisodes, seriesId, episodeId));
+
+/** Whether the podcast show with this id is followed. */
+export const useIsFollowingShow = (id: string) =>
+  useAppSelector((s) => selectIsFollowingShow(s.following, id));
+/** The ids of the followed shows, the one followed last first. */
+export const useFollowedShows = () => useAppSelector((s) => s.following.shows);
 
 /** Whether the dossier with this id is followed. */
 export const useIsFollowing = (id: string) =>
@@ -503,7 +519,11 @@ function bindCoreActions(dispatch: AppDispatch) {
     },
     savedArticles: bindActionCreators(savedArticlesActions, dispatch),
     reading: bindActionCreators({ markRead }, dispatch),
-    following: bindActionCreators({ toggle: toggleFollowing }, dispatch),
+    savedEpisodes: bindActionCreators(savedEpisodesActions, dispatch),
+    following: bindActionCreators(
+      { toggle: toggleFollowing, toggleShow: toggleFollowingShow },
+      dispatch,
+    ),
     queue: bindActionCreators(
       {
         add: queueAdded,

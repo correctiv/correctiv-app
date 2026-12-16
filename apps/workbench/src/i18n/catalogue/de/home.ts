@@ -415,6 +415,8 @@ export const home: Record<string, string> = {
   'home.setting.termSearch': 'Schlagwörter suchen',
   'home.setting.sample':
     'Eine feste Auswahl echter Artikel, stellvertretend für das, was WordPress später liefert.',
+  'home.block.sample':
+    'Dieser Block zeigt eingecheckte Platzhalterdaten, bis die echte Quelle existiert. Platzhalter für: {sources}.',
   'home.setting.sampleQuote': 'In der Statusübersicht der Quellen:',
 
   // What a save says back (`preview/home/write.ts`). `{said}` is the dev server's
