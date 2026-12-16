@@ -993,7 +993,7 @@ describe('the three ends of the seam', () => {
   });
 
   it('spells a section’s testID the way the app renders it', () => {
-    const app = source('apps/mobile/src/lib/home/modules.tsx');
+    const app = source('apps/mobile/src/lib/home/place.tsx');
     expect(app).toContain(
       'export const placeTestID = (id: string): string => `home-section-${id}`;',
     );

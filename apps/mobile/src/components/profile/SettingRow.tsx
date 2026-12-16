@@ -26,16 +26,14 @@ export function SettingRow({
   description,
   value,
   onValueChange,
-  className,
 }: {
   label: string;
   description?: string;
   value: boolean;
   onValueChange: (value: boolean) => void;
-  className?: string;
 }) {
   return (
-    <View className={['flex-row items-center py-2xs', className ?? ''].join(' ')}>
+    <View className="flex-row items-center py-2xs">
       <View className="flex-1 pr-s">
         <Typo variant="body-m">{label}</Typo>
         {description ? (

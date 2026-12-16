@@ -155,7 +155,7 @@ export const NAVIGATION_ENDPOINT = '/__workbench/navigation';
 /**
  * The address a section gets in the rendered tree, spelled a second time.
  *
- * The same string `placeTestID` in `apps/mobile/src/lib/home/modules.tsx` writes onto
+ * The same string `placeTestID` in `apps/mobile/src/lib/home/place.tsx` writes onto
  * every section's wrapper — `data-testid` once React Native Web has rendered it — and
  * the shell may not import that file to share the one function, for the reason this
  * file's own doc comment gives. So this is the other half of the pair `HOME_LAYOUT_KEY`
