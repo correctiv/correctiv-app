@@ -656,6 +656,10 @@
     "defaultMessage": "Clips",
     "description": "The heading over the rail of CORRECTIV's short portrait videos."
   },
+  "home.currentDossiers": {
+    "defaultMessage": "Current dossiers",
+    "description": "The heading over the row of dossier teasers on a news screen."
+  },
   "home.dossier.label": {
     "defaultMessage": "{title}, {kicker}. Last update {date}, {count, plural, one {# piece} other {# pieces}}",
     "description": "A dossier teaser's spoken name. {title} is the dossier's title, {kicker} its topic, {date} the date of its newest piece and {count} how many pieces it holds in all."

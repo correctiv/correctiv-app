@@ -2217,6 +2217,18 @@
   "home.setting.calloutTeaser.heading.what": {
     "defaultMessage": "Puts a “Take part” heading over the card that leads to the participate screen, and leaves that word out of the card."
   },
+  "home.setting.dossierStack.layout": {
+    "defaultMessage": "How the dossiers are shown"
+  },
+  "home.setting.dossierStack.layout.list": {
+    "defaultMessage": "One under the other"
+  },
+  "home.setting.dossierStack.layout.stage": {
+    "defaultMessage": "Stage, a row to swipe"
+  },
+  "home.setting.dossierStack.layout.what": {
+    "defaultMessage": "One under the other, as on the Dossiers tab, or as a stage: a row of teasers to swipe under the heading “Current dossiers”."
+  },
   "home.setting.faktencheckRail.category": {
     "defaultMessage": "Which category the fact checks come from"
   },
