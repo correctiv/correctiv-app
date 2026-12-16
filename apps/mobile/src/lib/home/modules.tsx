@@ -19,6 +19,8 @@ import {
 import { callouts } from '@correctiv/app-core/data/callouts';
 import { sampleEvents, type CalendarEvent } from '@correctiv/app-core/data/events-sample';
 import { participateStage, type ParticipateCard } from '@correctiv/app-core/data/participate-stage';
+import { timeBlock, type TimeBlockItem } from '@correctiv/app-core/data/time-blocks';
+import { timeCardsAt, type TimeCard } from '@correctiv/app-core/lib/time-block';
 import { atlasStats } from '@correctiv/app-core/data/abriss-atlas';
 import { claims } from '@correctiv/app-core/data/claims';
 import { podcastColours, youtubePage } from '@correctiv/app-core/data/feeds.config';
@@ -41,6 +43,7 @@ import { DossierStatus } from '@/components/dossier/DossierStatus';
 import { DossierStack } from '@/components/home/DossierStack';
 import { EventCalendar } from '@/components/home/EventCalendar';
 import { ParticipateStage } from '@/components/home/ParticipateStage';
+import { TimeStage } from '@/components/home/TimeStage';
 import { ArticleRow } from '@/components/feed/ArticleRow';
 import { FaktencheckRail } from '@/components/feed/FaktencheckRail';
 import { BackstageTeaser } from '@/components/home/BackstageTeaser';
@@ -809,6 +812,51 @@ const ParticipateStageModule: HomeModule = ({ section }) => {
   );
 };
 
+function openTimeItem(item: TimeBlockItem, linker: ScreenLinker): void {
+  switch (item.kind) {
+    case 'episode':
+      openEpisode(item.series, item.episode);
+      return;
+    case 'article':
+      openArticle(item);
+      return;
+    case 'screen': {
+      const href = linker(item.role);
+      if (href !== null) router.push(href as never);
+    }
+  }
+}
+
+/**
+ * An episode card without a picture of its own shows its show's cover, once the library
+ * has it; the answer then needs no copy of what the feed already carries.
+ */
+function withShowCover(card: TimeCard, library: readonly PodcastSeries[]): TimeCard {
+  const { item } = card.window;
+  if (item.kind !== 'episode' || item.image !== null) return card;
+  const cover = library.find((show) => show.id === item.series)?.imageUrl ?? null;
+  if (cover === null) return card;
+  return { ...card, window: { ...card.window, item: { ...item, image: cover } } };
+}
+
+/**
+ * One card per window of the day, the current one largest (ADR 0090). The window comes
+ * from the instant the screen was folded at, so the simulated clock moves it too.
+ */
+const TimeStageModule: HomeModule = ({ section, instant }) => {
+  const linker = useScreenLinker();
+  const { series } = usePodcastLibrary();
+  const cards = useMemo(
+    () => timeCardsAt(timeBlock, instant).map((card) => withShowCover(card, series)),
+    [instant, series],
+  );
+  return (
+    <Place section={section} className="mt-s">
+      <TimeStage cards={cards} onOpen={(item) => openTimeItem(item, linker)} />
+    </Place>
+  );
+};
+
 /**
  * The events to come under their section heading. The dates are samples until the events
  * site is a source; signing up always happens there, in the browser.
@@ -1396,6 +1444,7 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'bonus-audio-list': BonusAudioListModule,
   'callout-list': CalloutListModule,
   'participate-stage': ParticipateStageModule,
+  'time-stage': TimeStageModule,
   'event-calendar': EventCalendarModule,
   'faktenforum-card': FaktenforumCardModule,
   'atlas-card': AtlasCardModule,

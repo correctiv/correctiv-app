@@ -743,6 +743,34 @@
   "home.spotlightOfflineArchive": {
     "defaultMessage": "No connection. You are seeing saved issues from the end of the summer."
   },
+  "home.timeStage.cardLabel": {
+    "defaultMessage": "{label}: {title}",
+    "description": "The accessible name of a card of the time stage, read aloud and never seen. {label} is the small label on its picture, {title} the line under it."
+  },
+  "home.timeStage.locked": {
+    "defaultMessage": "From {hour}",
+    "description": "The label on a card of the time stage whose window has not started yet. Its content is not shown. {hour} is the start of the window as a number such as 12."
+  },
+  "home.timeStage.lockedLabel": {
+    "defaultMessage": "{label}: not available yet",
+    "description": "The accessible name of a locked card of the time stage, read aloud and never seen. {label} is the time it opens, such as \"From 12\"."
+  },
+  "home.timeStage.pause": {
+    "defaultMessage": "Pause {title}",
+    "description": "The accessible name of the play button on a card of the time stage while that episode is playing, read aloud and never seen. {title} is the episode's title."
+  },
+  "home.timeStage.play": {
+    "defaultMessage": "Play {title}",
+    "description": "The accessible name of the play button on a card of the time stage, read aloud and never seen. {title} is the episode's title."
+  },
+  "home.timeStage.since": {
+    "defaultMessage": "Since {hour}",
+    "description": "The label on the current card of the time stage, which says since when its content is the newest. {hour} is the start of the window as a number such as 6 or 6.30; the German adds the word for o’clock."
+  },
+  "home.timeStage.yesterday": {
+    "defaultMessage": "Yesterday from {hour}",
+    "description": "The label on a card of the time stage that belongs to a window of yesterday. {hour} is the start of the window as a number such as 18."
+  },
   "home.topicsHeading": {
     "defaultMessage": "Topics",
     "description": "The heading over the list of topics on the explore screen."

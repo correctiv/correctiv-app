@@ -83,6 +83,9 @@ export const sizes = {
   dossierBandBottom: 19,
   /** Compact card in the participation stage — the design's 224 wide. */
   participateCard: 224,
+  /** The time stage's card for the current window, and the others — the design's 311 and 280. */
+  timeCardActive: 311,
+  timeCard: 280,
   /** Compact listening card in the audio rail — the design's 224 wide. */
   railListen: 224,
   /** Square podcast cover in the series rail — draft: `w-[116px]`. */

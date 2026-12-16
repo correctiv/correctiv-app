@@ -1,5 +1,7 @@
 import { berlinInstant } from '@correctiv/app-core/lib/berlin-time';
+import { timeBlock } from '@correctiv/app-core/data/time-blocks';
 import { parseHomeLayout } from '@correctiv/app-core/lib/home-layout';
+import { nextWindowStartAfter } from '@correctiv/app-core/lib/time-block';
 
 import { LONGEST_WAIT_MS, msUntilNextChange } from '@/lib/home/clock';
 
@@ -56,5 +58,19 @@ describe('the wait until Home next changes', () => {
     const wait = msUntilNextChange(flat, now);
     expect(wait).toBeLessThan(TIMER_MAX);
     expect(now + wait).toBe(berlinInstant('2026-09-24', 0));
+  });
+
+  it('wakes at the next window of the time stage on a screen that places it', () => {
+    const staged = parseHomeLayout({
+      version: 3,
+      sections: [
+        { id: 'header', module: 'screen-header' },
+        { id: 'stage', module: 'time-stage' },
+      ],
+    }).layout!;
+    const now = berlinInstant('2026-09-23', 9 * 60)!;
+    const next = nextWindowStartAfter(timeBlock, now)!;
+    expect(next).toBeGreaterThan(now);
+    expect(now + msUntilNextChange(staged, now)).toBe(next);
   });
 });

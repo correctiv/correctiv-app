@@ -551,6 +551,16 @@ export const SOURCES: SourceEntry[] = [
     questions: [1],
   },
   {
+    id: 'time-blocks',
+    label: 'The time stage',
+    kind: 'articles',
+    status: 'sample',
+    module: 'packages/app-core/src/data/time-blocks.ts',
+    standsIn:
+      'a source that answers with the item each window of the day leads with, for today and yesterday',
+    note: 'Three windows (from 6, 12 and 18) for today and for yesterday, each with one item. The audio items point at episodes of the demo library, the article at a post of the news floor. Goes when a source exists.',
+  },
+  {
     id: 'participate-stage',
     label: 'The participation stage',
     kind: 'community',
