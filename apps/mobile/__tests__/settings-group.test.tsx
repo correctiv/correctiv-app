@@ -8,6 +8,7 @@ import { act } from 'react-test-renderer';
 
 import { accountGroups, ACCOUNT_GROUP_IDS } from '@correctiv/app-core/data/account-groups';
 import { parseHomeLayout } from '@correctiv/app-core/lib/home-layout';
+import { loaded } from '@correctiv/app-core/stores/podcasts';
 import { resetStore } from '@correctiv/app-core/stores/store';
 
 import { press, render, renderedText, walkHostNodes } from './support/rendering';
@@ -84,6 +85,51 @@ describe('the block that draws one group of the account screen', () => {
     expect(renderedText(tree)).toContain('1');
     press(tree, 'Beiträge');
     expect(router.push).toHaveBeenCalledWith('/gespeichert');
+  });
+
+  it('counts saved episodes under Gemerkt', () => {
+    act(() => {
+      coreActions.savedEpisodes.toggle({
+        seriesId: 'pausenbrot',
+        episodeId: 'e1',
+        title: 'Erste Folge',
+        seriesTitle: 'Pausenbrot',
+        savedAt: '2026-12-16T10:00:00.000Z',
+      });
+    });
+    const tree = draw('saved');
+    expect(renderedText(tree)).toContain('Folgen');
+    press(tree, 'Folgen');
+    expect(router.push).toHaveBeenCalledWith('/gespeichert');
+  });
+
+  it('lists followed shows under Gefolgt', () => {
+    act(() => {
+      coreStore.dispatch(
+        loaded({
+          series: [
+            {
+              id: 'pausenbrot',
+              title: 'Pausenbrot',
+              publisher: 'Salon5',
+              description: '',
+              imageUrl: null,
+              episodes: [],
+            },
+          ],
+          status: 'ready',
+        }),
+      );
+      coreActions.following.toggleShow('pausenbrot');
+    });
+    const tree = draw('following');
+    expect(renderedText(tree)).toContain('Podcasts');
+    expect(renderedText(tree)).toContain('Pausenbrot');
+    press(tree, 'Pausenbrot');
+    expect(router.push).toHaveBeenCalledWith({
+      pathname: '/serie/[id]',
+      params: { id: 'pausenbrot' },
+    });
   });
 
   it('turns a switch on and off in the settings store', () => {

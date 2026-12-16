@@ -25,6 +25,9 @@ import { screenHref } from '@/lib/navigation/screenHref';
 import {
   useCoreActions,
   useFollowedDossiers,
+  useFollowedShows,
+  usePodcastLibrary,
+  useSavedEpisodes,
   useLocale,
   useReachable,
   useSavedArticles,
@@ -429,6 +432,9 @@ export const SettingsGroupModule: HomeModule = ({ section }) => {
   const { account } = useSession();
   const saved = useSavedArticles();
   const followed = useFollowedDossiers();
+  const shows = useFollowedShows();
+  const savedEpisodes = useSavedEpisodes();
+  const library = usePodcastLibrary();
   const interests = useSelectedInterests();
 
   const id = choiceOf(section.settings, GROUP_ID);
@@ -441,7 +447,9 @@ export const SettingsGroupModule: HomeModule = ({ section }) => {
     typeof text === 'string' ? text : intl.formatMessage(text);
   const counts = {
     'saved-count': saved.length,
+    'saved-episodes': savedEpisodes.length,
     'followed-dossiers': followed.length,
+    'followed-shows': shows.length,
     'selected-interests': interests.length,
   };
   const screens = screenIds();
@@ -475,6 +483,17 @@ export const SettingsGroupModule: HomeModule = ({ section }) => {
       const target = row.target.id;
       if (!screens.includes(target)) continue;
       rows.push({ ...base, value, onPress: () => router.navigate(screenHref(target) as never) });
+      if (row.value === 'followed-shows') {
+        for (const id of shows) {
+          const show = library.series.find((s) => s.id === id);
+          if (!show) continue;
+          rows.push({
+            id: `show-${id}`,
+            label: show.title,
+            onPress: () => router.push({ pathname: '/serie/[id]', params: { id } }),
+          });
+        }
+      }
     }
   }
   if (rows.length === 0) return null;

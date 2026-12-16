@@ -11,6 +11,7 @@ import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/pod
 import { formatDateNumeric } from '@correctiv/app-core/lib/format';
 import { episodesNewestFirst } from '@correctiv/app-core/stores/podcasts';
 import { OPEN_EPISODE_COPY } from '@/components/media/EpisodeOpenLabel';
+import { FollowShowButton } from '@/components/media/FollowShowButton';
 import { QueueButton } from '@/components/media/QueueButton';
 import { Hairline, Thumbnail, Typo } from '@/components/ui';
 import { togglePlay } from '@/lib/audio/player';
@@ -68,8 +69,8 @@ const LISTED = 3;
  *
  * The block is as wide as its parent and draws its own background, so a parent that
  * lets it bleed gets blocks that touch. The gradient is the same in both schemes, it is
- * the show's colour; the card keeps the scheme's own. A follow button has nothing to act
- * on: the app keeps no subscriptions.
+ * the show's colour; the card keeps the scheme's own. The follow pill is the reader's local
+ * follow of the show.
  */
 export function PodcastShow({
   series,
@@ -110,6 +111,9 @@ export function PodcastShow({
         <Typo variant="body-s" color="always-light" className="mt-3xs">
           {intl.formatMessage(COPY.episodeCount, { count: series.episodes.length })}
         </Typo>
+        <View className="mt-s">
+          <FollowShowButton seriesId={series.id} title={series.title} onColour />
+        </View>
       </View>
       <View className="rounded-lg bg-surface" style={{ paddingHorizontal: 16, paddingTop: 16 }}>
         <Thumbnail
