@@ -76,6 +76,18 @@ describe('a clip page', () => {
     expect(onShare).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the actions on the right edge however wide the page is', () => {
+    // The title has a maximum width. Set on the view that flexes, a wide window left
+    // the actions standing next to the text, mid-picture; the flexing view has to be
+    // unbounded and the limit has to sit inside it.
+    const tree = render(page());
+    const room = tree.root.find((node) => node.props.testID === 'clip-text-room');
+    expect(room.props.className.split(' ')).toContain('flex-1');
+    expect(room.props.style?.maxWidth).toBeUndefined();
+    const inner = room.findAll((node) => node.props.style?.maxWidth !== undefined);
+    expect(inner.length).toBeGreaterThan(0);
+  });
+
   it('offers a play mark in place of autoplay when asked', () => {
     const onPlay = jest.fn();
     const tree = render(page({ showPlay: true, onPlay }));
