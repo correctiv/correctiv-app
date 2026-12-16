@@ -1244,12 +1244,12 @@
     "defaultMessage": "Where your contribution goes, broken down transparently."
   },
   "profile.nav.saved": {
-    "defaultMessage": "Saved articles",
-    "description": "The row in the profile that leads to the saved articles. profile.saved.title is the same words as the heading of the screen it opens."
+    "defaultMessage": "Saved",
+    "description": "The row in the profile that leads to the saved articles and podcast episodes. profile.saved.title is the same words as the heading of the screen it opens."
   },
   "profile.nav.savedCount": {
-    "defaultMessage": "{count, plural, =0 {Nothing saved yet} one {# article} other {# articles}}",
-    "description": "The subtitle of the Saved articles row in the profile. {count} is how many articles are saved, and the zero case is a sentence rather than a number."
+    "defaultMessage": "{count, plural, =0 {Nothing saved yet} one {# item} other {# items}}",
+    "description": "The subtitle of the Saved row in the profile. {count} is how many articles and podcast episodes are saved together, and the zero case is a sentence rather than a number."
   },
   "profile.nav.settings": {
     "defaultMessage": "App settings"
@@ -1318,7 +1318,7 @@
     "description": "The row on the account screen that opens the explore screen; the number beside it is how many topics the reader chose."
   },
   "profile.saved.empty": {
-    "defaultMessage": "Nothing saved yet. Tap the bookmark in an article to keep it here."
+    "defaultMessage": "Nothing saved yet. Tap the bookmark in an article or on an episode to keep it here."
   },
   "profile.saved.remove": {
     "defaultMessage": "Remove {title}",
@@ -1329,8 +1329,8 @@
     "description": "Under a saved article. {date} is the day it was saved, already formatted, and the line reads as a fragment rather than a sentence."
   },
   "profile.saved.title": {
-    "defaultMessage": "Saved articles",
-    "description": "The heading of the saved articles screen. profile.nav.saved is the same words on the row in the profile that opens it."
+    "defaultMessage": "Saved",
+    "description": "The heading of the screen that lists saved articles and podcast episodes together. profile.nav.saved is the same words on the row in the profile that opens it."
   },
   "profile.source.localBundle": {
     "defaultMessage": "your local subscription"
