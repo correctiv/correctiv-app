@@ -76,6 +76,20 @@ describe('a clip page', () => {
     expect(onShare).toHaveBeenCalledTimes(1);
   });
 
+  it('keeps the actions on the right edge however wide the page is', () => {
+    // The title column has a maximum width; without the space going between the two,
+    // a wide window left the actions standing next to the text, mid-picture.
+    const tree = render(page());
+    const share = findPressable(tree, 'Teilen');
+    let bar = share.parent;
+    while (
+      bar &&
+      !(typeof bar.props.className === 'string' && bar.props.className.includes('flex-row'))
+    )
+      bar = bar.parent;
+    expect(bar?.props.className.split(' ')).toContain('justify-between');
+  });
+
   it('offers a play mark in place of autoplay when asked', () => {
     const onPlay = jest.fn();
     const tree = render(page({ showPlay: true, onPlay }));

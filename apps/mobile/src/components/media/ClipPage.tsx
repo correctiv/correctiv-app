@@ -141,9 +141,11 @@ export function ClipPage({
         style={[{ height: Math.min(sizes.clipShade, height) }, SHADE]}
       />
 
+      {/* The text column stops growing at its maximum width, so on a wide window the
+          actions would follow it into the picture instead of keeping to the right edge. */}
       <View
         pointerEvents="box-none"
-        className="absolute inset-x-0 flex-row items-end gap-s px-sm"
+        className="absolute inset-x-0 flex-row items-end justify-between gap-s px-sm"
         style={{ bottom: barInset + (first ? spacingPx.xl : spacingPx.m) }}
       >
         <View className="flex-1 gap-2xs" style={{ maxWidth: sizes.clipText }}>
