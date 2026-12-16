@@ -77,17 +77,15 @@ describe('a clip page', () => {
   });
 
   it('keeps the actions on the right edge however wide the page is', () => {
-    // The title column has a maximum width; without the space going between the two,
-    // a wide window left the actions standing next to the text, mid-picture.
+    // The title has a maximum width. Set on the view that flexes, a wide window left
+    // the actions standing next to the text, mid-picture; the flexing view has to be
+    // unbounded and the limit has to sit inside it.
     const tree = render(page());
-    const share = findPressable(tree, 'Teilen');
-    let bar = share.parent;
-    while (
-      bar &&
-      !(typeof bar.props.className === 'string' && bar.props.className.includes('flex-row'))
-    )
-      bar = bar.parent;
-    expect(bar?.props.className.split(' ')).toContain('justify-between');
+    const room = tree.root.find((node) => node.props.testID === 'clip-text-room');
+    expect(room.props.className.split(' ')).toContain('flex-1');
+    expect(room.props.style?.maxWidth).toBeUndefined();
+    const inner = room.findAll((node) => node.props.style?.maxWidth !== undefined);
+    expect(inner.length).toBeGreaterThan(0);
   });
 
   it('offers a play mark in place of autoplay when asked', () => {
