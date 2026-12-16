@@ -40,9 +40,9 @@ export const profile: Record<string, string> = {
   'profile.nav.reportSubtitle': 'Wohin Ihr Beitrag fließt, transparent aufgeschlüsselt.',
   'profile.nav.backstage': 'Ihr Backstage',
   'profile.nav.backstageSubtitle': 'Tagebücher, Bonusfolgen, Events',
-  'profile.nav.saved': 'Gespeicherte Artikel',
+  'profile.nav.saved': 'Gemerkt',
   'profile.nav.savedCount':
-    '{count, plural, =0 {Noch nichts gespeichert} one {# Artikel} other {# Artikel}}',
+    '{count, plural, =0 {Noch nichts gemerkt} one {# Eintrag} other {# Einträge}}',
   'profile.nav.settings': 'App-Einstellungen',
   'profile.nav.settingsSubtitle': 'Benachrichtigungen, Textgröße, Über CORRECTIV',
 
@@ -72,9 +72,9 @@ export const profile: Record<string, string> = {
   'profile.row.evening': 'Abends',
   'profile.row.signOut': 'Abmelden',
 
-  'profile.saved.title': 'Gespeicherte Artikel',
+  'profile.saved.title': 'Gemerkt',
   'profile.saved.empty':
-    'Noch nichts gespeichert. Tippen Sie im Artikel auf das Lesezeichen, um ihn hier abzulegen.',
+    'Noch nichts gemerkt. Tippen Sie in einem Artikel oder bei einer Folge auf das Lesezeichen, um sie hier abzulegen.',
   'profile.saved.savedOn': 'gespeichert {date}',
   'profile.saved.remove': '{title} entfernen',
 };

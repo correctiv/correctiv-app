@@ -253,7 +253,7 @@ describe('Profil as a member', () => {
     const tree = render(<ProfilScreen />);
 
     press(tree, `${quarterlyReport.quarter}, Club`);
-    press(tree, 'Gespeicherte Artikel');
+    press(tree, 'Gemerkt');
     press(tree, 'App-Einstellungen');
 
     expect(push.mock.calls.map((c) => c[0])).toEqual([
@@ -341,18 +341,18 @@ describe('newsletters and saved articles', () => {
     expect(coreStore.getState().settings.newsletter.spotlight).toBe(true);
   });
 
-  it('counts saved articles in singular and plural', () => {
-    expect(renderedText(render(<ProfilScreen />))).toContain('Noch nichts gespeichert');
+  it('counts saved items in singular and plural', () => {
+    expect(renderedText(render(<ProfilScreen />))).toContain('Noch nichts gemerkt');
 
     act(() => {
       coreActions.savedArticles.toggle(ARTICLE);
     });
-    expect(renderedText(render(<ProfilScreen />))).toContain('1 Artikel');
+    expect(renderedText(render(<ProfilScreen />))).toContain('1 Eintrag');
 
     act(() => {
       coreActions.savedArticles.toggle({ ...ARTICLE, url: `${ARTICLE.url}2` });
     });
-    expect(renderedText(render(<ProfilScreen />))).toContain('2 Artikel');
+    expect(renderedText(render(<ProfilScreen />))).toContain('2 Einträge');
   });
 
   it('removes an article from the saved list', () => {

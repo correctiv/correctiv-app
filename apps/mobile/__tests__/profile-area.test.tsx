@@ -36,13 +36,13 @@ beforeEach(() => {
 
 describe('the "Ihr Bereich" block', () => {
   it('lists the saved articles unless the document leaves them out', () => {
-    expect(draw()).toContain('Gespeicherte Artikel');
-    expect(draw({ hideSaved: false })).toContain('Gespeicherte Artikel');
+    expect(draw()).toContain('Gemerkt');
+    expect(draw({ hideSaved: false })).toContain('Gemerkt');
   });
 
   it('leaves the saved row out and keeps the settings row when asked', () => {
     const text = draw({ hideSaved: true });
-    expect(text).not.toContain('Gespeicherte Artikel');
+    expect(text).not.toContain('Gemerkt');
     expect(text).toContain('App-Einstellungen');
   });
 });
