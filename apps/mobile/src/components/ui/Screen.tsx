@@ -8,8 +8,10 @@ import {
   type ReactNode,
   type RefObject,
 } from 'react';
+import { useIntl } from 'react-intl';
 import { Platform, ScrollView, View, type ScrollViewProps } from 'react-native';
 
+import { goBack } from '@/lib/navigation/goBack';
 import { useFloatingBarInset } from '@/lib/navigation/floatingBar';
 import { useHeaderButtons, type HeaderButton } from '@/lib/navigation/headerButtons';
 import {
@@ -22,6 +24,8 @@ import { linearGradient, spacingPx } from '@/lib/theme';
 
 import { ContentColumn } from './ContentColumn';
 import { GlassButton, GLASS_BUTTON_SIZE } from './GlassButton';
+import { GlassPill } from './GlassPill';
+import { HEADER_COPY } from './ScreenHeaderBar';
 import { SafeAreaView } from './SafeAreaView';
 
 export type ScreenProps = {
@@ -36,6 +40,8 @@ export type ScreenProps = {
    * are framed in `canvas` themselves and need the page to show between them.
    */
   tone?: 'canvas' | 'background';
+  /** Joins a way back to the first round button in one glass pill, for a tab entered from another. */
+  backPill?: boolean;
 };
 
 type PageTone = NonNullable<ScreenProps['tone']>;
@@ -103,6 +109,7 @@ export function Screen({
   noPadding = false,
   className,
   tone = 'canvas',
+  backPill = false,
 }: ScreenProps) {
   const pad = noPadding ? '' : 'px-sm';
   const page = tone === 'background' ? 'flex-1 bg-background' : 'flex-1 bg-canvas';
@@ -116,7 +123,7 @@ export function Screen({
   const [center, setCenter] = useState<ReactNode>(null);
   const nav =
     buttons.start !== null || buttons.end !== null ? (
-      <NavButtons {...buttons} center={center} />
+      <NavButtons {...buttons} center={center} backPill={backPill} />
     ) : null;
   if (scroll) {
     const band = nav === null ? 0 : NAV_BAND;
@@ -222,14 +229,16 @@ function NavButtons({
   start,
   end,
   center,
+  backPill,
 }: {
   readonly start: HeaderButton | null;
   readonly end: HeaderButton | null;
   readonly center?: ReactNode;
+  readonly backPill: boolean;
 }) {
   return (
     <ContentColumn pointerEvents="box-none" className="flex-row px-sm pt-xs">
-      <NavSide button={start} />
+      <NavSide button={start} backPill={backPill} />
       <View pointerEvents="box-none" className="flex-1 items-center">
         {center}
       </View>
@@ -238,7 +247,26 @@ function NavButtons({
   );
 }
 
-function NavSide({ button }: { readonly button: HeaderButton | null }) {
+function NavSide({
+  button,
+  backPill = false,
+}: {
+  readonly button: HeaderButton | null;
+  readonly backPill?: boolean;
+}) {
+  const intl = useIntl();
+  if (backPill && button !== null) {
+    return (
+      <GlassPill
+        start={{
+          icon: 'chevron-back',
+          label: intl.formatMessage(HEADER_COPY.back),
+          onPress: goBack,
+        }}
+        end={{ icon: button.icon.ionicon.active, label: button.label, onPress: button.onPress }}
+      />
+    );
+  }
   return button === null ? (
     <View style={{ width: GLASS_BUTTON_SIZE }} />
   ) : (

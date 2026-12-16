@@ -33,6 +33,7 @@ export function ScreenView({ id }: { id: string | undefined }) {
   }
   const page = (
     <Screen
+      backPill={id === 'video'}
       tone={
         layout.sections.some(
           (s) => flagSet(s.settings, SECTION_FRAME) || s.module === 'settings-group',
