@@ -105,6 +105,13 @@ function AudioRow({ item }: { item: Extract<TimeBlockItem, { kind: 'episode' }> 
   );
 }
 
+/** What a card without a picture shows instead, by what it opens. */
+const PLACEHOLDER = {
+  episode: 'mic-outline',
+  article: 'newspaper-outline',
+  screen: 'people-outline',
+} as const satisfies Record<TimeBlockItem['kind'], string>;
+
 function StageCard({ card, onOpen }: { card: TimeCard; onOpen: (item: TimeBlockItem) => void }) {
   const intl = useIntl();
   const active = card.state === 'active';
@@ -138,7 +145,7 @@ function StageCard({ card, onOpen }: { card: TimeCard; onOpen: (item: TimeBlockI
         className="active:opacity-80"
       >
         <View accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-          <Thumbnail uri={item.image} aspectRatio={PICTURE_RATIO} icon="newspaper-outline" />
+          <Thumbnail uri={item.image} aspectRatio={PICTURE_RATIO} icon={PLACEHOLDER[item.kind]} />
           <View style={{ padding: spacingPx.s, gap: spacingPx['2xs'] }}>
             <View
               className="self-start rounded-full bg-surface"

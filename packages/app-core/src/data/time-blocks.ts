@@ -97,7 +97,8 @@ export const timeBlock: TimeBlockAnswer = {
         kind: 'article',
         kicker: 'Recherche',
         title: 'Missbraucht unter dem „Deckmantel“ des Priesteramtes',
-        image: null,
+        image:
+          'https://correctiv.org/wp-content/uploads/2026/11/20261126_Melanie-E.-Oberlandesgericht-Koeln-Erzbistum-Koeln-sexueller-Missbrauch_2-1445x790.jpg',
         url: 'https://correctiv.org/aktuelles/missbrauch-in-der-katholischen-kirche/2026/11/26/missbraucht-unter-dem-deckmantel-des-priesteramtes/',
       },
     },
