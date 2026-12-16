@@ -553,7 +553,7 @@ export const SOURCES: SourceEntry[] = [
   {
     id: 'time-blocks',
     label: 'The time stage',
-    kind: 'editorial',
+    kind: 'articles',
     status: 'sample',
     module: 'packages/app-core/src/data/time-blocks.ts',
     standsIn:
