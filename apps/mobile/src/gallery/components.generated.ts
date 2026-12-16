@@ -46,6 +46,7 @@ export type ComponentId =
   | 'keyboard/KeyboardAvoiding'
   | 'media/ClipPage'
   | 'media/EpisodeRow'
+  | 'media/FollowShowButton'
   | 'media/ListenCard'
   | 'media/LiveBanner'
   | 'media/MediaCard'

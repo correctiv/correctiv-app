@@ -79,7 +79,8 @@ import { readerOf } from '@correctiv/app-core/lib/home-audience';
 import { sessionActions } from '@correctiv/app-core/stores/session';
 import type { Entitlement } from '@correctiv/app-core/types/models';
 import { HOME_MODULE_AUDIENCES, MODULE_CONDITIONS } from '@/lib/home/conditions';
-import { MODULE_CATEGORIES } from '@/lib/home/blocks';
+import { MODULE_CATEGORIES, MODULE_SOURCES } from '@/lib/home/blocks';
+import { DATA_SOURCES } from '@correctiv/app-core/features/sources';
 import { HOME_MODULE_SETTINGS } from '@/lib/home/settings';
 import { berlinInstant } from '@correctiv/app-core/lib/berlin-time';
 import { resetStore } from '@correctiv/app-core/stores/store';
@@ -216,6 +217,26 @@ describe('the shipped home document', () => {
       (module) => !Object.hasOwn(MODULE_CATEGORIES, module),
     );
     expect(undeclared).toEqual([]);
+  });
+
+  /**
+   * Which data a block shows, so the workbench can mark a demo block. A block with no
+   * entry would read as one that shows nothing, which is the unmarked demo block this
+   * declaration exists to stop.
+   */
+  it('has every module declare the sources it reads, all of them known', () => {
+    const undeclared = Object.keys(HOME_MODULES).filter(
+      (module) => !Object.hasOwn(MODULE_SOURCES, module),
+    );
+    const undrawable = Object.keys(MODULE_SOURCES).filter((module) => !(module in HOME_MODULES));
+    const unknown = Object.entries(MODULE_SOURCES).flatMap(([module, ids]) =>
+      ids.filter((id) => !Object.hasOwn(DATA_SOURCES, id)).map((id) => `${module}: ${id}`),
+    );
+    expect({ undeclared, undrawable, unknown }).toEqual({
+      undeclared: [],
+      undrawable: [],
+      unknown: [],
+    });
   });
 
   /** And the other direction: a declaration for a block this app cannot draw. */

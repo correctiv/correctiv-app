@@ -18,7 +18,12 @@ export type RowTarget =
   | { kind: 'screen'; id: string };
 
 /** A number the row prints before its chevron, read from the store by the block. */
-export type RowValue = 'saved-count' | 'followed-dossiers' | 'selected-interests';
+export type RowValue =
+  | 'saved-count'
+  | 'saved-episodes'
+  | 'followed-dossiers'
+  | 'followed-shows'
+  | 'selected-interests';
 
 export interface GroupRow {
   id: string;
@@ -95,6 +100,17 @@ export const accountGroups: readonly AccountGroup[] = [
         target: { kind: 'route', path: '/gespeichert' },
         value: 'saved-count',
       },
+      {
+        id: 'episodes',
+        title: coreMessage({
+          id: 'profile.row.episodes',
+          defaultMessage: 'Episodes',
+          description:
+            'The row on the account screen that opens the saved list; the number beside it is how many podcast episodes are saved.',
+        }),
+        target: { kind: 'route', path: '/gespeichert' },
+        value: 'saved-episodes',
+      },
     ],
   },
   {
@@ -115,6 +131,17 @@ export const accountGroups: readonly AccountGroup[] = [
         }),
         target: { kind: 'screen', id: 'dossiers' },
         value: 'followed-dossiers',
+      },
+      {
+        id: 'shows',
+        title: coreMessage({
+          id: 'profile.row.shows',
+          defaultMessage: 'Podcasts',
+          description:
+            'The row on the account screen that opens the audio screen; the number beside it is how many podcast shows are followed. The followed shows are listed under it.',
+        }),
+        target: { kind: 'screen', id: 'mediathek' },
+        value: 'followed-shows',
       },
       {
         id: 'topics',

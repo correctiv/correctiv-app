@@ -2,6 +2,7 @@ import { useLocalSearchParams } from 'expo-router';
 import { defineMessages, useIntl } from 'react-intl';
 import { ActivityIndicator, FlatList, View, type ListRenderItemInfo } from 'react-native';
 
+import { FollowShowButton } from '@/components/media/FollowShowButton';
 import { EpisodeRow } from '@/components/media/EpisodeRow';
 import { ScreenHeader, Typo } from '@/components/ui';
 import { PODCAST_CHANNELS } from '@correctiv/app-core/data/feeds.config';
@@ -115,6 +116,9 @@ export default function SerieScreen() {
               <Typo variant="body-m" color="on-canvas-muted" className="mt-s">
                 {series.description}
               </Typo>
+              <View className="mt-s">
+                <FollowShowButton seriesId={series.id} title={series.title} />
+              </View>
 
               {/* The same note the Mediathek shows over its rail. Without it this page is
                   where the offline fallback stops being honest: two seeded episodes read

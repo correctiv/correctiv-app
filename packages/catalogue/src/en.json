@@ -407,6 +407,22 @@
     "defaultMessage": "Play",
     "description": "The label of the button on an episode page that starts that episode. Same words as `player.play`, which labels the player's own button; here the button also carries a glyph and sits beside \"Share\"."
   },
+  "episode.removeSaved": {
+    "defaultMessage": "Remove {title} from saved",
+    "description": "The accessible name of the save button on an episode page while the episode is saved, read aloud. {title} is the episode's title."
+  },
+  "episode.save": {
+    "defaultMessage": "Save",
+    "description": "The label of the button on an episode page that keeps the episode in the saved list."
+  },
+  "episode.saveEpisode": {
+    "defaultMessage": "Save {title}",
+    "description": "The accessible name of the save button on an episode page while the episode is not saved, read aloud. {title} is the episode's title."
+  },
+  "episode.saved": {
+    "defaultMessage": "Saved",
+    "description": "The label of the same button while the episode is saved; tapping it removes the episode."
+  },
   "episode.screenTitle": {
     "defaultMessage": "Episode"
   },
@@ -802,7 +818,8 @@
     "description": "The accessible name of an episode's play button, read aloud. The button shows only the length, so the name starts with exactly that text: voice control finds a button by the words on it. {length} is the visible length (e.g. \"8 Min.\"), {title} the episode's title."
   },
   "mediathek.podcasts": {
-    "defaultMessage": "Podcasts"
+    "defaultMessage": "Podcasts",
+    "description": "The heading over the podcast shows on the audio screen. `profile.row.shows` is the same word on the account screen, where it counts the followed shows."
   },
   "mediathek.radioPlaying": {
     "defaultMessage": "Salon5 Radio is on air"
@@ -1223,6 +1240,10 @@
     "defaultMessage": "Dossiers",
     "description": "The row on the account screen that opens the dossiers; the number beside it is how many are followed."
   },
+  "profile.row.episodes": {
+    "defaultMessage": "Episodes",
+    "description": "The row on the account screen that opens the saved list; the number beside it is how many podcast episodes are saved."
+  },
   "profile.row.evening": {
     "defaultMessage": "Evenings",
     "description": "A push switch on the account screen: the evening briefing."
@@ -1242,6 +1263,10 @@
   "profile.row.personalData": {
     "defaultMessage": "Personal data",
     "description": "A row of the account screen that opens the account page on correctiv.org."
+  },
+  "profile.row.shows": {
+    "defaultMessage": "Podcasts",
+    "description": "The row on the account screen that opens the audio screen; the number beside it is how many podcast shows are followed. The followed shows are listed under it."
   },
   "profile.row.signOut": {
     "defaultMessage": "Sign out",
@@ -1360,6 +1385,18 @@
   "search.screenTitle": {
     "defaultMessage": "Search"
   },
+  "series.follow": {
+    "defaultMessage": "Follow",
+    "description": "The label of the pill that follows a podcast show."
+  },
+  "series.followShow": {
+    "defaultMessage": "Follow {title}",
+    "description": "The accessible name of the follow pill while the show is not followed, read aloud. {title} is the show's title."
+  },
+  "series.following": {
+    "defaultMessage": "Following",
+    "description": "The label of the pill on a podcast show that is already followed."
+  },
   "series.noId": {
     "defaultMessage": "No identifier was passed.",
     "description": "Shown when the series screen is opened with no identifier at all. Four other screens say the same thing under callout.detail.noSlug, claim.noId, diary.noId and project.noId."
@@ -1369,6 +1406,10 @@
   },
   "series.screenTitle": {
     "defaultMessage": "Podcast series"
+  },
+  "series.unfollowShow": {
+    "defaultMessage": "Stop following {title}",
+    "description": "The accessible name of the follow pill while the show is followed, read aloud. {title} is the show's title."
   },
   "series.unknownId": {
     "defaultMessage": "Unknown identifier \"{id}\".",

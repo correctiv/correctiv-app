@@ -62,6 +62,7 @@ import { ClipPage } from '@/components/media/ClipPage';
 import { MediaCard } from '@/components/media/MediaCard';
 import { ListenCard } from '@/components/media/ListenCard';
 import { PodcastShow } from '@/components/media/PodcastShow';
+import { FollowShowButton } from '@/components/media/FollowShowButton';
 import { QueueButton } from '@/components/media/QueueButton';
 import { SeriesTile } from '@/components/media/SeriesTile';
 import { VideoFrame } from '@/components/media/VideoFrame';
@@ -1220,6 +1221,19 @@ const LISTED = [
                 }}
               />
             ),
+          },
+        ],
+      },
+      {
+        name: 'FollowShowButton',
+        specimens: [
+          {
+            label: 'on the page',
+            node: <FollowShowButton seriesId={SERIES.id} title={SERIES.title} />,
+          },
+          {
+            label: 'on a show colour',
+            node: <FollowShowButton seriesId={SERIES.id} title={SERIES.title} onColour />,
           },
         ],
       },

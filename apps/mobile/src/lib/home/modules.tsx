@@ -205,7 +205,12 @@ const COPY = defineMessages({
     id: 'mediathek.liveSubtitle',
     defaultMessage: '24/7 from Bottrop, by young people for young people',
   },
-  podcasts: { id: 'mediathek.podcasts', defaultMessage: 'Podcasts' },
+  podcasts: {
+    id: 'mediathek.podcasts',
+    defaultMessage: 'Podcasts',
+    description:
+      'The heading over the podcast shows on the audio screen. `profile.row.shows` is the same word on the account screen, where it counts the followed shows.',
+  },
   offlineEpisodes: {
     id: 'mediathek.offlineEpisodes',
     defaultMessage: 'No connection. You are seeing sample episodes.',
