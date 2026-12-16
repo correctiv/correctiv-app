@@ -354,8 +354,9 @@ describe('the vocabulary the editor offers', () => {
       expect(moved(SHIPPED, 'latest-research', delta)).toBe(SHIPPED);
     }
     // And the whole numbers either side of them still work.
-    expect(ids(moved(SHIPPED, 'latest-research', -1))[3]).toBe('latest-research');
-    expect(ids(moved(SHIPPED, 'latest-research', 1))[5]).toBe('latest-research');
+    const at = ids(SHIPPED).indexOf('latest-research');
+    expect(ids(moved(SHIPPED, 'latest-research', -1))[at - 1]).toBe('latest-research');
+    expect(ids(moved(SHIPPED, 'latest-research', 1))[at + 1]).toBe('latest-research');
   });
 
   /**
@@ -386,11 +387,12 @@ describe('the vocabulary the editor offers', () => {
     expect(moved(SHIPPED, first, -1)).toBe(SHIPPED);
     expect(moved(SHIPPED, last, 1)).toBe(SHIPPED);
     expect(moved(SHIPPED, 'nothing-by-this-name', 1)).toBe(SHIPPED);
-    expect(ids(moved(SHIPPED, 'latest-research', -1)).slice(0, 4)).toEqual([
-      'header',
-      'feed-status',
-      'news',
+    const before = ids(SHIPPED);
+    const at = before.indexOf('latest-research');
+    expect(ids(moved(SHIPPED, 'latest-research', -1)).slice(at - 2, at + 1)).toEqual([
+      before[at - 2],
       'latest-research',
+      before[at - 1],
     ]);
   });
 

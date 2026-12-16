@@ -894,5 +894,13 @@
       "2": ["The same grammar as a tab, and the same refusal"],
       "3": ["The shell draws the buttons, and only over a tab screen"]
     }
+  },
+  "0090": {
+    "slugs": ["a-block-may-read-the-time-of-day-to-pick-its-window"],
+    "decisions": {
+      "1": ["A block may read the time of day to pick its active window"],
+      "2": ["The windows and what is in them are data"],
+      "3": ["It complements ADR 0039"]
+    }
   }
 }

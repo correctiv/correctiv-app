@@ -92,6 +92,9 @@ export const home: Record<string, string> = {
   'home.module.participateStage': 'Mitmach-Bühne',
   'home.module.participateStage.what':
     'Eine Reihe kompakter Karten zum Wischen: ein CrowdNewsroom, eine Petition, eine Umfrage mit Ergebnis, das Faktenforum und Spenden.',
+  'home.module.timeStage': 'Zeitblock-Bühne',
+  'home.module.timeStage.what':
+    'Eine Karte je Tagesabschnitt (Morgen, Mittag, Abend): die aktuelle ist größer, spätere sind gesperrt, gestern liegt eine Wischgeste zurück.',
   'home.module.eventCalendar': 'Veranstaltungskalender',
   'home.module.eventCalendar.what':
     'Die kommenden Veranstaltungen nach Monat, jede mit einem Knopf zur Anmeldung auf der Veranstaltungsseite.',
