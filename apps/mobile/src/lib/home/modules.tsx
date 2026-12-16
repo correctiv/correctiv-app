@@ -17,6 +17,7 @@ import {
   textOf,
 } from '@correctiv/app-core/lib/home-settings';
 import { callouts } from '@correctiv/app-core/data/callouts';
+import { localSpotlightIssue } from '@correctiv/app-core/data/local-spotlight';
 import { sampleEvents, type CalendarEvent } from '@correctiv/app-core/data/events-sample';
 import { participateStage, type ParticipateCard } from '@correctiv/app-core/data/participate-stage';
 import { timeBlock, type TimeBlockItem } from '@correctiv/app-core/data/time-blocks';
@@ -53,6 +54,7 @@ import { EarlyAccessCard } from '@/components/home/EarlyAccessCard';
 import { ImpactFooter } from '@/components/home/ImpactFooter';
 import { Masthead } from '@/components/home/Masthead';
 import { MediathekReihe } from '@/components/home/MediathekReihe';
+import { LocalSpotlight } from '@/components/home/LocalSpotlight';
 import { SpotlightBriefing } from '@/components/home/SpotlightBriefing';
 import { SpotlightGraphic } from '@/components/home/SpotlightGraphic';
 import { ProjectRow } from '@/components/discover/ProjectRow';
@@ -489,6 +491,12 @@ const ArticleHeroModule: HomeModule = ({ section }) => {
 const SpotlightBriefingModule: HomeModule = ({ section }) => (
   <Place section={section} className="mt-l">
     <SpotlightBriefing onOpenArchive={() => router.push('/spotlight')} />
+  </Place>
+);
+
+const LocalSpotlightModule: HomeModule = ({ section }) => (
+  <Place section={section} className="mt-l" frameable>
+    <LocalSpotlight issue={localSpotlightIssue} onPress={(issue) => openLink(issue.url)} />
   </Place>
 );
 
@@ -1441,6 +1449,7 @@ export const HOME_MODULES: Readonly<Record<string, HomeModule>> = {
   'youtube-rail': YoutubeRailModule,
   'news-stage': NewsStageModule,
   'spotlight-graphic': SpotlightGraphicModule,
+  'local-spotlight': LocalSpotlightModule,
   'bonus-audio-list': BonusAudioListModule,
   'callout-list': CalloutListModule,
   'participate-stage': ParticipateStageModule,

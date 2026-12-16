@@ -44,6 +44,10 @@ export const DATA_SOURCES = {
   },
   'podcast-seed': { provenance: 'sample', module: 'packages/app-core/src/data/podcasts.ts' },
   'spotlight-seed': { provenance: 'sample', module: 'packages/app-core/src/data/spotlight.ts' },
+  'local-spotlight': {
+    provenance: 'sample',
+    module: 'packages/app-core/src/data/local-spotlight.ts',
+  },
   projects: { provenance: 'sample', module: 'packages/app-core/src/data/projects.ts' },
   'account-groups': {
     provenance: 'sample',

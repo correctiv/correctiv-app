@@ -24,6 +24,7 @@ export const MODULE_CATEGORIES: Readonly<Record<string, BlockCategory>> = {
   'news-stage': 'recherche',
   'time-stage': 'recherche',
   'spotlight-briefing': 'recherche',
+  'local-spotlight': 'recherche',
   'spotlight-graphic': 'recherche',
   'topic-rail': 'recherche',
   'project-directory': 'recherche',

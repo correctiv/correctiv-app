@@ -1880,6 +1880,12 @@
   "home.module.liveRadioBanner.what": {
     "defaultMessage": "The Salon5 live radio, with what is on air."
   },
+  "home.module.localSpotlight": {
+    "defaultMessage": "Local Spotlight"
+  },
+  "home.module.localSpotlight.what": {
+    "defaultMessage": "The newest issue of the local SPOTLIGHT edition of a city, as one card."
+  },
   "home.module.mediathek": {
     "defaultMessage": "Mediathek",
     "description": "Mediathek is the app’s own name for that section, in the app’s own language, and is the same word in both catalogues."
