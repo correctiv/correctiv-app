@@ -58,6 +58,7 @@ export const DATA_SOURCES = {
     module: 'packages/app-core/src/data/dossiers-floor.ts',
   },
   'news-floor': { provenance: 'sample', module: 'packages/app-core/src/data/news-floor.ts' },
+  'time-blocks': { provenance: 'sample', module: 'packages/app-core/src/data/time-blocks.ts' },
   'participate-stage': {
     provenance: 'sample',
     module: 'packages/app-core/src/data/participate-stage.ts',
