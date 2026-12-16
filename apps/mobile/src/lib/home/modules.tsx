@@ -144,7 +144,7 @@ import { openArticle } from '@/lib/openArticle';
 import { openExternal } from '@/lib/openExternal';
 import { openLink } from '@/lib/openLink';
 import { shareArticle } from '@/lib/shareArticle';
-import { screenHref } from '@/lib/navigation/screenHref';
+import { openScreen } from '@/lib/navigation/linkEntry';
 import { useScreenLink, useScreenLinker } from '@/lib/navigation/screenLink';
 import { SCREEN_ROLES, type ScreenLinker } from '@/lib/navigation/screenRoles';
 import {
@@ -1020,7 +1020,7 @@ const ScreenLinkModule: HomeModule = ({ section }) => {
       <Pressable
         accessibilityRole="link"
         accessibilityLabel={label}
-        onPress={() => router.navigate(screenHref(id) as never)}
+        onPress={() => openScreen(id)}
         className="flex-row items-center py-s active:opacity-80"
       >
         <Ionicons

@@ -1,9 +1,8 @@
-import { router } from 'expo-router';
 import { createContext, useContext, useMemo, type ReactNode } from 'react';
 
 import type { ScreenIcon } from '@/lib/screenIcons';
 
-import { screenHref } from './screenHref';
+import { openScreen } from './linkEntry';
 import type { Tabs } from './tabWords';
 
 /** One round button above the tabs: the screen it opens, named and drawn by that screen. */
@@ -41,7 +40,7 @@ function buttonOf(screen: string | null, tabs: Tabs): HeaderButton | null {
     screen,
     label: word.label,
     icon: word.icon,
-    onPress: () => router.push(screenHref(screen) as never),
+    onPress: () => openScreen(screen, 'push'),
   };
 }
 

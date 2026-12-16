@@ -8,6 +8,7 @@ import { MiniPlayer, MINI_PLAYER_SPACE } from '@/components/player/MiniPlayer';
 import { useAudioIsActive } from '@/lib/audio/useAudio';
 import { FloatingBarInset } from '@/lib/navigation/floatingBar';
 import { HeaderButtonsProvider } from '@/lib/navigation/headerButtons';
+import { useForgetLinkEntriesOnLeave } from '@/lib/navigation/linkEntry';
 import { activeTabOf, tabHref } from '@/lib/navigation/tabRoutes';
 import { useTabs } from '@/lib/navigation/tabWords';
 import { sizes, spacingPx } from '@/lib/theme';
@@ -35,6 +36,7 @@ export default function TabsLayout() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const pathname = usePathname();
+  useForgetLinkEntriesOnLeave();
   const tabs = useTabs();
   const { bar } = tabs;
   const drawn = bar.kind === 'tabs';

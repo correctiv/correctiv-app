@@ -8,6 +8,7 @@ import { MORE_TAB, tabSlots } from '@correctiv/app-core/lib/navigation';
 import { MiniPlayer } from '@/components/player/MiniPlayer';
 import { LABELS_FIT_UP_TO } from '@/components/ui/BottomTabBar';
 import { HeaderButtonsProvider } from '@/lib/navigation/headerButtons';
+import { useForgetLinkEntriesOnLeave } from '@/lib/navigation/linkEntry';
 import { useStartTabs } from '@/lib/navigation/tabWords';
 import { sizes, spacingPx, useColors } from '@/lib/theme';
 
@@ -77,6 +78,7 @@ export default function TabsLayout() {
   const startTabs = useStartTabs();
   const { bar, words } = startTabs;
   const slots = tabSlots(bar);
+  useForgetLinkEntriesOnLeave();
   const IS_IOS = Platform.OS === 'ios';
 
   /**
