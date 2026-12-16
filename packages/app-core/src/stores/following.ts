@@ -32,6 +32,19 @@ export function isFollowingShow(state: FollowingState, id: string): boolean {
   return state.shows.includes(id);
 }
 
+/**
+ * The shows in their own order, with the followed ones moved to the front. The
+ * library's order is kept inside both halves rather than the order of following,
+ * so following a show lifts it without reshuffling the ones above it.
+ */
+export function followedShowsFirst<T extends { readonly id: string }>(
+  followedIds: readonly string[],
+  shows: readonly T[],
+): T[] {
+  const followed = shows.filter((show) => followedIds.includes(show.id));
+  return [...followed, ...shows.filter((show) => !followedIds.includes(show.id))];
+}
+
 const slice = createSlice({
   name: 'following',
   initialState,

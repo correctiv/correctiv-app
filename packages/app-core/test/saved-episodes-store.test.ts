@@ -11,6 +11,7 @@ import {
 } from '../src/stores/savedEpisodes';
 import {
   PERSISTED_KEYS as FOLLOWING_KEYS,
+  followedShowsFirst,
   followingActions,
   isFollowingShow,
   toggleFollowingShow,
@@ -66,6 +67,24 @@ describe('followed shows', () => {
     expect(isFollowingShow(following(), 'akte')).toBe(true);
     store.dispatch(toggleFollowingShow('akte'));
     expect(following().shows).toEqual(['pausenbrot']);
+  });
+
+  it('puts followed shows first and keeps the library order inside both halves', () => {
+    const shows = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }];
+    expect(followedShowsFirst(following().shows, shows).map((s) => s.id)).toEqual([
+      'a',
+      'b',
+      'c',
+      'd',
+    ]);
+    store.dispatch(toggleFollowingShow('d'));
+    store.dispatch(toggleFollowingShow('b'));
+    expect(followedShowsFirst(following().shows, shows).map((s) => s.id)).toEqual([
+      'b',
+      'd',
+      'a',
+      'c',
+    ]);
   });
 
   it('ignores an empty id and keeps dossiers apart', () => {
