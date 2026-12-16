@@ -9,6 +9,8 @@ import { Button, ContentColumn, ScreenHeader, Typo } from '@/components/ui';
 import { clipArticleFor } from '@correctiv/app-core/data/clip-articles';
 import { formatDateNumeric } from '@correctiv/app-core/lib/format';
 import type { Video } from '@correctiv/app-core/types/models';
+import { useScreenLayout } from '@/lib/home/layout';
+import { openScreen } from '@/lib/navigation/linkEntry';
 import { openClipArticle } from '@/lib/navigation/openClip';
 import { openLink } from '@/lib/openLink';
 import { shareArticle } from '@/lib/shareArticle';
@@ -77,11 +79,15 @@ export default function ClipScreen() {
   );
 }
 
+/** The video tab "Mehr in Video" leads to, where the layout carries one. */
+const VIDEO_SCREEN = 'video';
+
 function ClipPageBody({ video, more }: { video: Video; more: readonly Video[] }) {
   const intl = useIntl();
   const locale = useLocale();
   const actions = useCoreActions();
   const article = clipArticleFor(video.id);
+  const hasVideoTab = useScreenLayout(VIDEO_SCREEN) !== null;
 
   return (
     <ScrollView className="flex-1" showsVerticalScrollIndicator={false}>
@@ -130,9 +136,23 @@ function ClipPageBody({ video, more }: { video: Video; more: readonly Video[] })
 
         {more.length > 0 ? (
           <View className="mt-ml gap-s">
-            <Typo variant="headline-m" color="always-light" accessibilityRole="header">
-              {intl.formatMessage(COPY.moreInVideo)}
-            </Typo>
+            {!hasVideoTab ? (
+              <Typo variant="headline-m" color="always-light" accessibilityRole="header">
+                {intl.formatMessage(COPY.moreInVideo)}
+              </Typo>
+            ) : (
+              <Pressable
+                accessibilityRole="link"
+                accessibilityLabel={intl.formatMessage(COPY.moreInVideo)}
+                onPress={() => openScreen(VIDEO_SCREEN)}
+                className="flex-row items-center gap-2xs active:opacity-80"
+              >
+                <Typo variant="headline-m" color="always-light" accessible={false}>
+                  {intl.formatMessage(COPY.moreInVideo)}
+                </Typo>
+                <Ionicons name="chevron-forward" size={20} color={colors['always-light']} />
+              </Pressable>
+            )}
             <View className="flex-row gap-s">
               {more.slice(0, MORE_COUNT).map((other) => (
                 <Pressable

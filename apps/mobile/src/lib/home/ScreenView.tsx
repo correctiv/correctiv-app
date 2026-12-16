@@ -9,6 +9,7 @@ import { useScreenLayout } from '@/lib/home/layout';
 import { ScreenBlocks } from '@/lib/home/ScreenBlocks';
 import { SECTION_FRAME } from '@/lib/home/settings';
 import { useDocumentTitle } from '@/lib/navigation/documentTitle';
+import { useEnteredByLink } from '@/lib/navigation/linkEntry';
 import { useLocale, useReachable } from '@/lib/store/core';
 
 /**
@@ -25,6 +26,7 @@ export function ScreenView({ id }: { id: string | undefined }) {
   const layout = useScreenLayout(id ?? '');
   const reachable = useReachable();
   const locale = useLocale();
+  const enteredByLink = useEnteredByLink(id);
   const title = screenTitleOf(layout?.words ?? null);
   useDocumentTitle(title === null ? '' : resolveText(title, locale));
 
@@ -33,7 +35,7 @@ export function ScreenView({ id }: { id: string | undefined }) {
   }
   const page = (
     <Screen
-      backPill={id === 'video'}
+      backPill={enteredByLink}
       tone={
         layout.sections.some(
           (s) => flagSet(s.settings, SECTION_FRAME) || s.module === 'settings-group',

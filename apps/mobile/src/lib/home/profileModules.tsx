@@ -21,7 +21,7 @@ import { useInvestigations } from '@/lib/feeds/useFeed';
 import { TIER_LABELS } from '@/lib/membership/tierLabel';
 import { openArticle } from '@/lib/openArticle';
 import { openExternal } from '@/lib/openExternal';
-import { screenHref } from '@/lib/navigation/screenHref';
+import { openScreen } from '@/lib/navigation/linkEntry';
 import {
   useCoreActions,
   useFollowedDossiers,
@@ -482,7 +482,7 @@ export const SettingsGroupModule: HomeModule = ({ section }) => {
     } else if (row.target?.kind === 'screen') {
       const target = row.target.id;
       if (!screens.includes(target)) continue;
-      rows.push({ ...base, value, onPress: () => router.navigate(screenHref(target) as never) });
+      rows.push({ ...base, value, onPress: () => openScreen(target) });
       if (row.value === 'followed-shows') {
         for (const id of shows) {
           const show = library.series.find((s) => s.id === id);

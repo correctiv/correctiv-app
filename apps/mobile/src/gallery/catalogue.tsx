@@ -92,6 +92,7 @@ import { RecoveryScreen } from '@/components/recovery/RecoveryScreen';
 // what there is to look at.
 import { BottomTabBar } from '@/components/ui/BottomTabBar';
 import { GlassButton } from '@/components/ui/GlassButton';
+import { GlassPill } from '@/components/ui/GlassPill';
 import { NavRail } from '@/components/ui/NavRail';
 import { ScreenHeaderBar } from '@/components/ui/ScreenHeaderBar';
 import {
@@ -699,6 +700,22 @@ const LISTED = [
             label: 'icon="search"',
             height: 80,
             node: <GlassButton icon="search" label="Suche" onPress={noop} />,
+          },
+        ],
+      },
+      {
+        name: 'GlassPill',
+        note: 'Two glass buttons in one pill: the way back and the search, on a tab entered through a link from another screen. Each half is a button of its own.',
+        specimens: [
+          {
+            label: 'back + search',
+            height: 80,
+            node: (
+              <GlassPill
+                start={{ icon: 'chevron-back', label: 'Zurück', onPress: noop }}
+                end={{ icon: 'search', label: 'Suche', onPress: noop }}
+              />
+            ),
           },
         ],
       },

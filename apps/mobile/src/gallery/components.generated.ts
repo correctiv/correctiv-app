@@ -84,6 +84,7 @@ export type ComponentId =
   | 'ui/Chip'
   | 'ui/ContentColumn'
   | 'ui/GlassButton'
+  | 'ui/GlassPill'
   | 'ui/Hairline'
   | 'ui/InfoCard'
   | 'ui/NavRail'
