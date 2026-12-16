@@ -77,6 +77,8 @@ export const sizes = {
   dossierHeight: 460,
   /** How far the stack reaches right of the teaser, where the last sheet ends — the design's 24. */
   dossierReach: 24,
+  /** One dossier teaser with its sheets in the stage row — the design's 347, stack included. */
+  dossierStageWidth: 347,
   /** The space under a dossier's text band — the design's 19. */
   dossierBandBottom: 19,
   /** Compact card in the participation stage — the design's 224 wide. */

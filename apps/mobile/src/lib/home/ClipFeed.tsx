@@ -2,6 +2,7 @@ import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AppState, useWindowDimensions, View } from 'react-native';
 
+import { clipArticleFor } from '@correctiv/app-core/data/clip-articles';
 import type { Video } from '@correctiv/app-core/types/models';
 import { ClipPage } from '@/components/media/ClipPage';
 import { Bleed } from '@/components/ui';
@@ -37,10 +38,12 @@ export function ClipFeed({
   videos,
   onFullscreen,
   onShare,
+  onArticle,
 }: {
   videos: readonly Video[];
   onFullscreen: (video: Video) => void;
   onShare: (video: Video) => void;
+  onArticle?: (video: Video) => void;
 }) {
   const reduceMotion = useReduceMotion();
   const ticks = useScrollTicks();
@@ -126,6 +129,9 @@ export function ClipFeed({
                 onToggleMute={() => setMuted((value) => !value)}
                 onFullscreen={() => onFullscreen(video)}
                 onShare={() => onShare(video)}
+                onArticle={
+                  onArticle && clipArticleFor(video.id) ? () => onArticle(video) : undefined
+                }
               />
             </View>
           );

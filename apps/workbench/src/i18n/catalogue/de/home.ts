@@ -165,6 +165,11 @@ export const home: Record<string, string> = {
   'home.setting.latestResearch.tag': 'Welches Schlagwort die Recherchen tragen',
   'home.setting.latestResearch.tag.what':
     'Begrenzt die Liste unter dem Aufmacher auf ein Schlagwort.',
+  'home.setting.dossierStack.layout': 'Wie die Dossiers gezeigt werden',
+  'home.setting.dossierStack.layout.what':
+    'Untereinander wie im Tab Dossiers, oder als Bühne: eine Reihe zum Wischen unter der Überschrift „Aktuelle Dossiers“.',
+  'home.setting.dossierStack.layout.list': 'Untereinander',
+  'home.setting.dossierStack.layout.stage': 'Bühne, eine Reihe zum Wischen',
   'home.setting.newsStage.layout': 'Wie die Nachrichten gezeigt werden',
   'home.setting.newsStage.layout.what':
     'Als Bühne, ein Beitrag nach dem anderen, die von selbst weiterrückt, oder als Liste der neuesten drei mit ihrer Uhrzeit.',

@@ -101,6 +101,7 @@ import {
   LINK_SCREEN,
   LINKS_TITLE,
   LISTEN_TITLE,
+  DOSSIER_LAYOUT,
   NEWS_LAYOUT,
   NEWS_TAG,
   RESEARCH_CATEGORY,
@@ -127,6 +128,7 @@ import {
   type HomeModuleProps,
 } from '@/lib/home/place';
 export { FlushTop, placeTestID, type HomeModule, type HomeModuleProps };
+import { openClipArticle } from '@/lib/navigation/openClip';
 import { ClipFeed } from '@/lib/home/ClipFeed';
 import { useScreenLayout } from '@/lib/home/layout';
 import { useDossierStacks } from '@/lib/home/useDossiers';
@@ -152,7 +154,7 @@ import {
   useSudoku,
   useVideoChannel,
 } from '@/lib/store/core';
-import { useColors } from '@/lib/theme';
+import { sizes, useColors } from '@/lib/theme';
 
 /**
  * Everything Home can draw, addressed by the name the layout document uses.
@@ -235,6 +237,11 @@ const COPY = defineMessages({
     id: 'home.news',
     defaultMessage: 'News',
     description: "The heading over the stage of CORRECTIV's newest short news posts.",
+  },
+  currentDossiers: {
+    id: 'home.currentDossiers',
+    defaultMessage: 'Current dossiers',
+    description: 'The heading over the row of dossier teasers on a news screen.',
   },
   clips: {
     id: 'home.clips',
@@ -1266,12 +1273,33 @@ const YOUTUBE_BRAND = { icon: 'logo-youtube', name: 'YouTube' } as const;
  * always has one (its floor), so the tab is not left empty offline.
  */
 const DossierStackModule: HomeModule = ({ section }) => {
+  const intl = useIntl();
+  const stage = choiceOf(section.settings, DOSSIER_LAYOUT) === 'stage';
   const stacks = useDossierStacks();
   const followed = useFollowedDossiers();
   const [scope, setScope] = useState<DossierScope>('all');
   const bar = useMemo(() => <DossierScopeBar value={scope} onChange={setScope} />, [scope]);
-  useNavCenter(bar);
+  useNavCenter(stage ? null : bar);
   if (!stacks || stacks.length === 0) return null;
+  if (stage) {
+    return (
+      <Place section={section} className="mt-l">
+        <SectionHeader title={intl.formatMessage(COPY.currentDossiers)} className="mb-s" />
+        <Rail>
+          {stacks.map((stack) => (
+            <View key={stack.id} style={{ width: sizes.dossierStageWidth }}>
+              <DossierStack
+                stack={stack}
+                onPress={(opened) =>
+                  router.push({ pathname: '/dossier/[id]', params: { id: opened.id } })
+                }
+              />
+            </View>
+          ))}
+        </Rail>
+      </Place>
+    );
+  }
   const shown = scope === 'followed' ? followedStacks(stacks, followed) : stacks;
   return (
     <Place section={section} className="mt-0">
@@ -1317,6 +1345,7 @@ const ClipFeedModule: HomeModule = ({ section }) => {
           videos={videos.slice(0, 10)}
           onFullscreen={openVideo}
           onShare={(video) => shareArticle(video.url, video.title)}
+          onArticle={(video) => openClipArticle(video.id)}
         />
       ) : status === 'error' ? (
         <Typo variant="body-s" color="on-canvas-muted">

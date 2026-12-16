@@ -644,6 +644,17 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'Limits the list under the lead article to one tag.',
     }),
   },
+  'dossier-stack.layout': {
+    label: wbMessage({
+      id: 'home.setting.dossierStack.layout',
+      defaultMessage: 'How the dossiers are shown',
+    }),
+    what: wbMessage({
+      id: 'home.setting.dossierStack.layout.what',
+      defaultMessage:
+        'One under the other, as on the Dossiers tab, or as a stage: a row of teasers to swipe under the heading “Current dossiers”.',
+    }),
+  },
   'news-stage.layout': {
     label: wbMessage({
       id: 'home.setting.newsStage.layout',
@@ -842,6 +853,14 @@ const UNKNOWN_SETTING_WHAT = wbMessage({
 
 /** The words for each option of a `choice` setting, keyed `module.key.option`. */
 export const CHOICE_LABELS: Readonly<Record<string, WorkbenchMessage>> = {
+  'dossier-stack.layout.list': wbMessage({
+    id: 'home.setting.dossierStack.layout.list',
+    defaultMessage: 'One under the other',
+  }),
+  'dossier-stack.layout.stage': wbMessage({
+    id: 'home.setting.dossierStack.layout.stage',
+    defaultMessage: 'Stage, a row to swipe',
+  }),
   'news-stage.layout.stage': wbMessage({
     id: 'home.setting.newsStage.layout.stage',
     defaultMessage: 'Stage, moving on by itself',

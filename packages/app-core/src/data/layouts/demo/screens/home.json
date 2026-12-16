@@ -27,6 +27,7 @@
       "module": "callout-teaser",
       "settings": { "heading": true, "brief": true, "frame": true }
     },
+    { "id": "dossiers", "module": "dossier-stack", "settings": { "layout": "stage" } },
     { "id": "clips", "module": "clip-rail", "settings": { "frame": true } },
     { "id": "graphic", "module": "spotlight-graphic", "settings": { "frame": true } },
     { "id": "briefing", "module": "spotlight-briefing" },

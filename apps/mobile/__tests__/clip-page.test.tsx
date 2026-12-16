@@ -88,6 +88,17 @@ describe('a clip page', () => {
     expect(inner.length).toBeGreaterThan(0);
   });
 
+  it('offers the article only when there is one, beside the three actions', () => {
+    const onArticle = jest.fn();
+    expect(renderedText(render(page()))).not.toContain('Beitrag lesen');
+    const tree = render(page({ onArticle }));
+    press(tree, 'Beitrag lesen');
+    expect(onArticle).toHaveBeenCalledTimes(1);
+    for (const label of ['Vollbild', 'Ton', 'Teilen']) {
+      expect(findPressable(tree, label)).toBeTruthy();
+    }
+  });
+
   it('offers a play mark in place of autoplay when asked', () => {
     const onPlay = jest.fn();
     const tree = render(page({ showPlay: true, onPlay }));
