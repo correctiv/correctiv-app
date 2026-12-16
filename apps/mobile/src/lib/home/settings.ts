@@ -295,6 +295,7 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
   'youtube-rail': [SECTION_FRAME],
   'news-stage': [NEWS_TAG, NEWS_LAYOUT, SECTION_FRAME],
   'spotlight-graphic': [SECTION_FRAME],
+  'local-spotlight': [SECTION_FRAME],
   'bonus-audio-list': [SECTION_FRAME],
   'topic-rail': [TOPIC_HEADING],
   'topic-accordion': [TOPIC_HEADING],

@@ -15,7 +15,7 @@
       "module": "latest-research",
       "settings": { "count": 4, "images": true, "leads": 2, "frame": true }
     },
-    { "id": "local-spotlight", "module": "local-spotlight" },
+    { "id": "local-spotlight", "module": "local-spotlight", "settings": { "frame": true } },
     {
       "id": "callout",
       "module": "callout-teaser",

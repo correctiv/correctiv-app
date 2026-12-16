@@ -485,7 +485,7 @@ const SpotlightBriefingModule: HomeModule = ({ section }) => (
 );
 
 const LocalSpotlightModule: HomeModule = ({ section }) => (
-  <Place section={section} className="mt-l">
+  <Place section={section} className="mt-l" frameable>
     <LocalSpotlight issue={localSpotlightIssue} onPress={(issue) => openLink(issue.url)} />
   </Place>
 );
