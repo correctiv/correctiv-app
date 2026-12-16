@@ -828,6 +828,7 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
   'clip-rail.frame': FRAME_WORDS,
   'youtube-rail.frame': FRAME_WORDS,
   'spotlight-graphic.frame': FRAME_WORDS,
+  'local-spotlight.frame': FRAME_WORDS,
   'bonus-audio-list.frame': FRAME_WORDS,
 };
 
