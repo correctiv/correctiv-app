@@ -19,6 +19,9 @@ export const home: Record<string, string> = {
     'Erscheint nur, solange Inhalte laden oder wenn die App ihre mitgelieferten Inhalte zeigt.',
   'home.module.articleHero': 'Aufmacher',
   'home.module.articleHero.what': 'Die neueste Recherche, über die volle Breite.',
+  'home.module.localSpotlight': 'Lokales Spotlight',
+  'home.module.localSpotlight.what':
+    'Die neueste Ausgabe des lokalen SPOTLIGHT-Newsletters einer Stadt, als eine Karte.',
   'home.module.spotlight': 'Spotlight-Briefing',
   'home.module.spotlight.what': 'Die aktuelle Ausgabe, mit einem Link ins Archiv.',
   'home.module.earlyAccess': 'Früher lesen',

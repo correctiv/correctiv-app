@@ -95,6 +95,8 @@ export const MODULE_CONDITIONS: Readonly<Record<string, IntrinsicCondition | nul
   'dossier-stack': null,
   'youtube-rail': null,
   'spotlight-graphic': null,
+  // A sample issue is always there; a real local edition will need a condition of its own.
+  'local-spotlight': null,
   'bonus-audio-list': null,
   // Mitmachen's blocks are fixed entry points and the sample catalogue: always there.
   'callout-list': null,

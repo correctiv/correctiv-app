@@ -26,6 +26,7 @@
       "module": "callout-teaser",
       "settings": { "heading": true, "brief": true, "frame": true }
     },
+    { "id": "local-spotlight", "module": "local-spotlight" },
     { "id": "clips", "module": "clip-rail", "settings": { "frame": true } },
     { "id": "graphic", "module": "spotlight-graphic", "settings": { "frame": true } },
     { "id": "briefing", "module": "spotlight-briefing" },

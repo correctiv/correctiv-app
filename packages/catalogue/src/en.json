@@ -666,6 +666,18 @@
     "defaultMessage": "New to listen to",
     "description": "The heading over the rail of the newest podcast episodes, as cards."
   },
+  "home.localSpotlight.issue": {
+    "defaultMessage": "Issue of {date}",
+    "description": "Beside the mark over the local newsletter card: the date of the issue."
+  },
+  "home.localSpotlight.label": {
+    "defaultMessage": "{kicker}: {title}. Spotlight {city}, newsletter of {date}",
+    "description": "The accessible name of the local newsletter card."
+  },
+  "home.localSpotlight.newsletter": {
+    "defaultMessage": "Newsletter of {date}",
+    "description": "The last line of the local newsletter card: which issue it is."
+  },
   "home.moreFromCorrectiv": {
     "defaultMessage": "More from CORRECTIV",
     "description": "The heading over the links to pages of correctiv.org on the explore screen."

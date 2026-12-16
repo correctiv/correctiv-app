@@ -180,6 +180,13 @@ export const MODULE_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The newest investigation, full width.',
     }),
   },
+  'local-spotlight': {
+    label: wbMessage({ id: 'home.module.localSpotlight', defaultMessage: 'Local Spotlight' }),
+    what: wbMessage({
+      id: 'home.module.localSpotlight.what',
+      defaultMessage: 'The newest issue of the local SPOTLIGHT edition of a city, as one card.',
+    }),
+  },
   'spotlight-briefing': {
     label: wbMessage({
       id: 'home.module.spotlight',

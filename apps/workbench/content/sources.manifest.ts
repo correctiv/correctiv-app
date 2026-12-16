@@ -479,6 +479,16 @@ export const SOURCES: SourceEntry[] = [
     note: 'Four real issues from the end of August 2026.',
   },
   {
+    id: 'local-spotlight',
+    label: 'Local Spotlight issue',
+    kind: 'newsletter',
+    status: 'sample',
+    module: 'packages/app-core/src/data/local-spotlight.ts',
+    standsIn: 'the newest issue of a local Spotlight edition, which has no feed yet',
+    note: 'One written-out issue for one city, in the shape of the national archive. When a local edition has an endpoint, the loader reads it and this file goes.',
+    questions: [4],
+  },
+  {
     id: 'projects',
     label: 'The Entdecken directory',
     kind: 'directory',
