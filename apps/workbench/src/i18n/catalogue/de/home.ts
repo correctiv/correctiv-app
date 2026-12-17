@@ -173,6 +173,11 @@ export const home: Record<string, string> = {
     'Untereinander wie im Tab Dossiers, oder als Bühne: eine Reihe zum Wischen unter der Überschrift „Aktuelle Dossiers“.',
   'home.setting.dossierStack.layout.list': 'Untereinander',
   'home.setting.dossierStack.layout.stage': 'Bühne, eine Reihe zum Wischen',
+  'home.setting.faktencheckRail.layout': 'Wie die Faktenchecks gezeigt werden',
+  'home.setting.faktencheckRail.layout.what':
+    'Als Reihe, die seitlich wischt, oder als Liste mit Bild und rundem Urteilsabzeichen an der Bildecke.',
+  'home.setting.faktencheckRail.layout.rail': 'Reihe, die seitlich wischt',
+  'home.setting.faktencheckRail.layout.listRating': 'Liste mit Urteilsabzeichen',
   'home.setting.newsStage.layout': 'Wie die Nachrichten gezeigt werden',
   'home.setting.newsStage.layout.what':
     'Als Bühne, ein Beitrag nach dem anderen, die von selbst weiterrückt, oder als Liste der neuesten drei mit ihrer Uhrzeit.',

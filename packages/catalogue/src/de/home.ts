@@ -35,6 +35,7 @@ export const home: Record<string, string> = {
   'home.viewAll': 'Alle ansehen',
   'home.viewEverything': 'Alles ansehen',
   'home.factCheckBadge': 'Faktencheck',
+  'home.factCheckVerdictLabel': '{title}, {verdict}',
   'home.spotlightLead': 'Das Wichtigste des Tages, jeden Morgen im Newsletter.',
   'home.spotlightOfflineArchive':
     'Ohne Verbindung. Sie sehen gespeicherte Ausgaben vom Ende des Sommers.',

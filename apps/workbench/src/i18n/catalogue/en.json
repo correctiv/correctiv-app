@@ -2253,6 +2253,18 @@
   "home.setting.faktencheckRail.count.what": {
     "defaultMessage": "The row that scrolls sideways."
   },
+  "home.setting.faktencheckRail.layout": {
+    "defaultMessage": "How the fact checks are shown"
+  },
+  "home.setting.faktencheckRail.layout.listRating": {
+    "defaultMessage": "List with a verdict badge"
+  },
+  "home.setting.faktencheckRail.layout.rail": {
+    "defaultMessage": "Row that scrolls sideways"
+  },
+  "home.setting.faktencheckRail.layout.what": {
+    "defaultMessage": "As a row that scrolls sideways, or as a list with a picture and a round verdict badge on its corner."
+  },
   "home.setting.frame": {
     "defaultMessage": "On a surface of its own"
   },

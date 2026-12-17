@@ -53,6 +53,8 @@ export const sizes = {
    * minus this and the reading column centres in what is left.
    */
   railWidth: 88,
+  /** The round verdict badge on a picture's corner; half of it is its radius. */
+  ratingBadge: 28,
   /** Card in a horizontal rail — draft: `w-[240px]` (the fact-check rail on Home). */
   railCard: 240,
   /**

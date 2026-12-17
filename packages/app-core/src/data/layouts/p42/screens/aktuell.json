@@ -16,6 +16,11 @@
       "module": "latest-research",
       "settings": { "count": 4, "images": true, "leads": 2, "frame": true }
     },
+    {
+      "id": "fact-checks",
+      "module": "faktencheck-rail",
+      "settings": { "layout": "list-rating", "count": 3, "frame": true }
+    },
     { "id": "dossiers", "module": "dossier-stack", "settings": { "layout": "stage" } },
     { "id": "local-spotlight", "module": "local-spotlight", "settings": { "frame": true } },
     {

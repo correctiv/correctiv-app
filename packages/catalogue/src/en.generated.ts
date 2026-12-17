@@ -203,6 +203,7 @@ export const en: Record<string, string> = {
   "home.dossier.label": "{title}, {kicker}. Last update {date}, {count, plural, one {# piece} other {# pieces}}",
   "home.dossier.meta": "Last update {date} · {count, plural, one {# piece} other {# pieces}}",
   "home.factCheckBadge": "Fact check",
+  "home.factCheckVerdictLabel": "{title}, {verdict}",
   "home.factChecks": "Fact checks",
   "home.graphic.close": "Close the graphic",
   "home.graphic.from": "from",

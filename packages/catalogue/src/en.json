@@ -672,6 +672,10 @@
     "defaultMessage": "Fact check",
     "description": "The badge on a card in the home screen's fact-check rail. core.reader.factcheckBadge is the same word inside the article document, where it is uppercased."
   },
+  "home.factCheckVerdictLabel": {
+    "defaultMessage": "{title}, {verdict}",
+    "description": "The spoken name of a fact check in the list with verdict badges. {title} is the headline and {verdict} the verdict, already translated."
+  },
   "home.factChecks": {
     "defaultMessage": "Fact checks",
     "description": "The heading of the home section that lists the newest fact checks."

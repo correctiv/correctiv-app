@@ -779,6 +779,17 @@ export const SETTING_LABELS: Readonly<Record<string, ModuleWords>> = {
       defaultMessage: 'The row that scrolls sideways.',
     }),
   },
+  'faktencheck-rail.layout': {
+    label: wbMessage({
+      id: 'home.setting.faktencheckRail.layout',
+      defaultMessage: 'How the fact checks are shown',
+    }),
+    what: wbMessage({
+      id: 'home.setting.faktencheckRail.layout.what',
+      defaultMessage:
+        'As a row that scrolls sideways, or as a list with a picture and a round verdict badge on its corner.',
+    }),
+  },
   'latest-research.frame': FRAME_WORDS,
   'news-stage.frame': FRAME_WORDS,
   'faktencheck-rail.frame': FRAME_WORDS,
@@ -868,6 +879,14 @@ export const CHOICE_LABELS: Readonly<Record<string, WorkbenchMessage>> = {
   'dossier-stack.layout.stage': wbMessage({
     id: 'home.setting.dossierStack.layout.stage',
     defaultMessage: 'Stage, a row to swipe',
+  }),
+  'faktencheck-rail.layout.rail': wbMessage({
+    id: 'home.setting.faktencheckRail.layout.rail',
+    defaultMessage: 'Row that scrolls sideways',
+  }),
+  'faktencheck-rail.layout.list-rating': wbMessage({
+    id: 'home.setting.faktencheckRail.layout.listRating',
+    defaultMessage: 'List with a verdict badge',
   }),
   'news-stage.layout.stage': wbMessage({
     id: 'home.setting.newsStage.layout.stage',

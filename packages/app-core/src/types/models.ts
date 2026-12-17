@@ -1,3 +1,5 @@
+import type { FactcheckRating } from '../articles/types';
+
 export type FeedKey =
   | 'recherchen'
   | 'faktencheck'
@@ -43,6 +45,8 @@ export interface FeedItem {
    * in a browser, which is the only place it shows.
    */
   readingMinutes?: number;
+  /** The verdict of a fact check, from the REST path; the RSS path carries none. */
+  rating?: FactcheckRating;
 }
 
 /**
