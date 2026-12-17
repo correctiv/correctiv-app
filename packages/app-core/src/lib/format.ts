@@ -40,7 +40,7 @@ interface Formatters {
  * "January 1, 2024" against "1 January 2024", because the bare tag resolves to
  * American order. The weekday and the number come out the same either way. So the
  * region is not decorative here and it is not decisive everywhere either: it picks
- * the order of a written-out date, which is what `formatDate` and `formatDateShort`
+ * the order of a written-out date, which is what `formatDayHeading` and `formatEditionDate`
  * both print. A first version of this paragraph said the short date was one of the
  * two that agree; it is `dayMonth` and it is one of the two that differ.
  * British, because this repository's English is British
