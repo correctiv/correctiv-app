@@ -201,7 +201,7 @@ function MonthRule({ label }: { label: string }) {
       <Typo variant="body-m" accessibilityRole="header">
         {label}
       </Typo>
-      <View className="flex-1 bg-stroke" style={{ height: 1 }} />
+      <View className="flex-1 bg-surface-sunken" style={{ height: 1 }} />
     </View>
   );
 }

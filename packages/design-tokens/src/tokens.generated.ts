@@ -40,6 +40,7 @@ export const colors = {
   "grey-600": "#707070",
   "grey-700": "#333333",
   "accent-container": "#ffe4e7",
+  "surface-sunken": "#d5d5d5",
   "always-light": "#ffffff",
   "always-dark": "#333333"
 } as const;
@@ -78,6 +79,7 @@ export const colorsDark: Record<ColorToken, string> = {
   "grey-600": "#a8a8a8",
   "grey-700": "#f2f2f2",
   "accent-container": "#5c1f27",
+  "surface-sunken": "#333333",
   "always-light": "#ffffff",
   "always-dark": "#333333"
 };

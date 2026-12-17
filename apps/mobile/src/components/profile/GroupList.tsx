@@ -100,7 +100,9 @@ export function GroupList({
           );
           return (
             <View key={row.id}>
-              {index > 0 ? <View className="ml-sm bg-stroke" style={{ height: 1 }} /> : null}
+              {index > 0 ? (
+                <View className="ml-sm bg-surface-sunken" style={{ height: 1 }} />
+              ) : null}
               {row.onPress && trailing !== 'switch' ? (
                 <Pressable
                   onPress={row.onPress}

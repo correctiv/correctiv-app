@@ -504,6 +504,8 @@ const SEMANTIC: ColorToken[] = [
   'stroke-strong',
   // Ahead of upstream (design-tokens/ahead.js): the highlighter under what is new.
   'accent-container',
+  // Ahead of upstream: the rare divider, subtler than `stroke`.
+  'surface-sunken',
 ];
 
 /** Perceived brightness, 0…1, roughly per ITU-R BT.601. */
