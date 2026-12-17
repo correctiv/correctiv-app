@@ -22,8 +22,8 @@ import {
   nextStageIndex,
   settledStageIndex,
   stageRuns,
-  timeOfDay,
 } from '@correctiv/app-core/lib/news-stage';
+import { formatClockTime } from '@correctiv/app-core/lib/format';
 import type { FeedItem } from '@correctiv/app-core/types/models';
 
 /** The active dot's track; the progress fill grows over it. */
@@ -77,7 +77,7 @@ function NewsList({
   return (
     <View className="pt-s" testID="news-list">
       {rows.map((item, i) => {
-        const time = timeOfDay(item.publishedAt);
+        const time = formatClockTime(item.publishedAt);
         return (
           <View key={item.id}>
             {i > 0 && <Hairline />}

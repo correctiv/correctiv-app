@@ -1,5 +1,5 @@
 import { escapeHtml } from '../lib/html';
-import { formatDate } from '../lib/format';
+import { formatMetaDate } from '../lib/format';
 import { coreMessage } from '../i18n/messages';
 import { gateReaderBody } from './body-allowlist';
 import { INLINE_EMBED_HOSTS } from './embeds';
@@ -216,12 +216,12 @@ export function buildReaderHtml(
       : '';
 
   // The app's own date format wins over the publisher's wording: correctiv.org prints
-  // "04. August 2026" where every list in the app reads "4. August 2026", and the
+  // "04. August 2026" where every meta line in the app reads "04.08.2026", and the
   // reader is the one screen a date row appears in twice. `publishedText` stays as the
-  // fallback for a page with no parsable date — `formatDate` returns '' for one.
+  // fallback for a page with no parsable date — `formatMetaDate` returns '' for one.
   const metaLine = [
     article.authors.length > 0 ? copy.byline : '',
-    formatDate(article.publishedAt, locale) || article.publishedText,
+    formatMetaDate(article.publishedAt, locale) || article.publishedText,
     copy.readingTime,
   ]
     .filter(Boolean)

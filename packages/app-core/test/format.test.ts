@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import {
   assembleDateParts,
-  formatDate,
-  formatDateNumeric,
-  formatDateShort,
-  formatDateWeekday,
-  formatDateWeekdayShort,
+  formatClockTime,
+  formatDayHeading,
+  formatEditionDate,
+  formatMetaDate,
+  formatMonthYear,
   formatMinutesDe,
   minutesOf,
   formatNumber,
@@ -28,40 +28,39 @@ import {
  * logic is right; it is not evidence the device produces the same bytes. iOS has
  * never been measured at all.
  */
-describe('date formatting', () => {
-  // Constructed in local time so the assertions do not depend on the TZ the
-  // suite runs in (CI is UTC, Pascal's machine is CEST).
-  const d = new Date(2026, 5, 12, 17, 20, 6); // 12 June 2026, a Friday
+describe('the date forms', () => {
+  // Local time, so the assertions do not depend on the TZ the suite runs in.
+  const d = new Date(2026, 10, 24, 17, 20, 6); // Tuesday, 24 November 2026
 
-  it('formats a full German date', () => {
-    expect(formatDate(d, 'de')).toBe('12. Juni 2026');
+  it('writes a day heading with the weekday and no year', () => {
+    expect(formatDayHeading(d, 'de')).toBe('Dienstag, 24. November');
+    expect(formatDayHeading('2026-11-23T12:00:00', 'de')).toBe('Montag, 23. November');
   });
 
-  it('formats a German date with weekday', () => {
-    expect(formatDateWeekday(d, 'de')).toBe('Freitag, 12. Juni 2026');
+  it('writes an edition as day and month, no year', () => {
+    expect(formatEditionDate(d, 'de')).toBe('24. November');
+    expect(formatEditionDate(new Date(2026, 6, 5), 'de')).toBe('5. Juli');
   });
 
-  it('formats a German date with weekday and without the year', () => {
-    expect(formatDateWeekdayShort(d, 'de')).toBe('Freitag, 12. Juni');
-    expect(formatDateWeekdayShort('nope', 'de')).toBe('');
+  it('writes a month separator as month and year', () => {
+    expect(formatMonthYear(d, 'de')).toBe('November 2026');
+    expect(formatMonthYear(new Date(2027, 0, 1), 'de')).toBe('Januar 2027');
   });
 
-  it('formats a short German date', () => {
-    expect(formatDateShort(d, 'de')).toBe('12. Juni');
+  it('writes a meta date as digits with the year, always', () => {
+    expect(formatMetaDate(d, 'de')).toBe('24.11.2026');
+    expect(formatMetaDate('2026-10-02T12:00:00+02:00', 'de')).toBe('02.10.2026');
+    expect(formatMetaDate(new Date(2027, 0, 1), 'de')).toBe('01.01.2027');
   });
 
-  it('accepts ISO strings', () => {
-    expect(formatDate('2026-01-01T00:00:00', 'de')).toBe('1. Januar 2026');
-    expect(formatDateShort('2026-12-31T12:00:00', 'de')).toBe('31. Dezember');
+  it('answers an unreadable date with nothing', () => {
+    for (const form of [formatDayHeading, formatEditionDate, formatMonthYear, formatMetaDate]) {
+      expect(form('nope', 'de')).toBe('');
+      expect(form('', 'en')).toBe('');
+    }
   });
 
-  it('returns an empty string for unparseable input instead of "Invalid Date"', () => {
-    expect(formatDate('nope', 'de')).toBe('');
-    expect(formatDateWeekday('', 'de')).toBe('');
-    expect(formatDateShort('nope', 'de')).toBe('');
-  });
-
-  it('names every month, on both the long and the short formatter', () => {
+  it('names every month and every weekday', () => {
     const months = [
       'Januar',
       'Februar',
@@ -77,13 +76,9 @@ describe('date formatting', () => {
       'Dezember',
     ];
     months.forEach((name, index) => {
-      const date = new Date(2026, index, 1);
-      expect(formatDate(date, 'de')).toBe(`1. ${name} 2026`);
-      expect(formatDateShort(date, 'de')).toBe(`1. ${name}`);
+      expect(formatEditionDate(new Date(2026, index, 1), 'de')).toBe(`1. ${name}`);
+      expect(formatMonthYear(new Date(2026, index, 1), 'de')).toBe(`${name} 2026`);
     });
-  });
-
-  it('names every weekday', () => {
     const weekdays = [
       'Sonntag',
       'Montag',
@@ -93,43 +88,32 @@ describe('date formatting', () => {
       'Freitag',
       'Samstag',
     ];
-    // 2026-06-07 is a Sunday, so the seven days from it cover every weekday once.
     for (let offset = 0; offset < 7; offset++) {
       const date = new Date(2026, 5, 7 + offset);
-      expect(date.getDay()).toBe(offset);
-      expect(formatDateWeekday(date, 'de')).toBe(`${weekdays[offset]}, ${formatDate(date, 'de')}`);
+      expect(formatDayHeading(date, 'de')).toBe(
+        `${weekdays[offset]}, ${formatEditionDate(date, 'de')}`,
+      );
     }
   });
 
-  it('does not pad a single-digit day', () => {
-    expect(formatDate(new Date(2026, 6, 5), 'de')).toBe('5. Juli 2026');
-    expect(formatDateShort(new Date(2026, 6, 5), 'de')).toBe('5. Juli');
-  });
-
-  it('crosses a year boundary', () => {
-    expect(formatDate(new Date(2026, 11, 31), 'de')).toBe('31. Dezember 2026');
-    expect(formatDate(new Date(2027, 0, 1), 'de')).toBe('1. Januar 2027');
-  });
-
-  it('formats a leap day', () => {
-    expect(formatDate(new Date(2028, 1, 29), 'de')).toBe('29. Februar 2028');
-    expect(formatDateShort(new Date(2028, 1, 29), 'de')).toBe('29. Februar');
-  });
-
   it('reads the day off the clock the device is on, not off a pinned zone', () => {
-    // Every assertion above builds a local-time Date and CI runs in UTC, so a
-    // formatter pinned to a fixed `timeZone` would pass all of them. These do not:
-    // a pinned zone whose offset differs from the environment's pushes one end of
-    // the local day into the neighbouring one. Both ends are asserted, because a
-    // pin ahead of local moves the late one and a pin behind it moves the early one.
-    expect(formatDate(new Date(2026, 5, 12, 0, 0, 0), 'de')).toBe('12. Juni 2026');
-    expect(formatDate(new Date(2026, 5, 12, 23, 59, 59), 'de')).toBe('12. Juni 2026');
-    expect(formatDateWeekday(new Date(2026, 5, 12, 0, 0, 0), 'de')).toBe('Freitag, 12. Juni 2026');
-    expect(formatDateWeekday(new Date(2026, 5, 12, 23, 59, 59), 'de')).toBe(
-      'Freitag, 12. Juni 2026',
-    );
-    expect(formatDateShort(new Date(2026, 5, 12, 0, 0, 0), 'de')).toBe('12. Juni');
-    expect(formatDateShort(new Date(2026, 5, 12, 23, 59, 59), 'de')).toBe('12. Juni');
+    expect(formatMetaDate(new Date(2026, 5, 12, 0, 0, 0), 'de')).toBe('12.06.2026');
+    expect(formatMetaDate(new Date(2026, 5, 12, 23, 59, 59), 'de')).toBe('12.06.2026');
+    expect(formatDayHeading(new Date(2026, 5, 12, 0, 0, 0), 'de')).toBe('Freitag, 12. Juni');
+    expect(formatDayHeading(new Date(2026, 5, 12, 23, 59, 59), 'de')).toBe('Freitag, 12. Juni');
+  });
+});
+
+describe('formatClockTime', () => {
+  it('is the Berlin wall clock time, whatever day it was', () => {
+    expect(formatClockTime('2026-11-26T06:40:00.000Z')).toBe('07:40');
+    expect(formatClockTime('2026-07-01T06:40:00.000Z')).toBe('08:40');
+    expect(formatClockTime('2026-11-25T23:30:00.000Z')).toBe('00:30');
+  });
+
+  it('is empty for a date nobody can read', () => {
+    expect(formatClockTime('')).toBe('');
+    expect(formatClockTime('nope')).toBe('');
   });
 });
 
@@ -263,44 +247,25 @@ describe('formatNumber', () => {
   });
 });
 
-/**
- * The same dates and numbers in the other language, which is the half that could
- * not exist before [ADR 0049](../../../adr/0049-the-catalogue-is-a-package.md) §4.
- *
- * **The German assembly is German's and nobody else's.** `assembleDateParts` reads
- * the fields by name and throws the locale's separators away, so that the output is
- * byte-identical with the tables it replaced and cannot drift when CLDR changes its
- * mind. Applied to English that produces "12. June 2026", which is not a date
- * anybody writes — so the assembly is asked for only when the locale is `'de'`, and
- * every other language takes the formatter's own output.
- *
- * These assertions are what says that is true rather than intended. Without them
- * the German pattern could be applied to English and nothing here would notice,
- * which is exactly the shape the whole file was in before.
- */
 describe('the other language', () => {
   const d = new Date(2026, 5, 12, 17, 20, 6); // 12 June 2026, a Friday
 
   it('writes an English date the way English writes one', () => {
-    expect(formatDate(d, 'en')).toBe('12 June 2026');
-    expect(formatDateShort(d, 'en')).toBe('12 June');
+    expect(formatEditionDate(d, 'en')).toBe('12 June');
+    expect(formatMonthYear(d, 'en')).toBe('June 2026');
+    expect(formatMetaDate(d, 'en')).toBe('12/06/2026');
   });
 
   it('does not put the German full stop after the day', () => {
-    // The one thing the German assembly would carry across if it were applied.
-    expect(formatDate(d, 'en')).not.toContain('12.');
-    expect(formatDateShort(d, 'en')).not.toContain('12.');
+    expect(formatEditionDate(d, 'en')).not.toContain('12.');
   });
 
   it('names the weekday in the language asked for', () => {
-    expect(formatDateWeekday(d, 'de')).toBe('Freitag, 12. Juni 2026');
-    expect(formatDateWeekday(d, 'en')).toBe('Friday, 12 June 2026');
+    expect(formatDayHeading(d, 'de')).toBe('Freitag, 12. Juni');
+    expect(formatDayHeading(d, 'en')).toBe('Friday, 12 June');
   });
 
   it('groups a number the way the locale groups it', () => {
-    // The separator is the whole point: a German reader sees 1.234 where an
-    // English one sees 1,234, and getting it the wrong way round reads as a
-    // decimal fraction rather than as a thousand.
     expect(formatNumber(1234, 'de')).toBe('1.234');
     expect(formatNumber(1234, 'en')).toBe('1,234');
     expect(formatNumber(1234567, 'de')).toBe('1.234.567');
@@ -308,28 +273,9 @@ describe('the other language', () => {
   });
 
   it('gives the same answer twice, because the formatters are cached per locale', () => {
-    // They were module constants until a second locale existed, and they are a map
-    // now. A cache keyed wrongly would hand German's formatter to English on the
-    // second call and nothing else here would see it.
-    expect(formatDate(d, 'en')).toBe(formatDate(d, 'en'));
-    expect(formatDate(d, 'de')).toBe('12. Juni 2026');
-    expect(formatDate(d, 'en')).toBe('12 June 2026');
-    expect(formatDate(d, 'de')).toBe('12. Juni 2026');
-  });
-
-  it('still returns an empty string for unparseable input', () => {
-    expect(formatDate('nope', 'en')).toBe('');
-    expect(formatDateWeekday('', 'en')).toBe('');
-    expect(formatDateShort('nope', 'en')).toBe('');
-  });
-});
-
-describe('formatDateNumeric', () => {
-  it('writes German as dd.mm.yyyy with the zeros', () => {
-    expect(formatDateNumeric('2026-10-02T12:00:00+02:00', 'de')).toBe('02.10.2026');
-  });
-
-  it('answers an unreadable date with nothing', () => {
-    expect(formatDateNumeric('soon', 'de')).toBe('');
+    expect(formatEditionDate(d, 'en')).toBe(formatEditionDate(d, 'en'));
+    expect(formatEditionDate(d, 'de')).toBe('12. Juni');
+    expect(formatEditionDate(d, 'en')).toBe('12 June');
+    expect(formatEditionDate(d, 'de')).toBe('12. Juni');
   });
 });

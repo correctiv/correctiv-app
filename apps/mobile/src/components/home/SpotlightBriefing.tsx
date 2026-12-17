@@ -2,7 +2,7 @@ import { defineMessages, useIntl } from 'react-intl';
 import { Pressable, View } from 'react-native';
 
 import type { SpotlightIssue } from '@correctiv/app-core/data/spotlight';
-import { formatDateShort } from '@correctiv/app-core/lib/format';
+import { formatEditionDate } from '@correctiv/app-core/lib/format';
 
 import { Card, Hairline, Overline, SplitRow, Typo } from '@/components/ui';
 import { openLink } from '@/lib/openLink';
@@ -109,7 +109,7 @@ function IssueRow({ issue }: { issue: SpotlightIssue }) {
         style={{ minHeight: sizes.tapTarget }}
       >
         <Typo variant="body-s" weight="bold" color="on-canvas-muted">
-          {formatDateShort(issue.date, locale)}
+          {formatEditionDate(issue.date, locale)}
         </Typo>
         <Typo variant="body-m" numberOfLines={2} className="flex-1">
           {issue.subject}

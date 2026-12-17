@@ -121,7 +121,7 @@ import { NumberPad } from '@/components/sudoku/NumberPad';
 import { SudokuBoard } from '@/components/sudoku/SudokuBoard';
 import { SudokuCard } from '@/components/sudoku/SudokuCard';
 import { Teaser } from '@/components/teaser/Teaser';
-import { formatDate } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import { SHIPPED_LOCALE } from '@/lib/locale';
 import type { Callout } from '@correctiv/app-core/data/callouts';
 import { generatePuzzle } from '@correctiv/app-core/sudoku/puzzle';
@@ -810,7 +810,7 @@ const LISTED = [
                 excerpt={ARTICLE.teaser}
                 imageUrl={ARTICLE.imageUrl}
                 author="Vorname Nachname"
-                date={formatDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
+                date={formatMetaDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
                 extra="9 Min. Lesezeit"
                 onPress={noop}
               />
@@ -823,7 +823,7 @@ const LISTED = [
                 layout="list"
                 title={ARTICLE.title}
                 author="Vorname Nachname"
-                date={formatDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
+                date={formatMetaDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
                 onPress={noop}
               />
             ),
@@ -840,7 +840,7 @@ const LISTED = [
                 title={ARTICLE.title}
                 kicker="Russland/Ukraine"
                 imageUrl={ARTICLE.imageUrl}
-                date={formatDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
+                date={formatMetaDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
                 onPress={noop}
               />
             ),
@@ -853,7 +853,7 @@ const LISTED = [
                 title={ARTICLE.title}
                 kicker="Russland/Ukraine"
                 imageUrl={ARTICLE.imageUrl}
-                date={formatDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
+                date={formatMetaDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
                 read
                 onPress={noop}
               />
@@ -866,7 +866,7 @@ const LISTED = [
                 layout="list"
                 title={ARTICLE.title}
                 author="Vorname Nachname"
-                date={formatDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
+                date={formatMetaDate(ARTICLE.publishedAt, SHIPPED_LOCALE)}
                 fresh
                 onPress={noop}
               />

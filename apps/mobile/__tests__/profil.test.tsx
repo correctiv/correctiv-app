@@ -215,7 +215,7 @@ describe('Profil as a member', () => {
     const text = renderedText(render(<ProfilScreen />));
     expect(text).toContain('Ihre Testphase');
     expect(text).toContain('Läuft bis');
-    expect(text).toContain('2. Oktober');
+    expect(text).toContain('02.10.2026');
   });
 
   /**

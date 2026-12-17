@@ -5,7 +5,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { ClaimStatusTag } from '@/components/participate/ClaimStatusTag';
 import { Card, ContentColumn, ScreenHeader, Typo } from '@/components/ui';
 import { claims, type Claim } from '@correctiv/app-core/data/claims';
-import { formatDateShort } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import { useLocale } from '@/lib/store/core';
 
 /**
@@ -87,7 +87,7 @@ function ClaimRow({ claim }: { claim: Claim }) {
         <Typo variant="body-s" color="grey-500" className="mt-2xs">
           {intl.formatMessage(COPY.submitted, {
             shortId: claim.shortId,
-            date: formatDateShort(claim.submittedAt, locale),
+            date: formatMetaDate(claim.submittedAt, locale),
           })}
         </Typo>
       </Card>

@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 import { choiceOf, flagSet } from '@correctiv/app-core/lib/home-settings';
 import { accountGroups, type GroupRow } from '@correctiv/app-core/data/account-groups';
 import { quarterlyReport } from '@correctiv/app-core/data/quartalsbericht';
-import { formatDateShort } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import type { NewsletterKey } from '@correctiv/app-core/stores/settings';
 import type { Entitlement } from '@correctiv/app-core/types/models';
 
@@ -279,7 +279,7 @@ export const ProfileMembershipModule: HomeModule = ({ section }) => {
             <Hairline className="my-2xs" />
             <MembershipRow
               label={intl.formatMessage(PROFILE_COPY.validUntilRow)}
-              value={formatDateShort(entitlement.validUntil, locale)}
+              value={formatMetaDate(entitlement.validUntil, locale)}
             />
           </>
         )}

@@ -8,7 +8,7 @@ import {
   type PodcastColours,
 } from '@correctiv/app-core/data/feeds.config';
 import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
-import { formatDateNumeric } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import { episodesNewestFirst } from '@correctiv/app-core/stores/podcasts';
 import { OPEN_EPISODE_COPY } from '@/components/media/EpisodeOpenLabel';
 import { FollowShowButton } from '@/components/media/FollowShowButton';
@@ -170,7 +170,7 @@ function EpisodeBlock({
     <View style={{ gap: 4 }}>
       <Typo variant="headline-s">{episode.title}</Typo>
       <Typo variant="byline" color="on-canvas-muted">
-        {formatDateNumeric(episode.date, locale)}
+        {formatMetaDate(episode.date, locale)}
       </Typo>
     </View>
   );

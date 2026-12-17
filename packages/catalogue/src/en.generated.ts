@@ -214,7 +214,7 @@ export const en: Record<string, string> = {
   "home.impactHeadline": "Made possible by supporters like you",
   "home.latestResearch": "Latest investigations",
   "home.listenTitle": "New to listen to",
-  "home.localSpotlight.issue": "Issue of {date}",
+  "home.localSpotlight.issue": "Issue {date}",
   "home.localSpotlight.label": "{kicker}: {title}. Spotlight {city}, newsletter of {date}",
   "home.localSpotlight.newsletter": "Newsletter of {date}",
   "home.moreFromCorrectiv": "More from CORRECTIV",

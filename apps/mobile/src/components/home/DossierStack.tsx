@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { defineMessages, useIntl } from 'react-intl';
 import { Pressable, View } from 'react-native';
 
-import { formatDateNumeric } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import type { DossierKind, DossierStack as Stack } from '@correctiv/app-core/types/models';
 
 import { Typo } from '@/components/ui';
@@ -99,7 +99,7 @@ export function DossierStack({
   const intl = useIntl();
   const locale = useLocale();
   const colors = useColors();
-  const date = formatDateNumeric(stack.updatedAt, locale);
+  const date = formatMetaDate(stack.updatedAt, locale);
   const values = { date, count: stack.count };
   const sheets = SHEETS.slice(0, stack.sheets.length);
 

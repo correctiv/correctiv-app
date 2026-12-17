@@ -6,7 +6,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import { VideoFrame } from '@/components/media/VideoFrame';
 import { Typo } from '@/components/ui';
-import { formatDateNumeric } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import type { Video } from '@correctiv/app-core/types/models';
 import { useFloatingBarInset } from '@/lib/navigation/floatingBar';
 import { useLocale } from '@/lib/store/core';
@@ -164,7 +164,7 @@ export function ClipPage({
               {video.title}
             </Typo>
             <Typo variant="body-m" color="always-light" style={{ letterSpacing: 0.2 }}>
-              {formatDateNumeric(video.publishedAt, locale)}
+              {formatMetaDate(video.publishedAt, locale)}
             </Typo>
             {onArticle ? (
               <Pressable

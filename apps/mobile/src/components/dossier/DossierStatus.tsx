@@ -1,7 +1,7 @@
 import { defineMessages, useIntl } from 'react-intl';
 import { View } from 'react-native';
 
-import { formatDateNumeric } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import { Typo } from '@/components/ui';
 import { useIsNew, useLocale } from '@/lib/store/core';
 
@@ -33,7 +33,7 @@ export function DossierStatus({ updatedAt }: { updatedAt: string }) {
     <View style={{ gap: 2, paddingTop: 0, paddingRight: 8, paddingBottom: 16, paddingLeft: 16 }}>
       {fresh ? (
         <Typo variant="byline" color="accent">
-          {intl.formatMessage(COPY.new, { date: formatDateNumeric(updatedAt, locale) })}
+          {intl.formatMessage(COPY.new, { date: formatMetaDate(updatedAt, locale) })}
         </Typo>
       ) : null}
       <Typo variant="byline" color="on-canvas-muted">

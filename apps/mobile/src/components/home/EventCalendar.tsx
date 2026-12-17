@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { useMemo, useState } from 'react';
-import { defineMessages, useIntl, type IntlShape } from 'react-intl';
+import { defineMessages, useIntl } from 'react-intl';
 import { Pressable, View } from 'react-native';
 
 import {
@@ -17,8 +17,11 @@ import {
   filterEventsBySearch,
   stepMonth,
 } from '@correctiv/app-core/lib/event-calendar';
+import { formatMonthYear } from '@correctiv/app-core/lib/format';
+import type { Locale } from '@correctiv/app-core/stores/settings';
 
 import { Button, Chip, ScaledText, ScaledTextInput, Thumbnail, Typo } from '@/components/ui';
+import { useLocale } from '@/lib/store/core';
 import { sizes, useColors } from '@/lib/theme';
 
 const COPY = defineMessages({
@@ -179,7 +182,7 @@ interface MonthGroup {
   readonly events: readonly CalendarEvent[];
 }
 
-function byMonth(events: readonly CalendarEvent[], intl: IntlShape): MonthGroup[] {
+function byMonth(events: readonly CalendarEvent[], locale: Locale): MonthGroup[] {
   const months: MonthGroup[] = [];
   for (const event of events) {
     const start = new Date(event.starts);
@@ -188,7 +191,7 @@ function byMonth(events: readonly CalendarEvent[], intl: IntlShape): MonthGroup[
     if (last?.key === key) {
       months[months.length - 1] = { ...last, events: [...last.events, event] };
     } else {
-      const label = intl.formatDate(start, { month: 'long', year: 'numeric' });
+      const label = formatMonthYear(start, locale);
       months.push({ key, label, events: [event] });
     }
   }
@@ -286,13 +289,14 @@ function MonthView({
   intl: ReturnType<typeof useIntl>;
   colors: ReturnType<typeof useColors>;
 }) {
+  const locale = useLocale();
   const [monthAnchor, setMonthAnchor] = useState(
     () => new Date(clock.getFullYear(), clock.getMonth(), 1),
   );
   const [selectedKey, setSelectedKey] = useState<string | null>(null);
 
   const grid = useMemo(() => buildMonthGrid(monthAnchor), [monthAnchor]);
-  const monthLabel = intl.formatDate(monthAnchor, { month: 'long', year: 'numeric' });
+  const monthLabel = formatMonthYear(monthAnchor, locale);
   const weekdayKeys: Array<keyof typeof COPY> = [
     'weekdayMon',
     'weekdayTue',
@@ -425,6 +429,7 @@ export function EventCalendar({
   now?: Date;
 }) {
   const intl = useIntl();
+  const locale = useLocale();
   const colors = useColors();
   const [showPast, setShowPast] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -571,7 +576,7 @@ export function EventCalendar({
               {intl.formatMessage(COPY.noResults)}
             </Typo>
           ) : (
-            byMonth(filtered, intl).map((month, index) => (
+            byMonth(filtered, locale).map((month, index) => (
               <View key={month.key} className={index === 0 ? 'mt-sm' : 'mt-ml'}>
                 <MonthRule label={month.label} />
                 <View className={index === 0 ? 'mt-[20px] gap-ml' : 'mt-ml gap-ml'}>

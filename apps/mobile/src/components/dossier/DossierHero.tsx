@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { useIntl, defineMessages } from 'react-intl';
 import { Pressable, View, useWindowDimensions } from 'react-native';
 
-import { formatDateNumeric } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import { COPY as STACK_COPY } from '@/components/home/DossierStack';
 import { Typo } from '@/components/ui';
 import { useLocale } from '@/lib/store/core';
@@ -130,7 +130,7 @@ export function DossierHero({
         {updatedAt ? (
           <Typo variant="byline" color="always-light" className="mt-2xs" style={{ opacity: 0.75 }}>
             {intl.formatMessage(STACK_COPY.meta, {
-              date: formatDateNumeric(updatedAt, locale),
+              date: formatMetaDate(updatedAt, locale),
               count,
             })}
           </Typo>

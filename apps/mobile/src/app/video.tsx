@@ -4,7 +4,7 @@ import { ActivityIndicator, ScrollView, View } from 'react-native';
 
 import { VideoFrame } from '@/components/media/VideoFrame';
 import { Button, ContentColumn, Overline, ScreenHeader, Typo } from '@/components/ui';
-import { formatDate, minutesOf } from '@correctiv/app-core/lib/format';
+import { formatMetaDate, minutesOf } from '@correctiv/app-core/lib/format';
 import type { Video } from '@correctiv/app-core/types/models';
 import { useLocale, useVideo } from '@/lib/store/core';
 import { openExternal } from '@/lib/openExternal';
@@ -223,7 +223,7 @@ function VideoMeta({ video }: { video: Video }) {
       ? intl.formatMessage(COPY.today)
       : days === 1
         ? intl.formatMessage(COPY.yesterday)
-        : formatDate(video.publishedAt, locale);
+        : formatMetaDate(video.publishedAt, locale);
   const duration = video.durationSec
     ? intl.formatMessage(COPY.duration, { count: minutesOf(video.durationSec) })
     : '';

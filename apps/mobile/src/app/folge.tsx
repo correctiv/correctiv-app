@@ -10,7 +10,7 @@ import { FollowShowButton } from '@/components/media/FollowShowButton';
 import { QueueButton } from '@/components/media/QueueButton';
 import { ScreenHeader, SectionHeader, Thumbnail, Typo } from '@/components/ui';
 import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
-import { formatDateNumeric } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import { episodesNewestFirst } from '@correctiv/app-core/stores/podcasts';
 import { playEpisode, togglePlay } from '@/lib/audio/player';
 import { listedTrack } from '@/lib/audio/tracks';
@@ -177,7 +177,7 @@ function EpisodePage({ series, episode }: { series: PodcastSeries; episode: Podc
             {episode.title}
           </Typo>
           <Typo variant="body-m" color="on-canvas-muted">
-            {`${formatDateNumeric(episode.date, locale)} · ${episode.durationLabel}`}
+            {`${formatMetaDate(episode.date, locale)} · ${episode.durationLabel}`}
           </Typo>
         </View>
 
@@ -366,7 +366,7 @@ function Teaser({ series, episode }: { series: PodcastSeries; episode: PodcastEp
       </Typo>
       <Typo variant="headline-xs">{episode.title}</Typo>
       <Typo variant="body-s" color="on-canvas-muted">
-        {`${formatDateNumeric(episode.date, locale)} · ${episode.durationLabel}`}
+        {`${formatMetaDate(episode.date, locale)} · ${episode.durationLabel}`}
       </Typo>
     </Pressable>
   );

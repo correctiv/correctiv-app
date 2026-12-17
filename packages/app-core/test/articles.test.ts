@@ -632,7 +632,7 @@ describe('reader html', () => {
   it('builds the meta line from authors, the app-formatted date and the reading time', () => {
     expect(
       buildReaderHtml({ ...article, publishedText: '12.06.2026' }, copy, { locale: 'de' }),
-    ).toContain('by A. Autorin, B. Autor · 12. Juni 2026 · 5 min read');
+    ).toContain('by A. Autorin, B. Autor · 12.06.2026 · 5 min read');
   });
 
   it('falls back to the printed date only when no date was parsable, and drops it if neither is', () => {
@@ -655,7 +655,7 @@ describe('reader html', () => {
       { ...copy, byline: undefined },
       { locale: 'de' },
     );
-    expect(html).toContain('12. Juni 2026 · 5 min read');
+    expect(html).toContain('12.06.2026 · 5 min read');
     expect(html).not.toContain('·  ·');
   });
 

@@ -22,7 +22,7 @@ import {
   verlagPerk,
   type DiaryEntry,
 } from '@correctiv/app-core/data/backstage';
-import { formatDateShort } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import { openArticle } from '@/lib/openArticle';
 import { openExternal } from '@/lib/openExternal';
 import { useLocale, useReachable } from '@/lib/store/core';
@@ -128,7 +128,7 @@ export default function BackstageScreen() {
           <SectionCard label={intl.formatMessage(COPY.letter)} tone="surface" className="mt-m">
             <Typo variant="headline-xs">{clubNewsletter.subject}</Typo>
             <Typo variant="body-s" color="grey-500" className="mt-4xs">
-              {formatDateShort(clubNewsletter.date, locale)}
+              {formatMetaDate(clubNewsletter.date, locale)}
             </Typo>
             {clubNewsletter.paragraphs.map((paragraph) => (
               <Typo key={paragraph.slice(0, 24)} variant="body-s" className="mt-s">
@@ -154,7 +154,7 @@ export default function BackstageScreen() {
                 <Card key={event.id} className="mt-2xs">
                   <Typo variant="headline-xs">{event.title}</Typo>
                   <Typo variant="body-s" color="grey-500" className="mt-4xs">
-                    {formatDateShort(event.date, locale)} · {event.location}
+                    {formatMetaDate(event.date, locale)} · {event.location}
                   </Typo>
                   <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
                     {event.description}

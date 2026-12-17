@@ -3,7 +3,7 @@ import { Image } from 'expo-image';
 import { useIntl } from 'react-intl';
 import { Pressable, View } from 'react-native';
 
-import { formatDateNumeric } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import { kindOfPost } from '@correctiv/app-core/lib/dossiers';
 import type { FeedItem } from '@correctiv/app-core/types/models';
 import { Typo } from '@/components/ui';
@@ -36,7 +36,7 @@ function BentoCard({
   const kind = kindOfPost(item);
   const meta = [
     kindLabel(intl, kind),
-    item.publishedAt ? formatDateNumeric(item.publishedAt, locale) : null,
+    item.publishedAt ? formatMetaDate(item.publishedAt, locale) : null,
   ]
     .filter(Boolean)
     .join(' · ');

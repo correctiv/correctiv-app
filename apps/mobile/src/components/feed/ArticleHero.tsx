@@ -2,7 +2,7 @@ import { defineMessages, useIntl } from 'react-intl';
 
 import { Teaser } from '@/components/teaser/Teaser';
 import { FEEDS } from '@correctiv/app-core/data/feeds.config';
-import { formatDateShort } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import type { FeedItem } from '@correctiv/app-core/types/models';
 
 import { useArticleMeta } from '@/lib/articles/useArticleMeta';
@@ -78,7 +78,7 @@ export function ArticleHero({
       excerpt={compact ? undefined : item.teaser}
       imageUrl={imageUrl}
       author={compact ? null : item.author}
-      date={formatDateShort(item.publishedAt, locale)}
+      date={formatMetaDate(item.publishedAt, locale)}
       extra={
         !compact && readingMinutes
           ? intl.formatMessage(COPY.readingTime, { count: readingMinutes })
