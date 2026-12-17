@@ -4,7 +4,7 @@ import { Pressable, View } from 'react-native';
 import { Badge, Rail, Typo } from '@/components/ui';
 import { Teaser } from '@/components/teaser/Teaser';
 import { ratingTone, RATING_LABELS } from '@correctiv/app-core/articles/rating';
-import { formatDate } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import type { FeedItem } from '@correctiv/app-core/types/models';
 import { sizes } from '@/lib/theme';
 import { useLocale } from '@/lib/store/core';
@@ -60,7 +60,7 @@ export function FaktencheckRail({
                   : item.title
               }
               kicker={intl.formatMessage(COPY.badge)}
-              date={item.publishedAt ? formatDate(item.publishedAt, locale) : null}
+              date={item.publishedAt ? formatMetaDate(item.publishedAt, locale) : null}
               imageUrl={item.imageUrl}
               ratingTone={rating ? ratingTone(rating) : undefined}
               onPress={() => onPress(item)}

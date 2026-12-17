@@ -1,3 +1,5 @@
+import type { FactcheckRating } from '../articles/types';
+
 export type FeedKey =
   | 'recherchen'
   | 'faktencheck'
@@ -52,7 +54,6 @@ export interface FeedItem {
  * differently-cut `ArticleDetail` here. Re-exported so `types/models` stays the
  * one place to look for "what shape is a thing in this app".
  */
-import type { FactcheckRating } from '../articles/types';
 export type { Article, FactcheckRating } from '../articles/types';
 
 /** The media library's channels. See MEDIA_SOURCE for which platform each streams from. */
