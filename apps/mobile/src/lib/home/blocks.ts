@@ -137,7 +137,7 @@ export const MODULE_SOURCES: Readonly<Record<string, readonly DataSourceId[]>> =
   'project-directory': ['projects'],
   'dossier-stack': ['dossiers'],
 
-  'faktencheck-rail': ['articles', 'factcheck-ratings'],
+  'faktencheck-rail': ['articles'],
   'faktenforum-card': ['claims'],
   'tip-card': [],
 

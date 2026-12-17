@@ -136,6 +136,7 @@ function RatingBadge({ tone }: { tone: RatingTone }) {
   const colors = useColors();
   return (
     <View
+      testID="rating-badge"
       className="absolute items-center justify-center rounded-full"
       style={{
         width: sizes.ratingBadge,

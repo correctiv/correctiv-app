@@ -105,6 +105,11 @@ describe('a post as a feed card', () => {
     expect(toFeedItem(bare, 'recherchen').readingMinutes).toBeUndefined();
   });
 
+  it('carries the verdict, and none for a post without one', () => {
+    expect(card.rating).toBe('falsch');
+    expect(toFeedItem(bare, 'recherchen').rating).toBeUndefined();
+  });
+
   it('survives a post with nothing set', () => {
     const empty = toFeedItem(bare, 'recherchen');
     expect(empty.title).toBe('Ohne alles');

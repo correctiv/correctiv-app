@@ -790,7 +790,16 @@ const LISTED = [
           { label: 'three items', node: <FaktencheckRail items={FACTCHECKS} onPress={noop} /> },
           {
             label: 'list-rating',
-            node: <FaktencheckRail items={FACTCHECKS} layout="list-rating" onPress={noop} />,
+            node: (
+              <FaktencheckRail
+                items={FACTCHECKS.map((item, i) => ({
+                  ...item,
+                  rating: (['falsch', 'teilweise-falsch', 'richtig'] as const)[i],
+                }))}
+                layout="list-rating"
+                onPress={noop}
+              />
+            ),
           },
           { label: 'items={[]}', node: <FaktencheckRail items={[]} onPress={noop} /> },
         ],

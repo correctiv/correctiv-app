@@ -281,6 +281,7 @@ export function toFeedItem(post: WpPost, feed: FeedKey): FeedItem {
     // `list` is 706 px, wide enough for a card at every width this app draws one.
     imageUrl: wpImage(post, 'list'),
     readingMinutes: readingMinutes(post),
+    rating: ratingFromInterpretation(interpretation(post)),
   };
 }
 

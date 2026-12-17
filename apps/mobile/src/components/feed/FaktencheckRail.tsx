@@ -4,7 +4,6 @@ import { Pressable, View } from 'react-native';
 import { Badge, Rail, Typo } from '@/components/ui';
 import { Teaser } from '@/components/teaser/Teaser';
 import { ratingTone, RATING_LABELS } from '@correctiv/app-core/articles/rating';
-import { sampleRatingFor } from '@correctiv/app-core/data/factcheck-ratings';
 import { formatDate } from '@correctiv/app-core/lib/format';
 import type { FeedItem } from '@correctiv/app-core/types/models';
 import { sizes } from '@/lib/theme';
@@ -45,21 +44,25 @@ export function FaktencheckRail({
   if (layout === 'list-rating') {
     return (
       <View>
-        {items.map((item, index) => {
-          const rating = sampleRatingFor(index);
+        {items.map((item) => {
+          const rating = item.rating;
           return (
             <Teaser
               key={item.id}
               layout="list-rating"
               title={item.title}
-              accessibilityLabel={intl.formatMessage(COPY.verdictLabel, {
-                title: item.title,
-                verdict: intl.formatMessage(RATING_LABELS[rating]),
-              })}
+              accessibilityLabel={
+                rating
+                  ? intl.formatMessage(COPY.verdictLabel, {
+                      title: item.title,
+                      verdict: intl.formatMessage(RATING_LABELS[rating]),
+                    })
+                  : item.title
+              }
               kicker={intl.formatMessage(COPY.badge)}
               date={item.publishedAt ? formatDate(item.publishedAt, locale) : null}
               imageUrl={item.imageUrl}
-              ratingTone={ratingTone(rating)}
+              ratingTone={rating ? ratingTone(rating) : undefined}
               onPress={() => onPress(item)}
             />
           );

@@ -43,6 +43,8 @@ export interface FeedItem {
    * in a browser, which is the only place it shows.
    */
   readingMinutes?: number;
+  /** The verdict of a fact check, from the REST path; the RSS path carries none. */
+  rating?: FactcheckRating;
 }
 
 /**
@@ -50,6 +52,7 @@ export interface FeedItem {
  * differently-cut `ArticleDetail` here. Re-exported so `types/models` stays the
  * one place to look for "what shape is a thing in this app".
  */
+import type { FactcheckRating } from '../articles/types';
 export type { Article, FactcheckRating } from '../articles/types';
 
 /** The media library's channels. See MEDIA_SOURCE for which platform each streams from. */
