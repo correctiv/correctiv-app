@@ -2,7 +2,7 @@ import { defineMessages, useIntl, type MessageDescriptor } from 'react-intl';
 import { View } from 'react-native';
 
 import { Typo } from '@/components/ui';
-import { RATING_LABELS } from '@correctiv/app-core/articles/rating';
+import { RATING_LABELS, ratingTone } from '@correctiv/app-core/articles/rating';
 import { type Claim, type ClaimStatus } from '@correctiv/app-core/data/claims';
 import { useColors, type Palette } from '@/lib/theme';
 
@@ -43,25 +43,26 @@ const STATUS_LABELS: Record<ClaimStatus, MessageDescriptor> = defineMessages({
   },
 });
 
-/**
- * The colours, which stay here because the core knows no platform styles.
- *
- * "Richtig" is the one place the brand palette does not stretch to: a confirmed
- * fact check must not wear the same red as a refuted one. Hence this green
- * (#2e7d4f), carried over from the first implementation and still not declared a
- * token.
- */
-const CHECKED_TRUE_GREEN = '#2e7d4f';
+/** Which verdict fill each reading of a rating wears. */
+const RATING_FILL = {
+  refuted: 'rating-false',
+  qualified: 'rating-mixed',
+  confirmed: 'rating-true',
+} as const;
 
 export function toneFor(
   claim: Claim,
   colors: Palette,
 ): { background: string; color: string; border?: string } {
-  // The two coloured states carry their label on a surface that is the same in
-  // both schemes; the two neutral ones sit on the card.
+  // A verdict is a fill with a `canvas` label: white on the light fills, and dark on
+  // the lighter fills of the dark scheme, which is the pairing that keeps 4.5:1 in both.
+  // A check that closed without a verdict wears the brand red.
   if (claim.status === 'checked') {
-    return claim.rating === 'richtig'
-      ? { background: CHECKED_TRUE_GREEN, color: colors['always-light'] }
+    return claim.rating
+      ? {
+          background: colors[RATING_FILL[ratingTone(claim.rating)]],
+          color: colors['canvas'],
+        }
       : { background: colors.accent, color: colors['always-light'] };
   }
   if (claim.status === 'checking') {

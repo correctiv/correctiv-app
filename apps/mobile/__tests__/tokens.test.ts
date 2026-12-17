@@ -506,6 +506,10 @@ const SEMANTIC: ColorToken[] = [
   'accent-container',
   // Ahead of upstream: the rare divider, subtler than `stroke`.
   'surface-sunken',
+  // Ahead of upstream too: the verdict fills, which carry a `canvas` label.
+  'rating-false',
+  'rating-mixed',
+  'rating-true',
 ];
 
 /** Perceived brightness, 0…1, roughly per ITU-R BT.601. */

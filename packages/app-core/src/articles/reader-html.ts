@@ -361,15 +361,10 @@ h1{font-family:'Merriweather',Georgia,serif;font-weight:700;font-size:var(--var-
   letter-spacing:.3px;text-transform:uppercase;padding:6px 12px;border-radius:var(--var-radius-md);
   margin-bottom:var(--var-spacing-s);background:var(--var-color-grey-300);
   color:var(--var-color-on-canvas)}
-.rating--refuted{background:var(--var-color-accent);color:var(--var-color-white)}
-.rating--qualified{background:var(--var-color-accent-alternative);
-  color:var(--var-color-neutral-700)}
-/* A foreground token as a FILL, deliberately: the plaque is a foreground element on
-   the canvas, which is what the -on- prefix names. Same shape as bg-on-surface on the
-   callout bar in the app. Values are unchanged from grey-600; the white-on-#a8a8a8
-   contrast in dark mode is 2.38:1 and predates the tiers, so it is a design question
-   and not a migration one. */
-.rating--confirmed{background:var(--var-color-on-canvas-muted);color:var(--var-color-white)}
+.rating--refuted{background:var(--var-color-rating-false);color:var(--var-color-canvas)}
+.rating--qualified{background:var(--var-color-rating-mixed);color:var(--var-color-canvas)}
+/* The verdict fills carry a canvas label: 4.5:1 or more in both schemes. */
+.rating--confirmed{background:var(--var-color-rating-true);color:var(--var-color-canvas)}
 .meta{font-family:'SourceSans3',sans-serif;font-size:var(--var-font-size-body-s);
   color:var(--var-color-on-canvas-muted);margin-bottom:var(--var-spacing-m);
   padding-bottom:var(--var-spacing-m);border-bottom:1px solid var(--var-color-stroke)}
