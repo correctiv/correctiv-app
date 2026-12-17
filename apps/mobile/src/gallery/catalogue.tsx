@@ -788,6 +788,10 @@ const LISTED = [
         block: 'faktencheck-rail',
         specimens: [
           { label: 'three items', node: <FaktencheckRail items={FACTCHECKS} onPress={noop} /> },
+          {
+            label: 'list-rating',
+            node: <FaktencheckRail items={FACTCHECKS} layout="list-rating" onPress={noop} />,
+          },
           { label: 'items={[]}', node: <FaktencheckRail items={[]} onPress={noop} /> },
         ],
       },

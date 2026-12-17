@@ -68,6 +68,10 @@ export const DATA_SOURCES = {
     module: 'packages/app-core/src/data/participate-stage.ts',
   },
   'events-sample': { provenance: 'sample', module: 'packages/app-core/src/data/events-sample.ts' },
+  'factcheck-ratings': {
+    provenance: 'sample',
+    module: 'packages/app-core/src/data/factcheck-ratings.ts',
+  },
   'clip-articles': { provenance: 'sample', module: 'packages/app-core/src/data/clip-articles.ts' },
 } as const satisfies Record<string, DataSource>;
 

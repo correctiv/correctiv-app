@@ -78,6 +78,7 @@ import {
   CALLOUT_HEADING,
   FACT_CHECK_CATEGORY,
   FACT_CHECK_COUNT,
+  FACT_CHECK_LAYOUT,
   HEADER_DATE,
   HEADER_NEWS,
   HEADER_INTRO,
@@ -544,6 +545,9 @@ const FaktencheckRailModule: HomeModule = ({ section, screen }) => {
       />
       <FaktencheckRail
         items={items.slice(0, itemCount(section.settings, FACT_CHECK_COUNT))}
+        layout={
+          choiceOf(section.settings, FACT_CHECK_LAYOUT) === 'list-rating' ? 'list-rating' : 'rail'
+        }
         onPress={openArticle}
       />
     </Place>

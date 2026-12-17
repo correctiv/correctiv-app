@@ -590,6 +590,15 @@ export const SOURCES: SourceEntry[] = [
     questions: [9],
   },
   {
+    id: 'factcheck-ratings',
+    label: 'The verdict in a fact-check list',
+    kind: 'articles',
+    status: 'sample',
+    module: 'packages/app-core/src/data/factcheck-ratings.ts',
+    standsIn: 'a verdict on each fact check in the feed, which neither feed carries',
+    note: 'Three verdicts handed out in turn, one per colour, to the rows of the list that draws a rating badge. They say nothing about the article beside them.',
+  },
+  {
     id: 'clip-articles',
     label: 'The article behind a clip',
     kind: 'articles',

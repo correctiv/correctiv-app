@@ -158,6 +158,18 @@ export const CALLOUT_HEADING: FlagSetting = { key: 'heading', kind: 'flag', fall
  */
 export const CALLOUT_BRIEF: FlagSetting = { key: 'brief', kind: 'flag', fallback: false };
 
+/**
+ * How the fact checks are laid out: a row of cards that scrolls sideways, or a list with a
+ * picture on the left and a round verdict badge on its corner. The row is what the block
+ * always was, so it is the fallback.
+ */
+export const FACT_CHECK_LAYOUT: ChoiceSetting = {
+  key: 'layout',
+  kind: 'choice',
+  options: ['rail', 'list-rating'],
+  fallback: 'rail',
+};
+
 export const FACT_CHECK_COUNT: CountSetting = {
   key: 'count',
   kind: 'count',
@@ -294,7 +306,7 @@ export const HOME_MODULE_SETTINGS: Readonly<Record<string, readonly SettingSpec[
     RESEARCH_LEADS,
     SECTION_FRAME,
   ],
-  'faktencheck-rail': [FACT_CHECK_COUNT, FACT_CHECK_CATEGORY, SECTION_FRAME],
+  'faktencheck-rail': [FACT_CHECK_COUNT, FACT_CHECK_CATEGORY, FACT_CHECK_LAYOUT, SECTION_FRAME],
   'callout-teaser': [CALLOUT_HEADING, CALLOUT_BRIEF, SECTION_FRAME],
   'mediathek-reihe': [SECTION_FRAME],
   'podcast-rail': [SECTION_FRAME],
