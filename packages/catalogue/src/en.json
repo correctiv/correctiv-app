@@ -712,8 +712,8 @@
     "description": "The heading over the rail of the newest podcast episodes, as cards."
   },
   "home.localSpotlight.issue": {
-    "defaultMessage": "Issue of {date}",
-    "description": "Beside the mark over the local newsletter card. {date} is the day the issue came out, as digits such as 23.11.2026."
+    "defaultMessage": "Issue {date}",
+    "description": "Beside the mark over the local newsletter card. {date} is the day the issue came out, written out without the year, such as 23 November."
   },
   "home.localSpotlight.label": {
     "defaultMessage": "{kicker}: {title}. Spotlight {city}, newsletter of {date}",

@@ -2,7 +2,7 @@ import { defineMessages, useIntl } from 'react-intl';
 import { ActivityIndicator, Pressable, ScrollView, View } from 'react-native';
 
 import type { SpotlightIssue } from '@correctiv/app-core/data/spotlight';
-import { formatDateWeekday } from '@correctiv/app-core/lib/format';
+import { formatEditionDate } from '@correctiv/app-core/lib/format';
 
 import { ContentColumn, Hairline, ScreenHeader, Typo } from '@/components/ui';
 import { openLink } from '@/lib/openLink';
@@ -91,7 +91,7 @@ function IssueBlock({ issue }: { issue: SpotlightIssue }) {
         className="pt-m active:opacity-70"
       >
         <Typo variant="body-s" weight="bold" color="accent">
-          {formatDateWeekday(issue.date, locale)}
+          {formatEditionDate(issue.date, locale)}
         </Typo>
         <Typo variant="headline-xs" className="mt-4xs">
           {issue.subject}

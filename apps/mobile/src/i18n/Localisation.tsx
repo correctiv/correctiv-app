@@ -122,7 +122,7 @@ export function Localisation({ children }: { children: ReactNode }) {
       /*
         The region on BOTH, and the same one `lib/format.ts` formats a date with.
         `'en'` resolves to American order inside `Intl` and `'en-GB'` does not, so a
-        provider given `'en'` beside a `formatDate` given `'en-GB'` would print one
+        provider given `'en'` beside a `formatMetaDate` given `'en-GB'` would print one
         day two ways. Nothing in the catalogue carries an ICU `{x, date}` today; this
         is what keeps the first one that does from finding it.
 

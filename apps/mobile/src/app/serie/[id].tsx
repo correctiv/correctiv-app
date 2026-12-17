@@ -7,7 +7,7 @@ import { EpisodeRow } from '@/components/media/EpisodeRow';
 import { ScreenHeader, Typo } from '@/components/ui';
 import { PODCAST_CHANNELS } from '@correctiv/app-core/data/feeds.config';
 import type { PodcastEpisode, PodcastSeries } from '@correctiv/app-core/data/podcasts';
-import { formatDateShort } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import { playEpisode, togglePlay } from '@/lib/audio/player';
 import { openEpisode } from '@/lib/navigation/openEpisode';
 import { useEpisodeStatus } from '@/lib/audio/useAudio';
@@ -146,7 +146,7 @@ function SeriesEpisodeRow({ series, episode }: { series: PodcastSeries; episode:
     <EpisodeRow
       episodeId={episode.id}
       title={episode.title}
-      meta={`${formatDateShort(episode.date, locale)} · ${episode.durationLabel}`}
+      meta={`${formatMetaDate(episode.date, locale)} · ${episode.durationLabel}`}
       onOpen={() => openEpisode(series.id, episode.id)}
       onPress={() => {
         if (status !== 'off') {

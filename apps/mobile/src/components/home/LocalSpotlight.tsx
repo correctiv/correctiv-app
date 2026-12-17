@@ -2,7 +2,7 @@ import { defineMessages, useIntl } from 'react-intl';
 import { Pressable, View } from 'react-native';
 
 import type { LocalSpotlightIssue } from '@correctiv/app-core/data/local-spotlight';
-import { formatDateNumeric } from '@correctiv/app-core/lib/format';
+import { formatEditionDate, formatMetaDate } from '@correctiv/app-core/lib/format';
 
 import { SplitRow, Thumbnail, Typo } from '@/components/ui';
 import { useLocale } from '@/lib/store/core';
@@ -17,9 +17,9 @@ const SPOTLIGHT_BLUE = '#2c63da';
 const COPY = defineMessages({
   issueOf: {
     id: 'home.localSpotlight.issue',
-    defaultMessage: 'Issue of {date}',
+    defaultMessage: 'Issue {date}',
     description:
-      'Beside the mark over the local newsletter card. {date} is the day the issue came out, as digits such as 23.11.2026.',
+      'Beside the mark over the local newsletter card. {date} is the day the issue came out, written out without the year, such as 23 November.',
   },
   newsletterOf: {
     id: 'home.localSpotlight.newsletter',
@@ -48,7 +48,8 @@ export function LocalSpotlight({
 }) {
   const intl = useIntl();
   const locale = useLocale();
-  const date = formatDateNumeric(issue.date, locale);
+  const date = formatMetaDate(issue.date, locale);
+  const edition = formatEditionDate(issue.date, locale);
 
   return (
     <View>
@@ -57,7 +58,7 @@ export function LocalSpotlight({
           {`SPOTLIGHT ${issue.city.toUpperCase()}`}
         </Typo>
         <Typo variant="body-s" color="on-canvas-muted">
-          {intl.formatMessage(COPY.issueOf, { date })}
+          {intl.formatMessage(COPY.issueOf, { date: edition })}
         </Typo>
       </SplitRow>
       <Pressable

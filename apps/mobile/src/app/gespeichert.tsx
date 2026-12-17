@@ -4,7 +4,7 @@ import { defineMessages, useIntl } from 'react-intl';
 import { FlatList, Pressable, View, type ListRenderItemInfo } from 'react-native';
 
 import { Overline, ScreenHeader, Typo } from '@/components/ui';
-import { formatDateShort } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import type { SavedArticle } from '@correctiv/app-core/stores/savedArticles';
 import type { SavedEpisode } from '@correctiv/app-core/stores/savedEpisodes';
 import { openEpisode } from '@/lib/navigation/openEpisode';
@@ -17,7 +17,7 @@ import { sizes, useColors } from '@/lib/theme';
  *
  * The two rows below carry a placeholder each rather than a join: an article's
  * title and the day it was saved are data, and where they sit in the sentence is
- * the language's business. The day itself is still `formatDateShort`, which pins
+ * the language's business. The day itself is still `formatMetaDate`, which pins
  * the German pattern on purpose where the language is German, and takes the
  * locale's own wording elsewhere.
  */
@@ -139,7 +139,7 @@ function SavedRow({ article }: { article: SavedArticle }) {
           {article.title}
         </Typo>
         <Typo variant="body-s" color="grey-500" className="mt-2xs">
-          {intl.formatMessage(COPY.savedOn, { date: formatDateShort(article.savedAt, locale) })}
+          {intl.formatMessage(COPY.savedOn, { date: formatMetaDate(article.savedAt, locale) })}
         </Typo>
       </Pressable>
       <Pressable
@@ -180,7 +180,7 @@ function SavedEpisodeRow({ episode }: { episode: SavedEpisode }) {
           {episode.title}
         </Typo>
         <Typo variant="body-s" color="on-canvas-muted" className="mt-2xs">
-          {intl.formatMessage(COPY.savedOn, { date: formatDateShort(episode.savedAt, locale) })}
+          {intl.formatMessage(COPY.savedOn, { date: formatMetaDate(episode.savedAt, locale) })}
         </Typo>
       </Pressable>
       <Pressable

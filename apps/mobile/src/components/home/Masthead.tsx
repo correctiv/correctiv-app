@@ -3,7 +3,7 @@ import { defineMessages, useIntl } from 'react-intl';
 import { View } from 'react-native';
 
 import { berlinCalendarDate, type Instant } from '@correctiv/app-core/lib/berlin-time';
-import { formatDateWeekdayShort } from '@correctiv/app-core/lib/format';
+import { formatDayHeading } from '@correctiv/app-core/lib/format';
 
 import signet from '@/assets/images/signet.svg';
 import { Typo, useNavBand } from '@/components/ui';
@@ -66,7 +66,7 @@ const SIGNET_BODY = Math.round((SIGNET.height * 37.9) / 58.6);
  *
  * The date is what makes the screen read as today's edition instead of a static
  * list. The design draft carries it, as "Freitag, 12. Juni" in German
- * (`formatDateWeekdayShort`). It replaces the fixed tagline, which said the same thing
+ * (`formatDayHeading`). It replaces the fixed tagline, which said the same thing
  * on every launch.
  *
  * **`instant` is the screen's, not this component's own read of the clock.**
@@ -127,9 +127,7 @@ export function Masthead({
         />
       </View>
       {date && (
-        <Typo variant="headline-l">
-          {formatDateWeekdayShort(berlinCalendarDate(instant), locale)}
-        </Typo>
+        <Typo variant="headline-l">{formatDayHeading(berlinCalendarDate(instant), locale)}</Typo>
       )}
       {date && news && (
         <View className="mt-4xs">

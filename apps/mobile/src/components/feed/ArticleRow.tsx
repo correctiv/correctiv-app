@@ -1,5 +1,5 @@
 import { Teaser } from '@/components/teaser/Teaser';
-import { formatDate } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import type { FeedItem } from '@correctiv/app-core/types/models';
 import { useTeaserReading } from '@/lib/reading';
 import { useLocale } from '@/lib/store/core';
@@ -22,7 +22,7 @@ export function ArticleRow({
   onPress: (item: FeedItem) => void;
 }) {
   const locale = useLocale();
-  const date = item.publishedAt ? formatDate(item.publishedAt, locale) : null;
+  const date = item.publishedAt ? formatMetaDate(item.publishedAt, locale) : null;
   const { read, fresh } = useTeaserReading(item);
   if (image) {
     return (

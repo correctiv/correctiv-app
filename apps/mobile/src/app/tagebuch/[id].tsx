@@ -4,7 +4,7 @@ import { ScrollView, View } from 'react-native';
 
 import { ContentColumn, Overline, ScreenHeader, Typo } from '@/components/ui';
 import { diaries } from '@correctiv/app-core/data/backstage';
-import { formatDateShort } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import { useLocale } from '@/lib/store/core';
 
 /**
@@ -75,7 +75,7 @@ export default function TagebuchScreen() {
               {entry.title}
             </Typo>
             <Typo variant="body-s" color="grey-500" className="mt-2xs">
-              {formatDateShort(entry.date, locale)}
+              {formatMetaDate(entry.date, locale)}
             </Typo>
 
             {entry.body.map((paragraph) => (

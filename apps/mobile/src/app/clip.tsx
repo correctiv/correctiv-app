@@ -7,7 +7,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { RatingTag } from '@/components/participate/RatingTag';
 import { Button, ContentColumn, ScreenHeader, Typo } from '@/components/ui';
 import { clipArticleFor } from '@correctiv/app-core/data/clip-articles';
-import { formatDateNumeric } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import type { Video } from '@correctiv/app-core/types/models';
 import { useScreenLayout } from '@/lib/home/layout';
 import { openScreen } from '@/lib/navigation/linkEntry';
@@ -102,7 +102,7 @@ function ClipPageBody({ video, more }: { video: Video; more: readonly Video[] })
           {video.title}
         </Typo>
         <Typo variant="body-m" color="always-light" className="mt-2xs" style={{ opacity: 0.8 }}>
-          {formatDateNumeric(video.publishedAt, locale)}
+          {formatMetaDate(video.publishedAt, locale)}
         </Typo>
 
         <View className="mt-m flex-row gap-s">

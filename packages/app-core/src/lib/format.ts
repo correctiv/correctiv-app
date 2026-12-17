@@ -1,4 +1,5 @@
 import type { Locale } from '../stores/settings';
+import { berlinWallClock } from './berlin-time';
 
 /**
  * A date or a number, in the language the host said it renders in.
@@ -23,7 +24,7 @@ import type { Locale } from '../stores/settings';
  */
 interface Formatters {
   weekday: Intl.DateTimeFormat;
-  dayMonthYear: Intl.DateTimeFormat;
+  monthYear: Intl.DateTimeFormat;
   dayMonth: Intl.DateTimeFormat;
   numeric: Intl.DateTimeFormat;
   number: Intl.NumberFormat;
@@ -39,7 +40,7 @@ interface Formatters {
  * "January 1, 2024" against "1 January 2024", because the bare tag resolves to
  * American order. The weekday and the number come out the same either way. So the
  * region is not decorative here and it is not decisive everywhere either: it picks
- * the order of a written-out date, which is what `formatDate` and `formatDateShort`
+ * the order of a written-out date, which is what `formatDayHeading` and `formatEditionDate`
  * both print. A first version of this paragraph said the short date was one of the
  * two that agree; it is `dayMonth` and it is one of the two that differ.
  * British, because this repository's English is British
@@ -70,7 +71,7 @@ function formatters(locale: Locale): Formatters {
   const tag = REGION[locale];
   const built: Formatters = {
     weekday: new Intl.DateTimeFormat(tag, { weekday: 'long' }),
-    dayMonthYear: new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'long', year: 'numeric' }),
+    monthYear: new Intl.DateTimeFormat(tag, { month: 'long', year: 'numeric' }),
     dayMonth: new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'long' }),
     numeric: new Intl.DateTimeFormat(tag, { day: '2-digit', month: '2-digit', year: 'numeric' }),
     number: new Intl.NumberFormat(tag),
@@ -126,54 +127,55 @@ export function assembleDateParts(
 const assembled = (locale: Locale, assemble: (parts: DateParts) => string | undefined) =>
   locale === 'de' ? assemble : () => undefined;
 
-/** "12. Juni 2026" in German, and whatever the locale writes elsewhere. */
-function dayMonthYear(d: Date, locale: Locale): string {
+const parse = (iso: string | Date): Date | null => {
+  const d = typeof iso === 'string' ? new Date(iso) : iso;
+  return Number.isNaN(d.getTime()) ? null : d;
+};
+
+/** "12. Juni" in German: day and month written out, no year. */
+function dayMonth(d: Date, locale: Locale): string {
   return assembleDateParts(
-    formatters(locale).dayMonthYear,
+    formatters(locale).dayMonth,
     d,
-    assembled(locale, ({ day, month, year }) =>
-      day && month && year ? `${day}. ${month} ${year}` : undefined,
-    ),
+    assembled(locale, ({ day, month }) => (day && month ? `${day}. ${month}` : undefined)),
   );
 }
 
-/** "Freitag, 12. Juni 2026" — the home header's date, per the design draft. */
-export function formatDateWeekday(iso: string | Date, locale: Locale): string {
-  const d = typeof iso === 'string' ? new Date(iso) : iso;
-  if (Number.isNaN(d.getTime())) return '';
-  const weekday = assembleDateParts(formatters(locale).weekday, d, (parts) => parts.weekday);
-  /*
-   * The comma and the space are German's too, and they are the one piece this
-   * cannot hand to `Intl`: there is no option bag that produces "weekday, date" as
-   * one call, so the two are formatted apart and joined here. Every language this
-   * app is likely to grow puts a comma there, and the day one does not, this is the
-   * line to look at — named rather than left to be discovered.
-   */
-  return `${weekday}, ${dayMonthYear(d, locale)}`;
-}
-
-/**
- * "Freitag, 12. Juni" — the day as the title of the home screen, which never shows another
- * year than the current one and so leaves it out.
+/*
+ * The date forms the app writes, one function each. Every screen goes through one of
+ * these, so the same kind of line reads the same everywhere. An unreadable date is ''.
  */
-export function formatDateWeekdayShort(iso: string | Date, locale: Locale): string {
-  const d = typeof iso === 'string' ? new Date(iso) : iso;
-  if (Number.isNaN(d.getTime())) return '';
+
+/** "Freitag, 12. Juni": a day heading or a change of day. No year. */
+export function formatDayHeading(iso: string | Date, locale: Locale): string {
+  const d = parse(iso);
+  if (!d) return '';
   const weekday = assembleDateParts(formatters(locale).weekday, d, (parts) => parts.weekday);
-  // The comma is `formatDateWeekday`'s, for the same reason.
-  return `${weekday}, ${formatDateShort(d, locale)}`;
+  // The comma is German's too: no option bag makes "weekday, date" in one call.
+  return `${weekday}, ${dayMonth(d, locale)}`;
 }
 
-export function formatDate(iso: string | Date, locale: Locale): string {
-  const d = typeof iso === 'string' ? new Date(iso) : iso;
-  if (Number.isNaN(d.getTime())) return '';
-  return dayMonthYear(d, locale);
+/** "12. Juni": the day an edition came out. The word "Ausgabe" is the caller's message. */
+export function formatEditionDate(iso: string | Date, locale: Locale): string {
+  const d = parse(iso);
+  return d ? dayMonth(d, locale) : '';
 }
 
-/** "20.10.2026" in German: the date as digits, for a line that lists many of them. */
-export function formatDateNumeric(iso: string | Date, locale: Locale): string {
-  const d = typeof iso === 'string' ? new Date(iso) : iso;
-  if (Number.isNaN(d.getTime())) return '';
+/** "Juni 2026": a month separator. */
+export function formatMonthYear(iso: string | Date, locale: Locale): string {
+  const d = parse(iso);
+  if (!d) return '';
+  return assembleDateParts(
+    formatters(locale).monthYear,
+    d,
+    assembled(locale, ({ month, year }) => (month && year ? `${month} ${year}` : undefined)),
+  );
+}
+
+/** "20.10.2026" in German: the meta line of a teaser, article, dossier or episode. Always with the year. */
+export function formatMetaDate(iso: string | Date, locale: Locale): string {
+  const d = parse(iso);
+  if (!d) return '';
   return assembleDateParts(
     formatters(locale).numeric,
     d,
@@ -183,14 +185,17 @@ export function formatDateNumeric(iso: string | Date, locale: Locale): string {
   );
 }
 
-export function formatDateShort(iso: string | Date, locale: Locale): string {
-  const d = typeof iso === 'string' ? new Date(iso) : iso;
-  if (Number.isNaN(d.getTime())) return '';
-  return assembleDateParts(
-    formatters(locale).dayMonth,
-    d,
-    assembled(locale, ({ day, month }) => (day && month ? `${day}. ${month}` : undefined)),
-  );
+/**
+ * The Berlin time of day a post came out, `HH:MM`, or '' when the date cannot be read, so a
+ * row without a usable timestamp shows no time rather than a made-up one.
+ */
+export function formatClockTime(publishedAt: string): string {
+  const at = Date.parse(publishedAt);
+  if (Number.isNaN(at)) return '';
+  const { minute } = berlinWallClock(at);
+  const hh = String(Math.floor(minute / 60)).padStart(2, '0');
+  const mm = String(minute % 60).padStart(2, '0');
+  return `${hh}:${mm}`;
 }
 
 export function formatTimeHm(sec: number): string {

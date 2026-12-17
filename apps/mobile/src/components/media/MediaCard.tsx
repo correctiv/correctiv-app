@@ -4,7 +4,7 @@ import { View } from 'react-native';
 
 import { Teaser } from '@/components/teaser/Teaser';
 import { Typo } from '@/components/ui';
-import { formatDateShort, formatTimeHm } from '@correctiv/app-core/lib/format';
+import { formatMetaDate, formatTimeHm } from '@correctiv/app-core/lib/format';
 import type { Video } from '@correctiv/app-core/types/models';
 import { useLocale } from '@/lib/store/core';
 import { colors, sizes } from '@/lib/theme';
@@ -65,7 +65,7 @@ export function MediaCard({
     <Teaser
       layout={clip ? 'clip' : tile ? 'tile' : 'rail'}
       title={video.title}
-      date={formatDateShort(video.publishedAt, locale)}
+      date={formatMetaDate(video.publishedAt, locale)}
       imageUrl={video.thumbnailUrl}
       imageIcon="videocam-outline"
       imageAspectRatio={clip ? video.aspectRatio : undefined}

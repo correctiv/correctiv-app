@@ -4,7 +4,7 @@ import { fetchWpFeed } from '../services/wp.service';
 import type { Locale } from '../stores/settings';
 import type { FeedItem } from '../types/models';
 import { berlinCalendarDate, berlinWallClock, type Instant } from './berlin-time';
-import { formatDateShort } from './format';
+import { formatClockTime, formatEditionDate } from './format';
 
 /**
  * The news stage: CORRECTIV's newest short posts, one at a time.
@@ -26,19 +26,6 @@ const CACHE_NS = 'news';
 const TTL_MS = 15 * 60 * 1000;
 
 /**
- * The Berlin time of day a post came out, `HH:MM`, or an empty string when the date cannot
- * be read, so a row without a usable timestamp shows no time rather than a made-up one.
- */
-export function timeOfDay(publishedAt: string): string {
-  const at = Date.parse(publishedAt);
-  if (Number.isNaN(at)) return '';
-  const { minute } = berlinWallClock(at);
-  const hh = String(Math.floor(minute / 60)).padStart(2, '0');
-  const mm = String(minute % 60).padStart(2, '0');
-  return `${hh}:${mm}`;
-}
-
-/**
  * The time of day when the post came out today in Berlin, the short date otherwise.
  *
  * "Today" is Berlin's day, which is the newsroom's and not the device's: a reader east of
@@ -47,8 +34,8 @@ export function timeOfDay(publishedAt: string): string {
 export function datelineOf(publishedAt: string, now: Instant, locale: Locale): string {
   const at = Date.parse(publishedAt);
   if (Number.isNaN(at)) return '';
-  if (berlinWallClock(at).date === berlinWallClock(now).date) return timeOfDay(publishedAt);
-  return formatDateShort(berlinCalendarDate(at), locale);
+  if (berlinWallClock(at).date === berlinWallClock(now).date) return formatClockTime(publishedAt);
+  return formatEditionDate(berlinCalendarDate(at), locale);
 }
 
 /** The item after `index`, wrapping round. */

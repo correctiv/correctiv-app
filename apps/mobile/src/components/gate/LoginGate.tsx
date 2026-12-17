@@ -14,7 +14,7 @@ import {
   ScaledTextInput,
   Typo,
 } from '@/components/ui';
-import { formatDate } from '@correctiv/app-core/lib/format';
+import { formatMetaDate } from '@correctiv/app-core/lib/format';
 import type { SignInFailure } from '@correctiv/app-core/services/auth.service';
 import { accessShortfall, type AccessShortfall } from '@correctiv/app-core/stores/session';
 import { TIER_LABELS } from '@/lib/membership/tierLabel';
@@ -367,7 +367,7 @@ function NoAccess({ shortfall }: { shortfall: AccessShortfall }) {
 
   const lapsedOn =
     shortfall === 'lapsed' && entitlement?.validUntil
-      ? formatDate(entitlement.validUntil, locale)
+      ? formatMetaDate(entitlement.validUntil, locale)
       : null;
 
   return (

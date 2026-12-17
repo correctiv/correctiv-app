@@ -175,7 +175,7 @@ describe('signed in without the app', () => {
     });
     const text = renderedText(render(<LoginGate />));
     expect(text).toContain('Testphase');
-    expect(text).toContain('15. August 2026');
+    expect(text).toContain('15.08.2026');
     expect(text).toContain('Beitrag festlegen');
   });
 });

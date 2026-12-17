@@ -15,8 +15,8 @@ import {
   settledStageIndex,
   stageItems,
   stageRuns,
-  timeOfDay,
 } from '../src/lib/news-stage';
+import { formatClockTime } from '../src/lib/format';
 import { configurePlatform, createMemoryPlatform } from '../src/ports';
 import { clearMemoryCache } from '../src/services/cache.service';
 import { fetchWpFeed } from '../src/services/wp.service';
@@ -60,14 +60,14 @@ describe('the dateline', () => {
 
 describe('the time of day', () => {
   it('is the Berlin wall clock time, whatever day it was', () => {
-    expect(timeOfDay('2026-11-26T06:40:00.000Z')).toBe('07:40');
-    expect(timeOfDay('2026-07-01T06:40:00.000Z')).toBe('08:40');
-    expect(timeOfDay('2026-11-25T23:30:00.000Z')).toBe('00:30');
+    expect(formatClockTime('2026-11-26T06:40:00.000Z')).toBe('07:40');
+    expect(formatClockTime('2026-07-01T06:40:00.000Z')).toBe('08:40');
+    expect(formatClockTime('2026-11-25T23:30:00.000Z')).toBe('00:30');
   });
 
   it('is empty when the item carries no readable time', () => {
-    expect(timeOfDay('')).toBe('');
-    expect(timeOfDay('nope')).toBe('');
+    expect(formatClockTime('')).toBe('');
+    expect(formatClockTime('nope')).toBe('');
   });
 });
 
