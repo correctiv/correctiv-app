@@ -152,8 +152,8 @@ const site = ({ file, token }: Use) => `${file}: ${token}`;
  *    is handed, so this check sees the call site and never the value;
  *  - a palette bound to a name with no colour in it: `const p = useColors()` and
  *    then `p.white` fails `APPLIES` and passes;
- *  - a colour that is not a token at all. Two hex literals live in `src` today
- *    (`VideoFrame.tsx` `#000`, `ClaimStatusTag.tsx` `#2e7d4f`) and `app.json` ships
+ *  - a colour that is not a token at all. One hex literal lives in `src` today
+ *    (`VideoFrame.tsx` `#000`) and `app.json` ships
  *    `#ffffff` as the splash and adaptive-icon background, which is literally the
  *    white page on a dark phone this tier is about. `apps/workbench/test/styles.test.ts`
  *    is the check for a literal; extending it to two more hosts is its own argument.

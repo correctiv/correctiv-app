@@ -159,6 +159,15 @@ export const dark = {
    * so the light text on it keeps its contrast.
    */
   'accent-container': '#5c1f27',
+  /**
+   * The verdict fills, at the hues of the original design. In dark they carry a label in
+   * `canvas` (#1a1a1a), and the ratio of that pair is the ratio of each fill against the
+   * page: 4.57, 9.11 and 7.85. White on them would fail (3.81, 1.91, 2.22), which is why
+   * the label is `canvas` and not `white`.
+   */
+  'rating-false': '#fb2c36',
+  'rating-mixed': '#f0b100',
+  'rating-true': '#00c950',
   /** Unchanged. Club yellow carries meaning, and it reads on dark as it is. */
   'accent-alternative': '#fde162',
 
