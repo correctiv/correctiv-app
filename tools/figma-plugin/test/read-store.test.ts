@@ -88,7 +88,11 @@ describe('the repository guard', () => {
   it('refuses any other git working tree too', async () => {
     const other = join(scratch, 'other-repo');
     mkdirSync(other);
-    execFileSync('git', ['init', '-q', other]);
+    // A git hook exports GIT_DIR, which would make `git init` write elsewhere.
+    const env = Object.fromEntries(
+      Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')),
+    );
+    execFileSync('git', ['init', '-q', other], { env });
     await expect(assertOutsideRepository(join(other, 'dump'))).rejects.toBeInstanceOf(
       OutputRefused,
     );
