@@ -183,6 +183,12 @@ export const dark = {
   stroke: '#4a4a4a',
   /** The same, where it has to be seen. */
   'stroke-strong': '#7c7c7c',
+  /**
+   * The rare divider, subtler than `stroke`. `#333333` sits one step above the canvas
+   * `#1a1a1a` and well below `stroke` `#4a4a4a`, the same quiet relation `#d5d5d5` has to a
+   * white canvas.
+   */
+  'surface-sunken': '#333333',
 
   // -- Deprecated v1. Unchanged values; these go when upstream drops them. -------
 
